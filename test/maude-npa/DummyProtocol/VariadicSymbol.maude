@@ -1,0 +1,127 @@
+--- Example of VariadicSymbol
+
+fmod PROTOCOL-EXAMPLE-SYMBOLS is
+    protecting DEFINITION-PROTOCOL-RULES .
+
+    sort Name .
+    
+    subsort Name    < Msg      .
+    subsort Name    < Public    .
+
+    ops alice eve : -> Name .
+
+
+    sorts Nonce .
+
+    subsort Nonce < Msg .
+
+    op n : Name Fresh -> Nonce [frozen] . 
+
+
+    op f : Nonce Nonce Nonce Nonce Nonce Nonce Nonce Nonce Nonce Nonce -> Msg [frozen] .
+endfm
+
+fmod PROTOCOL-EXAMPLE-ALGEBRAIC is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+endfm
+
+fmod PROTOCOL-SPECIFICATION is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+    protecting DEFINITION-PROTOCOL-RULES .
+    protecting DEFINITION-CONSTRAINTS-INPUT .
+
+    vars r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 : Fresh .
+    vars N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 : Nonce .
+
+    
+	eq STRANDS-DOLEVYAO =
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(x:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(y:Nonce), nil] &
+        :: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(z:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(u:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(v:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(w:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(r:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), 
+                        +(s:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)),
+                        +(t:Nonce), nil] &
+        :: nil ::   [nil | 
+                        -(x:Nonce), -(y:Nonce), -(z:Nonce), -(u:Nonce), -(v:Nonce), -(w:Nonce), -(r:Nonce), -(s:Nonce), -(t:Nonce), -(o:Nonce), 
+                        +(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), nil] &
+                        
+        :: x:Fresh :: [nil |
+        
+                       +(n(eve, x:Fresh)), nil]
+	[nonexec] .
+
+
+	eq STRANDS-PROTOCOL =
+		:: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
+		[nil | 
+		+   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        , nil] &
+
+		:: nil ::
+		[nil |
+		- (f(N1, N2, N3, N4, N5, N6, N7, N8, N9, N10))
+        , nil]
+	[nonexec] .
+
+
+    --- Solution found at depth 2
+    eq ATTACK-STATE(1) =
+        :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
+        [nil, 
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        | nil]
+        || n(alice, r1) inI, empty
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+
+
+    --- Solution found at depth 2
+    eq ATTACK-STATE(2) =
+        :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
+        [nil, 
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        | nil]
+        || n(alice, r5) inI, empty
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+
+
+    --- Solution found at depth 2
+    eq ATTACK-STATE(3) =
+        :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
+        [nil, 
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        | nil]
+        || n(alice, r10) inI, empty
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+endfm
+
+select MAUDE-NPA .

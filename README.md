@@ -23,6 +23,7 @@ The verification is performed using **Maude-NPA**, using four different cryptogr
 
 | Folder | Description |
 |-------------------------|-----------------------------------------------------------------------------|
+| `proofs/` | Contains Python scripts that demonstrate the state explosion behavior caused by each different message refinement strategy. |
 | `src/` | Contains the main Hybrid Post-Quantum TLS 1.2 protocol specifications in Maude, one for each of the four refinements. |
 | `test/` | Includes basic example models demonstrating each cryptographic refinement, verified in Maude-NPA, Tamarin Prover , and ProVerif. |
 | `results/` | Stores all verification output results from running the models in `src/` and `test/`. |
