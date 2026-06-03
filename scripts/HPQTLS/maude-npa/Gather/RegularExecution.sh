@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 maude <<EOF
 
 load "${SCRIPT_DIR}/../../../../maude-npa.maude"
-load "${SCRIPT_DIR}/../../../../src/HPQTLS/HPQTLS-Gather.maude"
+load "${SCRIPT_DIR}/../../../../src/HPQTLS-Gather.maude"
 
 red summary(100,0) .
 
