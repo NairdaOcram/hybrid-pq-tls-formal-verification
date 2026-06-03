@@ -1,0 +1,1742 @@
+theory HPQTLS_HeadTail begin
+
+// Function signature and definition of the equational theory E
+
+builtins: diffie-hellman
+functions: cer/1, decap/2, encapct/2, encapss/2, fst/1, h/1, ms/5,
+           ofst/1, opair/2, osnd/1, pair/2, pk/1, pqpk/1, prems/2, prf/2, ses/1,
+           sign/2, snd/1, true/0, verify/3
+equations [convergent]:
+    decap(sk, encapct(pqpk(sk), r)) = encapss(pqpk(sk), r),
+    fst(<x.1, x.2>) = x.1,
+    ofst(opair(x, y)) = x,
+    osnd(opair(x, y)) = y,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) break_discrete_logarithm[color=#ff0000]:
+   [ !ECDH( $party, sk, pk ) ]
+  --[ CompromisedECDH( $party, pk ) ]->
+   [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_client_hello:
+   [ Fr( ~r1 ) ]
+  --[ ClientHelloSent( $c, ~r1 ) ]->
+   [ Out( ~r1 ), ClientHello( ~r1 ), !ClientHelloMaterial( $c, ~r1 ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) recv_client_hello:
+   [ In( chrandom ) ] --[ ClientHelloRecv( chrandom ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_server_hello:
+   [ Fr( ~r2 ), Fr( ~r3 ), ClientHello( chrandom ) ]
+  --[ ServerHelloSent( $s, ~r2, ses(~r3) ) ]->
+   [
+   Out( opair(~r2, ses(~r3)) ), ServerHello( ~r2, ses(~r3) ),
+   !ServerHelloMaterial( $s, ~r2, ses(~r3) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) recv_server_hello:
+   [ In( opair(shrandom, shsession) ) ]
+  --[ ServerHelloRecv( shrandom, shsession ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_server_certificate:
+   [ Fr( ~r4 ), ServerHello( shrandom, shsession ) ]
+  --[ ServerCertificateSent( $s, cer(~r4) ) ]->
+   [
+   Out( cer(~r4) ), ServerCertificate( cer(~r4) ),
+   !ServerCertificateMaterial( $s, cer(~r4) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) recv_server_certificate:
+   [ In( sccertificate ) ]
+  --[ ServerCertificateRecv( sccertificate ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_server_key_exchange:
+   [
+   Fr( ~r5 ), Fr( ~r6 ), Fr( ~r7 ), ServerCertificate( sccertificate ),
+   !ClientHelloMaterial( client, chrandom ),
+   !ServerHelloMaterial( $s, shrandom, shsession )
+   ]
+  --[
+  ServerKeyExchangeSent( $s, 'g'^~r5, pqpk(~r6),
+                         sign(opair('g'^~r5, opair(pqpk(~r6), opair(chrandom, shsession))), ~r7)
+  ),
+  ECDHMaterial( $s, ~r5, 'g'^~r5 )
+  ]->
+   [
+   Out( opair('g'^~r5,
+              opair(pqpk(~r6),
+                    sign(opair('g'^~r5, opair(pqpk(~r6), opair(chrandom, shsession))), ~r7)))
+   ),
+   ServerKeyExchange( 'g'^~r5, pqpk(~r6),
+                      sign(opair('g'^~r5, opair(pqpk(~r6), opair(chrandom, shsession))), ~r7)
+   ),
+   !ECDH( $s, ~r5, 'g'^~r5 ), !PQ( $s, ~r6, pqpk(~r6), 'empty' ),
+   !ServerKeyExchangeMaterial( $s, 'g'^~r5, pqpk(~r6),
+                               sign(opair('g'^~r5, opair(pqpk(~r6), opair(chrandom, shsession))), ~r7)
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) recv_server_key_exchange:
+   [ In( opair(skeecpk, opair(skepqpk, skesign)) ) ]
+  --[ ServerKeyExchangeRecv( skeecpk, skepqpk, skesign ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_client_key_exchange:
+   [
+   Fr( ~r8 ), Fr( ~r9 ), ServerKeyExchange( skeecpk, skepqpk, skesign ),
+   !PQ( $s, skepqsk, skepqpk, 'empty' )
+   ]
+  --[
+  ClientKeyExchangeSent( $c, 'g'^~r8, encapct(skepqpk, ~r9) ),
+  ECDHMaterial( $c, ~r8, 'g'^~r8 ),
+  PQMaterial( $c, skepqsk, skepqpk, encapct(skepqpk, ~r9),
+              encapss(skepqpk, ~r9)
+  )
+  ]->
+   [
+   Out( opair('g'^~r8, encapct(skepqpk, ~r9)) ),
+   ClientKeyExchange( 'g'^~r8, encapct(skepqpk, ~r9) ),
+   !ECDH( $c, ~r8, 'g'^~r8 ),
+   !PQ( $c, 'empty', 'empty', encapct(skepqpk, ~r9) ),
+   !ClientKeyExchangeMaterial( $c, 'g'^~r8, encapct(skepqpk, ~r9) ),
+   !SharedSecrets( $c, skeecpk^~r8, encapss(skepqpk, ~r9) )
+   ]
+
+  /*
+  rule (modulo AC) send_client_key_exchange:
+     [
+     Fr( ~r8 ), Fr( ~r9 ), ServerKeyExchange( skeecpk, skepqpk, skesign ),
+     !PQ( $s, skepqsk, skepqpk, 'empty' )
+     ]
+    --[
+    ClientKeyExchangeSent( $c, 'g'^~r8, encapct(skepqpk, ~r9) ),
+    ECDHMaterial( $c, ~r8, 'g'^~r8 ),
+    PQMaterial( $c, skepqsk, skepqpk, encapct(skepqpk, ~r9),
+                encapss(skepqpk, ~r9)
+    )
+    ]->
+     [
+     Out( opair('g'^~r8, encapct(skepqpk, ~r9)) ),
+     ClientKeyExchange( 'g'^~r8, encapct(skepqpk, ~r9) ),
+     !ECDH( $c, ~r8, 'g'^~r8 ),
+     !PQ( $c, 'empty', 'empty', encapct(skepqpk, ~r9) ),
+     !ClientKeyExchangeMaterial( $c, 'g'^~r8, encapct(skepqpk, ~r9) ),
+     !SharedSecrets( $c, z, encapss(skepqpk, ~r9) )
+     ]
+    variants (modulo AC)
+    1. ~r8   = ~r8.15
+       skeecpk
+             = skeecpk.17
+       z     = skeecpk.17^~r8.15
+    
+    2. ~r8   = ~r8.21
+       skeecpk
+             = z.29^inv(~r8.21)
+       z     = z.29
+    
+    3. ~r8   = ~r8.60
+       skeecpk
+             = x.115^x.116
+       z     = x.115^(~r8.60*x.116)
+    
+    4. ~r8   = ~r8.62
+       skeecpk
+             = x.119^inv((~r8.62*x.120))
+       z     = x.119^inv(x.120)
+    
+    5. ~r8   = ~r8.62
+       skeecpk
+             = x.119^(x.120*inv(~r8.62))
+       z     = x.119^x.120
+    
+    6. ~r8   = ~r8.63
+       skeecpk
+             = x.120^(x.121*inv((~r8.63*x.122)))
+       z     = x.120^(x.121*inv(x.122))
+    
+    7. skeecpk
+             = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) recv_client_key_exchange:
+   [ In( opair(ckeecpk, ckect) ) ]
+  --[ ClientKeyExchangeRecv( ckeecpk, ckect ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_client_finished:
+   [
+   ClientKeyExchange( ckeecpk, ckect ),
+   !ClientHelloMaterial( $c, chrandom ),
+   !ServerHelloMaterial( $s, shrandom, shsession ),
+   !ServerCertificateMaterial( $s, sccertificate ),
+   !ServerKeyExchangeMaterial( $s, skeecpk, skepqpk, skesign ),
+   !ClientKeyExchangeMaterial( $c, ckeecpk, ckect ),
+   !ECDH( $c, ckeecsk, ckeecpk ), !ECDH( $s, skeecsk, skeecpk ),
+   !SharedSecrets( $c, cecss, cpqss )
+   ]
+  --[
+  ClientFinishedSent( $c,
+                      prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect),
+                          h(opair(chrandom,
+                                  opair(shrandom,
+                                        opair(shsession,
+                                              opair(sccertificate,
+                                                    opair(skeecpk,
+                                                          opair(skepqpk,
+                                                                opair(skesign, opair(ckeecpk, ckect))))))))))
+  ),
+  ClientHandshakeCompleted( $c, chrandom, shrandom, shsession,
+                            sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect,
+                            prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect),
+                                h(opair(chrandom,
+                                        opair(shrandom,
+                                              opair(shsession,
+                                                    opair(sccertificate,
+                                                          opair(skeecpk,
+                                                                opair(skepqpk,
+                                                                      opair(skesign,
+                                                                            opair(ckeecpk, ckect))))))))))
+  )
+  ]->
+   [
+   Out( prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect),
+            h(opair(chrandom,
+                    opair(shrandom,
+                          opair(shsession,
+                                opair(sccertificate,
+                                      opair(skeecpk,
+                                            opair(skepqpk, opair(skesign, opair(ckeecpk, ckect))))))))))
+   ),
+   ClientFinished( prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk,
+                          ckect),
+                       h(opair(chrandom,
+                               opair(shrandom,
+                                     opair(shsession,
+                                           opair(sccertificate,
+                                                 opair(skeecpk,
+                                                       opair(skepqpk,
+                                                             opair(skesign, opair(ckeecpk, ckect))))))))))
+   ),
+   !ClientFinishedMaterial( $c,
+                            prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect),
+                                h(opair(chrandom,
+                                        opair(shrandom,
+                                              opair(shsession,
+                                                    opair(sccertificate,
+                                                          opair(skeecpk,
+                                                                opair(skepqpk,
+                                                                      opair(skesign,
+                                                                            opair(ckeecpk, ckect))))))))))
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) recv_client_finished:
+   [ In( cfmsg ) ] --[ ClientFinishedRecv( cfmsg ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) send_server_finished:
+   [
+   ClientFinished( cfmsg ), !ClientHelloMaterial( $c, chrandom ),
+   !ServerHelloMaterial( $s, shrandom, shsession ),
+   !ServerCertificateMaterial( $s, sccertificate ),
+   !ServerKeyExchangeMaterial( $s, skeecpk, skepqpk, skesign ),
+   !ClientKeyExchangeMaterial( $c, ckeecpk, ckect ),
+   !ClientFinishedMaterial( $c, cfmsg ), !ECDH( $c, ckeecsk, ckeecpk ),
+   !ECDH( $s, skeecsk, skeecpk ), !PQ( $s, skepqsk, skepqpk, 'empty' )
+   ]
+  --[
+  ServerFinishedSent( $s,
+                      prf(ms(prems(ckeecpk^skeecsk, decap(skepqsk, ckect)), chrandom, shrandom,
+                             ckeecpk, ckect),
+                          h(opair(chrandom,
+                                  opair(shrandom,
+                                        opair(shsession,
+                                              opair(sccertificate,
+                                                    opair(skeecpk,
+                                                          opair(skepqpk,
+                                                                opair(skesign,
+                                                                      opair(ckeecpk,
+                                                                            opair(ckect, cfmsg)))))))))))
+  ),
+  ServerHandshakeCompleted( $s, chrandom, shrandom, shsession,
+                            sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg,
+                            prf(ms(prems(ckeecpk^skeecsk, decap(skepqsk, ckect)), chrandom, shrandom,
+                                   ckeecpk, ckect),
+                                h(opair(chrandom,
+                                        opair(shrandom,
+                                              opair(shsession,
+                                                    opair(sccertificate,
+                                                          opair(skeecpk,
+                                                                opair(skepqpk,
+                                                                      opair(skesign,
+                                                                            opair(ckeecpk,
+                                                                                  opair(ckect,
+                                                                                        cfmsg)))))))))))
+  ),
+  PQMaterial( $s, skepqsk, skepqpk, ckect, decap(skepqsk, ckect) )
+  ]->
+   [
+   Out( prf(ms(prems(ckeecpk^skeecsk, decap(skepqsk, ckect)), chrandom,
+               shrandom, ckeecpk, ckect),
+            h(opair(chrandom,
+                    opair(shrandom,
+                          opair(shsession,
+                                opair(sccertificate,
+                                      opair(skeecpk,
+                                            opair(skepqpk,
+                                                  opair(skesign, opair(ckeecpk, opair(ckect, cfmsg)))))))))))
+   ),
+   ServerFinished( prf(ms(prems(ckeecpk^skeecsk, decap(skepqsk, ckect)),
+                          chrandom, shrandom, ckeecpk, ckect),
+                       h(opair(chrandom,
+                               opair(shrandom,
+                                     opair(shsession,
+                                           opair(sccertificate,
+                                                 opair(skeecpk,
+                                                       opair(skepqpk,
+                                                             opair(skesign,
+                                                                   opair(ckeecpk,
+                                                                         opair(ckect, cfmsg)))))))))))
+   ),
+   !ServerFinishedMaterial( $s,
+                            prf(ms(prems(ckeecpk^skeecsk, decap(skepqsk, ckect)), chrandom, shrandom,
+                                   ckeecpk, ckect),
+                                h(opair(chrandom,
+                                        opair(shrandom,
+                                              opair(shsession,
+                                                    opair(sccertificate,
+                                                          opair(skeecpk,
+                                                                opair(skepqpk,
+                                                                      opair(skesign,
+                                                                            opair(ckeecpk,
+                                                                                  opair(ckect,
+                                                                                        cfmsg)))))))))))
+   ),
+   !SharedSecrets( $s, ckeecpk^skeecsk, decap(skepqsk, ckect) )
+   ]
+
+  // loop breakers: [0,6]
+  /*
+  rule (modulo AC) send_server_finished:
+     [
+     ClientFinished( cfmsg ), !ClientHelloMaterial( $c, chrandom ),
+     !ServerHelloMaterial( $s, shrandom, shsession ),
+     !ServerCertificateMaterial( $s, sccertificate ),
+     !ServerKeyExchangeMaterial( $s, skeecpk, skepqpk, skesign ),
+     !ClientKeyExchangeMaterial( $c, ckeecpk, ckect ),
+     !ClientFinishedMaterial( $c, cfmsg ), !ECDH( $c, ckeecsk, ckeecpk ),
+     !ECDH( $s, skeecsk, skeecpk ), !PQ( $s, skepqsk, skepqpk, 'empty' )
+     ]
+    --[
+    ServerFinishedSent( $s,
+                        prf(ms(prems(z, z.1), chrandom, shrandom, ckeecpk, ckect),
+                            h(opair(chrandom,
+                                    opair(shrandom,
+                                          opair(shsession,
+                                                opair(sccertificate,
+                                                      opair(skeecpk,
+                                                            opair(skepqpk,
+                                                                  opair(skesign,
+                                                                        opair(ckeecpk,
+                                                                              opair(ckect, cfmsg)))))))))))
+    ),
+    ServerHandshakeCompleted( $s, chrandom, shrandom, shsession,
+                              sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg,
+                              prf(ms(prems(z, z.1), chrandom, shrandom, ckeecpk, ckect),
+                                  h(opair(chrandom,
+                                          opair(shrandom,
+                                                opair(shsession,
+                                                      opair(sccertificate,
+                                                            opair(skeecpk,
+                                                                  opair(skepqpk,
+                                                                        opair(skesign,
+                                                                              opair(ckeecpk,
+                                                                                    opair(ckect,
+                                                                                          cfmsg)))))))))))
+    ),
+    PQMaterial( $s, skepqsk, skepqpk, ckect, z.1 )
+    ]->
+     [
+     Out( prf(ms(prems(z, z.1), chrandom, shrandom, ckeecpk, ckect),
+              h(opair(chrandom,
+                      opair(shrandom,
+                            opair(shsession,
+                                  opair(sccertificate,
+                                        opair(skeecpk,
+                                              opair(skepqpk,
+                                                    opair(skesign,
+                                                          opair(ckeecpk, opair(ckect, cfmsg)))))))))))
+     ),
+     ServerFinished( prf(ms(prems(z, z.1), chrandom, shrandom, ckeecpk,
+                            ckect),
+                         h(opair(chrandom,
+                                 opair(shrandom,
+                                       opair(shsession,
+                                             opair(sccertificate,
+                                                   opair(skeecpk,
+                                                         opair(skepqpk,
+                                                               opair(skesign,
+                                                                     opair(ckeecpk,
+                                                                           opair(ckect, cfmsg)))))))))))
+     ),
+     !ServerFinishedMaterial( $s,
+                              prf(ms(prems(z, z.1), chrandom, shrandom, ckeecpk, ckect),
+                                  h(opair(chrandom,
+                                          opair(shrandom,
+                                                opair(shsession,
+                                                      opair(sccertificate,
+                                                            opair(skeecpk,
+                                                                  opair(skepqpk,
+                                                                        opair(skesign,
+                                                                              opair(ckeecpk,
+                                                                                    opair(ckect,
+                                                                                          cfmsg)))))))))))
+     ),
+     !SharedSecrets( $s, z, z.1 )
+     ]
+    variants (modulo AC)
+     1. ckect = ckect.20
+        ckeecpk
+              = ckeecpk.21
+        skeecsk
+              = skeecsk.27
+        skepqsk
+              = skepqsk.29
+        z     = ckeecpk.21^skeecsk.27
+        z.1   = decap(skepqsk.29, ckect.20)
+    
+     2. ckect = ckect.20
+        ckeecpk
+              = ckeecpk.21
+        skeecsk
+              = one
+        skepqsk
+              = skepqsk.29
+        z     = ckeecpk.21
+        z.1   = decap(skepqsk.29, ckect.20)
+    
+     3. ckect = ckect.20
+        ckeecpk
+              = DH_neutral
+        skepqsk
+              = skepqsk.29
+        z     = DH_neutral
+        z.1   = decap(skepqsk.29, ckect.20)
+    
+     4. ckect = ckect.22
+        ckeecpk
+              = z.34^x.37
+        skeecsk
+              = inv(x.37)
+        skepqsk
+              = skepqsk.31
+        z     = z.34
+        z.1   = decap(skepqsk.31, ckect.22)
+    
+     5. ckect = ckect.22
+        ckeecpk
+              = z.34^inv(skeecsk.29)
+        skeecsk
+              = skeecsk.29
+        skepqsk
+              = skepqsk.31
+        z     = z.34
+        z.1   = decap(skepqsk.31, ckect.22)
+    
+     6. ckect = ckect.22
+        ckeecpk
+              = x.36^x.37
+        skeecsk
+              = skeecsk.29
+        skepqsk
+              = skepqsk.31
+        z     = x.36^(skeecsk.29*x.37)
+        z.1   = decap(skepqsk.31, ckect.22)
+    
+     7. ckect = ckect.23
+        ckeecpk
+              = z.35^(x.38*inv(x.39))
+        skeecsk
+              = (x.39*inv(x.38))
+        skepqsk
+              = skepqsk.32
+        z     = z.35
+        z.1   = decap(skepqsk.32, ckect.23)
+    
+     8. ckect = ckect.23
+        ckeecpk
+              = x.37^inv((skeecsk.30*x.38))
+        skeecsk
+              = skeecsk.30
+        skepqsk
+              = skepqsk.32
+        z     = x.37^inv(x.38)
+        z.1   = decap(skepqsk.32, ckect.23)
+    
+     9. ckect = ckect.23
+        ckeecpk
+              = x.37^(x.38*x.39)
+        skeecsk
+              = inv(x.38)
+        skepqsk
+              = skepqsk.32
+        z     = x.37^x.39
+        z.1   = decap(skepqsk.32, ckect.23)
+    
+    10. ckect = ckect.23
+        ckeecpk
+              = x.37^(x.38*inv(skeecsk.30))
+        skeecsk
+              = skeecsk.30
+        skepqsk
+              = skepqsk.32
+        z     = x.37^x.38
+        z.1   = decap(skepqsk.32, ckect.23)
+    
+    11. ckect = ckect.24
+        ckeecpk
+              = x.38^(x.39*x.40*inv(x.41))
+        skeecsk
+              = (x.41*inv(x.40))
+        skepqsk
+              = skepqsk.33
+        z     = x.38^x.39
+        z.1   = decap(skepqsk.33, ckect.24)
+    
+    12. ckect = ckect.24
+        ckeecpk
+              = x.38^(x.39*inv((skeecsk.31*x.40)))
+        skeecsk
+              = skeecsk.31
+        skepqsk
+              = skepqsk.33
+        z     = x.38^(x.39*inv(x.40))
+        z.1   = decap(skepqsk.33, ckect.24)
+    
+    13. ckect = ckect.24
+        ckeecpk
+              = x.38^(x.39*inv((x.40*x.41)))
+        skeecsk
+              = (x.41*inv(x.39))
+        skepqsk
+              = skepqsk.33
+        z     = x.38^inv(x.40)
+        z.1   = decap(skepqsk.33, ckect.24)
+    
+    14. ckect = ckect.25
+        ckeecpk
+              = x.39^(x.40*x.41*inv((x.42*x.43)))
+        skeecsk
+              = (x.43*inv(x.41))
+        skepqsk
+              = skepqsk.34
+        z     = x.39^(x.40*inv(x.42))
+        z.1   = decap(skepqsk.34, ckect.25)
+    
+    15. ckect = ckect.28
+        ckeecpk
+              = x.42^x.43
+        skeecsk
+              = inv((x.43*x.49))
+        skepqsk
+              = skepqsk.37
+        z     = x.42^inv(x.49)
+        z.1   = decap(skepqsk.37, ckect.28)
+    
+    16. ckect = ckect.28
+        ckeecpk
+              = x.42^x.43
+        skeecsk
+              = (x.49*inv(x.43))
+        skepqsk
+              = skepqsk.37
+        z     = x.42^x.49
+        z.1   = decap(skepqsk.37, ckect.28)
+    
+    17. ckect = ckect.28
+        ckeecpk
+              = x.42^inv(x.43)
+        skeecsk
+              = inv(x.49)
+        skepqsk
+              = skepqsk.37
+        z     = x.42^inv((x.43*x.49))
+        z.1   = decap(skepqsk.37, ckect.28)
+    
+    18. ckect = ckect.28
+        ckeecpk
+              = x.42^inv(x.43)
+        skeecsk
+              = (x.43*x.49)
+        skepqsk
+              = skepqsk.37
+        z     = x.42^x.49
+        z.1   = decap(skepqsk.37, ckect.28)
+    
+    19. ckect = ckect.29
+        ckeecpk
+              = x.43^x.44
+        skeecsk
+              = (x.50*inv((x.44*x.51)))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.50*inv(x.51))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    20. ckect = ckect.29
+        ckeecpk
+              = x.43^inv(x.44)
+        skeecsk
+              = (x.50*inv(x.51))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.50*inv((x.44*x.51)))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    21. ckect = ckect.29
+        ckeecpk
+              = x.43^inv((x.44*x.45))
+        skeecsk
+              = (x.44*x.51)
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.51*inv(x.45))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    22. ckect = ckect.29
+        ckeecpk
+              = x.43^inv((x.44*x.45))
+        skeecsk
+              = (x.44*inv(x.51))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^inv((x.45*x.51))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    23. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*x.45)
+        skeecsk
+              = inv((x.44*x.51))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.45*inv(x.51))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    24. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*x.45)
+        skeecsk
+              = (x.51*inv(x.44))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.45*x.51)
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    25. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*inv(x.45))
+        skeecsk
+              = inv(x.51)
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.44*inv((x.45*x.51)))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    26. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*inv(x.45))
+        skeecsk
+              = inv((x.44*x.51))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^inv((x.45*x.51))
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    27. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*inv(x.45))
+        skeecsk
+              = (x.45*x.51)
+        skepqsk
+              = skepqsk.38
+        z     = x.43^(x.44*x.51)
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    28. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*inv(x.45))
+        skeecsk
+              = (x.45*x.51*inv(x.44))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^x.51
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    29. ckect = ckect.29
+        ckeecpk
+              = x.43^(x.44*inv(x.45))
+        skeecsk
+              = (x.45*inv((x.44*x.51)))
+        skepqsk
+              = skepqsk.38
+        z     = x.43^inv(x.51)
+        z.1   = decap(skepqsk.38, ckect.29)
+    
+    30. ckect = ckect.30
+        ckeecpk
+              = x.44^inv((x.45*x.46))
+        skeecsk
+              = (x.45*x.52*inv(x.53))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.52*inv((x.46*x.53)))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    31. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*x.46)
+        skeecsk
+              = (x.52*inv((x.45*x.53)))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.46*x.52*inv(x.53))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    32. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*x.46*inv(x.47))
+        skeecsk
+              = inv((x.46*x.53))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.45*inv((x.47*x.53)))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    33. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*x.46*inv(x.47))
+        skeecsk
+              = (x.47*x.53*inv(x.45))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.46*x.53)
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    34. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*x.46*inv(x.47))
+        skeecsk
+              = (x.47*inv((x.45*x.53)))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.46*inv(x.53))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    35. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv(x.46))
+        skeecsk
+              = (x.46*x.52*inv((x.45*x.53)))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.52*inv(x.53))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    36. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv(x.46))
+        skeecsk
+              = (x.52*inv(x.53))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.45*x.52*inv((x.46*x.53)))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    37. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv(x.46))
+        skeecsk
+              = (x.52*inv((x.45*x.53)))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.52*inv((x.46*x.53)))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    38. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv((x.46*x.47)))
+        skeecsk
+              = (x.46*x.53)
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.45*x.53*inv(x.47))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    39. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv((x.46*x.47)))
+        skeecsk
+              = (x.46*x.53*inv(x.45))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.53*inv(x.47))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    40. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv((x.46*x.47)))
+        skeecsk
+              = (x.46*inv(x.53))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^(x.45*inv((x.47*x.53)))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    41. ckect = ckect.30
+        ckeecpk
+              = x.44^(x.45*inv((x.46*x.47)))
+        skeecsk
+              = (x.46*inv((x.45*x.53)))
+        skepqsk
+              = skepqsk.39
+        z     = x.44^inv((x.47*x.53))
+        z.1   = decap(skepqsk.39, ckect.30)
+    
+    42. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*x.47*inv(x.48))
+        skeecsk
+              = (x.48*x.54*inv((x.46*x.55)))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.47*x.54*inv(x.55))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    43. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*x.47*inv(x.48))
+        skeecsk
+              = (x.54*inv((x.46*x.55)))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.47*x.54*inv((x.48*x.55)))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    44. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*x.47*inv((x.48*x.49)))
+        skeecsk
+              = (x.48*x.55*inv(x.46))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.47*x.55*inv(x.49))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    45. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*x.47*inv((x.48*x.49)))
+        skeecsk
+              = (x.48*inv((x.46*x.55)))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.47*inv((x.49*x.55)))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    46. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*inv((x.47*x.48)))
+        skeecsk
+              = (x.47*x.54*inv(x.55))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.46*x.54*inv((x.48*x.55)))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    47. ckect = ckect.31
+        ckeecpk
+              = x.45^(x.46*inv((x.47*x.48)))
+        skeecsk
+              = (x.47*x.54*inv((x.46*x.55)))
+        skepqsk
+              = skepqsk.40
+        z     = x.45^(x.54*inv((x.48*x.55)))
+        z.1   = decap(skepqsk.40, ckect.31)
+    
+    48. ckect = ckect.32
+        ckeecpk
+              = x.46^(x.47*x.48*inv((x.49*x.50)))
+        skeecsk
+              = (x.49*x.56*inv((x.47*x.57)))
+        skepqsk
+              = skepqsk.41
+        z     = x.46^(x.48*x.56*inv((x.50*x.57)))
+        z.1   = decap(skepqsk.41, ckect.32)
+    
+    49. ckect = encapct(pqpk(skepqsk.21), x.27)
+        ckeecpk
+              = DH_neutral
+        skepqsk
+              = skepqsk.21
+        z     = DH_neutral
+        z.1   = encapss(pqpk(skepqsk.21), x.27)
+    
+    50. ckect = encapct(pqpk(skepqsk.23), x.29)
+        ckeecpk
+              = z.26^x.31
+        skeecsk
+              = inv(x.31)
+        skepqsk
+              = skepqsk.23
+        z     = z.26
+        z.1   = encapss(pqpk(skepqsk.23), x.29)
+    
+    51. ckect = encapct(pqpk(skepqsk.24), x.30)
+        ckeecpk
+              = z.27^(x.32*inv(x.33))
+        skeecsk
+              = (x.33*inv(x.32))
+        skepqsk
+              = skepqsk.24
+        z     = z.27
+        z.1   = encapss(pqpk(skepqsk.24), x.30)
+    
+    52. ckect = encapct(pqpk(skepqsk.24), x.30)
+        ckeecpk
+              = x.31^(x.32*x.33)
+        skeecsk
+              = inv(x.32)
+        skepqsk
+              = skepqsk.24
+        z     = x.31^x.33
+        z.1   = encapss(pqpk(skepqsk.24), x.30)
+    
+    53. ckect = encapct(pqpk(skepqsk.25), x.31)
+        ckeecpk
+              = z.28^inv(skeecsk.23)
+        skeecsk
+              = skeecsk.23
+        skepqsk
+              = skepqsk.25
+        z     = z.28
+        z.1   = encapss(pqpk(skepqsk.25), x.31)
+    
+    54. ckect = encapct(pqpk(skepqsk.25), x.31)
+        ckeecpk
+              = x.32^(x.33*x.34*inv(x.35))
+        skeecsk
+              = (x.35*inv(x.34))
+        skepqsk
+              = skepqsk.25
+        z     = x.32^x.33
+        z.1   = encapss(pqpk(skepqsk.25), x.31)
+    
+    55. ckect = encapct(pqpk(skepqsk.25), x.31)
+        ckeecpk
+              = x.32^(x.33*inv((x.34*x.35)))
+        skeecsk
+              = (x.35*inv(x.33))
+        skepqsk
+              = skepqsk.25
+        z     = x.32^inv(x.34)
+        z.1   = encapss(pqpk(skepqsk.25), x.31)
+    
+    56. ckect = encapct(pqpk(skepqsk.26), x.32)
+        ckeecpk
+              = x.33^x.34
+        skeecsk
+              = skeecsk.24
+        skepqsk
+              = skepqsk.26
+        z     = x.33^(skeecsk.24*x.34)
+        z.1   = encapss(pqpk(skepqsk.26), x.32)
+    
+    57. ckect = encapct(pqpk(skepqsk.26), x.32)
+        ckeecpk
+              = x.33^inv((skeecsk.24*x.34))
+        skeecsk
+              = skeecsk.24
+        skepqsk
+              = skepqsk.26
+        z     = x.33^inv(x.34)
+        z.1   = encapss(pqpk(skepqsk.26), x.32)
+    
+    58. ckect = encapct(pqpk(skepqsk.26), x.32)
+        ckeecpk
+              = x.33^(x.34*x.35*inv((x.36*x.37)))
+        skeecsk
+              = (x.37*inv(x.35))
+        skepqsk
+              = skepqsk.26
+        z     = x.33^(x.34*inv(x.36))
+        z.1   = encapss(pqpk(skepqsk.26), x.32)
+    
+    59. ckect = encapct(pqpk(skepqsk.26), x.32)
+        ckeecpk
+              = x.33^(x.34*inv(skeecsk.24))
+        skeecsk
+              = skeecsk.24
+        skepqsk
+              = skepqsk.26
+        z     = x.33^x.34
+        z.1   = encapss(pqpk(skepqsk.26), x.32)
+    
+    60. ckect = encapct(pqpk(skepqsk.27), x.33)
+        ckeecpk
+              = x.34^(x.35*inv((skeecsk.25*x.36)))
+        skeecsk
+              = skeecsk.25
+        skepqsk
+              = skepqsk.27
+        z     = x.34^(x.35*inv(x.36))
+        z.1   = encapss(pqpk(skepqsk.27), x.33)
+    
+    61. ckect = encapct(pqpk(skepqsk.29), x.35)
+        ckeecpk
+              = x.36^x.37
+        skeecsk
+              = inv((x.37*x.43))
+        skepqsk
+              = skepqsk.29
+        z     = x.36^inv(x.43)
+        z.1   = encapss(pqpk(skepqsk.29), x.35)
+    
+    62. ckect = encapct(pqpk(skepqsk.29), x.35)
+        ckeecpk
+              = x.36^x.37
+        skeecsk
+              = (x.43*inv(x.37))
+        skepqsk
+              = skepqsk.29
+        z     = x.36^x.43
+        z.1   = encapss(pqpk(skepqsk.29), x.35)
+    
+    63. ckect = encapct(pqpk(skepqsk.29), x.35)
+        ckeecpk
+              = x.36^inv(x.37)
+        skeecsk
+              = inv(x.43)
+        skepqsk
+              = skepqsk.29
+        z     = x.36^inv((x.37*x.43))
+        z.1   = encapss(pqpk(skepqsk.29), x.35)
+    
+    64. ckect = encapct(pqpk(skepqsk.29), x.35)
+        ckeecpk
+              = x.36^inv(x.37)
+        skeecsk
+              = (x.37*x.43)
+        skepqsk
+              = skepqsk.29
+        z     = x.36^x.43
+        z.1   = encapss(pqpk(skepqsk.29), x.35)
+    
+    65. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = ckeecpk.22
+        skeecsk
+              = skeecsk.28
+        skepqsk
+              = skepqsk.30
+        z     = ckeecpk.22^skeecsk.28
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    66. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = ckeecpk.22
+        skeecsk
+              = one
+        skepqsk
+              = skepqsk.30
+        z     = ckeecpk.22
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    67. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^x.38
+        skeecsk
+              = (x.44*inv((x.38*x.45)))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.44*inv(x.45))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    68. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^inv(x.38)
+        skeecsk
+              = (x.44*inv(x.45))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.44*inv((x.38*x.45)))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    69. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^inv((x.38*x.39))
+        skeecsk
+              = (x.38*x.45)
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.45*inv(x.39))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    70. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^inv((x.38*x.39))
+        skeecsk
+              = (x.38*inv(x.45))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^inv((x.39*x.45))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    71. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*x.39)
+        skeecsk
+              = inv((x.38*x.45))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.39*inv(x.45))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    72. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*x.39)
+        skeecsk
+              = (x.45*inv(x.38))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.39*x.45)
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    73. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*inv(x.39))
+        skeecsk
+              = inv(x.45)
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.38*inv((x.39*x.45)))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    74. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*inv(x.39))
+        skeecsk
+              = inv((x.38*x.45))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^inv((x.39*x.45))
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    75. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*inv(x.39))
+        skeecsk
+              = (x.39*x.45)
+        skepqsk
+              = skepqsk.30
+        z     = x.37^(x.38*x.45)
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    76. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*inv(x.39))
+        skeecsk
+              = (x.39*x.45*inv(x.38))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^x.45
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    77. ckect = encapct(pqpk(skepqsk.30), x.36)
+        ckeecpk
+              = x.37^(x.38*inv(x.39))
+        skeecsk
+              = (x.39*inv((x.38*x.45)))
+        skepqsk
+              = skepqsk.30
+        z     = x.37^inv(x.45)
+        z.1   = encapss(pqpk(skepqsk.30), x.36)
+    
+    78. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^inv((x.39*x.40))
+        skeecsk
+              = (x.39*x.46*inv(x.47))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.46*inv((x.40*x.47)))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    79. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*x.40)
+        skeecsk
+              = (x.46*inv((x.39*x.47)))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.40*x.46*inv(x.47))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    80. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*x.40*inv(x.41))
+        skeecsk
+              = inv((x.40*x.47))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.39*inv((x.41*x.47)))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    81. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*x.40*inv(x.41))
+        skeecsk
+              = (x.41*x.47*inv(x.39))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.40*x.47)
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    82. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*x.40*inv(x.41))
+        skeecsk
+              = (x.41*inv((x.39*x.47)))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.40*inv(x.47))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    83. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv(x.40))
+        skeecsk
+              = (x.40*x.46*inv((x.39*x.47)))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.46*inv(x.47))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    84. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv(x.40))
+        skeecsk
+              = (x.46*inv(x.47))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.39*x.46*inv((x.40*x.47)))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    85. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv(x.40))
+        skeecsk
+              = (x.46*inv((x.39*x.47)))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.46*inv((x.40*x.47)))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    86. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv((x.40*x.41)))
+        skeecsk
+              = (x.40*x.47)
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.39*x.47*inv(x.41))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    87. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv((x.40*x.41)))
+        skeecsk
+              = (x.40*x.47*inv(x.39))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.47*inv(x.41))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    88. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv((x.40*x.41)))
+        skeecsk
+              = (x.40*inv(x.47))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^(x.39*inv((x.41*x.47)))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    89. ckect = encapct(pqpk(skepqsk.31), x.37)
+        ckeecpk
+              = x.38^(x.39*inv((x.40*x.41)))
+        skeecsk
+              = (x.40*inv((x.39*x.47)))
+        skepqsk
+              = skepqsk.31
+        z     = x.38^inv((x.41*x.47))
+        z.1   = encapss(pqpk(skepqsk.31), x.37)
+    
+    90. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*x.41*inv(x.42))
+        skeecsk
+              = (x.42*x.48*inv((x.40*x.49)))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.41*x.48*inv(x.49))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    91. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*x.41*inv(x.42))
+        skeecsk
+              = (x.48*inv((x.40*x.49)))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.41*x.48*inv((x.42*x.49)))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    92. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*x.41*inv((x.42*x.43)))
+        skeecsk
+              = (x.42*x.49*inv(x.40))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.41*x.49*inv(x.43))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    93. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*x.41*inv((x.42*x.43)))
+        skeecsk
+              = (x.42*inv((x.40*x.49)))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.41*inv((x.43*x.49)))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    94. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*inv((x.41*x.42)))
+        skeecsk
+              = (x.41*x.48*inv(x.49))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.40*x.48*inv((x.42*x.49)))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    95. ckect = encapct(pqpk(skepqsk.32), x.38)
+        ckeecpk
+              = x.39^(x.40*inv((x.41*x.42)))
+        skeecsk
+              = (x.41*x.48*inv((x.40*x.49)))
+        skepqsk
+              = skepqsk.32
+        z     = x.39^(x.48*inv((x.42*x.49)))
+        z.1   = encapss(pqpk(skepqsk.32), x.38)
+    
+    96. ckect = encapct(pqpk(skepqsk.33), x.39)
+        ckeecpk
+              = x.40^(x.41*x.42*inv((x.43*x.44)))
+        skeecsk
+              = (x.43*x.50*inv((x.41*x.51)))
+        skepqsk
+              = skepqsk.33
+        z     = x.40^(x.42*x.50*inv((x.44*x.51)))
+        z.1   = encapss(pqpk(skepqsk.33), x.39)
+    // loop breakers: [0,6]
+  */
+
+rule (modulo E) recv_server_finished:
+   [ In( sfmsg ) ] --[ ServerFinishedRecv( sfmsg ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma sanity_check:
+  exists-trace
+  "∃ client server chrandom shrandom shsession sccertificate skeecpk
+     skepqpk skesign ckeecpk ckect cfmsg sfmsg #t1 #t2.
+    ((ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                                sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+      ) @ #t1) ∧
+     (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                                sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+      ) @ #t2)) ∧
+    (#t1 < #t2)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ client server chrandom shrandom shsession sccertificate skeecpk
+   skepqpk skesign ckeecpk ckect cfmsg sfmsg #t1 #t2.
+  (ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+   ) @ #t1) ∧
+  (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+   ) @ #t2)
+ ∧
+  #t1 < #t2"
+*/
+by sorry
+
+lemma ecdh_secrecy_dlp_secure:
+  all-traces
+  "¬(∃ client server chrandom shrandom shsession sccertificate skeecpk
+       skepqpk skesign ckeecpk ckect cfmsg sfmsg ckeecsk skeecsk #x #y #t1 #t2
+       #t3 #t4.
+      ((((((((((ClientHandshakeCompleted( client, chrandom, shrandom,
+                                          shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect,
+                                          cfmsg
+                ) @ #x) ∧
+               (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                                          sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg,
+                                          sfmsg
+                ) @ #y)) ∧
+              (#x < #y)) ∧
+             (ECDHMaterial( client, ckeecsk, ckeecpk ) @ #t1)) ∧
+            (K( ckeecsk ) @ #t2)) ∧
+           (¬(∃ #a. CompromisedECDH( client, ckeecpk ) @ #a))) ∧
+          (#t1 < #t2)) ∧
+         (ECDHMaterial( server, skeecsk, skeecpk ) @ #t3)) ∧
+        (K( ckeecsk ) @ #t4)) ∧
+       (¬(∃ #a. CompromisedECDH( server, skeecpk ) @ #a))) ∧
+      (#t3 < #t4))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ client server chrandom shrandom shsession sccertificate skeecpk
+   skepqpk skesign ckeecpk ckect cfmsg sfmsg ckeecsk skeecsk #x #y #t1 #t2
+   #t3 #t4.
+  (ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+   ) @ #x) ∧
+  (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+   ) @ #y) ∧
+  (ECDHMaterial( client, ckeecsk, ckeecpk ) @ #t1) ∧
+  (K( ckeecsk ) @ #t2) ∧
+  (ECDHMaterial( server, skeecsk, skeecpk ) @ #t3) ∧
+  (K( ckeecsk ) @ #t4)
+ ∧
+  (#x < #y) ∧
+  (∀ #a. (CompromisedECDH( client, ckeecpk ) @ #a) ⇒ ⊥) ∧
+  (#t1 < #t2) ∧
+  (∀ #a. (CompromisedECDH( server, skeecpk ) @ #a) ⇒ ⊥) ∧
+  (#t3 < #t4)"
+*/
+by sorry
+
+lemma ecdh_secrecy_dlp_unsecure:
+  all-traces
+  "¬(∃ client server chrandom shrandom shsession sccertificate skeecpk
+       skepqpk skesign ckeecpk ckect cfmsg sfmsg ckeecsk skeecsk #x #y #t1 #t2
+       #t3 #t4.
+      ((((((((ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                                        sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+              ) @ #x) ∧
+             (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                                        sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+              ) @ #y)) ∧
+            (#x < #y)) ∧
+           (ECDHMaterial( client, ckeecsk, ckeecpk ) @ #t1)) ∧
+          (K( ckeecsk ) @ #t2)) ∧
+         (#t1 < #t2)) ∧
+        (ECDHMaterial( server, skeecsk, skeecpk ) @ #t3)) ∧
+       (K( ckeecsk ) @ #t4)) ∧
+      (#t3 < #t4))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ client server chrandom shrandom shsession sccertificate skeecpk
+   skepqpk skesign ckeecpk ckect cfmsg sfmsg ckeecsk skeecsk #x #y #t1 #t2
+   #t3 #t4.
+  (ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+   ) @ #x) ∧
+  (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+   ) @ #y) ∧
+  (ECDHMaterial( client, ckeecsk, ckeecpk ) @ #t1) ∧
+  (K( ckeecsk ) @ #t2) ∧
+  (ECDHMaterial( server, skeecsk, skeecpk ) @ #t3) ∧
+  (K( ckeecsk ) @ #t4)
+ ∧
+  (#x < #y) ∧ (#t1 < #t2) ∧ (#t3 < #t4)"
+*/
+simplify
+solve( ClientKeyExchange( ckeecpk, ckect ) ▶₀ #x )
+  case send_client_key_exchange
+  solve( !ClientHelloMaterial( $c, chrandom ) ▶₁ #x )
+    case send_client_hello
+    solve( !ServerHelloMaterial( $s.1, shrandom, shsession ) ▶₂ #x )
+      case send_server_hello
+      solve( !ServerCertificateMaterial( $s.1, sccertificate ) ▶₃ #x )
+        case send_server_certificate
+        solve( !ServerKeyExchangeMaterial( $s.1, skeecpk, skepqpk, skesign
+               ) ▶₄ #x )
+          case send_server_key_exchange
+          solve( !ClientKeyExchangeMaterial( $c.1, 'g'^~r8, encapct(pqpk(~r6), ~r9)
+                 ) ▶₅ #x )
+            case send_client_key_exchange
+            solve( !ECDH( $c, ckeecsk.1, 'g'^~r8 ) ▶₆ #x )
+              case send_client_key_exchange
+              solve( !ECDH( $s.1, skeecsk, 'g'^~r5.1 ) ▶₇ #x )
+                case send_server_key_exchange
+                solve( !SharedSecrets( $c, cecss, cpqss ) ▶₈ #x )
+                  case send_client_key_exchange
+                  solve( !ClientHelloMaterial( $c.1, ~r1.1 ) ▶₁ #y )
+                    case send_client_hello
+                    solve( !ServerHelloMaterial( $s.2, ~r2, ses(~r3.1) ) ▶₂ #y )
+                      case send_server_hello
+                      solve( !ServerCertificateMaterial( $s.1, cer(~r4) ) ▶₃ #y )
+                        case send_server_certificate
+                        solve( !ServerKeyExchangeMaterial( $s.1, 'g'^~r5.1, pqpk(~r6.1),
+                                                           sign(opair('g'^~r5.1,
+                                                                      opair(pqpk(~r6.1),
+                                                                            opair(~r1.2, ses(~r3.2)))),
+                                                                ~r7.1)
+                               ) ▶₄ #y )
+                          case send_server_key_exchange
+                          solve( !ClientKeyExchangeMaterial( $c, 'g'^~r8, encapct(pqpk(~r6), ~r9)
+                                 ) ▶₅ #y )
+                            case send_client_key_exchange
+                            solve( !ECDH( $c, ckeecsk.1, 'g'^~r8 ) ▶₇ #y )
+                              case send_client_key_exchange
+                              solve( !ECDH( $s.1, skeecsk, 'g'^~r5.1 ) ▶₈ #y )
+                                case send_server_key_exchange
+                                solve( !PQ( $s.1, skepqsk, pqpk(~r6.1), 'empty' ) ▶₉ #y )
+                                  case send_server_key_exchange
+                                  solve( ECDHMaterial( $c, ckeecsk, 'g'^~r8 ) @ #t1 )
+                                    case send_client_key_exchange
+                                    solve( ECDHMaterial( $s.1, skeecsk, 'g'^~r5.1 ) @ #t3 )
+                                      case send_server_key_exchange
+                                      solve( !KU( ~r8 ) @ #vk )
+                                        case break_discrete_logarithm
+                                        solve( splitEqs(1) )
+                                          case split_case_1
+                                          solve( ClientFinished( prf(ms(prems('g'^(~r5.1*~r8.1),
+                                                                              encapss(pqpk(~r6.1), ~r9.1)),
+                                                                        ~r1.1, ~r2.1, 'g'^~r8,
+                                                                        encapct(pqpk(~r6), ~r9)),
+                                                                     h(opair(~r1.1,
+                                                                             opair(~r2.1,
+                                                                                   opair(ses(~r3.1),
+                                                                                         opair(cer(~r4.1),
+                                                                                               opair('g'^~r5,
+                                                                                                     opair(pqpk(~r6),
+                                                                                                           opair(sign(opair('g'^~r5,
+                                                                                                                            opair(pqpk(~r6),
+                                                                                                                                  opair(~r1,
+                                                                                                                                        ses(~r3)))),
+                                                                                                                      ~r7),
+                                                                                                                 opair('g'^~r8,
+                                                                                                                       encapct(pqpk(~r6),
+                                                                                                                               ~r9)))))))))))
+                                                 ) ▶₀ #y )
+                                            case send_client_finished
+                                            solve( !ClientFinishedMaterial( $c,
+                                                                            prf(ms(prems('g'^(~r5.1*~r8.1),
+                                                                                         encapss(pqpk(~r6.1),
+                                                                                                 ~r9.1)),
+                                                                                   ~r1.1, ~r2.2, 'g'^~r8,
+                                                                                   encapct(pqpk(~r6), ~r9)),
+                                                                                h(opair(~r1.1,
+                                                                                        opair(~r2.2,
+                                                                                              opair(ses(~r3.2),
+                                                                                                    opair(cer(~r4.1),
+                                                                                                          opair('g'^~r5,
+                                                                                                                opair(pqpk(~r6),
+                                                                                                                      opair(sign(opair('g'^~r5,
+                                                                                                                                       opair(pqpk(~r6),
+                                                                                                                                             opair(~r1,
+                                                                                                                                                   ses(~r3)))),
+                                                                                                                                 ~r7),
+                                                                                                                            opair('g'^~r8,
+                                                                                                                                  encapct(pqpk(~r6),
+                                                                                                                                          ~r9)))))))))))
+                                                   ) ▶₆ #y )
+                                              case send_client_finished
+                                              SOLVED // trace found
+                                            qed
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma pq_secrecy:
+  all-traces
+  "¬(∃ client server chrandom shrandom shsession sccertificate skeecpk
+       skepqpk skesign ckeecpk ckect cfmsg sfmsg skepqsk spqss #x #y #t1 #t2.
+      ((((ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                                    sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+          ) @ #x) ∧
+         (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                                    sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+          ) @ #y)) ∧
+        (#x < #y)) ∧
+       (PQMaterial( server, skepqsk, skepqpk, ckect, spqss ) @ #t1)) ∧
+      (K( spqss ) @ #t2))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ client server chrandom shrandom shsession sccertificate skeecpk
+   skepqpk skesign ckeecpk ckect cfmsg sfmsg skepqsk spqss #x #y #t1 #t2.
+  (ClientHandshakeCompleted( client, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg
+   ) @ #x) ∧
+  (ServerHandshakeCompleted( server, chrandom, shrandom, shsession,
+                             sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg
+   ) @ #y) ∧
+  (PQMaterial( server, skepqsk, skepqpk, ckect, spqss ) @ #t1) ∧
+  (K( spqss ) @ #t2)
+ ∧
+  #x < #y"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5.1 (unsupported)
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/HPQTLS/HeadTail.spthy
+
+  processing time: 8.08s
+  
+  sanity_check (exists-trace): analysis incomplete (1 steps)
+  ecdh_secrecy_dlp_secure (all-traces): analysis incomplete (1 steps)
+  ecdh_secrecy_dlp_unsecure (all-traces): falsified - found trace (25 steps)
+  pq_secrecy (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+Tue Jun  2 12:10:14 PM CEST 2026
+	Command being timed: "./scripts/HPQTLS/tamarin-prover/HeadTail/ECDH_DLP_Unsecure.sh"
+	User time (seconds): 15.51
+	System time (seconds): 4.74
+	Percent of CPU this job got: 246%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 424992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 110535
+	Voluntary context switches: 1739647
+	Involuntary context switches: 590
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
