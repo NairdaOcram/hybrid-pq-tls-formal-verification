@@ -1,5 +1,3 @@
---- Example of Head Tail Prolog/Haskell
-
 fmod PROTOCOL-EXAMPLE-SYMBOLS is
     protecting DEFINITION-PROTOCOL-RULES .
 
@@ -70,7 +68,6 @@ fmod PROTOCOL-SPECIFICATION is
 	[nonexec] .
 
 
-    --- Solution found at depth 2
     eq ATTACK-STATE(1) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 
@@ -83,7 +80,6 @@ fmod PROTOCOL-SPECIFICATION is
     [nonexec] .
 
 
-    --- Solution found at depth 6
     eq ATTACK-STATE(2) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 
@@ -96,7 +92,6 @@ fmod PROTOCOL-SPECIFICATION is
     [nonexec] .
 
 
-    --- Solution found at depth 9
     eq ATTACK-STATE(3) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 

@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 maude <<EOF
 
 load "${SCRIPT_DIR}/../../../../maude-npa.maude"
-load "${SCRIPT_DIR}/../../../../test/maude-npa/HeadTail.maude"
+load "${SCRIPT_DIR}/../../../../test/maude-npa/DummyProtocol/HeadTail.maude"
 
 red summary(3,0) .
 
@@ -31,7 +31,9 @@ red summary(3,8) .
 red summary(3,9) .
 
 red summary(3,10) .
-red initials(3,10) .
+
+red summary(1,11) .
+red initials(1,11) .
 
 EOF
 date

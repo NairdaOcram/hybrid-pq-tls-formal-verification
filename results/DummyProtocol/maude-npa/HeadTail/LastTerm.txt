@@ -1,0 +1,127 @@
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Mon Jun 15 12:41:24 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(3, 0) .
+rewrites: 2490887 in 760ms cpu (760ms real) (3277482 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 1) .
+rewrites: 532476 in 64ms cpu (63ms real) (8319937 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 2) .
+rewrites: 866854 in 124ms cpu (123ms real) (6990758 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 3) .
+rewrites: 1139226 in 156ms cpu (155ms real) (7302730 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 4) .
+rewrites: 1372473 in 184ms cpu (184ms real) (7459092 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 5) .
+rewrites: 1608508 in 216ms cpu (218ms real) (7446796 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 6) .
+rewrites: 1847846 in 252ms cpu (250ms real) (7332722 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 7) .
+rewrites: 2091168 in 288ms cpu (287ms real) (7261000 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 8) .
+rewrites: 2339069 in 316ms cpu (318ms real) (7402117 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 9) .
+rewrites: 2592169 in 360ms cpu (357ms real) (7200469 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 10) .
+rewrites: 2848860 in 384ms cpu (384ms real) (7418906 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 11) .
+rewrites: 12315390 in 1588ms cpu (1587ms real) (7755283 rewrites/second)
+result Summary: States>> 1 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(1, 11) .
+rewrites: 463 in 0ms cpu (0ms real) (~ rewrites/second)
+result ShortIdSystem: < 1 . 1 . 2 > (
+:: nil ::
+[ nil | 
+   -(n(alice, #0:Fresh) ; n(alice, #1:Fresh) ; n(alice, #2:Fresh) ; n(alice,
+    #3:Fresh) ; n(alice, #4:Fresh) ; n(alice, #5:Fresh) ; n(alice, #6:Fresh) ;
+    n(alice, #7:Fresh) ; n(alice, #8:Fresh) ; n(alice, #9:Fresh) ; end), 
+   +(n(alice, #0:Fresh)), nil]  & 
+:: #1:Fresh, #2:Fresh, #0:Fresh, #3:Fresh, #4:Fresh, #5:Fresh, #6:Fresh,
+    #7:Fresh, #8:Fresh, #9:Fresh ::
+[ nil | 
+   +(n(alice, #0:Fresh) ; n(alice, #1:Fresh) ; n(alice, #2:Fresh) ; n(alice,
+    #3:Fresh) ; n(alice, #4:Fresh) ; n(alice, #5:Fresh) ; n(alice, #6:Fresh) ;
+    n(alice, #7:Fresh) ; n(alice, #8:Fresh) ; n(alice, #9:Fresh) ; end), nil] )
+| 
+(n(alice, #0:Fresh) ; n(alice, #1:Fresh) ; n(alice, #2:Fresh) ; n(alice,
+    #3:Fresh) ; n(alice, #4:Fresh) ; n(alice, #5:Fresh) ; n(alice, #6:Fresh) ;
+    n(alice, #7:Fresh) ; n(alice, #8:Fresh) ; n(alice, #9:Fresh) ; end) !inI,
+n(alice, #0:Fresh) !inI
+| 
++(n(alice, #0:Fresh) ; n(alice, #1:Fresh) ; n(alice, #2:Fresh) ; n(alice,
+    #3:Fresh) ; n(alice, #4:Fresh) ; n(alice, #5:Fresh) ; n(alice, #6:Fresh) ;
+    n(alice, #7:Fresh) ; n(alice, #8:Fresh) ; n(alice, #9:Fresh) ; end), 
+-(n(alice, #0:Fresh) ; n(alice, #1:Fresh) ; n(alice, #2:Fresh) ; n(alice,
+    #3:Fresh) ; n(alice, #4:Fresh) ; n(alice, #5:Fresh) ; n(alice, #6:Fresh) ;
+    n(alice, #7:Fresh) ; n(alice, #8:Fresh) ; n(alice, #9:Fresh) ; end), 
++(n(alice, #0:Fresh))
+| 
+nil
+Bye.
+	Command being timed: "./scripts/DummyProtocol/maude-npa/HeadTail/LastTerm.sh"
+	User time (seconds): 4.95
+	System time (seconds): 0.03
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 155716
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 40749
+	Voluntary context switches: 21
+	Involuntary context switches: 31
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

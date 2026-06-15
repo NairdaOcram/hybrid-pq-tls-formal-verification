@@ -1,7 +1,5 @@
 #!/bin/sh
 
-ulimit -s 262144 2>/dev/null || ulimit -s unlimited 2>/dev/null || ulimit -s 131072
-
 date
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

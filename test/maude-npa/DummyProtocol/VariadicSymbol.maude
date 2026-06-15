@@ -1,5 +1,3 @@
---- Example of VariadicSymbol
-
 fmod PROTOCOL-EXAMPLE-SYMBOLS is
     protecting DEFINITION-PROTOCOL-RULES .
 
@@ -62,6 +60,9 @@ fmod PROTOCOL-SPECIFICATION is
 		:: nil ::   [nil | 
                         -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)),
                         +(t:Nonce), nil] &
+		:: nil ::   [nil | 
+                        -(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)),
+                        +(o:Nonce), nil] &
         :: nil ::   [nil | 
                         -(x:Nonce), -(y:Nonce), -(z:Nonce), -(u:Nonce), -(v:Nonce), -(w:Nonce), -(r:Nonce), -(s:Nonce), -(t:Nonce), -(o:Nonce), 
                         +(f(x:Nonce, y:Nonce, z:Nonce, u:Nonce, v:Nonce, w:Nonce, r:Nonce, s:Nonce, t:Nonce, o:Nonce)), nil] &
@@ -75,7 +76,7 @@ fmod PROTOCOL-SPECIFICATION is
 	eq STRANDS-PROTOCOL =
 		:: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
 		[nil | 
-		+   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+		+   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9), n(alice, r10)))
         , nil] &
 
 		:: nil ::
@@ -85,11 +86,10 @@ fmod PROTOCOL-SPECIFICATION is
 	[nonexec] .
 
 
-    --- Solution found at depth 2
     eq ATTACK-STATE(1) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 
-        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9), n(alice, r10)))
         | nil]
         || n(alice, r1) inI, empty
         || nil
@@ -98,11 +98,10 @@ fmod PROTOCOL-SPECIFICATION is
     [nonexec] .
 
 
-    --- Solution found at depth 2
     eq ATTACK-STATE(2) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 
-        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9), n(alice, r10)))
         | nil]
         || n(alice, r5) inI, empty
         || nil
@@ -111,11 +110,10 @@ fmod PROTOCOL-SPECIFICATION is
     [nonexec] .
 
 
-    --- Solution found at depth 2
     eq ATTACK-STATE(3) =
         :: r1, r2, r3, r4, r5, r6, r7, r8, r9, r10 ::
         [nil, 
-        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9, n(alice, r10))))
+        +   (f(n(alice, r1), n(alice, r2), n(alice, r3), n(alice, r4), n(alice, r5), n(alice, r6), n(alice, r7), n(alice, r8), n(alice, r9), n(alice, r10)))
         | nil]
         || n(alice, r10) inI, empty
         || nil
