@@ -399,9 +399,9 @@ lemma ecdh_secrecy_dlp_secure:
     not(Ex #a . CompromisedECDH(client, ckeecpk) @ #a) &
     #t1 < #t2 &
 
-    /* the intruder knows the private key from the client's ECDH material and */
+    /* the intruder knows the private key from the server's ECDH material and */
     ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
-    K(ckeecsk) @ #t4 &
+    K(skeecsk) @ #t4 &
     /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
     not(Ex #a . CompromisedECDH(server, skeecpk) @ #a) &
     #t3 < #t4
@@ -428,9 +428,9 @@ lemma ecdh_secrecy_dlp_unsecure:
     K(ckeecsk) @ #t2 &
     #t1 < #t2 &
 
-    /* the intruder knows the private key from the client's ECDH material and */
+    /* the intruder knows the private key from the server's ECDH material and */
     ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
-    K(ckeecsk) @ #t4 &
+    K(skeecsk) @ #t4 &
     #t3 < #t4
     )
     "
@@ -453,6 +453,27 @@ lemma pq_secrecy:
     /* the intruder knows the Post-Quantum Shared Secret */
     PQMaterial(server, skepqsk, skepqpk, ckect, spqss) @ #t1 &
     K(spqss) @ #t2
+    )
+    "
+
+lemma secrecy:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server 
+            skeecpk ckeecpk 
+            ckeecsk skeecsk
+            #t1 #t2 #t3 #t4 .
+
+    /* the intruder knows the private key from the client's ECDH material and */
+    ECDHMaterial(client, ckeecsk, ckeecpk) @ #t1 &
+    K(ckeecsk) @ #t2 &
+    #t1 < #t2 &
+
+    /* the intruder knows the private key from the client's ECDH material and */
+    ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
+    K(skeecsk) @ #t4 &
+    #t3 < #t4
     )
     "
 end

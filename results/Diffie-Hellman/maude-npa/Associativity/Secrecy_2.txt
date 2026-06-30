@@ -1,0 +1,203 @@
+Tue Jun 30 12:28:49 PM CEST 2026
+
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Tue Jun 30 12:28:49 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(2, 0) .
+rewrites: 9094480 in 3752ms cpu (3749ms real) (2423901 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 1) .
+rewrites: 1892435 in 916ms cpu (915ms real) (2065977 rewrites/second)
+result Summary: States>> 8 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 2) .
+rewrites: 15039466 in 5084ms cpu (5085ms real) (2958195 rewrites/second)
+result Summary: States>> 24 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 3) .
+rewrites: 64932418 in 18752ms cpu (18754ms real) (3462692 rewrites/second)
+result Summary: States>> 39 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 4) .
+rewrites: 191031943 in 49272ms cpu (49268ms real) (3877089 rewrites/second)
+result Summary: States>> 58 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 5) .
+rewrites: 938530062 in 216992ms cpu (216991ms real) (4325182 rewrites/second)
+result Summary: States>> 130 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 6) .
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+rewrites: 2905820946 in 652156ms cpu (652159ms real) (4455714 rewrites/second)
+result Summary: States>> 175 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(2, 7) .
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+
+Tue Jun 30 12:50:00 PM CEST 2026
+	Command being timed: "./scripts/Diffie-Hellman/maude-npa/Associativity/Secrecy_2.sh"
+	User time (seconds): 1270.73
+	System time (seconds): 0.26
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:11.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 962448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 260359
+	Voluntary context switches: 16
+	Involuntary context switches: 1128
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 88
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,422 @@
+Mon Jun 22 12:00:48 PM CEST 2026
+
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Mon Jun 22 12:00:48 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(1, 0) .
+rewrites: 5224921 in 1936ms cpu (1938ms real) (2698822 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 1) .
+rewrites: 860806 in 516ms cpu (514ms real) (1668228 rewrites/second)
+result Summary: States>> 6 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 2) .
+rewrites: 3512894 in 1704ms cpu (1705ms real) (2061557 rewrites/second)
+result Summary: States>> 10 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 3) .
+rewrites: 8419626 in 4156ms cpu (4154ms real) (2025896 rewrites/second)
+result Summary: States>> 11 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 4) .
+rewrites: 15599527 in 6296ms cpu (6296ms real) (2477688 rewrites/second)
+result Summary: States>> 16 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 5) .
+rewrites: 24399246 in 8560ms cpu (8559ms real) (2850379 rewrites/second)
+result Summary: States>> 20 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 6) .
+rewrites: 51431332 in 16448ms cpu (16449ms real) (3126904 rewrites/second)
+result Summary: States>> 20 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 7) .
+rewrites: 57131770 in 17960ms cpu (17958ms real) (3181056 rewrites/second)
+result Summary: States>> 21 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 8) .
+rewrites: 56391581 in 19924ms cpu (19925ms real) (2830334 rewrites/second)
+result Summary: States>> 13 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 9) .
+rewrites: 33038021 in 8844ms cpu (8844ms real) (3735642 rewrites/second)
+result Summary: States>> 9 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 10) .
+rewrites: 24252585 in 6380ms cpu (6381ms real) (3801345 rewrites/second)
+result Summary: States>> 6 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 11) .
+rewrites: 10590351 in 3048ms cpu (3050ms real) (3474524 rewrites/second)
+result Summary: States>> 3 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 12) .
+rewrites: 5429203 in 1320ms cpu (1320ms real) (4113032 rewrites/second)
+result Summary: States>> 2 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(1, 12) .
+rewrites: 2676 in 4ms cpu (0ms real) (669000 rewrites/second)
+result ShortIdSystem: < 1 . 18 . 6 . 16 . 0{1} . 42 . 2 . 3 . 4 . 1 . 8 . 2 . 2
+    . 1 > (
+:: nil ::
+[ nil | 
+   -(exp(g, n(a, #0:Fresh))), 
+   -(#1:NeNonceSet), 
+   +(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, n(b, #2:Fresh))), 
+   -(#3:NeNonceSet), 
+   +(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+   -(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
+   +(sec(a, #4:Fresh)), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+   -(sec(a, #4:Fresh)), 
+   +(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; b ; exp(g, n(b, #2:Fresh))), 
+   +(b ; exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+   +(#5:Name ; exp(g, n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(b ; exp(g, n(b, #2:Fresh))), 
+   +(exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(#5:Name ; exp(g, n(a, #0:Fresh))), 
+   +(exp(g, n(a, #0:Fresh))), nil]  & 
+:: #2:Fresh ::
+[ nil | 
+   -(a ; b ; exp(g, #3:NeNonceSet)), 
+   +(a ; b ; exp(g, n(b, #2:Fresh))), 
+   -(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: #4:Fresh, #0:Fresh ::
+[ nil | 
+   +(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+   -(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
+   +(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), nil] )
+| 
+#1:NeNonceSet !inI,
+#3:NeNonceSet !inI,
+sec(a, #4:Fresh) !inI,
+e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh)) !inI,
+e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)) !inI,
+exp(g, n(a, #0:Fresh)) !inI,
+exp(g, n(b, #2:Fresh)) !inI,
+exp(g, #1:NeNonceSet * n(a, #0:Fresh)) !inI,
+exp(g, #3:NeNonceSet * n(b, #2:Fresh)) !inI,
+(a ; b ; exp(g, #3:NeNonceSet)) !inI,
+(a ; b ; exp(g, n(b, #2:Fresh))) !inI,
+(a ; #5:Name ; exp(g, #1:NeNonceSet)) !inI,
+(a ; #5:Name ; exp(g, n(a, #0:Fresh))) !inI,
+(b ; exp(g, n(b, #2:Fresh))) !inI,
+(#5:Name ; exp(g, n(a, #0:Fresh))) !inI
+| 
+generatedByIntruder(a ; b ; exp(g, #3:NeNonceSet)), 
+-(a ; b ; exp(g, #3:NeNonceSet)), 
++(a ; b ; exp(g, n(b, #2:Fresh))), 
+-(a ; b ; exp(g, n(b, #2:Fresh))), 
++(b ; exp(g, n(b, #2:Fresh))), 
+-(b ; exp(g, n(b, #2:Fresh))), 
++(exp(g, n(b, #2:Fresh))), 
+generatedByIntruder(#3:NeNonceSet), 
+-(exp(g, n(b, #2:Fresh))), 
+-(#3:NeNonceSet), 
++(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+generatedByIntruder(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
+generatedByIntruder(#1:NeNonceSet), 
++(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+-(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
++(#5:Name ; exp(g, n(a, #0:Fresh))), 
+-(#5:Name ; exp(g, n(a, #0:Fresh))), 
++(exp(g, n(a, #0:Fresh))), 
+-(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
++(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
+-(exp(g, n(a, #0:Fresh))), 
+-(#1:NeNonceSet), 
++(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+resuscitated(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
++(sec(a, #4:Fresh)), 
+-(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+-(sec(a, #4:Fresh)), 
++(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), 
+-(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)))
+| 
+nil
+==========================================
+reduce in MAUDE-NPA : summary(1, 13) .
+rewrites: 2064716 in 572ms cpu (574ms real) (3609643 rewrites/second)
+result Summary: States>> 2 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : initials(1, 13) .
+rewrites: 2735 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (< 1 . 18 . 6 . 16 . 0{1} . 42 . 2 . 3 . 4 . 1 . 8 . 2 . 2
+    . 1 > (
+:: nil ::
+[ nil | 
+   -(exp(g, n(a, #0:Fresh))), 
+   -(#1:NeNonceSet), 
+   +(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, n(b, #2:Fresh))), 
+   -(#3:NeNonceSet), 
+   +(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+   -(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
+   +(sec(a, #4:Fresh)), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+   -(sec(a, #4:Fresh)), 
+   +(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; b ; exp(g, n(b, #2:Fresh))), 
+   +(b ; exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+   +(#5:Name ; exp(g, n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(b ; exp(g, n(b, #2:Fresh))), 
+   +(exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(#5:Name ; exp(g, n(a, #0:Fresh))), 
+   +(exp(g, n(a, #0:Fresh))), nil]  & 
+:: #2:Fresh ::
+[ nil | 
+   -(a ; b ; exp(g, #3:NeNonceSet)), 
+   +(a ; b ; exp(g, n(b, #2:Fresh))), 
+   -(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: #4:Fresh, #0:Fresh ::
+[ nil | 
+   +(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+   -(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
+   +(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), nil] )
+| 
+#1:NeNonceSet !inI,
+#3:NeNonceSet !inI,
+sec(a, #4:Fresh) !inI,
+e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh)) !inI,
+e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)) !inI,
+exp(g, n(a, #0:Fresh)) !inI,
+exp(g, n(b, #2:Fresh)) !inI,
+exp(g, #1:NeNonceSet * n(a, #0:Fresh)) !inI,
+exp(g, #3:NeNonceSet * n(b, #2:Fresh)) !inI,
+(a ; b ; exp(g, #3:NeNonceSet)) !inI,
+(a ; b ; exp(g, n(b, #2:Fresh))) !inI,
+(a ; #5:Name ; exp(g, #1:NeNonceSet)) !inI,
+(a ; #5:Name ; exp(g, n(a, #0:Fresh))) !inI,
+(b ; exp(g, n(b, #2:Fresh))) !inI,
+(#5:Name ; exp(g, n(a, #0:Fresh))) !inI
+| 
+generatedByIntruder(a ; b ; exp(g, #3:NeNonceSet)), 
+-(a ; b ; exp(g, #3:NeNonceSet)), 
++(a ; b ; exp(g, n(b, #2:Fresh))), 
+-(a ; b ; exp(g, n(b, #2:Fresh))), 
++(b ; exp(g, n(b, #2:Fresh))), 
+-(b ; exp(g, n(b, #2:Fresh))), 
++(exp(g, n(b, #2:Fresh))), 
+generatedByIntruder(#3:NeNonceSet), 
+-(exp(g, n(b, #2:Fresh))), 
+-(#3:NeNonceSet), 
++(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+generatedByIntruder(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
+generatedByIntruder(#1:NeNonceSet), 
++(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
+-(a ; #5:Name ; exp(g, n(a, #0:Fresh))), 
++(#5:Name ; exp(g, n(a, #0:Fresh))), 
+-(#5:Name ; exp(g, n(a, #0:Fresh))), 
++(exp(g, n(a, #0:Fresh))), 
+-(a ; #5:Name ; exp(g, #1:NeNonceSet)), 
++(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
+-(exp(g, n(a, #0:Fresh))), 
+-(#1:NeNonceSet), 
++(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+resuscitated(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(e(exp(g, #1:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))), 
++(sec(a, #4:Fresh)), 
+-(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+-(sec(a, #4:Fresh)), 
++(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), 
+-(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)))
+| 
+nil)
+< 1 . 18 . 6 . 16 . 0{1} . 45 . 2 . 4 . 4 . 1 . 10 . 8 . 2 . 2 . 1 > (
+:: nil ::
+[ nil | 
+   -(exp(g, n(a, #0:Fresh))), 
+   -(#1:NeNonceSet), 
+   +(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, n(b, #2:Fresh))), 
+   -(#3:NeNonceSet), 
+   +(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+   -(#5:NeNonceSet), 
+   +(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+   -(sec(a, #4:Fresh)), 
+   +(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))), 
+   -(e(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)), sec(a,
+    #4:Fresh))), 
+   +(sec(a, #4:Fresh)), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; b ; exp(g, n(b, #2:Fresh))), 
+   +(b ; exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a ; #6:Name ; exp(g, n(a, #0:Fresh))), 
+   +(#6:Name ; exp(g, n(a, #0:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(b ; exp(g, n(b, #2:Fresh))), 
+   +(exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(#6:Name ; exp(g, n(a, #0:Fresh))), 
+   +(exp(g, n(a, #0:Fresh))), nil]  & 
+:: #2:Fresh ::
+[ nil | 
+   -(a ; b ; exp(g, #3:NeNonceSet)), 
+   +(a ; b ; exp(g, n(b, #2:Fresh))), 
+   -(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), nil]  & 
+:: #4:Fresh, #0:Fresh ::
+[ nil | 
+   +(a ; #6:Name ; exp(g, n(a, #0:Fresh))), 
+   -(a ; #6:Name ; exp(g, #1:NeNonceSet * #5:NeNonceSet)), 
+   +(e(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)), sec(a,
+    #4:Fresh))), nil] )
+| 
+#1:NeNonceSet !inI,
+#3:NeNonceSet !inI,
+#5:NeNonceSet !inI,
+sec(a, #4:Fresh) !inI,
+e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)) !inI,
+e(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))
+    !inI,
+exp(g, n(a, #0:Fresh)) !inI,
+exp(g, n(b, #2:Fresh)) !inI,
+exp(g, #1:NeNonceSet * n(a, #0:Fresh)) !inI,
+exp(g, #3:NeNonceSet * n(b, #2:Fresh)) !inI,
+exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)) !inI,
+(a ; b ; exp(g, #3:NeNonceSet)) !inI,
+(a ; b ; exp(g, n(b, #2:Fresh))) !inI,
+(a ; #6:Name ; exp(g, n(a, #0:Fresh))) !inI,
+(a ; #6:Name ; exp(g, #1:NeNonceSet * #5:NeNonceSet)) !inI,
+(b ; exp(g, n(b, #2:Fresh))) !inI,
+(#6:Name ; exp(g, n(a, #0:Fresh))) !inI
+| 
+generatedByIntruder(a ; #6:Name ; exp(g, #1:NeNonceSet * #5:NeNonceSet)), 
+generatedByIntruder(#5:NeNonceSet), 
+generatedByIntruder(#1:NeNonceSet), 
++(a ; #6:Name ; exp(g, n(a, #0:Fresh))), 
+-(a ; #6:Name ; exp(g, n(a, #0:Fresh))), 
++(#6:Name ; exp(g, n(a, #0:Fresh))), 
+-(#6:Name ; exp(g, n(a, #0:Fresh))), 
++(exp(g, n(a, #0:Fresh))), 
+-(exp(g, n(a, #0:Fresh))), 
+-(#1:NeNonceSet), 
++(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(exp(g, #1:NeNonceSet * n(a, #0:Fresh))), 
+-(#5:NeNonceSet), 
++(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))), 
+generatedByIntruder(a ; b ; exp(g, #3:NeNonceSet)), 
+-(a ; b ; exp(g, #3:NeNonceSet)), 
++(a ; b ; exp(g, n(b, #2:Fresh))), 
+-(a ; b ; exp(g, n(b, #2:Fresh))), 
++(b ; exp(g, n(b, #2:Fresh))), 
+-(b ; exp(g, n(b, #2:Fresh))), 
++(exp(g, n(b, #2:Fresh))), 
+-(a ; #6:Name ; exp(g, #1:NeNonceSet * #5:NeNonceSet)), 
++(e(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))),
+    
+generatedByIntruder(#3:NeNonceSet), 
+-(exp(g, n(b, #2:Fresh))), 
+-(#3:NeNonceSet), 
++(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+resuscitated(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))), 
+-(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))), 
+-(e(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh)), sec(a, #4:Fresh))),
+    
++(sec(a, #4:Fresh)), 
+-(exp(g, #3:NeNonceSet * n(b, #2:Fresh))), 
+-(sec(a, #4:Fresh)), 
++(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh))), 
+-(e(exp(g, #3:NeNonceSet * n(b, #2:Fresh)), sec(a, #4:Fresh)))
+| 
+nil
+Bye.
+Mon Jun 22 12:02:26 PM CEST 2026
+	Command being timed: "./scripts/Diffie-Hellman/maude-npa/Gather/Authentication.sh"
+	User time (seconds): 97.93
+	System time (seconds): 0.07
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 387736
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 120408
+	Voluntary context switches: 17
+	Involuntary context switches: 196
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 96
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
