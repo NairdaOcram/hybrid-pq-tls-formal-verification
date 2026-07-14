@@ -1,5 +1,7 @@
 #!/bin/sh
 
+ulimit -t 1005444
+
 date
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -25,6 +27,10 @@ red summary(100,6) .
 
 red summary(100,7) .
 red initials(100,7) .
+
+red summary(100,8) .
+
+red summary(100,9) .
 
 EOF
 date

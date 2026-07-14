@@ -1,19 +1,19 @@
-theory HPQTLS_Variadic begin
+theory HPQTLS_Prueba_Variadic begin
 
 builtins: diffie-hellman
 
 functions: ses/1, cer/1, prf/2, prems/2, ms/5
 
 /*
-    A Key Encapsulation Mechanism denoted as Γ, consists of a tuple of 
+    A Key Encapsulation Mechanism denoted as Γ, consists of a tuple of
     algorithms and a shared secret space K designed to enable secure
     shared secret establishment between two parties over an untrusted
     channel:
 
-    - Γ.KGen() $--> (pk, sk): A probabilistic algorithm for key 
+    - Γ.KGen() $--> (pk, sk): A probabilistic algorithm for key
       generation, which outputs a public key pk and the corresponding
       private key sk.
-    - Γ.Enc(pk) $--> (ct, ss): A probabilistic algorithm for 
+    - Γ.Enc(pk) $--> (ct, ss): A probabilistic algorithm for
       encapsulation that uses public key pk as input to generate a
       ciphertext ct and a shared secret ss.
     - Γ.Dec(sk, ct) --> ss: A deterministic algorithm for
@@ -27,7 +27,7 @@ functions: ses/1, cer/1, prf/2, prems/2, ms/5
 functions: pqpk/1, encapss/2, encapct/2, decap/2
 /*
     Given a secret key sk and a ciphertext ct, which was generated using
-    the corresponding public key pk of the sk, the decap/2 function 
+    the corresponding public key pk of the sk, the decap/2 function
     returns the corresponding shared secret ss attached to the ct.
 
     This equation is not subterm convergent, but it should not be a
@@ -41,394 +41,283 @@ equations [convergent]: decap(sk, encapct(pqpk(sk), r)) = encapss(pqpk(sk), r)
 functions:  clienthello/1, serverhello/2, servercertificate/1, serverkeyexchange/3, clientkeyexchange/2, clientfinished/1, serverfinished/1,
             extract_clienthello1/1,
             extract_serverhello1/1, extract_serverhello2/1,
-            extract_servercertificate1/1, 
-            extract_serverkeyexchange1/1, extract_serverkeyexchange2/1, extract_serverkeyexchange3/1, 
-            extract_clientkeyexchange1/1, extract_clientkeyexchange2/1, 
+            extract_servercertificate1/1,
+            extract_serverkeyexchange1/1, extract_serverkeyexchange2/1, extract_serverkeyexchange3/1,
+            extract_clientkeyexchange1/1, extract_clientkeyexchange2/1,
             extract_clientfinished1/1,
             extract_serverfinished1/1
 
-equations: 
+equations:
     extract_clienthello1(clienthello(x)) = x,
     extract_serverhello1(serverhello(x, y)) = x, extract_serverhello2(serverhello(x, y)) = y,
     extract_servercertificate1(servercertificate(x)) = x,
     extract_serverkeyexchange1(serverkeyexchange(x, y, z)) = x, extract_serverkeyexchange2(serverkeyexchange(x, y, z)) = y, extract_serverkeyexchange3(serverkeyexchange(x, y, z)) = z,
-    extract_clientkeyexchange1(clientkeyexchange(x, y)) = x, extract_clientkeyexchange2(clientkeyexchange(x, y)) = y, 
+    extract_clientkeyexchange1(clientkeyexchange(x, y)) = x, extract_clientkeyexchange2(clientkeyexchange(x, y)) = y,
     extract_clientfinished1(clientfinished(x)) = x,
     extract_serverfinished1(serverfinished(x)) = x
 
-functions: sig/5, hcf/9, hsf/10
+functions: sig/5, hcf/9, hsf/2
 
 
 /*
     This rule models the intruder breaking the discrete logarithm problem,
-    involving finding an unknown exponent x in the equation g^x ≡ y (mod p)
-
+    involving finding an unknown exponent x in the equation g^x ≡ y (mod p).
 */
 rule break_discrete_logarithm [color=#FF0000]:
     [
-        !ECDH($party, sk, pk)
-    ] 
+        In('g'^sk),
+        !ECDH($party, sk, 'g'^sk)
+    ]
 
-    --[CompromisedECDH($party, pk)]-> 
+    --[CompromisedECDH($party, 'g'^sk)]->
 
     [Out(sk)]
 
 
 /*
-    The Client initiates the handshake with the Client Hello message
+    The Client initiates the handshake with the Client Hello message.
 */
 rule send_client_hello:
     let client   = $c
-        chrandom = ~r1 
+        chrandom = ~r1
     in
     [
         Fr(chrandom)
-    ] 
-    
+    ]
+
     --[
         ClientHelloSent(client, chrandom)
-    ]-> 
-    
-    [
-        Out(chrandom),
-        ClientHello(chrandom),
-        !ClientHelloMaterial(client, chrandom)
-    ]
-
-/*
-    The Server receives the Client Hello message
-*/
-rule recv_client_hello:
-    [
-        In(chrandom)
-    ] 
-
-    --[ClientHelloRecv(chrandom)]-> 
-    
-    [
-        
-    ]
-
-
-/*
-    The Server sends the Server Hello message
-*/
-rule send_server_hello:
-    let server          = $s
-        shrandom        = ~r2 
-        shsessionrandom = ~r3
-        shsession       = ses(shsessionrandom)
-    in
-    [
-        Fr(shrandom), 
-        Fr(shsessionrandom),
-        ClientHello(chrandom)
-    ] 
-    
-    --[
-        ServerHelloSent(server, shrandom, shsession)
-    ]-> 
-    
-    [
-        Out(serverhello(shrandom, shsession)),
-        ServerHello(shrandom, shsession),
-        !ServerHelloMaterial(server, shrandom, shsession)
-    ]
-
-/*
-    The Client receives the Server Hello message
-*/
-rule recv_server_hello:
-    [
-        In(serverhello(shrandom, shsession))
-    ] 
-
-    --[ServerHelloRecv(shrandom, shsession)]-> 
-    
-    [
-        
-    ]
-
-
-/*
-    The Server sends the Server Certificate message
-*/
-rule send_server_certificate:
-    let server              = $s
-        sccertificaterandom = ~r4
-        sccertificate       = cer(sccertificaterandom)
-    in
-    [
-        Fr(sccertificaterandom),
-        ServerHello(shrandom, shsession)
-    ]
-
-    --[
-        ServerCertificateSent(server, sccertificate)
     ]->
 
     [
-        Out(sccertificate),
-        ServerCertificate(sccertificate),
-        !ServerCertificateMaterial(server, sccertificate)
-    ]
-
-/*
-    The Client receives the Server Certificate message
-*/
-rule recv_server_certificate:
-    [
-        In(sccertificate)
-    ] 
-
-    --[ServerCertificateRecv(sccertificate)]-> 
-    
-    [
-        
+        Out(clienthello(chrandom)),
+        ClientState(client, chrandom)
     ]
 
 
 /*
-    The Server sends the Server Key Exchange message
+    The Server sends the Server Hello, Server Certificate and Server
+    Key Exchange messages.
 */
-rule send_server_key_exchange:
-    let server    = $s
+rule send_server_hello_certificate_key_exchange:
+    let server          = $s
+        shrandom        = ~r2
+        shsessionrandom = ~r3
+        shsession       = ses(shsessionrandom)
+
+        sccertificaterandom = ~r4
+        sccertificate       = cer(sccertificaterandom)
+
         skeecsk   = ~r5
         skeecpk   = 'g'^skeecsk
         skepqsk   = ~r6
         skepqpk   = pqpk(skepqsk)
         skesignsk = ~r7
-        skesign   = sig(skeecpk, skepqpk, chrandom, shsession, skesignsk) 
+        skesign   = sig(skeecpk, skepqpk, chrandom, shsession, skesignsk)
     in
     [
-        Fr(skeecsk), Fr(skepqsk), Fr(skesignsk),
-        ServerCertificate(sccertificate),
-        !ClientHelloMaterial(client, chrandom),
-        !ServerHelloMaterial(server, shrandom, shsession)
+        In(clienthello(chrandom)),
+
+        Fr(shrandom), Fr(shsessionrandom),
+        Fr(sccertificaterandom),
+        Fr(skeecsk), Fr(skepqsk), Fr(skesignsk)
     ]
 
     --[
+        ServerHelloSent(server, shrandom, shsession),
+        ServerCertificateSent(server, sccertificate),
         ServerKeyExchangeSent(server, skeecpk, skepqpk, skesign),
-        ECDHMaterial(server, skeecsk, skeecpk)
+        ECDHMaterial(server, skeecsk, skeecpk),
+        PQKeyGenerated(server, skepqsk, skepqpk)
     ]->
 
     [
+        Out(serverhello(shrandom, shsession)),
+        Out(servercertificate(sccertificate)),
         Out(serverkeyexchange(skeecpk, skepqpk, skesign)),
-        ServerKeyExchange(skeecpk, skepqpk, skesign),
+
         !ECDH(server, skeecsk, skeecpk),
         !PQ(server, skepqsk, skepqpk, 'empty'),
-        !ServerKeyExchangeMaterial(server, skeecpk, skepqpk, skesign)
-    ]
 
-/*
-    The Client receives the Server Key Exchange message
-*/
-rule recv_server_key_exchange:
-    [
-        In(serverkeyexchange(skeecpk, skepqpk, skesign))
-    ] 
-
-    --[ServerKeyExchangeRecv(skeecpk, skepqpk, skesign)]-> 
-    
-    [
-        
+        ServerState(server, chrandom, shrandom, shsession, sccertificate,
+                    skeecsk, skeecpk, skepqsk, skepqpk, skesign)
     ]
 
 
 /*
-    The Client sends the Client Key Exchange message
+    The Client sends the Client Key Exchange and Client Finished
+    messages.
 */
-rule send_client_key_exchange:
+rule send_client_key_exchange_finished:
     let client       = $c
-        server       = $s
         ckeecsk      = ~r8
         ckeecpk      = 'g'^ckeecsk
         ckeencrandom = ~r9
         cpqss        = encapss(skepqpk, ckeencrandom)
         ckect        = encapct(skepqpk, ckeencrandom)
-        cecss        = skeecpk^ckeecsk 
-    in
-    [
-        Fr(ckeecsk), Fr(ckeencrandom),
-        ServerKeyExchange(skeecpk, skepqpk, skesign),
-        !PQ(server, skepqsk, skepqpk, 'empty')
-    ] 
+        cecss        = skeecpk^ckeecsk
 
-    --[
-        ClientKeyExchangeSent(client, ckeecpk, ckect),
-        ECDHMaterial(client, ckeecsk, ckeecpk),
-        PQMaterial(client, skepqsk, skepqpk, ckect, cpqss)
-    ]-> 
-    
-    [
-        Out(clientkeyexchange(ckeecpk, ckect)),
-        ClientKeyExchange(ckeecpk, ckect),
-        !ECDH(client, ckeecsk, ckeecpk),
-        !PQ(client, 'empty', 'empty', ckect),
-        !ClientKeyExchangeMaterial(client, ckeecpk, ckect),
-        !SharedSecrets(client, cecss, cpqss)
-    ]
-
-/*
-    The Server receives the Client Key Exchange message
-*/
-rule recv_client_key_exchange:
-    [
-        In(clientkeyexchange(ckeecpk, ckect))
-    ] 
-    
-    --[ClientKeyExchangeRecv(ckeecpk, ckect)]-> 
-    
-    [
-
-    ]
-
-
-/*
-    The Client sends the Client Finished message
-*/
-rule send_client_finished:
-    let client = $c
-        server = $s
         hmcf  = hcf(chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect)
         cfmsg = prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect), hmcf)
     in
     [
-        ClientKeyExchange(ckeecpk, ckect),
-        !ClientHelloMaterial(client, chrandom),
-        !ServerHelloMaterial(server, shrandom, shsession),
-        !ServerCertificateMaterial(server, sccertificate),
-        !ServerKeyExchangeMaterial(server, skeecpk, skepqpk, skesign),
-        !ClientKeyExchangeMaterial(client, ckeecpk, ckect),
-        !ECDH(client, ckeecsk, ckeecpk),
-        !ECDH(server, skeecsk, skeecpk),
-        !SharedSecrets(client, cecss, cpqss)
-    ] 
+        ClientState(client, chrandom),
+
+        In(serverhello(shrandom, shsession)),
+        In(servercertificate(sccertificate)),
+        In(serverkeyexchange(skeecpk, skepqpk, skesign)),
+
+        Fr(ckeecsk), Fr(ckeencrandom)
+    ]
 
     --[
-        ClientFinishedSent(client, cfmsg),
-        ClientHandshakeCompleted(client, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)
-    ]-> 
-    
-    [
-        Out(cfmsg),
-        ClientFinished(cfmsg),
-        !ClientFinishedMaterial(client, cfmsg)
-    ]
+        ClientKeyExchangeSent(client, ckeecpk, ckect),
+        ECDHMaterial(client, ckeecsk, ckeecpk),
+        ClientFinishedSent(client, cfmsg)
+    ]->
 
-/*
-    The Server receives the Client Finished message
-*/
-rule recv_client_finished:
     [
-        In(cfmsg)
-    ] 
-    
-    --[ClientFinishedRecv(cfmsg)]-> 
-    
-    [
+        Out(clientkeyexchange(ckeecpk, ckect)),
+        Out(clientfinished(cfmsg)),
 
+        !ECDH(client, ckeecsk, ckeecpk)
     ]
 
 
 /*
-    The Server sends the Server Finished message
+    The Server sends the Server Finished message.
 */
 rule send_server_finished:
-    let client  = $c
-        server  = $s
-        secss   = ckeecpk^skeecsk
+    let secss   = ckeecpk^skeecsk
         spqss   = decap(skepqsk, ckect)
-        hmsf    = hsf(chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)
+        hmcf    = hcf(chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect)
+        hmsf    = hsf(cfmsg, hmcf)
         sfmsg   = prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), hmsf)
-    in 
+    in
     [
-        ClientFinished(cfmsg),
-        !ClientHelloMaterial(client, chrandom),
-        !ServerHelloMaterial(server, shrandom, shsession),
-        !ServerCertificateMaterial(server, sccertificate),
-        !ServerKeyExchangeMaterial(server, skeecpk, skepqpk, skesign),
-        !ClientKeyExchangeMaterial(client, ckeecpk, ckect),
-        !ClientFinishedMaterial(client, cfmsg),
-        !ECDH(client, ckeecsk, ckeecpk),
-        !ECDH(server, skeecsk, skeecpk),
-        !PQ(server, skepqsk, skepqpk, 'empty')
-    ] 
+        In(clientkeyexchange(ckeecpk, ckect)),
+        In(clientfinished(cfmsg)),
 
-    --[
-        ServerFinishedSent(server, sfmsg),
-        ServerHandshakeCompleted(server, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg),
-        PQMaterial(server, skepqsk, skepqpk, ckect, spqss)
-    ]-> 
-    
-    [
-        Out(sfmsg),
-        ServerFinished(sfmsg),
-        !ServerFinishedMaterial(server, sfmsg),
-        !SharedSecrets(server, secss, spqss)
+        ServerState(server, chrandom, shrandom, shsession, sccertificate,
+                    skeecsk, skeecpk, skepqsk, skepqpk, skesign)
     ]
 
+    --[
+        Eq(cfmsg, prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), hmcf)),
+        ServerFinishedSent(server, sfmsg),
+        PQMaterial(server, skepqsk, skepqpk, ckect, spqss)
+    ]->
+
+    [
+        Out(serverfinished(sfmsg))
+    ]
+
+
 /*
-    The Client receives the Server Finished message
+    The Client receives the Server Finished message.
 */
 rule recv_server_finished:
     [
-        In(sfmsg)
-    ] 
-    
-    --[ServerFinishedRecv(sfmsg)]-> 
-    
+        In(serverfinished(sfmsg))
+    ]
+
+    --[ServerFinishedRecv(sfmsg)]->
+
     [
 
     ]
+
+
+/*
+    Restrictions
+*/
+restriction Equality:
+    "All x y #i . Eq(x, y) @ #i ==> x = y"
 
 
 /*
     Lemmas
 */
+lemma skepqsk_secret [reuse]:
+    "
+    All server skepqsk skepqpk #i #k .
+        PQKeyGenerated(server, skepqsk, skepqpk) @ #i &
+        K(skepqsk) @ #k
+    ==> F
+    "
+
+lemma encap_randomness_secret [reuse]:
+    "
+    All client ckeecpk pk r #i #k .
+        ClientKeyExchangeSent(client, ckeecpk, encapct(pk, r)) @ #i &
+        K(r) @ #k
+    ==> F
+    "
+
 lemma sanity_check:
     /* Exists a trace where */
     exists-trace
     "
-    Ex  client server 
-        chrandom shrandom shsession sccertificate skeecpk skepqpk skesign ckeecpk ckect cfmsg sfmsg 
-        #t1 #t2 .
+    Ex  client server
+        chrandom shrandom shsession sccertificate
+        skeecpk skepqpk skesignsk ckeecpk ckeencrandom cfmsg sfmsg
+        #t1 #t2 #t3 #t4 .
 
-    /* a honest handshake has been completed */
+    /* a honest handshake has been completed: */
 
-    ClientHandshakeCompleted(client, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)          @ #t1 &
-    ServerHandshakeCompleted(server, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg)   @ #t2 &
-    #t1 < #t2 
+    /* the Client sent its Client Hello, */
+    ClientHelloSent(client, chrandom) @ #t1 &
+
+    /* the Server answered with its Hello, Certificate and Key
+       Exchange, signed over the same chrandom and shsession
+    */
+    ServerHelloSent(server, shrandom, shsession) @ #t2 &
+    ServerCertificateSent(server, sccertificate) @ #t2 &
+    ServerKeyExchangeSent(server, skeecpk, skepqpk,
+        sig(skeecpk, skepqpk, chrandom, shsession, skesignsk)) @ #t2 &
+
+    /* the Client sent its Key Exchange, encapsulating against the
+       Server's PQ public key, together with its Finished message
+       (one rule, hence one timepoint), */
+    ClientKeyExchangeSent(client, ckeecpk, encapct(skepqpk, ckeencrandom)) @ #t3 &
+    ClientFinishedSent(client, cfmsg) @ #t3 &
+
+    /* and the Server sent its Finished message */
+    ServerFinishedSent(server, sfmsg) @ #t4 &
+
+    #t1 < #t2 &
+    #t2 < #t3 &
+    #t3 < #t4
     "
 
 lemma ecdh_secrecy_dlp_secure:
     "
     /* It cannot be that the */
     not(
-        Ex  client server 
-        chrandom shrandom shsession sccertificate skeecpk skepqpk skesign ckeecpk ckect cfmsg sfmsg 
-        ckeecsk skeecsk
-        #x #y 
-        #t1 #t2 #t3 #t4 .
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
+            #t1 #t2 #t3 #t4 .
 
-    /* the handshake has been completed and */
-    ClientHandshakeCompleted(client, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)          @ #x &
-    ServerHandshakeCompleted(server, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg)   @ #y &
-    #x < #y &
+        /* the handshake has been completed and */
+        ClientFinishedSent(client, cfmsg) @ #x &
+        ServerFinishedSent(server, sfmsg) @ #y &
+        #x < #y &
 
-    /* the intruder knows the private key from the client's ECDH material and */
-    ECDHMaterial(client, ckeecsk, ckeecpk) @ #t1 &
-    K(ckeecsk) @ #t2 &
-    /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
-    not(Ex #a . CompromisedECDH(client, ckeecpk) @ #a) &
-    #t1 < #t2 &
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(client, ckeecsk, ckeecpk) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(client, ckeecpk) @ #a) &
+        #t1 < #t2 &
 
-    /* the intruder knows the private key from the client's ECDH material and */
-    ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
-    K(ckeecsk) @ #t4 &
-    /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
-    not(Ex #a . CompromisedECDH(server, skeecpk) @ #a) &
-    #t3 < #t4
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
+        K(skeecsk) @ #t4 &
+        /* the discrete logarithm problem of the server's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(server, skeecpk) @ #a) &
+        #t3 < #t4
     )
     "
 
@@ -436,26 +325,26 @@ lemma ecdh_secrecy_dlp_unsecure:
     "
     /* It cannot be that the */
     not(
-        Ex  client server 
-            chrandom shrandom shsession sccertificate skeecpk skepqpk skesign ckeecpk ckect cfmsg sfmsg 
-            ckeecsk skeecsk
-            #x #y 
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
             #t1 #t2 #t3 #t4 .
 
-    /* the handshake has been completed and */
-    ClientHandshakeCompleted(client, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)          @ #x &
-    ServerHandshakeCompleted(server, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg)   @ #y &
-    #x < #y &
+        /* the handshake has been completed and */
+        ClientFinishedSent(client, cfmsg) @ #x &
+        ServerFinishedSent(server, sfmsg) @ #y &
+        #x < #y &
 
-    /* the intruder knows the private key from the client's ECDH material and */
-    ECDHMaterial(client, ckeecsk, ckeecpk) @ #t1 &
-    K(ckeecsk) @ #t2 &
-    #t1 < #t2 &
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(client, ckeecsk, ckeecpk) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        #t1 < #t2 &
 
-    /* the intruder knows the private key from the client's ECDH material and */
-    ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
-    K(ckeecsk) @ #t4 &
-    #t3 < #t4
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(server, skeecsk, skeecpk) @ #t3 &
+        K(skeecsk) @ #t4 &
+        #t3 < #t4
     )
     "
 
@@ -463,20 +352,42 @@ lemma pq_secrecy:
     "
     /* It cannot be that the */
     not(
-        Ex  client server 
-            chrandom shrandom shsession sccertificate skeecpk skepqpk skesign ckeecpk ckect cfmsg sfmsg 
-            skepqsk spqss
-            #x #y 
+        Ex  client server
+            cfmsg sfmsg
+            skepqsk skepqpk ckect spqss
+            #x #y
             #t1 #t2 .
 
-    /* the handshake has been completed and */
-    ClientHandshakeCompleted(client, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg)          @ #x &
-    ServerHandshakeCompleted(server, chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect, cfmsg, sfmsg)   @ #y &
-    #x < #y &
+        /* the handshake has been completed and */
+        ClientFinishedSent(client, cfmsg) @ #x &
+        ServerFinishedSent(server, sfmsg) @ #y &
+        #x < #y &
 
-    /* the intruder knows the Post-Quantum Shared Secret */
-    PQMaterial(server, skepqsk, skepqpk, ckect, spqss) @ #t1 &
-    K(spqss) @ #t2
+        /* the intruder knows the Post-Quantum Shared Secret */
+        PQMaterial(server, skepqsk, skepqpk, ckect, spqss) @ #t1 &
+        K(spqss) @ #t2
+    )
+    "
+
+lemma pq_secrecy_honest_client:
+    "
+    /* It cannot be that */
+    not(
+        Ex  client server
+            sfmsg
+            skepqsk skepqpk ckeecpk ckect spqss
+            #x #y #t2 .
+
+        /* an honest Client produced this Key Exchange, */
+        ClientKeyExchangeSent(client, ckeecpk, ckect) @ #x &
+
+        /* the Server completed a handshake using exactly that ckect, */
+        ServerFinishedSent(server, sfmsg) @ #y &
+        PQMaterial(server, skepqsk, skepqpk, ckect, spqss) @ #y &
+        #x < #y &
+
+        /* and the intruder knows the Post-Quantum Shared Secret */
+        K(spqss) @ #t2
     )
     "
 end

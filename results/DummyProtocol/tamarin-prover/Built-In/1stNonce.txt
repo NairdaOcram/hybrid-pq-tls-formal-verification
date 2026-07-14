@@ -115,7 +115,7 @@ by sorry
 /*
 Generated from:
 Tamarin version 1.10.0
-Maude version 3.5.1 (unsupported)
+Maude version 3.5
 Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
 Compiled at: 2024-10-30 11:11:02.432289291 UTC
 */

@@ -1,0 +1,308 @@
+Fri Jun 26 01:35:41 PM CEST 2026
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Fri Jun 26 13:35:41 2026
+Advisory: "maude-npa.maude", line 14352 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14376 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14392 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M:Msg))))
+    are bound before the matching takes place.
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(100, 0) .
+rewrites: 37798235 in 16320ms cpu (16321ms real) (2316068 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 1) .
+rewrites: 9243299 in 2184ms cpu (2183ms real) (4232279 rewrites/second)
+result Summary: States>> 3 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 2) .
+rewrites: 19604794 in 3548ms cpu (3546ms real) (5525590 rewrites/second)
+result Summary: States>> 5 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 3) .
+rewrites: 61587061 in 11664ms cpu (11666ms real) (5280097 rewrites/second)
+result Summary: States>> 12 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 4) .
+rewrites: 275202012 in 50924ms cpu (50920ms real) (5404171 rewrites/second)
+result Summary: States>> 33 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 5) .
+rewrites: 1835845994 in 365784ms cpu (365798ms real) (5018934 rewrites/second)
+result Summary: States>> 101 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 6) .
+rewrites: 18549180439 in 4575524ms cpu (4575547ms real) (4054001
+    rewrites/second)
+result Summary: States>> 323 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(100, 7) .
+rewrites: 226232208606 in 51695960ms cpu (51695990ms real) (4376206
+    rewrites/second)
+result Summary: States>> 1030 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(100, 7) .
+rewrites: 37366 in 16ms cpu (14ms real) (2335375 rewrites/second)
+result ShortIdSystem: < 1 . 2 . 1 . 1 . 2 . 2 . 2 . 1 > (
+:: #1:Fresh, #2:Fresh, #0:Fresh ::
+[ nil | 
+   +(clienthello ; n(alice, #0:Fresh) ; end), 
+   -(serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ; end), 
+   -(servercertificate ; cer(bob) ; end), 
+   -(serverkeyexchange ; exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob,
+    #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob,
+    #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ; end), 
+   +(clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end), 
+   +(clientfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob,
+    #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(
+    alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(
+    pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice,
+    #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end), 
+   -(serverfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob,
+    #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(
+    alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(
+    pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice,
+    #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; clientfinished ; prf(ms(prems(exp(g, n(
+    alice, #1:Fresh) * n(bob, #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))),
+    n(alice, #2:Fresh))), n(alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice,
+    #1:Fresh)), encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))),
+    clienthello ; n(alice, #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(
+    bob, n(bob, #4:Fresh)) ; servercertificate ; cer(bob) ; serverkeyexchange ;
+    exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g,
+    n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(
+    bob, #3:Fresh) ; end) ; clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ;
+    encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) ;
+    end), nil]  & 
+:: #3:Fresh, #4:Fresh, #5:Fresh, #6:Fresh ::
+[ nil | 
+   -(clienthello ; n(alice, #0:Fresh) ; end), 
+   +(serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ; end), 
+   +(servercertificate ; cer(bob) ; end), 
+   +(serverkeyexchange ; exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob,
+    #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob,
+    #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ; end), 
+   -(clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end), 
+   -(clientfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob,
+    #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(
+    alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(
+    pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice,
+    #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end), 
+   +(serverfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob,
+    #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(
+    alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(
+    pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice,
+    #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; clientfinished ; prf(ms(prems(exp(g, n(
+    alice, #1:Fresh) * n(bob, #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))),
+    n(alice, #2:Fresh))), n(alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice,
+    #1:Fresh)), encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))),
+    clienthello ; n(alice, #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(
+    bob, n(bob, #4:Fresh)) ; servercertificate ; cer(bob) ; serverkeyexchange ;
+    exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g,
+    n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(
+    bob, #3:Fresh) ; end) ; clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ;
+    encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) ;
+    end), nil] )
+| 
+(clienthello ; n(alice, #0:Fresh) ; end) !inI,
+(serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ; end) !inI,
+(servercertificate ; cer(bob) ; end) !inI,
+(serverkeyexchange ; exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ;
+    sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice,
+    #0:Fresh) ; n(bob, #3:Fresh) ; end) ; end) !inI,
+(clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) !inI,
+(clientfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) !inI,
+(serverfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; clientfinished ; prf(ms(prems(exp(g, n(
+    alice, #1:Fresh) * n(bob, #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))),
+    n(alice, #2:Fresh))), n(alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice,
+    #1:Fresh)), encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))),
+    clienthello ; n(alice, #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(
+    bob, n(bob, #4:Fresh)) ; servercertificate ; cer(bob) ; serverkeyexchange ;
+    exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g,
+    n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(
+    bob, #3:Fresh) ; end) ; clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ;
+    encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) ;
+    end) !inI
+| 
++(clienthello ; n(alice, #0:Fresh) ; end), 
+-(clienthello ; n(alice, #0:Fresh) ; end), 
++(serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ; end), 
++(servercertificate ; cer(bob) ; end), 
++(serverkeyexchange ; exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ;
+    sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice,
+    #0:Fresh) ; n(bob, #3:Fresh) ; end) ; end), 
+-(serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ; end), 
+-(servercertificate ; cer(bob) ; end), 
+-(serverkeyexchange ; exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ;
+    sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice,
+    #0:Fresh) ; n(bob, #3:Fresh) ; end) ; end), 
++(clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end), 
++(clientfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end), 
+-(clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end), 
+-(clientfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end), 
++(serverfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; clientfinished ; prf(ms(prems(exp(g, n(
+    alice, #1:Fresh) * n(bob, #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))),
+    n(alice, #2:Fresh))), n(alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice,
+    #1:Fresh)), encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))),
+    clienthello ; n(alice, #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(
+    bob, n(bob, #4:Fresh)) ; servercertificate ; cer(bob) ; serverkeyexchange ;
+    exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g,
+    n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(
+    bob, #3:Fresh) ; end) ; clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ;
+    encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) ;
+    end), 
+-(serverfinished ; prf(ms(prems(exp(g, n(alice, #1:Fresh) * n(bob, #5:Fresh)),
+    encapss(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))), n(alice,
+    #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice, #1:Fresh)), encapct(pqpk(pqsk(
+    n(bob, #6:Fresh))), n(alice, #2:Fresh))), clienthello ; n(alice, #0:Fresh)
+    ; serverhello ; n(bob, #3:Fresh) ; ses(bob, n(bob, #4:Fresh)) ;
+    servercertificate ; cer(bob) ; serverkeyexchange ; exp(g, n(bob, #5:Fresh))
+    ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g, n(bob, #5:Fresh)) ; pqpk(
+    pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(bob, #3:Fresh) ; end) ;
+    clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ; encapct(pqpk(pqsk(n(bob,
+    #6:Fresh))), n(alice, #2:Fresh)) ; clientfinished ; prf(ms(prems(exp(g, n(
+    alice, #1:Fresh) * n(bob, #5:Fresh)), encapss(pqpk(pqsk(n(bob, #6:Fresh))),
+    n(alice, #2:Fresh))), n(alice, #0:Fresh), n(bob, #3:Fresh), exp(g, n(alice,
+    #1:Fresh)), encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh))),
+    clienthello ; n(alice, #0:Fresh) ; serverhello ; n(bob, #3:Fresh) ; ses(
+    bob, n(bob, #4:Fresh)) ; servercertificate ; cer(bob) ; serverkeyexchange ;
+    exp(g, n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; sig(bob, exp(g,
+    n(bob, #5:Fresh)) ; pqpk(pqsk(n(bob, #6:Fresh))) ; n(alice, #0:Fresh) ; n(
+    bob, #3:Fresh) ; end) ; clientkeyexchange ; exp(g, n(alice, #1:Fresh)) ;
+    encapct(pqpk(pqsk(n(bob, #6:Fresh))), n(alice, #2:Fresh)) ; end) ; end) ;
+    end)
+| 
+nil
+==========================================
+reduce in MAUDE-NPA : summary(100, 8) .
+rewrites: 2729831806575 in 557891412ms cpu (557891953ms real) (4893123
+    rewrites/second)
+result Summary: States>> 3165 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : summary(100, 9) .
+
+Wed Jul  8 04:53:06 AM CEST 2026
+	Command being timed: "./scripts/HPQTLS/maude-npa/HeadTail/RegularExecution.sh"
+	User time (seconds): 1005433.75
+	System time (seconds): 1.82
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 279:17:25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9895732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2164207
+	Voluntary context switches: 888
+	Involuntary context switches: 515190
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

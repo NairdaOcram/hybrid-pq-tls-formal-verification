@@ -1,0 +1,453 @@
+Fri Jun 26 01:36:47 PM CEST 2026
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Fri Jun 26 13:36:47 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 50087745 in 39864ms cpu (39866ms real) (1256465 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 3364724 in 1028ms cpu (1030ms real) (3273077 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 21844343 in 4780ms cpu (4780ms real) (4569946 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 32553908 in 6556ms cpu (6555ms real) (4965513 rewrites/second)
+result Summary: States>> 4 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 201137584 in 38012ms cpu (38015ms real) (5291423 rewrites/second)
+result Summary: States>> 13 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 1222558295 in 240268ms cpu (240271ms real) (5088310 rewrites/second)
+result Summary: States>> 40 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 7376324233 in 1652616ms cpu (1652640ms real) (4463422
+    rewrites/second)
+result Summary: States>> 102 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 54421868576 in 13117040ms cpu (13117059ms real) (4148944
+    rewrites/second)
+result Summary: States>> 317 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+rewrites: 952294681020 in 189450424ms cpu (189450587ms real) (5026616
+    rewrites/second)
+result Summary: States>> 1003 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+Warning: Unification modulo the theory of operator _;_ has encountered an
+    instance for which it may not be complete.
+
+Wed Jul  8 04:54:13 AM CEST 2026
+	Command being timed: "./scripts/HPQTLS/maude-npa/Associativity/Authentication.sh"
+	User time (seconds): 1005433.73
+	System time (seconds): 1.71
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 279:17:25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8794424
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1939012
+	Voluntary context switches: 894
+	Involuntary context switches: 522376
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
