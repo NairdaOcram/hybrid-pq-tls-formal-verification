@@ -1,0 +1,161 @@
+***
+***  1. A -> B : A
+***  2. B -> A : E(Kbs: A, Nb0)
+***  3. A -> S : A, B, Na, E(Kbs: A, Nb0)
+***  4. S -> A : E(Kas: Na, B, Kab, E(Kbs: Kab, Nb0, A))
+***  5. A -> B : E(Kbs: Kab, Nb0, A)
+***  6. B -> A : E(Kab: Nb)
+***  7. A -> B : E(Kab: Nb - 1)
+***
+
+fmod PROTOCOL-EXAMPLE-SYMBOLS is
+    protecting DEFINITION-PROTOCOL-RULES .
+
+    sort List Elem .
+    subsort List < Msg .
+    subsort Elem < List .
+
+    op _;_ : List List -> List [frozen assoc comm] .
+
+    sorts Name Nonce Key .
+    subsort Name Nonce Key < Elem .
+    subsort Name < Public .
+
+    ops a b i : -> Name .
+    op s : -> Name .
+
+    op n : Name Fresh -> Nonce [frozen] .
+    op mkey : Name Name -> Key [frozen] .
+    op seskey : Name Name Fresh -> Key [frozen] .
+
+    op e : Key List -> Elem [frozen] .
+    op d : Key List -> Elem [frozen] .
+
+    op p : Elem -> Elem [frozen] .
+endfm
+
+fmod PROTOCOL-EXAMPLE-ALGEBRAIC is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+
+    eq e(K:Key, d(K:Key, M:List)) = M:List [variant] .
+    eq d(K:Key, e(K:Key, M:List)) = M:List [variant] .
+endfm
+
+fmod PROTOCOL-SPECIFICATION is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+    protecting DEFINITION-PROTOCOL-RULES .
+    protecting DEFINITION-CONSTRAINTS-INPUT .
+
+    vars A B : Name .
+    vars NA NB NB0 : Nonce .
+    vars K KAB : Key .
+    vars M M1 M2 : List .
+    vars CEB TICKET : Elem .
+    vars r r' : Fresh .
+
+    eq STRANDS-DOLEVYAO =
+        --- with comm, any element can be brought to the head, so one
+        --- projection strand and one construction strand suffice
+        :: nil :: [ nil | -(x:Elem ; y:List), +(x:Elem), nil ] &
+        :: nil :: [ nil | -(x:Elem), -(y:List), +(x:Elem ; y:List), nil ] &
+        :: nil :: [ nil | -(K), -(M), +(e(K,M)), nil ] &
+        :: nil :: [ nil | -(K), -(M), +(d(K,M)), nil ] &
+        :: nil :: [ nil | -(x:Elem), +(p(x:Elem)), nil ] &
+        :: nil :: [ nil | -(p(x:Elem)), +(x:Elem), nil ] &
+        :: r ::   [ nil | +(n(i,r)), nil ] &
+        :: nil :: [ nil | +(mkey(i,s)), nil ] &
+        :: nil :: [ nil | +(mkey(s,i)), nil ] &
+        :: nil :: [ nil | +(mkey(i,A)), nil ] &
+        :: nil :: [ nil | +(mkey(A,i)), nil ] &
+        :: nil :: [ nil | +(A), nil ]
+    [nonexec] .
+
+    eq STRANDS-PROTOCOL =
+        :: r ::
+        [ nil | +(A),
+                -(CEB),
+                +(A ; B ; n(A,r) ; CEB),
+                -(e(mkey(A,s), n(A,r) ; B ; KAB ; TICKET)),
+                +(TICKET),
+                -(e(KAB, NB)),
+                +(e(KAB, p(NB))), nil ]
+        &
+        :: r, r' ::
+        [ nil | -(A),
+                +(e(mkey(B,s), A ; n(B,r))),
+                -(e(mkey(B,s), KAB ; n(B,r) ; A)),
+                +(e(KAB, n(B,r'))),
+                -(e(KAB, p(n(B,r')))), nil ]
+        &
+        :: r ::
+        [ nil | -(A ; B ; NA ; e(mkey(B,s), A ; NB0)),
+                +(e(mkey(A,s), NA ; B ; seskey(A,B,r)
+                    ; e(mkey(B,s), seskey(A,B,r) ; NB0 ; A))), nil ]
+    [nonexec] .
+
+    eq ATTACK-STATE(0)
+      = :: r, r' ::
+        [ nil, -(a),
+               +(e(mkey(b,s), a ; n(b,r))),
+               -(e(mkey(b,s), KAB ; n(b,r) ; a)),
+               +(e(KAB, n(b,r'))),
+               -(e(KAB, p(n(b,r')))) | nil ]
+        || empty
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+
+    eq ATTACK-STATE(1)
+      = :: r, r' ::
+        [ nil, -(a),
+               +(e(mkey(b,s), a ; n(b,r))),
+               -(e(mkey(b,s), KAB ; n(b,r) ; a)),
+               +(e(KAB, n(b,r'))),
+               -(e(KAB, p(n(b,r')))) | nil ]
+        || KAB inI
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+
+    eq ATTACK-STATE(2)
+      = :: r ::
+        [ nil, +(a),
+               -(CEB),
+               +(a ; b ; n(a,r) ; CEB),
+               -(e(mkey(a,s), n(a,r) ; b ; KAB ; TICKET)),
+               +(TICKET),
+               -(e(KAB, NB)),
+               +(e(KAB, p(NB))) | nil ]
+        || KAB inI
+        || nil
+        || nil
+        || nil
+    [nonexec] .
+
+    eq ATTACK-STATE(3)
+      = :: r, r' ::
+        [ nil, -(a),
+               +(e(mkey(b,s), a ; n(b,r))),
+               -(e(mkey(b,s), KAB ; n(b,r) ; a)),
+               +(e(KAB, n(b,r'))),
+               -(e(KAB, p(n(b,r')))) | nil ]
+        || empty
+        || nil
+        || nil
+        || never
+        (:: R:FreshSet ::
+         [ nil | +(a),
+                 -(CEB),
+                 +(a ; b ; NA ; CEB),
+                 -(e(mkey(a,s), NA ; b ; KAB
+                     ; e(mkey(b,s), KAB ; n(b,r) ; a))),
+                 +(e(mkey(b,s), KAB ; n(b,r) ; a)),
+                 -(e(KAB, n(b,r'))),
+                 +(e(KAB, p(n(b,r')))), nil ]
+         & S:StrandSet || K:IntruderKnowledge)
+    [nonexec] .
+endfm
+
+select MAUDE-NPA .

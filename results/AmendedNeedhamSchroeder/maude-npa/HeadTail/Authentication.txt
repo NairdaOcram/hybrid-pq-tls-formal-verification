@@ -1,0 +1,88 @@
+Sat Aug 22 05:04:27 PM CEST 2026
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Sat Aug 22 17:04:27 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(3, 0) .
+rewrites: 10190958 in 4044ms cpu (4044ms real) (2520019 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 1) .
+rewrites: 653359 in 248ms cpu (249ms real) (2634512 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 2) .
+rewrites: 1273150 in 472ms cpu (470ms real) (2697351 rewrites/second)
+result Summary: States>> 5 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 3) .
+rewrites: 6346138 in 1752ms cpu (1753ms real) (3622224 rewrites/second)
+result Summary: States>> 14 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 4) .
+rewrites: 26312091 in 6348ms cpu (6348ms real) (4144941 rewrites/second)
+result Summary: States>> 28 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 5) .
+rewrites: 170366507 in 35700ms cpu (35700ms real) (4772171 rewrites/second)
+result Summary: States>> 69 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 6) .
+rewrites: 1278272759 in 280172ms cpu (280171ms real) (4562457 rewrites/second)
+result Summary: States>> 185 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 7) .
+rewrites: 11826818510 in 2674968ms cpu (2674972ms real) (4421293
+    rewrites/second)
+result Summary: States>> 513 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(3, 8) .
+rewrites: 113524043094 in 25425772ms cpu (25425788ms real) (4464920
+    rewrites/second)
+result Summary: States>> 1414 Solutions>> 0
+Killed
+Sun Aug 23 05:04:27 PM CEST 2026
+	Command being timed: "./scripts/AmendedNeedhamSchroeder/maude-npa/HeadTail/Authentication.sh"
+	User time (seconds): 86398.23
+	System time (seconds): 0.81
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5061408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1240242
+	Voluntary context switches: 669
+	Involuntary context switches: 43487
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

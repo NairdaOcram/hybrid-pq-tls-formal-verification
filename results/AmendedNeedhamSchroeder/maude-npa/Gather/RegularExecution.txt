@@ -1,0 +1,146 @@
+Sat Aug 22 05:03:23 PM CEST 2026
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Sat Aug 22 17:03:23 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 26293080 in 6244ms cpu (6240ms real) (4210935 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 1018034 in 248ms cpu (247ms real) (4104975 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 1367517 in 392ms cpu (393ms real) (3488563 rewrites/second)
+result Summary: States>> 5 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 5430977 in 1348ms cpu (1348ms real) (4028914 rewrites/second)
+result Summary: States>> 9 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 21991903 in 4716ms cpu (4716ms real) (4663253 rewrites/second)
+result Summary: States>> 28 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 124302421 in 26792ms cpu (26792ms real) (4639534 rewrites/second)
+result Summary: States>> 63 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 774265467 in 177928ms cpu (177932ms real) (4351566 rewrites/second)
+result Summary: States>> 148 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 5087980454 in 1205460ms cpu (1205463ms real) (4220779
+    rewrites/second)
+result Summary: States>> 349 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(0, 7) .
+rewrites: 12291 in 4ms cpu (3ms real) (3072750 rewrites/second)
+result ShortIdSystem: < 1 . 8 . 3 . 2 . 9 . 2 . 1 . 1 > (
+:: #1:Fresh ::
+[ nil | 
+   +(a), 
+   -(e(mkey(b, s), a ; n(b, #2:Fresh))), 
+   +(a ; b ; n(a, #1:Fresh) ; e(mkey(b, s), a ; n(b, #2:Fresh))), 
+   -(e(mkey(a, s), n(a, #1:Fresh) ; b ; seskey(a, b, #0:Fresh) ; e(mkey(b, s),
+    seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a))), 
+   +(e(mkey(b, s), seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a)), 
+   -(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+   +(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), nil]  & 
+:: #0:Fresh ::
+[ nil | 
+   -(a ; b ; n(a, #1:Fresh) ; e(mkey(b, s), a ; n(b, #2:Fresh))), 
+   +(e(mkey(a, s), n(a, #1:Fresh) ; b ; seskey(a, b, #0:Fresh) ; e(mkey(b, s),
+    seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a))), nil]  & 
+:: #2:Fresh, #3:Fresh ::
+[ nil | 
+   -(a), 
+   +(e(mkey(b, s), a ; n(b, #2:Fresh))), 
+   -(e(mkey(b, s), seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a)), 
+   +(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+   -(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), nil] )
+| 
+e(mkey(a, s), n(a, #1:Fresh) ; b ; seskey(a, b, #0:Fresh) ; e(mkey(b, s),
+    seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a)) !inI,
+e(mkey(b, s), a ; n(b, #2:Fresh)) !inI,
+e(mkey(b, s), seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a) !inI,
+e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh))) !inI,
+e(seskey(a, b, #0:Fresh), n(b, #3:Fresh)) !inI,
+(a ; b ; n(a, #1:Fresh) ; e(mkey(b, s), a ; n(b, #2:Fresh))) !inI
+| 
+-(a), 
++(e(mkey(b, s), a ; n(b, #2:Fresh))), 
++(a), 
+-(e(mkey(b, s), a ; n(b, #2:Fresh))), 
++(a ; b ; n(a, #1:Fresh) ; e(mkey(b, s), a ; n(b, #2:Fresh))), 
+-(a ; b ; n(a, #1:Fresh) ; e(mkey(b, s), a ; n(b, #2:Fresh))), 
++(e(mkey(a, s), n(a, #1:Fresh) ; b ; seskey(a, b, #0:Fresh) ; e(mkey(b, s),
+    seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a))), 
+-(e(mkey(a, s), n(a, #1:Fresh) ; b ; seskey(a, b, #0:Fresh) ; e(mkey(b, s),
+    seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a))), 
++(e(mkey(b, s), seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a)), 
+-(e(mkey(b, s), seskey(a, b, #0:Fresh) ; n(b, #2:Fresh) ; a)), 
++(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+-(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
++(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), 
+-(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh))))
+| 
+nil
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+rewrites: 34925178071 in 8353656ms cpu (8353655ms real) (4180825
+    rewrites/second)
+result Summary: States>> 857 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+rewrites: 263484552539 in 60693624ms cpu (60693686ms real) (4341222
+    rewrites/second)
+result Summary: States>> 2128 Solutions>> 1
+Killed
+Sun Aug 23 05:03:23 PM CEST 2026
+	Command being timed: "./scripts/AmendedNeedhamSchroeder/maude-npa/Gather/RegularExecution.sh"
+	User time (seconds): 86397.64
+	System time (seconds): 1.32
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7776868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1807987
+	Voluntary context switches: 512
+	Involuntary context switches: 56970
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

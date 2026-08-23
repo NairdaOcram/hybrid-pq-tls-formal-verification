@@ -10,7 +10,7 @@ ulimit -t 1271
 maude <<EOF
 
 load "${SCRIPT_DIR}/../../../../maude-npa.maude"
-load "${SCRIPT_DIR}/../../../../test/maude-npa/Diffie-Hellman/Gather.maude"
+load "${SCRIPT_DIR}/../../../../test/maude-npa/Diffie-Hellman/Associativity.maude"
 
 red summary(1,0) .
 
