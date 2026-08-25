@@ -1,0 +1,104 @@
+Sun Aug 23 05:25:53 PM CEST 2026
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	    Maude 3.5.1 built: Jul 16 2025 12:00:00
+	     Copyright 1997-2025 SRI International
+		   Sun Aug 23 17:25:53 2026
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(1, 0) .
+rewrites: 31539179 in 12148ms cpu (12148ms real) (2596244 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 1) .
+rewrites: 614575 in 192ms cpu (193ms real) (3200911 rewrites/second)
+result Summary: States>> 4 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 2) .
+rewrites: 1955290 in 692ms cpu (688ms real) (2825563 rewrites/second)
+result Summary: States>> 8 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 3) .
+rewrites: 8943764 in 2444ms cpu (2445ms real) (3659477 rewrites/second)
+result Summary: States>> 15 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 4) .
+rewrites: 23764611 in 6284ms cpu (6284ms real) (3781764 rewrites/second)
+result Summary: States>> 18 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 5) .
+rewrites: 41509305 in 9752ms cpu (9751ms real) (4256491 rewrites/second)
+result Summary: States>> 20 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 6) .
+rewrites: 61821938 in 13704ms cpu (13703ms real) (4511233 rewrites/second)
+result Summary: States>> 19 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 7) .
+rewrites: 104165857 in 21820ms cpu (21820ms real) (4773870 rewrites/second)
+result Summary: States>> 27 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 8) .
+rewrites: 179851543 in 36304ms cpu (36301ms real) (4954042 rewrites/second)
+result Summary: States>> 43 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 9) .
+rewrites: 501531613 in 99884ms cpu (99883ms real) (5021140 rewrites/second)
+result Summary: States>> 79 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 10) .
+rewrites: 1245281868 in 244776ms cpu (244777ms real) (5087434 rewrites/second)
+result Summary: States>> 119 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 11) .
+rewrites: 5923327687 in 1140944ms cpu (1140944ms real) (5191602
+    rewrites/second)
+result Summary: States>> 255 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(1, 12) .
+rewrites: 81381081466 in 15649664ms cpu (15649681ms real) (5200180
+    rewrites/second)
+result Summary: States>> 938 Solutions>> 0
+Killed
+Mon Aug 24 05:25:53 PM CEST 2026
+	Command being timed: "./scripts/AmendedNeedhamSchroeder/maude-npa/Associativity/Secrecy_1.sh"
+	User time (seconds): 86397.59
+	System time (seconds): 0.62
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4175780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1031807
+	Voluntary context switches: 481
+	Involuntary context switches: 137394
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
