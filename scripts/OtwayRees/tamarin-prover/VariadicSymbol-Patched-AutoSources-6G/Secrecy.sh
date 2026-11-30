@@ -1,0 +1,12 @@
+#!/bin/sh
+
+date
+echo
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+cd "${SCRIPT_DIR}/../../../../test/tamarin-prover/OtwayRees"
+TAMARIN_TRANSPARENT=func2,func3,func4,func5 timeout 900 "${TAMARIN_PATCHED:?set TAMARIN_PATCHED to the tamarin-prover built from patch/}" "${SCRIPT_DIR}/../../../../test/tamarin-prover/OtwayRees/VariadicSymbol-Marked.spthy" --derivcheck-timeout=0 --prove=Secrecy --auto-sources +RTS -M6g -N4 -RTS <<EOF
+
+EOF
+date

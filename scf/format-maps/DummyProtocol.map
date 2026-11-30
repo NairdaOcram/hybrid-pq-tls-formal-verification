@@ -1,0 +1,2 @@
+# test/maude-npa/DummyProtocol/VariadicSymbol.maude -> Gather.maude
+f(A, B, C, D, E, F, G, H, I, J) -> A ; B ; C ; D ; E ; F ; G ; H ; I ; J

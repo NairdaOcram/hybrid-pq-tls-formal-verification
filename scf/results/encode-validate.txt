@@ -1,0 +1,237 @@
+Wed Nov 25 01:14:02 PM CET 2026
+
+HPQTLS/HeadTail.spthy
+  source: OK: body identical up to the encoding (1384 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  6 rules, unflat(flat) = pair
+HPQTLS/VariadicSymbol.spthy
+  source: DIFFERENT: builtins differ: only in the pair theory ['hashing', 'signing'], only in the flat theory []; functions differ: only in the pair theory [], only in the flat theory ['clientfinished / 1', 'clienthello / 1', 'clientkeyexchange / 2', 'extract_clientfinished1 / 1', 'extract_clienthello1 / 1', 'extract_clientkeyexchange1 / 1']; equations differ: only in the pair theory [], only in the flat theory ['extract_clientfinished1 ( clientfinished ( x ) ) = x', 'extract_clienthello1 ( clienthello ( x ) ) = x', 'extract_clientkeyexchange1 ( clientkeyexchange ( x , y ) ) = x', 'extract_clientkeyexchange2 ( clientkeyexchange ( x , y ) ) = y', 'extract_servercertificate1 ( servercertificate ( x ) ) = x', 'extract_serverfinished1 ( serverfinished ( x ) ) = x']; body differs, first at token 21:
+      pair: ... ( 'g' ^ sk ) , !ECDH ( < $party , sk , 'g' ^ sk > )
+      flat: ... ( 'g' ^ sk ) , !ECDH ( $party , sk , 'g' ^ sk ) ] --[
+  left:   no native tuple in the rules and lemmas
+  rules:  6 rules, MISMATCH (6 pair rule(s) without image, 6 flat rule(s) without preimage)
+      pair only: [In(exp('g', sk)), !ECDH(<$party, sk, exp('g', sk)>)] --[CompromisedECDH(<$party, exp('g', sk)>)]-> [Out(sk)]
+      pair only: [Fr(~r1)] --[ClientHelloSent(<$c, ~r1>)]-> [Out(<'client_hello', $c, ~r1>), ClientState(<$c, ~r1>)]
+      flat only: [In(exp('g', sk)), !ECDH($party, sk, exp('g', sk))] --[CompromisedECDH($party, exp('g', sk))]-> [Out(sk)]
+      flat only: [Fr(~r1)] --[ClientHelloSent($c, ~r1)]-> [Out(clienthello(~r1)), ClientState($c, ~r1)]
+HPQTLS-Reencoded/HeadTail.spthy
+  source: OK: body identical up to the encoding (1384 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  6 rules, unflat(flat) = pair
+HPQTLS-Reencoded/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (1384 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  6 rules, unflat(flat) = pair
+PQ3/HeadTail.spthy
+  source: OK: body identical up to the encoding (8752 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  22 rules, unflat(flat) = pair
+PQ3/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (8752 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  22 rules, unflat(flat) = pair
+PQ3-Full/HeadTail.spthy
+  source: OK: body identical up to the encoding (8752 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  22 rules, unflat(flat) = pair
+PQ3-Full/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (8752 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  22 rules, unflat(flat) = pair
+5G-AKA-BindingChannel/Heuristics/HeadTail.spthy
+  source: OK: body identical up to the encoding (4748 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+5G-AKA-BindingChannel/Heuristics/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (4748 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+5G-AKA-BindingChannel/NoHeuristics/HeadTail.spthy
+  source: OK: body identical up to the encoding (4583 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+5G-AKA-BindingChannel/NoHeuristics/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (4583 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+5G-AKA-Full/HeadTail.spthy
+  source: OK: body identical up to the encoding (6868 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+5G-AKA-Full/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (6868 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  25 rules, unflat(flat) = pair
+DummyProtocol/HeadTail.spthy
+  source: OK: body identical up to the encoding (640 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  2 rules, unflat(flat) = pair
+DummyProtocol/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (640 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  2 rules, unflat(flat) = pair
+OtwayRees/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (735 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  7 rules, unflat(flat) = pair
+ISO9798-2-1/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (270 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  6 rules, unflat(flat) = pair
+NeumanStubblebine/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (512 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  7 rules, unflat(flat) = pair
+KU-Conclusion/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (148 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  3 rules, unflat(flat) = pair
+SAPIC/5G_AKA/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (4785 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  not comparable (61 pair rules, 65 flat rules: the translation of the process depends on the encoding)
+SAPIC/5G_AKA/HeadTail.spthy
+  source: OK: body identical up to the encoding (4785 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  not comparable (61 pair rules, 66 flat rules: the translation of the process depends on the encoding)
+SAPIC/AKE/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (264 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  13 rules, unflat(flat) = pair
+SAPIC/AKE/HeadTail.spthy
+  source: OK: body identical up to the encoding (264 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  13 rules, unflat(flat) = pair
+SAPIC/OTP/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (714 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  38 rules, unflat(flat) = pair
+SAPIC/OTP/HeadTail.spthy
+  source: OK: body identical up to the encoding (714 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  38 rules, unflat(flat) = pair
+SAPIC/ex1/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (126 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  5 rules, unflat(flat) = pair
+SAPIC/ex1/HeadTail.spthy
+  source: OK: body identical up to the encoding (126 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  5 rules, unflat(flat) = pair
+SAPIC/kemtls/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (920 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  40 rules, unflat(flat) = pair
+SAPIC/kemtls/HeadTail.spthy
+  source: OK: body identical up to the encoding (920 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  40 rules, unflat(flat) = pair
+SAPIC/kemtls-clientauth/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (1427 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  56 rules, unflat(flat) = pair
+SAPIC/kemtls-clientauth/HeadTail.spthy
+  source: OK: body identical up to the encoding (1427 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  56 rules, unflat(flat) = pair
+SAPIC/kemtls-noaead/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (891 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  39 rules, unflat(flat) = pair
+SAPIC/kemtls-noaead/HeadTail.spthy
+  source: OK: body identical up to the encoding (891 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  39 rules, unflat(flat) = pair
+SAPIC/lake-edhoc/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (930 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  24 rules, unflat(flat) = pair
+SAPIC/lake-edhoc/HeadTail.spthy
+  source: OK: body identical up to the encoding (930 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  24 rules, unflat(flat) = pair
+SAPIC/lake-edhoc-DHmode-FS-KCI/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (1633 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  52 rules, unflat(flat) = pair
+SAPIC/lake-edhoc-DHmode-FS-KCI/HeadTail.spthy
+  source: OK: body identical up to the encoding (1633 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  52 rules, unflat(flat) = pair
+SAPIC/nsl-no_as-untagged/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (717 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  23 rules, unflat(flat) = pair
+SAPIC/nsl-no_as-untagged/HeadTail.spthy
+  source: OK: body identical up to the encoding (717 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  23 rules, unflat(flat) = pair
+SAPIC/privacypass/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (358 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  10 rules, unflat(flat) = pair
+SAPIC/privacypass/HeadTail.spthy
+  source: OK: body identical up to the encoding (358 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  10 rules, unflat(flat) = pair
+SAPIC/ssh-with-forwarding-bounded/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (1273 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  69 rules, unflat(flat) = pair
+SAPIC/ssh-with-forwarding-bounded/HeadTail.spthy
+  source: OK: body identical up to the encoding (1273 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  69 rules, unflat(flat) = pair
+SAPIC/ssh-with-one-forwarding/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (1037 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  51 rules, unflat(flat) = pair
+SAPIC/ssh-with-one-forwarding/HeadTail.spthy
+  source: OK: body identical up to the encoding (1037 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  51 rules, unflat(flat) = pair
+SAPIC/ssh-without-forwarding/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (562 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  30 rules, unflat(flat) = pair
+SAPIC/ssh-without-forwarding/HeadTail.spthy
+  source: OK: body identical up to the encoding (562 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  30 rules, unflat(flat) = pair
+SAPIC/toy-example/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (149 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  9 rules, unflat(flat) = pair
+SAPIC/toy-example/HeadTail.spthy
+  source: OK: body identical up to the encoding (149 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  9 rules, unflat(flat) = pair
+SAPIC-Reencoded/5G_AKA/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (4785 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  not comparable (61 pair rules, 65 flat rules: the translation of the process depends on the encoding)
+SAPIC-Reencoded/5G_AKA/HeadTail.spthy
+  source: OK: body identical up to the encoding (4785 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  not comparable (61 pair rules, 66 flat rules: the translation of the process depends on the encoding)
+SAPIC-Reencoded/OTP/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (714 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  38 rules, unflat(flat) = pair
+SAPIC-Reencoded/OTP/HeadTail.spthy
+  source: OK: body identical up to the encoding (714 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  38 rules, unflat(flat) = pair
+SAPIC-Reencoded/nsl-no_as-untagged/VariadicSymbol.spthy
+  source: OK: body identical up to the encoding (717 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  23 rules, unflat(flat) = pair
+SAPIC-Reencoded/nsl-no_as-untagged/HeadTail.spthy
+  source: OK: body identical up to the encoding (717 tokens)
+  left:   no native tuple in the rules and lemmas
+  rules:  23 rules, unflat(flat) = pair
+SUMMARY: 55 of 56 flat models are their pair model up to the encoding
+FAILED:
+  HPQTLS/VariadicSymbol.spthy
+
+Wed Nov 25 01:21:02 PM CET 2026

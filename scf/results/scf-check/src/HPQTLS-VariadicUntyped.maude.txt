@@ -1,0 +1,7 @@
+$ npa_scf.py HPQTLS-VariadicUntyped.maude      (in src; exit code 0)
+
+spec: HPQTLS-VariadicUntyped.maude
+strands: 11; opaque patterns: 332; pool: 370; pairs checked: 4012
+equational subterms: 28 abstracted (auto; 0 may collapse to a free term; 190 links between subterms under an equational symbol)
+destructor applications in rules and lemmas: 9 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive attack states; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

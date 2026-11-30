@@ -1,0 +1,304 @@
+Process 0 (that is, the initial process):
+{1}!
+(
+    {2}new skA_2: bitstring;
+    {3}let skA: bitstring = skA_2 in
+    {4}event eHonestA(pk(skA));
+    {5}out(att, pk(skA));
+    {6}!
+    {7}in(att, pkB_2: bitstring);
+    {8}new Na_2: bitstring;
+    {9}event eOUT_I_1(aenc((Na_2,pk(skA)),pkB_2));
+    {10}out(att, aenc((Na_2,pk(skA)),pkB_2));
+    {11}in(att, cypher_2: bitstring);
+    {12}let mess_2: bitstring = adec(cypher_2,skA) in
+    {13}let (=Na_2,(xNb_2: bitstring,=pkB_2)) = mess_2 in
+    {14}event eIN_I_2_nr(xNb_2,aenc((Na_2,(xNb_2,pkB_2)),pk(skA)));
+    {15}new k_2: bitstring;
+    {16}event eOUT_I_2(aenc((xNb_2,k_2),pkB_2));
+    {17}out(att, aenc((xNb_2,k_2),pkB_2));
+    {18}event eSessionA(pk(skA),pkB_2,k_2)
+) | (
+    {19}!
+    {20}new skB_2: bitstring;
+    {21}event eHonestB(pk(skB_2));
+    {22}out(att, pk(skB_2));
+    {23}!
+    {24}let skB: bitstring = skB_2 in
+    {25}in(att, cypher1_2: bitstring);
+    {26}let mess1_2: bitstring = adec(cypher1_2,skB) in
+    {27}let (xNa_2: bitstring,pkA_2: bitstring) = mess1_2 in
+    {28}event eIN_R_1_ni(xNa_2,aenc((xNa_2,pkA_2),pk(skB)));
+    {29}new Nb_2: bitstring;
+    {30}event eOUT_R_1(aenc((xNa_2,(Nb_2,pk(skB))),pkA_2));
+    {31}out(att, aenc((xNa_2,(Nb_2,pk(skB))),pkA_2));
+    {32}in(att, cypher2_2: bitstring);
+    {33}let mess2_2: bitstring = adec(cypher2_2,skB) in
+    {34}let (=Nb_2,xk_2: bitstring) = mess2_2 in
+    {35}event eSessionB(pkA_2,pk(skB),xk_2)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+(
+    {2}new skA_2: bitstring;
+    {3}let skA: bitstring = skA_2 in
+    {4}event eHonestA(pk(skA));
+    {5}out(att, pk(skA));
+    {6}!
+    {7}in(att, pkB_2: bitstring);
+    {8}new Na_2: bitstring;
+    {9}event eOUT_I_1(aenc((Na_2,pk(skA)),pkB_2));
+    {10}out(att, aenc((Na_2,pk(skA)),pkB_2));
+    {11}in(att, cypher_2: bitstring);
+    {12}let mess_2: bitstring = adec(cypher_2,skA) in
+    {13}let (=Na_2,(xNb_2: bitstring,=pkB_2)) = mess_2 in
+    {14}event eIN_I_2_nr(xNb_2,aenc((Na_2,(xNb_2,pkB_2)),pk(skA)));
+    {15}new k_2: bitstring;
+    {16}event eOUT_I_2(aenc((xNb_2,k_2),pkB_2));
+    {17}out(att, aenc((xNb_2,k_2),pkB_2));
+    {18}event eSessionA(pk(skA),pkB_2,k_2)
+) | (
+    {19}!
+    {20}new skB_2: bitstring;
+    {21}event eHonestB(pk(skB_2));
+    {22}out(att, pk(skB_2));
+    {23}!
+    {25}in(att, cypher1_2: bitstring);
+    {24}let skB: bitstring = skB_2 in
+    {26}let mess1_2: bitstring = adec(cypher1_2,skB) in
+    {27}let (xNa_2: bitstring,pkA_2: bitstring) = mess1_2 in
+    {28}event eIN_R_1_ni(xNa_2,aenc((xNa_2,pkA_2),pk(skB)));
+    {29}new Nb_2: bitstring;
+    {30}event eOUT_R_1(aenc((xNa_2,(Nb_2,pk(skB))),pkA_2));
+    {31}out(att, aenc((xNa_2,(Nb_2,pk(skB))),pkA_2));
+    {32}in(att, cypher2_2: bitstring);
+    {33}let mess2_2: bitstring = adec(cypher2_2,skB) in
+    {34}let (=Nb_2,xk_2: bitstring) = mess2_2 in
+    {35}event eSessionB(pkA_2,pk(skB),xk_2)
+)
+
+-- Query not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) encoded as not (event(eSessionA(pka,pkb,k)) && event(eHonestA(pka)) && event(eHonestB(pkb)) && attacker(k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2)
+RESULT not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) is true.
+-- Query not event(eSessionA(pka,pkb,k))@t1 encoded as not event(eSessionA(pka,pkb,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eSessionA(pka,pkb,k))@t1
+goal reachable: attacker(xNb) && attacker(sk) -> event(eSessionA(pk(skA_1),pk(sk),k))
+Abbreviations:
+skA_1 = skA_2[!1 = @sid]
+Na = Na_2[pkB_2 = pk(sk),!2 = @sid_1,!1 = @sid]
+k = k_2[cypher_2 = aenc((Na,(xNb,pk(sk))),pk(skA_1)),pkB_2 = pk(sk),!2 = @sid_1,!1 = @sid]
+
+Derivation:
+Abbreviations:
+skA_1 = skA_2[!1 = @sid]
+Na = Na_2[pkB_2 = pk(sk),!2 = @sid_1,!1 = @sid]
+k = k_2[cypher_2 = aenc((Na,(xNb,pk(sk))),pk(skA_1)),pkB_2 = pk(sk),!2 = @sid_1,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(sk).
+
+2. By 1, the attacker may know sk.
+Using the function pk the attacker may obtain pk(sk).
+attacker(pk(sk)).
+
+3. The message pk(skA_1) may be sent to the attacker at output {5}.
+attacker(pk(skA_1)).
+
+4. We assume as hypothesis that
+attacker(xNb).
+
+5. By 4, the attacker may know xNb.
+By 2, the attacker may know pk(sk).
+Using the function 2-tuple the attacker may obtain (xNb,pk(sk)).
+attacker((xNb,pk(sk))).
+
+6. The message pk(sk) that the attacker may have by 2 may be received at input {7}.
+So the message aenc((Na,pk(skA_1)),pk(sk)) may be sent to the attacker at output {10}.
+attacker(aenc((Na,pk(skA_1)),pk(sk))).
+
+7. By 6, the attacker may know aenc((Na,pk(skA_1)),pk(sk)).
+By 1, the attacker may know sk.
+Using the function adec the attacker may obtain (Na,pk(skA_1)).
+attacker((Na,pk(skA_1))).
+
+8. By 7, the attacker may know (Na,pk(skA_1)).
+Using the function 1-proj-2-tuple the attacker may obtain Na.
+attacker(Na).
+
+9. By 8, the attacker may know Na.
+By 5, the attacker may know (xNb,pk(sk)).
+Using the function 2-tuple the attacker may obtain (Na,(xNb,pk(sk))).
+attacker((Na,(xNb,pk(sk)))).
+
+10. By 9, the attacker may know (Na,(xNb,pk(sk))).
+By 3, the attacker may know pk(skA_1).
+Using the function aenc the attacker may obtain aenc((Na,(xNb,pk(sk))),pk(skA_1)).
+attacker(aenc((Na,(xNb,pk(sk))),pk(skA_1))).
+
+11. The message pk(sk) that the attacker may have by 2 may be received at input {7}.
+The message aenc((Na,(xNb,pk(sk))),pk(skA_1)) that the attacker may have by 10 may be received at input {11}.
+So event eSessionA(pk(skA_1),pk(sk),k) may be executed at {18}.
+event(eSessionA(pk(skA_1),pk(sk),k)).
+
+12. By 11, event(eSessionA(pk(skA_1),pk(sk),k)).
+The goal is reached, represented in the following fact:
+event(eSessionA(pk(skA_1),pk(sk),k)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skA_2: bitstring creating skA_3 at {2} in copy a
+
+event eHonestA(pk(skA_3)) at {4} in copy a
+
+out(att, ~M) with ~M = pk(skA_3) at {5} in copy a
+
+in(att, pk(a_1)) at {7} in copy a, a_2
+
+new Na_2: bitstring creating Na_1 at {8} in copy a, a_2
+
+event eOUT_I_1(aenc((Na_1,pk(skA_3)),pk(a_1))) at {9} in copy a, a_2
+
+out(att, ~M_1) with ~M_1 = aenc((Na_1,pk(skA_3)),pk(a_1)) at {10} in copy a, a_2
+
+in(att, aenc((1-proj-2-tuple(adec(~M_1,a_1)),(a_3,pk(a_1))),~M)) with aenc((1-proj-2-tuple(adec(~M_1,a_1)),(a_3,pk(a_1))),~M) = aenc((Na_1,(a_3,pk(a_1))),pk(skA_3)) at {11} in copy a, a_2
+
+event eIN_I_2_nr(a_3,aenc((Na_1,(a_3,pk(a_1))),pk(skA_3))) at {14} in copy a, a_2
+
+new k_2: bitstring creating k_1 at {15} in copy a, a_2
+
+event eOUT_I_2(aenc((a_3,k_1),pk(a_1))) at {16} in copy a, a_2
+
+out(att, ~M_2) with ~M_2 = aenc((a_3,k_1),pk(a_1)) at {17} in copy a, a_2
+
+event eSessionA(pk(skA_3),pk(a_1),k_1) at {18} in copy a, a_2 (goal)
+
+The event eSessionA(pk(skA_3),pk(a_1),k_1) is executed at {18} in copy a, a_2.
+A trace has been found.
+RESULT not event(eSessionA(pka,pkb,k))@t1 is false.
+-- Query not event(eSessionB(pka,pkb,k))@t1 encoded as not event(eSessionB(pka,pkb,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eSessionB(pka,pkb,k))@t1
+goal reachable: attacker(k) && attacker(sk) -> event(eSessionB(pk(sk),pk(skB_1),k))
+Abbreviations:
+skB_1 = skB_2[!2 = @sid,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+skB_1 = skB_2[!2 = @sid,!1 = @sid_1]
+Nb = Nb_2[cypher1_2 = aenc((xNa,pk(sk)),pk(skB_1)),!3 = @sid_2,!2 = @sid,!1 = @sid_1]
+
+1. The message pk(skB_1) may be sent to the attacker at output {22}.
+attacker(pk(skB_1)).
+
+2. We assume as hypothesis that
+attacker(sk).
+
+3. By 2, the attacker may know sk.
+Using the function pk the attacker may obtain pk(sk).
+attacker(pk(sk)).
+
+4. The attacker has some term xNa.
+attacker(xNa).
+
+5. By 4, the attacker may know xNa.
+By 3, the attacker may know pk(sk).
+Using the function 2-tuple the attacker may obtain (xNa,pk(sk)).
+attacker((xNa,pk(sk))).
+
+6. By 5, the attacker may know (xNa,pk(sk)).
+By 1, the attacker may know pk(skB_1).
+Using the function aenc the attacker may obtain aenc((xNa,pk(sk)),pk(skB_1)).
+attacker(aenc((xNa,pk(sk)),pk(skB_1))).
+
+7. We assume as hypothesis that
+attacker(k).
+
+8. The message aenc((xNa,pk(sk)),pk(skB_1)) that the attacker may have by 6 may be received at input {25}.
+So the message aenc((xNa,(Nb,pk(skB_1))),pk(sk)) may be sent to the attacker at output {31}.
+attacker(aenc((xNa,(Nb,pk(skB_1))),pk(sk))).
+
+9. By 8, the attacker may know aenc((xNa,(Nb,pk(skB_1))),pk(sk)).
+By 2, the attacker may know sk.
+Using the function adec the attacker may obtain (xNa,(Nb,pk(skB_1))).
+attacker((xNa,(Nb,pk(skB_1)))).
+
+10. By 9, the attacker may know (xNa,(Nb,pk(skB_1))).
+Using the function 2-proj-2-tuple the attacker may obtain (Nb,pk(skB_1)).
+attacker((Nb,pk(skB_1))).
+
+11. By 10, the attacker may know (Nb,pk(skB_1)).
+Using the function 1-proj-2-tuple the attacker may obtain Nb.
+attacker(Nb).
+
+12. By 11, the attacker may know Nb.
+By 7, the attacker may know k.
+Using the function 2-tuple the attacker may obtain (Nb,k).
+attacker((Nb,k)).
+
+13. By 12, the attacker may know (Nb,k).
+By 1, the attacker may know pk(skB_1).
+Using the function aenc the attacker may obtain aenc((Nb,k),pk(skB_1)).
+attacker(aenc((Nb,k),pk(skB_1))).
+
+14. The message aenc((xNa,pk(sk)),pk(skB_1)) that the attacker may have by 6 may be received at input {25}.
+The message aenc((Nb,k),pk(skB_1)) that the attacker may have by 13 may be received at input {32}.
+So event eSessionB(pk(sk),pk(skB_1),k) may be executed at {35}.
+event(eSessionB(pk(sk),pk(skB_1),k)).
+
+15. By 14, event(eSessionB(pk(sk),pk(skB_1),k)).
+The goal is reached, represented in the following fact:
+event(eSessionB(pk(sk),pk(skB_1),k)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skB_2: bitstring creating skB_3 at {20} in copy a, a_1
+
+event eHonestB(pk(skB_3)) at {21} in copy a, a_1
+
+out(att, ~M) with ~M = pk(skB_3) at {22} in copy a, a_1
+
+new skA_2: bitstring creating skA_1 at {2} in copy a
+
+event eHonestA(pk(skA_1)) at {4} in copy a
+
+out(att, ~M_1) with ~M_1 = pk(skA_1) at {5} in copy a
+
+in(att, aenc((a_2,pk(a_3)),~M)) with aenc((a_2,pk(a_3)),~M) = aenc((a_2,pk(a_3)),pk(skB_3)) at {25} in copy a, a_1, a_4
+
+event eIN_R_1_ni(a_2,aenc((a_2,pk(a_3)),pk(skB_3))) at {28} in copy a, a_1, a_4
+
+new Nb_2: bitstring creating Nb_1 at {29} in copy a, a_1, a_4
+
+event eOUT_R_1(aenc((a_2,(Nb_1,pk(skB_3))),pk(a_3))) at {30} in copy a, a_1, a_4
+
+out(att, ~M_2) with ~M_2 = aenc((a_2,(Nb_1,pk(skB_3))),pk(a_3)) at {31} in copy a, a_1, a_4
+
+in(att, aenc((1-proj-2-tuple(2-proj-2-tuple(adec(~M_2,a_3))),a_5),~M)) with aenc((1-proj-2-tuple(2-proj-2-tuple(adec(~M_2,a_3))),a_5),~M) = aenc((Nb_1,a_5),pk(skB_3)) at {32} in copy a, a_1, a_4
+
+event eSessionB(pk(a_3),pk(skB_3),a_5) at {35} in copy a, a_1, a_4 (goal)
+
+The event eSessionB(pk(a_3),pk(skB_3),a_5) is executed at {35} in copy a, a_1, a_4.
+A trace has been found.
+RESULT not event(eSessionB(pka,pkb,k))@t1 is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) is true.
+
+Query not event(eSessionA(pka,pkb,k))@t1 is false.
+
+Query not event(eSessionB(pka,pkb,k))@t1 is false.
+
+--------------------------------------------------------------
+

@@ -1631,7 +1631,7 @@ analyzed: test/tamarin-prover/HPQTLS/HeadTail.spthy
 
 ==============================================================================
 Wed Jul 15 11:25:49 AM CEST 2026
-	Command being timed: "./scripts/HPQTLS/tamarin-prover/HeadTail/ECDH_DLP_Secure.sh"
+	Command being timed: "./scripts/HPQTLS/tamarin-prover/HeadTail/ECDH_Secrecy_DLP_Secure.sh"
 	User time (seconds): 4.03
 	System time (seconds): 0.60
 	Percent of CPU this job got: 346%

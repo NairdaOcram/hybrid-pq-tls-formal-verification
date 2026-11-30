@@ -1,0 +1,699 @@
+Fri Nov 27 01:16:29 PM CET 2026
+
+Linear part:
+exp(exp(g,a),b) = exp(exp(g,b),a)
+Completing equations...
+Completed equations:
+exp(exp(g,a),b) = exp(exp(g,b),a)
+Convergent part: No equation.
+Process 0 (that is, the initial process):
+{1}new remote_2: channel;
+{2}!
+{3}new skS_2: bitstring;
+{4}out(att, pk(skS_2));
+{5}!
+{6}new skP_2: bitstring;
+{7}out(att, pk(skP_2));
+{8}!
+(
+    {9}let pkS_2: bitstring = pk(skS_2) in
+    {10}let skP: bitstring = skP_2 in
+    {11}let pkP_2: bitstring = pk(skP_2) in
+    {12}new a_2: bitstring;
+    {13}event eShare(a_2);
+    {14}let A_2: bitstring = exp(g,a_2) in
+    {15}event eHonnest(A_2);
+    {16}out(att, A_2);
+    {17}in(att, opair(sig_2: bitstring,opair(opks_2: bitstring,B_2: bitstring)));
+    {18}let =pkS_2 = opks_2 in
+    {19}let h_2: bitstring = hash(opair(pkS_2,opair(A_2,B_2))) in
+    {20}let k_2: bitstring = exp(B_2,a_2) in
+    {21}let =verify(sig_2,opair(sserver_sign,h_2),pkS_2) = okay in
+    {22}event eAcceptP(A_2,B_2,pkS_2,pkP_2,ssource);
+    {23}event eKeyP(k_2);
+    {24}let kPS_2: bitstring = kdfPtoS(opair(k_2,h_2)) in
+    {25}let kSP_2: bitstring = kdfStoP(opair(k_2,h_2)) in
+    {26}out(att, senc(opair(suser_auth,pkP_2),kPS_2));
+    {27}in(att, userauth_answer_2: bitstring);
+    {28}let =sdec(userauth_answer_2,kSP_2) = suserauth_pk_ok in
+    {29}let payload_2: bitstring = opair(ssource,h_2) in
+    {30}let sig2_2: bitstring = sign(payload_2,skP) in
+    {31}event eAcceptP2(A_2,B_2,pkS_2,pkP_2,ssource);
+    {32}out(att, senc(opair(suser_answer,opair(ssource,sig2_2)),kPS_2));
+    {33}!
+    {34}in(att, signreq_2: bitstring);
+    {35}let opair(lvl_2: bitstring,opair(ms_2: bitstring,=ssign_req)) = sdec(signreq_2,kSP_2) in
+    {36}let =lvl_2 = nest(ssource) in
+        {37}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+    else
+        {38}let =lvl_2 = nest(nest(ssource)) in
+            {39}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+        else
+            {40}let =lvl_2 = nest(nest(nest(ssource))) in
+                {41}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+            else
+                {42}let =lvl_2 = nest(nest(nest(nest(ssource)))) in
+                    {43}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+                else
+                    {44}let =lvl_2 = nest(nest(nest(nest(nest(ssource))))) in
+                    {45}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+) | (
+    {46}let skS: bitstring = skS_2 in
+    {47}let pkS: bitstring = pk(skS_2) in
+    {48}let pkP: bitstring = pk(skP_2) in
+    {49}let remote: channel = remote_2 in
+    {50}in(att, A: bitstring);
+    {51}new b_2: bitstring;
+    {52}event eShare(b_2);
+    {53}let B: bitstring = exp(g,b_2) in
+    {54}let h: bitstring = hash(opair(pkS,opair(A,B))) in
+    {55}let k: bitstring = exp(A,b_2) in
+    {56}event eAcceptS(A,B,pkS,pkP);
+    {57}let sig: bitstring = sign(opair(sserver_sign,h),skS) in
+    {58}out(att, opair(sig,opair(pkS,B)));
+    {59}let kPS: bitstring = kdfPtoS(opair(k,h)) in
+    {60}let kSP: bitstring = kdfStoP(opair(k,h)) in
+    {61}in(att, userauth_2: bitstring);
+    {62}let opair(messa_2: bitstring,messpk_2: bitstring) = sdec(userauth_2,kPS) in
+    {63}let =messa_2 = suser_auth in
+    {64}let =messpk_2 = pkP in
+    {65}out(att, senc(suserauth_pk_ok,kSP));
+    {66}in(att, signans_2: bitstring);
+    {67}let opair(=suser_answer,opair(nestlvl_2: bitstring,sig2: bitstring)) = sdec(signans_2,kPS) in
+    {68}event eAcceptS2TT(A,B,pkS,pkP,sig2,h);
+    {69}let =verify(sig2,opair(nestlvl_2,h),pkP) = okay in
+    {70}event eAcceptS2(A,B,pkS,pkP,nestlvl_2);
+    {71}event eKeyS2(k);
+    {72}out(remote, opair(pkP,opair(b_2,A)))
+) | (
+    {73}let pkS_1: bitstring = pk(skS_2) in
+    {74}let remote_1: channel = remote_2 in
+    {75}in(remote_1, opair(pkP_1: bitstring,opair(b2_2: bitstring,A2_2: bitstring)));
+    {76}let nestlvl: bitstring = nest(ssource) in
+    {77}new aR_2: bitstring;
+    {78}event eShare(aR_2);
+    {79}let A_1: bitstring = exp(g,aR_2) in
+    {80}event eHonnest(A_1);
+    {81}out(att, A_1);
+    {82}in(att, opair(sig_1: bitstring,opair(opks: bitstring,B_1: bitstring)));
+    {83}let =pkS_1 = opks in
+    {84}let h_1: bitstring = hash(opair(pkS_1,opair(A_1,B_1))) in
+    {85}let k_1: bitstring = exp(B_1,aR_2) in
+    {86}let =verify(sig_1,opair(sserver_sign,h_1),pkS_1) = okay in
+    {87}event eAcceptP(A_1,B_1,pkS_1,pkP_1,nestlvl);
+    {88}event eKeyP(k_1);
+    {89}let kPS_1: bitstring = kdfPtoS(opair(k_1,h_1)) in
+    {90}let kSP_1: bitstring = kdfStoP(opair(k_1,h_1)) in
+    {91}out(att, senc(opair(suser_auth,pkP_1),kPS_1));
+    {92}in(att, userauth_answer: bitstring);
+    {93}let =sdec(userauth_answer,kSP_1) = suserauth_pk_ok in
+    {94}let B2_2: bitstring = exp(g,b2_2) in
+    {95}let h2_2: bitstring = hash(opair(pkS_1,opair(A2_2,B2_2))) in
+    {96}let k2_2: bitstring = exp(A2_2,b2_2) in
+    {97}let kPS2_2: bitstring = kdfPtoS(opair(k2_2,h2_2)) in
+    {98}let kSP2_2: bitstring = kdfStoP(opair(k2_2,h2_2)) in
+    {99}out(att, senc(opair(nestlvl,opair(h_1,ssign_req)),kSP2_2));
+    {100}in(att, signans: bitstring);
+    {101}let opair(sig2_1: bitstring,opair(lvlf_2: bitstring,=ssign_ans)) = sdec(signans,kPS2_2) in
+    {102}let =verify(sig2_1,opair(lvlf_2,h_1),pkP_1) = okay in
+    {103}event eAcceptP2(A_1,B_1,pkS_1,pkP_1,lvlf_2);
+    {104}out(att, senc(opair(suser_answer,opair(lvlf_2,sig2_1)),kPS_1));
+    {105}!
+    {106}in(att, signreq: bitstring);
+    {107}let opair(lvl: bitstring,opair(ms: bitstring,=ssign_req)) = sdec(signreq,kSP_1) in
+    {108}out(att, senc(opair(nest(lvl),opair(ms,ssign_req)),kSP2_2));
+    {109}in(att, signans2_2: bitstring);
+    {110}let opair(sig3_2: bitstring,opair(lvlr_2: bitstring,=ssign_ans)) = sdec(signans2_2,kPS2_2) in
+    {111}event eTest(sig3_2);
+    {112}out(att, senc(opair(sig3_2,opair(lvlr_2,ssign_ans)),kPS_1))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new remote_2: channel;
+{2}!
+{3}new skS_2: bitstring;
+{4}out(att, pk(skS_2));
+{5}!
+{6}new skP_2: bitstring;
+{7}out(att, pk(skP_2));
+{8}!
+(
+    {12}new a_2: bitstring;
+    {13}event eShare(a_2);
+    {14}let A_2: bitstring = exp(g,a_2) in
+    {15}event eHonnest(A_2);
+    {16}out(att, A_2);
+    {17}in(att, opair(sig_2: bitstring,opair(opks_2: bitstring,B_2: bitstring)));
+    {9}let pkS_2: bitstring = pk(skS_2) in
+    {18}let =pkS_2 = opks_2 in
+    {19}let h_2: bitstring = hash(opair(pkS_2,opair(A_2,B_2))) in
+    {21}let =verify(sig_2,opair(sserver_sign,h_2),pkS_2) = okay in
+    {11}let pkP_2: bitstring = pk(skP_2) in
+    {22}event eAcceptP(A_2,B_2,pkS_2,pkP_2,ssource);
+    {20}let k_2: bitstring = exp(B_2,a_2) in
+    {23}event eKeyP(k_2);
+    {24}let kPS_2: bitstring = kdfPtoS(opair(k_2,h_2)) in
+    {26}out(att, senc(opair(suser_auth,pkP_2),kPS_2));
+    {27}in(att, userauth_answer_2: bitstring);
+    {25}let kSP_2: bitstring = kdfStoP(opair(k_2,h_2)) in
+    {28}let =sdec(userauth_answer_2,kSP_2) = suserauth_pk_ok in
+    {31}event eAcceptP2(A_2,B_2,pkS_2,pkP_2,ssource);
+    {29}let payload_2: bitstring = opair(ssource,h_2) in
+    {10}let skP: bitstring = skP_2 in
+    {30}let sig2_2: bitstring = sign(payload_2,skP) in
+    {32}out(att, senc(opair(suser_answer,opair(ssource,sig2_2)),kPS_2));
+    {33}!
+    {34}in(att, signreq_2: bitstring);
+    {35}let opair(lvl_2: bitstring,opair(ms_2: bitstring,=ssign_req)) = sdec(signreq_2,kSP_2) in
+    {36}let =lvl_2 = nest(ssource) in
+        {37}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+    else
+        {38}let =lvl_2 = nest(nest(ssource)) in
+            {39}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+        else
+            {40}let =lvl_2 = nest(nest(nest(ssource))) in
+                {41}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+            else
+                {42}let =lvl_2 = nest(nest(nest(nest(ssource)))) in
+                    {43}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+                else
+                    {44}let =lvl_2 = nest(nest(nest(nest(nest(ssource))))) in
+                    {45}out(att, senc(opair(sign(opair(lvl_2,ms_2),skP),opair(lvl_2,ssign_ans)),kPS_2))
+) | (
+    {50}in(att, A: bitstring);
+    {51}new b_2: bitstring;
+    {52}event eShare(b_2);
+    {53}let B: bitstring = exp(g,b_2) in
+    {48}let pkP: bitstring = pk(skP_2) in
+    {47}let pkS: bitstring = pk(skS_2) in
+    {56}event eAcceptS(A,B,pkS,pkP);
+    {54}let h: bitstring = hash(opair(pkS,opair(A,B))) in
+    {46}let skS: bitstring = skS_2 in
+    {57}let sig: bitstring = sign(opair(sserver_sign,h),skS) in
+    {58}out(att, opair(sig,opair(pkS,B)));
+    {61}in(att, userauth_2: bitstring);
+    {55}let k: bitstring = exp(A,b_2) in
+    {59}let kPS: bitstring = kdfPtoS(opair(k,h)) in
+    {62}let opair(messa_2: bitstring,messpk_2: bitstring) = sdec(userauth_2,kPS) in
+    {63}let =messa_2 = suser_auth in
+    {64}let =messpk_2 = pkP in
+    {60}let kSP: bitstring = kdfStoP(opair(k,h)) in
+    {65}out(att, senc(suserauth_pk_ok,kSP));
+    {66}in(att, signans_2: bitstring);
+    {67}let opair(=suser_answer,opair(nestlvl_2: bitstring,sig2: bitstring)) = sdec(signans_2,kPS) in
+    {68}event eAcceptS2TT(A,B,pkS,pkP,sig2,h);
+    {69}let =verify(sig2,opair(nestlvl_2,h),pkP) = okay in
+    {70}event eAcceptS2(A,B,pkS,pkP,nestlvl_2);
+    {71}event eKeyS2(k);
+    {49}let remote: channel = remote_2 in
+    {72}out(remote, opair(pkP,opair(b_2,A)))
+) | (
+    {74}let remote_1: channel = remote_2 in
+    {75}in(remote_1, opair(pkP_1: bitstring,opair(b2_2: bitstring,A2_2: bitstring)));
+    {77}new aR_2: bitstring;
+    {78}event eShare(aR_2);
+    {79}let A_1: bitstring = exp(g,aR_2) in
+    {80}event eHonnest(A_1);
+    {81}out(att, A_1);
+    {82}in(att, opair(sig_1: bitstring,opair(opks: bitstring,B_1: bitstring)));
+    {73}let pkS_1: bitstring = pk(skS_2) in
+    {83}let =pkS_1 = opks in
+    {84}let h_1: bitstring = hash(opair(pkS_1,opair(A_1,B_1))) in
+    {86}let =verify(sig_1,opair(sserver_sign,h_1),pkS_1) = okay in
+    {76}let nestlvl: bitstring = nest(ssource) in
+    {87}event eAcceptP(A_1,B_1,pkS_1,pkP_1,nestlvl);
+    {85}let k_1: bitstring = exp(B_1,aR_2) in
+    {88}event eKeyP(k_1);
+    {89}let kPS_1: bitstring = kdfPtoS(opair(k_1,h_1)) in
+    {91}out(att, senc(opair(suser_auth,pkP_1),kPS_1));
+    {92}in(att, userauth_answer: bitstring);
+    {90}let kSP_1: bitstring = kdfStoP(opair(k_1,h_1)) in
+    {93}let =sdec(userauth_answer,kSP_1) = suserauth_pk_ok in
+    {96}let k2_2: bitstring = exp(A2_2,b2_2) in
+    {94}let B2_2: bitstring = exp(g,b2_2) in
+    {95}let h2_2: bitstring = hash(opair(pkS_1,opair(A2_2,B2_2))) in
+    {98}let kSP2_2: bitstring = kdfStoP(opair(k2_2,h2_2)) in
+    {99}out(att, senc(opair(nestlvl,opair(h_1,ssign_req)),kSP2_2));
+    {100}in(att, signans: bitstring);
+    {97}let kPS2_2: bitstring = kdfPtoS(opair(k2_2,h2_2)) in
+    {101}let opair(sig2_1: bitstring,opair(lvlf_2: bitstring,=ssign_ans)) = sdec(signans,kPS2_2) in
+    {102}let =verify(sig2_1,opair(lvlf_2,h_1),pkP_1) = okay in
+    {103}event eAcceptP2(A_1,B_1,pkS_1,pkP_1,lvlf_2);
+    {104}out(att, senc(opair(suser_answer,opair(lvlf_2,sig2_1)),kPS_1));
+    {105}!
+    {106}in(att, signreq: bitstring);
+    {107}let opair(lvl: bitstring,opair(ms: bitstring,=ssign_req)) = sdec(signreq,kSP_1) in
+    {108}out(att, senc(opair(nest(lvl),opair(ms,ssign_req)),kSP2_2));
+    {109}in(att, signans2_2: bitstring);
+    {110}let opair(sig3_2: bitstring,opair(lvlr_2: bitstring,=ssign_ans)) = sdec(signans2_2,kPS2_2) in
+    {111}event eTest(sig3_2);
+    {112}out(att, senc(opair(sig3_2,opair(lvlr_2,ssign_ans)),kPS_1))
+)
+
+-- Query not (event(eShare(k_3))@i && attacker(k_3)@j) encoded as not (event(eShare(k_3)) && attacker(k_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 163 rules (42 with conclusion selected). Queue: 58 rules.
+400 rules inserted. Base: 270 rules (44 with conclusion selected). Queue: 109 rules.
+600 rules inserted. Base: 371 rules (46 with conclusion selected). Queue: 99 rules.
+800 rules inserted. Base: 498 rules (46 with conclusion selected). Queue: 53 rules.
+1000 rules inserted. Base: 619 rules (50 with conclusion selected). Queue: 40 rules.
+1200 rules inserted. Base: 689 rules (54 with conclusion selected). Queue: 32 rules.
+1400 rules inserted. Base: 807 rules (60 with conclusion selected). Queue: 20 rules.
+1600 rules inserted. Base: 918 rules (63 with conclusion selected). Queue: 81 rules.
+1800 rules inserted. Base: 1018 rules (66 with conclusion selected). Queue: 52 rules.
+2000 rules inserted. Base: 1129 rules (72 with conclusion selected). Queue: 16 rules.
+2200 rules inserted. Base: 1178 rules (78 with conclusion selected). Queue: 25 rules.
+2400 rules inserted. Base: 1312 rules (80 with conclusion selected). Queue: 43 rules.
+2600 rules inserted. Base: 1442 rules (82 with conclusion selected). Queue: 45 rules.
+2800 rules inserted. Base: 1567 rules (83 with conclusion selected). Queue: 37 rules.
+3000 rules inserted. Base: 1635 rules (88 with conclusion selected). Queue: 49 rules.
+3200 rules inserted. Base: 1743 rules (92 with conclusion selected). Queue: 16 rules.
+3400 rules inserted. Base: 1811 rules (98 with conclusion selected). Queue: 22 rules.
+3600 rules inserted. Base: 1941 rules (100 with conclusion selected). Queue: 35 rules.
+3800 rules inserted. Base: 2071 rules (104 with conclusion selected). Queue: 34 rules.
+4000 rules inserted. Base: 2207 rules (106 with conclusion selected). Queue: 45 rules.
+4200 rules inserted. Base: 2323 rules (108 with conclusion selected). Queue: 51 rules.
+4400 rules inserted. Base: 2468 rules (111 with conclusion selected). Queue: 46 rules.
+4600 rules inserted. Base: 2529 rules (114 with conclusion selected). Queue: 70 rules.
+4800 rules inserted. Base: 2650 rules (118 with conclusion selected). Queue: 19 rules.
+5000 rules inserted. Base: 2715 rules (126 with conclusion selected). Queue: 40 rules.
+5200 rules inserted. Base: 2829 rules (128 with conclusion selected). Queue: 72 rules.
+5400 rules inserted. Base: 2977 rules (128 with conclusion selected). Queue: 30 rules.
+5600 rules inserted. Base: 3097 rules (134 with conclusion selected). Queue: 32 rules.
+5800 rules inserted. Base: 3229 rules (136 with conclusion selected). Queue: 38 rules.
+6000 rules inserted. Base: 3366 rules (138 with conclusion selected). Queue: 47 rules.
+6200 rules inserted. Base: 3479 rules (140 with conclusion selected). Queue: 55 rules.
+6400 rules inserted. Base: 3625 rules (143 with conclusion selected). Queue: 64 rules.
+6600 rules inserted. Base: 3689 rules (146 with conclusion selected). Queue: 70 rules.
+6800 rules inserted. Base: 3844 rules (148 with conclusion selected). Queue: 26 rules.
+7000 rules inserted. Base: 3858 rules (160 with conclusion selected). Queue: 73 rules.
+7200 rules inserted. Base: 3995 rules (160 with conclusion selected). Queue: 47 rules.
+7400 rules inserted. Base: 4109 rules (162 with conclusion selected). Queue: 98 rules.
+7600 rules inserted. Base: 4252 rules (162 with conclusion selected). Queue: 75 rules.
+7800 rules inserted. Base: 4387 rules (168 with conclusion selected). Queue: 11 rules.
+8000 rules inserted. Base: 4512 rules (172 with conclusion selected). Queue: 50 rules.
+8200 rules inserted. Base: 4650 rules (174 with conclusion selected). Queue: 44 rules.
+8400 rules inserted. Base: 4789 rules (176 with conclusion selected). Queue: 45 rules.
+8600 rules inserted. Base: 4915 rules (176 with conclusion selected). Queue: 34 rules.
+8800 rules inserted. Base: 5031 rules (178 with conclusion selected). Queue: 39 rules.
+9000 rules inserted. Base: 5164 rules (182 with conclusion selected). Queue: 80 rules.
+9200 rules inserted. Base: 5217 rules (184 with conclusion selected). Queue: 62 rules.
+9400 rules inserted. Base: 5400 rules (186 with conclusion selected). Queue: 26 rules.
+9600 rules inserted. Base: 5403 rules (198 with conclusion selected). Queue: 90 rules.
+9800 rules inserted. Base: 5553 rules (200 with conclusion selected). Queue: 60 rules.
+10000 rules inserted. Base: 5682 rules (202 with conclusion selected). Queue: 114 rules.
+10200 rules inserted. Base: 5787 rules (202 with conclusion selected). Queue: 151 rules.
+10400 rules inserted. Base: 5945 rules (202 with conclusion selected). Queue: 86 rules.
+10600 rules inserted. Base: 6075 rules (208 with conclusion selected). Queue: 2 rules.
+Starting query not (event(eShare(k_3))@i && attacker(k_3)@j)
+RESULT not (event(eShare(k_3))@i && attacker(k_3)@j) is true.
+-- Query event(eAcceptP(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptS(a,b,skS_1,skP2))@j encoded as event(eAcceptP(a,b,skS_1,skP_1,t))@i ==> event(eAcceptS(a,b,skS_1,skP2))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 159 rules (40 with conclusion selected). Queue: 60 rules.
+400 rules inserted. Base: 276 rules (43 with conclusion selected). Queue: 110 rules.
+600 rules inserted. Base: 369 rules (45 with conclusion selected). Queue: 104 rules.
+800 rules inserted. Base: 494 rules (45 with conclusion selected). Queue: 55 rules.
+1000 rules inserted. Base: 616 rules (48 with conclusion selected). Queue: 40 rules.
+1200 rules inserted. Base: 688 rules (53 with conclusion selected). Queue: 38 rules.
+1400 rules inserted. Base: 805 rules (59 with conclusion selected). Queue: 18 rules.
+1600 rules inserted. Base: 914 rules (61 with conclusion selected). Queue: 35 rules.
+1800 rules inserted. Base: 1023 rules (64 with conclusion selected). Queue: 58 rules.
+2000 rules inserted. Base: 1144 rules (69 with conclusion selected). Queue: 12 rules.
+2200 rules inserted. Base: 1237 rules (75 with conclusion selected). Queue: 16 rules.
+2400 rules inserted. Base: 1371 rules (79 with conclusion selected). Queue: 40 rules.
+2600 rules inserted. Base: 1497 rules (79 with conclusion selected). Queue: 35 rules.
+2800 rules inserted. Base: 1619 rules (82 with conclusion selected). Queue: 73 rules.
+3000 rules inserted. Base: 1705 rules (84 with conclusion selected). Queue: 51 rules.
+3200 rules inserted. Base: 1833 rules (89 with conclusion selected). Queue: 6 rules.
+3400 rules inserted. Base: 1943 rules (97 with conclusion selected). Queue: 28 rules.
+3600 rules inserted. Base: 2065 rules (99 with conclusion selected). Queue: 43 rules.
+3800 rules inserted. Base: 2201 rules (103 with conclusion selected). Queue: 31 rules.
+4000 rules inserted. Base: 2331 rules (105 with conclusion selected). Queue: 41 rules.
+4200 rules inserted. Base: 2461 rules (105 with conclusion selected). Queue: 42 rules.
+4400 rules inserted. Base: 2582 rules (108 with conclusion selected). Queue: 65 rules.
+4600 rules inserted. Base: 2662 rules (110 with conclusion selected). Queue: 54 rules.
+4800 rules inserted. Base: 2808 rules (115 with conclusion selected). Queue: 14 rules.
+5000 rules inserted. Base: 2906 rules (125 with conclusion selected). Queue: 28 rules.
+5200 rules inserted. Base: 3037 rules (127 with conclusion selected). Queue: 63 rules.
+5400 rules inserted. Base: 3161 rules (127 with conclusion selected). Queue: 55 rules.
+5600 rules inserted. Base: 3290 rules (131 with conclusion selected). Queue: 16 rules.
+5800 rules inserted. Base: 3420 rules (135 with conclusion selected). Queue: 44 rules.
+6000 rules inserted. Base: 3551 rules (137 with conclusion selected). Queue: 44 rules.
+6200 rules inserted. Base: 3678 rules (137 with conclusion selected). Queue: 36 rules.
+6400 rules inserted. Base: 3789 rules (140 with conclusion selected). Queue: 107 rules.
+6600 rules inserted. Base: 3908 rules (142 with conclusion selected). Queue: 76 rules.
+6800 rules inserted. Base: 3997 rules (146 with conclusion selected). Queue: 85 rules.
+7000 rules inserted. Base: 4148 rules (149 with conclusion selected). Queue: 19 rules.
+7200 rules inserted. Base: 4263 rules (159 with conclusion selected). Queue: 40 rules.
+7400 rules inserted. Base: 4395 rules (161 with conclusion selected). Queue: 86 rules.
+7600 rules inserted. Base: 4502 rules (161 with conclusion selected). Queue: 114 rules.
+7800 rules inserted. Base: 4661 rules (161 with conclusion selected). Queue: 18 rules.
+8000 rules inserted. Base: 4777 rules (169 with conclusion selected). Queue: 35 rules.
+8200 rules inserted. Base: 4910 rules (171 with conclusion selected). Queue: 38 rules.
+8400 rules inserted. Base: 5038 rules (173 with conclusion selected). Queue: 38 rules.
+8600 rules inserted. Base: 5172 rules (175 with conclusion selected). Queue: 44 rules.
+8800 rules inserted. Base: 5305 rules (175 with conclusion selected). Queue: 50 rules.
+9000 rules inserted. Base: 5411 rules (178 with conclusion selected). Queue: 106 rules.
+9200 rules inserted. Base: 5515 rules (180 with conclusion selected). Queue: 86 rules.
+9400 rules inserted. Base: 5606 rules (183 with conclusion selected). Queue: 112 rules.
+9600 rules inserted. Base: 5772 rules (185 with conclusion selected). Queue: 6 rules.
+9800 rules inserted. Base: 5875 rules (199 with conclusion selected). Queue: 52 rules.
+10000 rules inserted. Base: 6012 rules (199 with conclusion selected). Queue: 58 rules.
+10200 rules inserted. Base: 6125 rules (201 with conclusion selected). Queue: 121 rules.
+10400 rules inserted. Base: 6251 rules (201 with conclusion selected). Queue: 141 rules.
+10600 rules inserted. Base: 6423 rules (201 with conclusion selected). Queue: 47 rules.
+Starting query event(eAcceptP(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptS(a,b,skS_1,skP2))@j
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,a),exp(g,b_1),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_1 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,a),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_6]
+b = b_2[A = exp(g,aR),!3 = @sid_7,!2 = @sid_8,!1 = @sid_6]
+skS_1 = skS_2[!1 = @sid_6]
+skP_1 = skP_2[!2 = @sid_8,!1 = @sid_6]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,aR_1),exp(g,b_1),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,a),exp(g,b_3),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd, 3rd hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_3 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,a),b2_2 = b_3,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_7,!2 = @sid_8,!1 = @sid_9]
+b = b_2[A = exp(g,aR),!3 = @sid_10,!2 = @sid_11,!1 = @sid_9]
+skS_1 = skS_2[!1 = @sid_9]
+skP_1 = skP_2[!2 = @sid_11,!1 = @sid_9]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,aR_1),exp(g,b_1),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_3),exp(g,b_3),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,a),exp(g,b_4),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd, 3rd, 4th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_4 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,a),b2_2 = b_4,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_3),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_10,!2 = @sid_11,!1 = @sid_12]
+b = b_2[A = exp(g,aR),!3 = @sid_13,!2 = @sid_14,!1 = @sid_12]
+skS_1 = skS_2[!1 = @sid_12]
+skP_1 = skP_2[!2 = @sid_14,!1 = @sid_12]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,aR_1),exp(g,b_1),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_3),exp(g,b_3),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_4),exp(g,b_4),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,a),exp(g,b_5),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd, 3rd, 4th, 5th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_5 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_4 = aR_2[A2_2 = exp(g,a),b2_2 = b_5,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_4 = b_2[A = exp(g,aR_4),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,aR_4),b2_2 = b_4,pkP_1 = pk(skP_3),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_3),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_13,!2 = @sid_14,!1 = @sid_15]
+b = b_2[A = exp(g,aR),!3 = @sid_16,!2 = @sid_17,!1 = @sid_15]
+skS_1 = skS_2[!1 = @sid_15]
+skP_1 = skP_2[!2 = @sid_17,!1 = @sid_15]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,aR_1),exp(g,b_1),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_3),exp(g,b_3),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_4),exp(g,b_4),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_5),exp(g,b_5),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,a),exp(g,b_6),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd, 3rd, 4th, 5th, 6th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_6 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_5 = aR_2[A2_2 = exp(g,a),b2_2 = b_6,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_5 = b_2[A = exp(g,aR_5),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_4 = aR_2[A2_2 = exp(g,aR_5),b2_2 = b_5,pkP_1 = pk(skP_3),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_4 = b_2[A = exp(g,aR_4),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,aR_4),b2_2 = b_4,pkP_1 = pk(skP_3),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_3),!3 = @sid_13,!2 = @sid_14,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_15,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_16,!2 = @sid_17,!1 = @sid_18]
+b = b_2[A = exp(g,aR),!3 = @sid_19,!2 = @sid_20,!1 = @sid_18]
+skS_1 = skS_2[!1 = @sid_18]
+skP_1 = skP_2[!2 = @sid_20,!1 = @sid_18]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1))) && b-event(eAcceptS(exp(g,aR_1),exp(g,b_1),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_3),exp(g,b_3),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_4),exp(g,b_4),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_5),exp(g,b_5),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,aR_6),exp(g,b_6),pk(skS_3),pk(skP_3))) && b-event(eAcceptS(exp(g,a),exp(g,b_7),pk(skS_3),pk(skP_3))) -> event(eAcceptP(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_3),nest(ssource[])))
+The 1st, 2nd, 3rd, 4th, 5th, 6th, 7th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_7 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_6 = aR_2[A2_2 = exp(g,a),b2_2 = b_7,pkP_1 = pk(skP_3),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_6 = b_2[A = exp(g,aR_6),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_5 = aR_2[A2_2 = exp(g,aR_6),b2_2 = b_6,pkP_1 = pk(skP_3),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_5 = b_2[A = exp(g,aR_5),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR_4 = aR_2[A2_2 = exp(g,aR_5),b2_2 = b_5,pkP_1 = pk(skP_3),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b_4 = b_2[A = exp(g,aR_4),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,aR_4),b2_2 = b_4,pkP_1 = pk(skP_3),!3 = @sid_13,!2 = @sid_14,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_15,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_3),!3 = @sid_16,!2 = @sid_17,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_18,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_3),!3 = @sid_19,!2 = @sid_20,!1 = @sid_21]
+b = b_2[A = exp(g,aR),!3 = @sid_22,!2 = @sid_23,!1 = @sid_21]
+skS_1 = skS_2[!1 = @sid_21]
+skP_1 = skP_2[!2 = @sid_23,!1 = @sid_21]
+skS_3 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptS(exp(g,a),exp(g,b),pk(skS_1),pk(skP_1))) -> event(eAcceptP(exp(g,a),exp(g,b),pk(skS_1),pk(skP_3),ssource[]))
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_4,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+skP_3 = skP_2[!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_4,!1 = @sid_2]
+RESULT event(eAcceptP(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptS(a,b,skS_1,skP2))@j is true.
+-- Query event(eAcceptS2(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptP2(a,b,skS_1,skP_1,t))@j encoded as event(eAcceptS2(a,b,skS_1,skP_1,t))@i ==> event(eAcceptP2(a,b,skS_1,skP_1,t))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 164 rules (40 with conclusion selected). Queue: 60 rules.
+400 rules inserted. Base: 278 rules (42 with conclusion selected). Queue: 116 rules.
+600 rules inserted. Base: 372 rules (44 with conclusion selected). Queue: 108 rules.
+800 rules inserted. Base: 494 rules (44 with conclusion selected). Queue: 59 rules.
+1000 rules inserted. Base: 619 rules (48 with conclusion selected). Queue: 62 rules.
+1200 rules inserted. Base: 705 rules (52 with conclusion selected). Queue: 52 rules.
+1400 rules inserted. Base: 821 rules (56 with conclusion selected). Queue: 10 rules.
+1600 rules inserted. Base: 935 rules (60 with conclusion selected). Queue: 39 rules.
+1800 rules inserted. Base: 1066 rules (63 with conclusion selected). Queue: 39 rules.
+2000 rules inserted. Base: 1144 rules (66 with conclusion selected). Queue: 48 rules.
+2200 rules inserted. Base: 1216 rules (71 with conclusion selected). Queue: 10 rules.
+2400 rules inserted. Base: 1320 rules (76 with conclusion selected). Queue: 36 rules.
+2600 rules inserted. Base: 1456 rules (78 with conclusion selected). Queue: 53 rules.
+2800 rules inserted. Base: 1578 rules (80 with conclusion selected). Queue: 43 rules.
+3000 rules inserted. Base: 1701 rules (84 with conclusion selected). Queue: 56 rules.
+3200 rules inserted. Base: 1795 rules (88 with conclusion selected). Queue: 61 rules.
+3400 rules inserted. Base: 1863 rules (90 with conclusion selected). Queue: 11 rules.
+3600 rules inserted. Base: 1985 rules (98 with conclusion selected). Queue: 41 rules.
+3800 rules inserted. Base: 2113 rules (100 with conclusion selected). Queue: 23 rules.
+4000 rules inserted. Base: 2240 rules (104 with conclusion selected). Queue: 57 rules.
+4200 rules inserted. Base: 2372 rules (104 with conclusion selected). Queue: 48 rules.
+4400 rules inserted. Base: 2498 rules (106 with conclusion selected). Queue: 37 rules.
+4600 rules inserted. Base: 2624 rules (110 with conclusion selected). Queue: 63 rules.
+4800 rules inserted. Base: 2707 rules (112 with conclusion selected). Queue: 83 rules.
+5000 rules inserted. Base: 2826 rules (116 with conclusion selected). Queue: 17 rules.
+5200 rules inserted. Base: 2904 rules (124 with conclusion selected). Queue: 38 rules.
+5400 rules inserted. Base: 3019 rules (126 with conclusion selected). Queue: 71 rules.
+5600 rules inserted. Base: 3165 rules (126 with conclusion selected). Queue: 26 rules.
+5800 rules inserted. Base: 3288 rules (132 with conclusion selected). Queue: 34 rules.
+6000 rules inserted. Base: 3416 rules (134 with conclusion selected). Queue: 38 rules.
+6200 rules inserted. Base: 3554 rules (136 with conclusion selected). Queue: 47 rules.
+6400 rules inserted. Base: 3677 rules (138 with conclusion selected). Queue: 56 rules.
+6600 rules inserted. Base: 3818 rules (140 with conclusion selected). Queue: 43 rules.
+6800 rules inserted. Base: 3889 rules (144 with conclusion selected). Queue: 74 rules.
+7000 rules inserted. Base: 4039 rules (146 with conclusion selected). Queue: 42 rules.
+7200 rules inserted. Base: 4074 rules (149 with conclusion selected). Queue: 17 rules.
+7400 rules inserted. Base: 4211 rules (158 with conclusion selected). Queue: 49 rules.
+7600 rules inserted. Base: 4323 rules (160 with conclusion selected). Queue: 95 rules.
+7800 rules inserted. Base: 4466 rules (160 with conclusion selected). Queue: 80 rules.
+8000 rules inserted. Base: 4606 rules (164 with conclusion selected). Queue: 5 rules.
+8200 rules inserted. Base: 4725 rules (168 with conclusion selected). Queue: 37 rules.
+8400 rules inserted. Base: 4857 rules (172 with conclusion selected). Queue: 57 rules.
+8600 rules inserted. Base: 4995 rules (174 with conclusion selected). Queue: 49 rules.
+8800 rules inserted. Base: 5127 rules (174 with conclusion selected). Queue: 45 rules.
+9000 rules inserted. Base: 5246 rules (176 with conclusion selected). Queue: 53 rules.
+9200 rules inserted. Base: 5393 rules (179 with conclusion selected). Queue: 55 rules.
+9400 rules inserted. Base: 5449 rules (182 with conclusion selected). Queue: 84 rules.
+9600 rules inserted. Base: 5603 rules (184 with conclusion selected). Queue: 84 rules.
+9800 rules inserted. Base: 5683 rules (186 with conclusion selected). Queue: 22 rules.
+10000 rules inserted. Base: 5795 rules (198 with conclusion selected). Queue: 47 rules.
+10200 rules inserted. Base: 5918 rules (200 with conclusion selected). Queue: 68 rules.
+10400 rules inserted. Base: 6019 rules (200 with conclusion selected). Queue: 131 rules.
+10600 rules inserted. Base: 6168 rules (200 with conclusion selected). Queue: 100 rules.
+10800 rules inserted. Base: 6321 rules (202 with conclusion selected). Queue: 12 rules.
+Starting query event(eAcceptS2(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptP2(a,b,skS_1,skP_1,t))@j
+goal reachable: b-event(eAcceptP2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(ssource[]))) && b-event(eAcceptP2(exp(g,a),exp(g,b_1),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(ssource[])))
+The 1st, 2nd hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_1 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,a),b2_2 = b_1,pkP_1 = pk(skP_1),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b = b_2[A = exp(g,aR),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptP2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(ssource[])))) && b-event(eAcceptP2(exp(g,aR_1),exp(g,b_1),pk(skS_1),pk(skP_1),nest(ssource[]))) && b-event(eAcceptP2(exp(g,a),exp(g,b_3),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(ssource[]))))
+The 1st, 2nd, 3rd hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_3 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,a),b2_2 = b_3,pkP_1 = pk(skP_1),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_1),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b = b_2[A = exp(g,aR),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptP2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(ssource[]))))) && b-event(eAcceptP2(exp(g,aR_1),exp(g,b_1),pk(skS_1),pk(skP_1),nest(nest(ssource[])))) && b-event(eAcceptP2(exp(g,aR_3),exp(g,b_3),pk(skS_1),pk(skP_1),nest(ssource[]))) && b-event(eAcceptP2(exp(g,a),exp(g,b_4),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(ssource[])))))
+The 1st, 2nd, 3rd, 4th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_4 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,a),b2_2 = b_4,pkP_1 = pk(skP_1),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_1),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_1),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b = b_2[A = exp(g,aR),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptP2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(nest(ssource[])))))) && b-event(eAcceptP2(exp(g,aR_1),exp(g,b_1),pk(skS_1),pk(skP_1),nest(nest(nest(ssource[]))))) && b-event(eAcceptP2(exp(g,aR_3),exp(g,b_3),pk(skS_1),pk(skP_1),nest(nest(ssource[])))) && b-event(eAcceptP2(exp(g,aR_4),exp(g,b_4),pk(skS_1),pk(skP_1),nest(ssource[]))) && b-event(eAcceptP2(exp(g,a),exp(g,b_5),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(nest(ssource[]))))))
+The 1st, 2nd, 3rd, 4th, 5th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_5 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_4 = aR_2[A2_2 = exp(g,a),b2_2 = b_5,pkP_1 = pk(skP_1),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_4 = b_2[A = exp(g,aR_4),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,aR_4),b2_2 = b_4,pkP_1 = pk(skP_1),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_1),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_1),!3 = @sid_13,!2 = @sid_14,!1 = @sid_2]
+b = b_2[A = exp(g,aR),!3 = @sid_15,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptP2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(nest(nest(ssource[]))))))) && b-event(eAcceptP2(exp(g,aR_1),exp(g,b_1),pk(skS_1),pk(skP_1),nest(nest(nest(nest(ssource[])))))) && b-event(eAcceptP2(exp(g,aR_3),exp(g,b_3),pk(skS_1),pk(skP_1),nest(nest(nest(ssource[]))))) && b-event(eAcceptP2(exp(g,aR_4),exp(g,b_4),pk(skS_1),pk(skP_1),nest(nest(ssource[])))) && b-event(eAcceptP2(exp(g,aR_5),exp(g,b_5),pk(skS_1),pk(skP_1),nest(ssource[]))) && b-event(eAcceptP2(exp(g,a),exp(g,b_6),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,aR),exp(g,b),pk(skS_1),pk(skP_1),nest(nest(nest(nest(nest(ssource[])))))))
+The 1st, 2nd, 3rd, 4th, 5th, 6th hypotheses occur strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b_6 = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+aR_5 = aR_2[A2_2 = exp(g,a),b2_2 = b_6,pkP_1 = pk(skP_1),!3 = @sid_4,!2 = @sid_5,!1 = @sid_2]
+b_5 = b_2[A = exp(g,aR_5),!3 = @sid_6,!2 = @sid_1,!1 = @sid_2]
+aR_4 = aR_2[A2_2 = exp(g,aR_5),b2_2 = b_5,pkP_1 = pk(skP_1),!3 = @sid_7,!2 = @sid_8,!1 = @sid_2]
+b_4 = b_2[A = exp(g,aR_4),!3 = @sid_9,!2 = @sid_1,!1 = @sid_2]
+aR_3 = aR_2[A2_2 = exp(g,aR_4),b2_2 = b_4,pkP_1 = pk(skP_1),!3 = @sid_10,!2 = @sid_11,!1 = @sid_2]
+b_3 = b_2[A = exp(g,aR_3),!3 = @sid_12,!2 = @sid_1,!1 = @sid_2]
+aR_1 = aR_2[A2_2 = exp(g,aR_3),b2_2 = b_3,pkP_1 = pk(skP_1),!3 = @sid_13,!2 = @sid_14,!1 = @sid_2]
+b_1 = b_2[A = exp(g,aR_1),!3 = @sid_15,!2 = @sid_1,!1 = @sid_2]
+aR = aR_2[A2_2 = exp(g,aR_1),b2_2 = b_1,pkP_1 = pk(skP_1),!3 = @sid_16,!2 = @sid_17,!1 = @sid_2]
+b = b_2[A = exp(g,aR),!3 = @sid_18,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+goal reachable: b-event(eAcceptP2(exp(g,a),exp(g,b),pk(skS_1),pk(skP_1),ssource[])) -> event(eAcceptS2(exp(g,a),exp(g,b),pk(skS_1),pk(skP_1),ssource[]))
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+a = a_2[!3 = @sid,!2 = @sid_1,!1 = @sid_2]
+b = b_2[A = exp(g,a),!3 = @sid_3,!2 = @sid_1,!1 = @sid_2]
+skS_1 = skS_2[!1 = @sid_2]
+skP_1 = skP_2[!2 = @sid_1,!1 = @sid_2]
+RESULT event(eAcceptS2(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptP2(a,b,skS_1,skP_1,t))@j is true.
+-- Query not (event(eKeyS2(k_3))@i && attacker(k_3)@j) encoded as not (event(eKeyS2(k_3)) && attacker(k_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 164 rules (40 with conclusion selected). Queue: 60 rules.
+400 rules inserted. Base: 278 rules (42 with conclusion selected). Queue: 116 rules.
+600 rules inserted. Base: 375 rules (44 with conclusion selected). Queue: 108 rules.
+800 rules inserted. Base: 495 rules (44 with conclusion selected). Queue: 60 rules.
+1000 rules inserted. Base: 604 rules (49 with conclusion selected). Queue: 47 rules.
+1200 rules inserted. Base: 681 rules (53 with conclusion selected). Queue: 44 rules.
+1400 rules inserted. Base: 794 rules (59 with conclusion selected). Queue: 25 rules.
+1600 rules inserted. Base: 903 rules (61 with conclusion selected). Queue: 38 rules.
+1800 rules inserted. Base: 1014 rules (66 with conclusion selected). Queue: 54 rules.
+2000 rules inserted. Base: 1118 rules (70 with conclusion selected). Queue: 18 rules.
+2200 rules inserted. Base: 1172 rules (76 with conclusion selected). Queue: 16 rules.
+2400 rules inserted. Base: 1291 rules (80 with conclusion selected). Queue: 49 rules.
+2600 rules inserted. Base: 1415 rules (80 with conclusion selected). Queue: 41 rules.
+2800 rules inserted. Base: 1525 rules (85 with conclusion selected). Queue: 82 rules.
+3000 rules inserted. Base: 1628 rules (87 with conclusion selected). Queue: 53 rules.
+3200 rules inserted. Base: 1759 rules (91 with conclusion selected). Queue: 16 rules.
+3400 rules inserted. Base: 1799 rules (99 with conclusion selected). Queue: 22 rules.
+3600 rules inserted. Base: 1911 rules (101 with conclusion selected). Queue: 50 rules.
+3800 rules inserted. Base: 2048 rules (105 with conclusion selected). Queue: 30 rules.
+4000 rules inserted. Base: 2187 rules (107 with conclusion selected). Queue: 41 rules.
+4200 rules inserted. Base: 2314 rules (107 with conclusion selected). Queue: 44 rules.
+4400 rules inserted. Base: 2421 rules (112 with conclusion selected). Queue: 78 rules.
+4600 rules inserted. Base: 2514 rules (114 with conclusion selected). Queue: 56 rules.
+4800 rules inserted. Base: 2644 rules (118 with conclusion selected). Queue: 30 rules.
+5000 rules inserted. Base: 2673 rules (128 with conclusion selected). Queue: 54 rules.
+5200 rules inserted. Base: 2806 rules (130 with conclusion selected). Queue: 44 rules.
+5400 rules inserted. Base: 2926 rules (130 with conclusion selected). Queue: 74 rules.
+5600 rules inserted. Base: 3068 rules (134 with conclusion selected). Queue: 10 rules.
+5800 rules inserted. Base: 3197 rules (138 with conclusion selected). Queue: 41 rules.
+6000 rules inserted. Base: 3334 rules (140 with conclusion selected). Queue: 40 rules.
+6200 rules inserted. Base: 3461 rules (140 with conclusion selected). Queue: 35 rules.
+6400 rules inserted. Base: 3560 rules (144 with conclusion selected). Queue: 103 rules.
+6600 rules inserted. Base: 3681 rules (147 with conclusion selected). Queue: 75 rules.
+6800 rules inserted. Base: 3767 rules (149 with conclusion selected). Queue: 87 rules.
+7000 rules inserted. Base: 3899 rules (153 with conclusion selected). Queue: 18 rules.
+7200 rules inserted. Base: 3965 rules (163 with conclusion selected). Queue: 37 rules.
+7400 rules inserted. Base: 4089 rules (165 with conclusion selected). Queue: 80 rules.
+7600 rules inserted. Base: 4196 rules (165 with conclusion selected). Queue: 112 rules.
+7800 rules inserted. Base: 4354 rules (165 with conclusion selected). Queue: 31 rules.
+8000 rules inserted. Base: 4476 rules (173 with conclusion selected). Queue: 31 rules.
+8200 rules inserted. Base: 4605 rules (175 with conclusion selected). Queue: 36 rules.
+8400 rules inserted. Base: 4737 rules (177 with conclusion selected). Queue: 38 rules.
+8600 rules inserted. Base: 4875 rules (179 with conclusion selected). Queue: 46 rules.
+8800 rules inserted. Base: 5007 rules (181 with conclusion selected). Queue: 66 rules.
+9000 rules inserted. Base: 5116 rules (184 with conclusion selected). Queue: 75 rules.
+9200 rules inserted. Base: 5194 rules (186 with conclusion selected). Queue: 84 rules.
+9400 rules inserted. Base: 5306 rules (190 with conclusion selected). Queue: 128 rules.
+9600 rules inserted. Base: 5457 rules (192 with conclusion selected). Queue: 13 rules.
+9800 rules inserted. Base: 5496 rules (204 with conclusion selected). Queue: 45 rules.
+10000 rules inserted. Base: 5624 rules (204 with conclusion selected). Queue: 55 rules.
+10200 rules inserted. Base: 5736 rules (206 with conclusion selected). Queue: 122 rules.
+10400 rules inserted. Base: 5868 rules (206 with conclusion selected). Queue: 136 rules.
+10600 rules inserted. Base: 6033 rules (206 with conclusion selected). Queue: 44 rules.
+Starting query not (event(eKeyS2(k_3))@i && attacker(k_3)@j)
+RESULT not (event(eKeyS2(k_3))@i && attacker(k_3)@j) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not (event(eShare(k_3))@i && attacker(k_3)@j) is true.
+
+Query event(eAcceptP(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptS(a,b,skS_1,skP2))@j is true.
+
+Query event(eAcceptS2(a,b,skS_1,skP_1,t))@i ==> i > j && event(eAcceptP2(a,b,skS_1,skP_1,t))@j is true.
+
+Query not (event(eKeyS2(k_3))@i && attacker(k_3)@j) is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 51.337 seconds
+	Command being timed: "./scripts/SAPIC/ssh-with-forwarding-bounded/proverif/HeadTail.sh"
+	User time (seconds): 51.08
+	System time (seconds): 0.24
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:51.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2328072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 47760
+	Voluntary context switches: 31
+	Involuntary context switches: 389
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

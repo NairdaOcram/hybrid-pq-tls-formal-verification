@@ -1,0 +1,7 @@
+$ pv_scf.py VariadicSymbol.pv      (in test/proverif/SAPIC/ssh-with-one-forwarding; exit code 0)
+
+model: VariadicSymbol.pv
+process paths: 37 in 3 roles; opaque patterns: 126; pool after saturation: 171; pairs checked: 377
+queries and lemmas: 6 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 8 abstracted (auto; 4 may collapse to a free term; 36 links between subterms under an equational symbol)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

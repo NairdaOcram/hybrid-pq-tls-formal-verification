@@ -1,0 +1,87 @@
+Sun Nov  8 12:11:50 AM CET 2026
+
+Process 0 (that is, the initial process):
+{1}!
+{2}new sk_2: bitstring;
+{3}event eSharedKey(sk_2);
+{4}!
+(
+    {5}new key_3: bitstring;
+    {6}let sk: bitstring = sk_2 in
+    {7}let key_2: bitstring = key_3 in
+    {8}event eHonest(key_2);
+    {9}out(att, enc(func2(key_2,shs),sk))
+) | (
+    {10}!
+    {11}let sk_1: bitstring = sk_2 in
+    {12}in(att, cypher_2: bitstring);
+    {13}let func2(key: bitstring,=shs) = dec(cypher_2,sk_1) in
+        {14}event eAccept(key);
+        {15}out(att, saccept)
+    else
+        {16}out(att, sabort)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+{2}new sk_2: bitstring;
+{3}event eSharedKey(sk_2);
+{4}!
+(
+    {5}new key_3: bitstring;
+    {7}let key_2: bitstring = key_3 in
+    {8}event eHonest(key_2);
+    {6}let sk: bitstring = sk_2 in
+    {9}out(att, enc(func2(key_2,shs),sk))
+) | (
+    {10}!
+    {12}in(att, cypher_2: bitstring);
+    {11}let sk_1: bitstring = sk_2 in
+    {13}let func2(key: bitstring,=shs) = dec(cypher_2,sk_1) in
+        {14}event eAccept(key);
+        {15}out(att, saccept)
+    else
+        {16}out(att, sabort)
+)
+
+-- Query event(eAccept(k))@i ==> event(eHonest(k))@j && i > j encoded as event(eAccept(k))@i ==> event(eHonest(k))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(eAccept(k))@i ==> event(eHonest(k))@j && i > j
+goal reachable: b-event(eHonest(key_1)) -> event(eAccept(key_1))
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+key_1 = key_3[!2 = @sid,!1 = @sid_1]
+RESULT event(eAccept(k))@i ==> event(eHonest(k))@j && i > j is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(eAccept(k))@i ==> event(eHonest(k))@j && i > j is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.002 seconds
+	Command being timed: "./scripts/SAPIC/toy-example/proverif/VariadicSymbol.sh"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 75%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1867
+	Voluntary context switches: 22
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

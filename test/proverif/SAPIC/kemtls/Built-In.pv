@@ -1,0 +1,250 @@
+type skey.
+free att:channel.
+free sCLIENTHello:bitstring.
+free sClientFinished:bitstring.
+free sClientKem:bitstring.
+free sSERVERHello:bitstring.
+free sServerCert:bitstring.
+free sServerFinished:bitstring.
+free sTCPACK:bitstring.
+free sTCPSYN:bitstring.
+free scahstr:bitstring.
+free scaptr:bitstring.
+free scfinished:bitstring.
+free schsts:bitstring.
+free scompromise:bitstring.
+free sderived:bitstring.
+free sempty:bitstring.
+free snull:bitstring.
+free ssahstr:bitstring.
+free ssaptr:bitstring.
+free ssfinished:bitstring.
+free sshsts:bitstring.
+fun cert(bitstring):bitstring[private].
+fun hkdfexp(bitstring,bitstring,bitstring):bitstring.
+fun hkdfext(bitstring,bitstring):bitstring.
+fun hmac(bitstring,bitstring):bitstring.
+fun htrans(bitstring):bitstring.
+fun kemenc(bitstring,bitstring):bitstring.
+fun kempk(skey):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun senc(bitstring,bitstring):bitstring.
+event eAcceptP().
+event eAcceptS().
+event eClientKey(bitstring).
+event eCompromise().
+event eServerKey(bitstring).
+event eTest().
+reduc forall m:bitstring, sk:skey;   kemdec(kemenc(m, kempk(sk)), sk) = m.
+reduc forall m:bitstring;   getcert(cert(m)) = m.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   sdec(senc(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+(*exec*)
+query t:time; event(eAcceptP( ))@t .
+(*execbis*)
+query t:time; event(eAcceptS( ))@t .
+(*false_secserv*)
+query sk:bitstring, t1:time, t2:time;
+ (event(eServerKey( sk ))@t1) && (attacker( sk )@t2)
+.
+(*auth*)
+query s:time, s2:time, t:time;
+ (event(eAcceptP( ))@t) ==>
+ (((event(eAcceptS( ))@s) && (s < t)) || (event(eCompromise( ))@s2))
+.
+(*PFS_client*)
+query sk:bitstring, t1:time, t2:time, t3:time;
+ ((event(eClientKey( sk ))@t1) && (attacker( sk )@t2)) ==>
+ ((event(eCompromise( ))@t3) && (t3 < t1))
+.
+let P(var_2:bitstring)=
+    out(att,sTCPSYN);
+    in(att,=sTCPACK);
+    new ske_2:skey;
+    let pke_2:bitstring=kempk(ske_2) in
+    new rc_2:bitstring;
+    let ES_2:bitstring=hkdfext(sempty, sempty) in
+    let dES_2:bitstring=hkdfexp(ES_2, sderived, snull) in
+    out(att,(sCLIENTHello, (pke_2, rc_2)));
+    in(att,(=sSERVERHello, (cte_2:bitstring, rs_2:bitstring)));
+    event eTest( );
+    let CHSH_2:bitstring=htrans((pke_2, (rc_2, (cte_2, rs_2)))) in
+    let sse_2:bitstring=kemdec(cte_2, ske_2) in
+    let HS_2:bitstring=hkdfext(dES_2, sse_2) in
+    let CHTS_2:bitstring=hkdfexp(HS_2, schsts, CHSH_2) in
+    let SHTS_2:bitstring=hkdfexp(HS_2, sshsts, CHSH_2) in
+    let dHS_2:bitstring=hkdfexp(HS_2, sderived, snull) in
+    in(att,servercert_2:bitstring);
+    let decservercert_2:bitstring=sdec(servercert_2, SHTS_2) in
+    let (=sServerCert, certpk_2:bitstring)=decservercert_2 in
+    let pks_2:bitstring=getcert(certpk_2) in
+    new sss_2:bitstring;
+    let cts_2:bitstring=kemenc(sss_2, pks_2) in
+    out(att,senc((sClientKem, cts_2), CHTS_2));
+    let AHS_2:bitstring=hkdfext(dES_2, sss_2) in
+    let CHCKC_2:bitstring=htrans((pke_2, (rc_2, (cte_2, (rs_2, (pks_2, cts_2)))))) in
+    let CAHTS_2:bitstring=hkdfexp(AHS_2, scahstr, CHCKC_2) in
+    let SAHTS_2:bitstring=hkdfexp(AHS_2, ssahstr, CHCKC_2) in
+    let dAHS_2:bitstring=hkdfexp(AHS_2, sderived, CHCKC_2) in
+    let MS_2:bitstring=hkdfext(dAHS_2, sempty) in
+    let fkc_2:bitstring=hkdfexp(MS_2, scfinished, snull) in
+    let fks_2:bitstring=hkdfexp(MS_2, ssfinished, snull) in
+    let CF_2:bitstring=hmac(fkc_2, CHCKC_2) in
+    out(att,senc((sClientFinished, CF_2), CAHTS_2));
+    let CHCF_2:bitstring=htrans((pke_2, (rc_2, (cte_2, (rs_2, (pks_2, (cts_2, CF_2))))))) in
+    let CATS_2:bitstring=hkdfexp(AHS_2, scaptr, CHCF_2) in
+    let SATS_2:bitstring=hkdfexp(AHS_2, ssaptr, CHCF_2) in
+    in(att,serverfin_2:bitstring);
+    let decserverfin_2:bitstring=sdec(serverfin_2, SAHTS_2) in
+    let (=sServerFinished, SF_2:bitstring)=decserverfin_2 in
+    let (=SF_2)=hmac(fks_2, CHCKC_2) in 
+        (event eClientKey( CATS_2 );
+         event eAcceptP( )).
+let S(skS_2:skey)=
+    let pkS_2:bitstring=kempk(skS_2) in
+    !
+    (in(att,=sTCPSYN);
+     out(att,sTCPACK);
+     in(att,(=sCLIENTHello, (pke_2:bitstring, rc_2:bitstring)));
+     let ES_2:bitstring=hkdfext(sempty, sempty) in
+     let dES_2:bitstring=hkdfexp(ES_2, sderived, snull) in
+     new sse_2:bitstring;
+     new rs_2:bitstring;
+     let cte_2:bitstring=kemenc(sse_2, pke_2) in
+     out(att,(sSERVERHello, (cte_2, rs_2)));
+     let CHSH_2:bitstring=htrans((pke_2, (rc_2, (cte_2, rs_2)))) in
+     let HS_2:bitstring=hkdfext(dES_2, sse_2) in
+     let CHTS_2:bitstring=hkdfexp(HS_2, schsts, CHSH_2) in
+     let SHTS_2:bitstring=hkdfexp(HS_2, sshsts, CHSH_2) in
+     let dHS_2:bitstring=hkdfexp(HS_2, sderived, snull) in
+     out(att,senc((sServerCert, cert(pkS_2)), SHTS_2));
+     in(att,clientkem_2:bitstring);
+     let decclientkem_2:bitstring=sdec(clientkem_2, CHTS_2) in
+     let (=sClientKem, cts_2:bitstring)=decclientkem_2 in
+     let sss_2:bitstring=kemdec(cts_2, skS_2) in
+     let AHS_2:bitstring=hkdfext(dES_2, sss_2) in
+     let CHCKC_2:bitstring=htrans((pke_2, (rc_2, (cte_2, (rs_2, (pkS_2, cts_2)))))) in
+     let CAHTS_2:bitstring=hkdfexp(AHS_2, scahstr, CHCKC_2) in
+     let SAHTS_2:bitstring=hkdfexp(AHS_2, ssahstr, CHCKC_2) in
+     event eServerKey( SAHTS_2 );
+     let dAHS_2:bitstring=hkdfexp(AHS_2, sderived, CHCKC_2) in
+     let MS_2:bitstring=hkdfext(dAHS_2, sempty) in
+     let fkc_2:bitstring=hkdfexp(MS_2, scfinished, snull) in
+     let fks_2:bitstring=hkdfexp(MS_2, ssfinished, snull) in
+     in(att,clientfin_2:bitstring);
+     let decclientfin_2:bitstring=sdec(clientfin_2, CAHTS_2) in
+     let (=sClientFinished, CF_2:bitstring)=decclientfin_2 in
+     let (=CF_2)=hmac(fkc_2, CHCKC_2) in 
+         (event eAcceptS( );
+          let SF_2:bitstring=hmac(fks_2, CHCKC_2) in
+          let CHCF_2:bitstring=htrans((pke_2, (rc_2, (cte_2, (rs_2, (pkS_2, (cts_2, CF_2))))))) in
+          let CATS_2:bitstring=hkdfexp(AHS_2, scaptr, CHCF_2) in
+          let SATS_2:bitstring=hkdfexp(AHS_2, ssaptr, CHCF_2) in
+          out(att,senc((sServerFinished, SF_2), SAHTS_2)))).
+
+
+process
+    !
+    (((P(snull))
+    | (!
+       (new skS_2:skey;
+        !
+        (((S(skS_2))
+        | (in(att,=scompromise);
+           event eCompromise( );
+           out(att,skS_2))))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `exec' references action 
+    fact "AcceptP" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `execbis' references action 
+    fact "AcceptS" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_secserv' references action 
+    fact "ServerKey" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "AcceptP" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "AcceptS" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "Compromise" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `PFS_client' references action 
+    fact "ClientKey" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `PFS_client' references action 
+    fact "Compromise" (arity 0, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `exec' references action 
+    fact "AcceptP" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `execbis' references action 
+    fact "AcceptS" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_secserv' references action 
+    fact "ServerKey" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "AcceptP" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "AcceptS" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `auth' references action 
+    fact "Compromise" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `PFS_client' references action 
+    fact "ClientKey" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `PFS_client' references action 
+    fact "Compromise" (arity 0, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

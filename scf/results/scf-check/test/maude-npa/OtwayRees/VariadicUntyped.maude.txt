@@ -1,0 +1,15 @@
+$ npa_scf.py VariadicUntyped.maude      (in test/maude-npa/OtwayRees; exit code 1)
+
+spec: VariadicUntyped.maude
+strands: 5; opaque patterns: 41; pool: 86; pairs checked: 159
+destructor applications in rules and lemmas: 10 (one narrowing step each)
+RESULT: 3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [strand1] f2(n(A@strand1, ~r'@strand1), KAB@strand1)
+   [strand1] f4(n(A@strand1, ~r'@strand1), n(A@strand1, ~r@strand1), A@strand1, B@strand1)
+   pair instance: <n(v0, ~v1), n(v0, ~v2), v0, v3>   (related through: strand1 / strand1)
+ - [strand2] f2(n(B@strand2, ~r@strand2), KAB@strand2)
+   [strand2] f4(n(B@strand2, ~r@strand2), M@strand2, A@strand2, B@strand2)
+   pair instance: <n(v0, ~v1), v2, v3, v0>   (related through: strand2 / strand2)
+ - [attack0_strand1] f2(n(a, ~r'@attack0_strand1), KAB@attack0_strand1)
+   [attack0_strand1] f4(n(a, ~r'@attack0_strand1), n(a, ~r@attack0_strand1), a, b)
+   pair instance: <n(a, ~v0), n(a, ~v1), a, b>   (related through: attack0_strand1 / attack0_strand1)

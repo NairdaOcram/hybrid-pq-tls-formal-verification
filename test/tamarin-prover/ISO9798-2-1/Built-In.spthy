@@ -1,0 +1,32 @@
+/*
+  ISO/IEC 9798-2 mechanism 1 (one-pass unilateral authentication, symmetric key),
+  with the OPTIONAL identity field IB, as discussed by Basin, Cremers and Meier
+  (JCS 2013, Amendment 2). Two variants share the same bidirectional key:
+     V1 : A -> B : Text2, {TN, IB, Text1}K     (IB present)
+     V2 : A -> B : Text2, {TN, Text1}K         (IB omitted)
+  A V2 recipient parses a V1 token {TN, IB, Text1} as {TN, Text1'} with
+  Text1' = <IB, Text1>: the recipient accepts a text that was never sent.
+  The confused field Text1' is the TAIL of the tuple: per-arity variadic misses it.
+*/
+theory ISO9798_2_1_Variants_Pair
+begin
+builtins: symmetric-encryption
+
+rule Key: [ Fr(~k) ] --> [ !Key($A, $B, ~k), !Key($B, $A, ~k) ]
+rule Reveal: [ !Key($A, $B, k) ] --[ Reveal($A), Reveal($B) ]-> [ Out(k) ]
+
+rule A_V1: [ Fr(~tn), Fr(~txt), !Key($A, $B, k) ]
+  --[ Sent(~txt) ]-> [ Out(<'text2', senc(<~tn, $B, ~txt>, k)>), Out(~txt) ]
+rule A_V2: [ Fr(~tn), Fr(~txt), !Key($A, $B, k) ]
+  --[ Sent(~txt) ]-> [ Out(<'text2', senc(<~tn, ~txt>, k)>), Out(~txt) ]
+rule B_V1: [ In(<t2, senc(<tn, $B, txt>, k)>), !Key($B, $A, k) ]
+  --[ Accept($B, $A, txt) ]-> [ ]
+rule B_V2: [ In(<t2, senc(<tn, txt>, k)>), !Key($B, $A, k) ]
+  --[ Accept($B, $A, txt) ]-> [ ]
+
+lemma executability: exists-trace
+  "Ex B A t #i #j. Sent(t)@i & Accept(B,A,t)@j & not(Ex #r. Reveal(A)@r)"
+// integrity of the authenticated text: B only accepts texts that an honest party sent
+lemma text_integrity:
+  "All B A t #i. Accept(B,A,t)@i ==> (Ex #j. Sent(t)@j) | (Ex #r. Reveal(A)@r)"
+end

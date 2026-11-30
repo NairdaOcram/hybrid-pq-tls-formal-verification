@@ -1,0 +1,171 @@
+type skey.
+free att:channel.
+free sloc:bitstring.
+free spubkey:bitstring.
+fun aenc(bitstring,bitstring):bitstring.
+fun first(bitstring):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(skey):bitstring.
+fun rep(bitstring,bitstring):bitstring[private].
+fun report(bitstring):bitstring.
+event eHonestP(bitstring,bitstring).
+event ePoutput(bitstring,bitstring).
+event eSessionP(bitstring,bitstring).
+event eSessionV(bitstring,bitstring).
+event eTest().
+event eVoutput(bitstring,bitstring).
+equation forall x:bitstring, y:bitstring;   first((x, y)) = x.
+reduc forall x_1:bitstring, x_2:bitstring;   check_rep(rep(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   get_rep(rep(x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:bitstring, x_2:skey;   adec(aenc(x_1, pk(x_2)), x_2) = x_1.
+(*can_run_p*)
+query h1:bitstring, h2:bitstring, t:time; event(ePoutput( h1, h2 ))@t .
+(*can_run_v*)
+query h1:bitstring, h2:bitstring, t:time; event(eVoutput( h1, h2 ))@t .
+(*sanity1*)
+query k:bitstring, pka:bitstring, t1:time;
+ event(eSessionP( pka, k ))@t1
+.
+(*sanity2*)
+query k:bitstring, pka:bitstring, t1:time;
+ event(eSessionV( pka, k ))@t1
+.
+(*sanity3*)
+query k:bitstring, pka:bitstring, t1:time, t2:time;
+ (event(eSessionV( pka, k ))@t1) ==>
+ ((event(eSessionP( pka, k ))@t2) && (t2 < t1))
+.
+(*secrecy*)
+query k:bitstring, pka:bitstring, t1:time, t2:time;
+ (event(eSessionV( pka, k ))@t1) && (attacker( k )@t2)
+.
+let r()=
+    in(att,pkV_2:bitstring);
+    !
+    (new k_2:bitstring;
+     event eSessionP( pkV_2, k_2 );
+     let signed_2:bitstring=rep(aenc(k_2, pkV_2), (sloc, pkV_2)) in
+     event ePoutput( aenc(k_2, pkV_2), signed_2 );
+     out(att,(aenc(k_2, pkV_2), signed_2))).
+let v(skV_3:bitstring)=
+    new skV_4:skey;
+    event eHonestP( pk(skV_4), spubkey );
+    out(att,pk(skV_4));
+    in(att,(cypher_2:bitstring, signed_2:bitstring));
+    let k_2:bitstring=adec(cypher_2, skV_4) in
+    event eTest( );
+    let (=cypher_2)=check_rep(signed_2, (sloc, pk(skV_4))) in 
+        (event eVoutput( aenc(k_2, pk(skV_4)), signed_2 );
+         event eSessionV( pk(skV_4), k_2 )).
+
+
+process
+    (
+    ((!
+      (in(att,pkV_2:bitstring);
+       !
+       (new k_3:bitstring;
+        event eSessionP( pkV_2, k_3 );
+        let signed_3:bitstring=rep(aenc(k_3, pkV_2), (sloc, pkV_2)) in
+        event ePoutput( aenc(k_3, pkV_2), signed_3 );
+        out(att,(aenc(k_3, pkV_2), signed_3)))))
+   | (!
+      (new skV_2:skey;
+       event eHonestP( pk(skV_2), spubkey );
+       out(att,pk(skV_2));
+       in(att,(cypher_2:bitstring, signed_4:bitstring));
+       let k_4:bitstring=adec(cypher_2, skV_2) in
+       event eTest( );
+       let (=cypher_2)=check_rep(signed_4, (sloc, pk(skV_2))) in 
+           (event eVoutput( aenc(k_4, pk(skV_2)), signed_4 );
+            event eSessionV( pk(skV_2), k_4 )))))
+    )| in(att,(x:bitstring,y:bitstring)); if first(y) <>
+                                             sloc then out(att, rep(x,y))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `can_run_p' references action 
+    fact "Poutput" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `can_run_v' references action 
+    fact "Voutput" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity1' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity2' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity3' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity3' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `can_run_p' references action 
+    fact "Poutput" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `can_run_v' references action 
+    fact "Voutput" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity1' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity2' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity3' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity3' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

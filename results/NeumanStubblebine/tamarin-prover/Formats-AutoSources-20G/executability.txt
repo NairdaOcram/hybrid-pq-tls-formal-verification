@@ -1,0 +1,400 @@
+Fri Nov  6 04:48:17 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory NS_Untagged_Formats] Theory loaded
+[Theory NS_Untagged_Formats] Theory translated
+[Theory NS_Untagged_Formats] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory NS_Untagged_Formats begin
+
+// Function signature and definition of the equational theory E
+
+functions: enc2/3, fst/1, func2/2, func3/3, func4/4, g1enc2/1, g1tkt/1,
+           g2enc2/1, g2tkt/1, g3enc2/1, g3tkt/1, get1func2/1, get1func3/1,
+           get1func4/1, get2func2/1, get2func3/1, get2func4/1, get3func3/1,
+           get3func4/1, get4func4/1, pair/2, sdec/2, senc/2, snd/1, tkt/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    g1enc2(enc2(x1, x2, x3)) = x1,
+    g1tkt(tkt(x1, x2, x3)) = x1,
+    g2enc2(enc2(x1, x2, x3)) = x2,
+    g2tkt(tkt(x1, x2, x3)) = x2,
+    g3enc2(enc2(x1, x2, x3)) = x3,
+    g3tkt(tkt(x1, x2, x3)) = x3,
+    get1func2(func2(x1, x2)) = x1,
+    get1func3(func3(x1, x2, x3)) = x1,
+    get1func4(func4(x1, x2, x3, x4)) = x1,
+    get2func2(func2(x1, x2)) = x2,
+    get2func3(func3(x1, x2, x3)) = x2,
+    get2func4(func4(x1, x2, x3, x4)) = x2,
+    get3func3(func3(x1, x2, x3)) = x3,
+    get3func4(func4(x1, x2, x3, x4)) = x3,
+    get4func4(func4(x1, x2, x3, x4)) = x4,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Init:
+   [ Fr( ~k ) ] --> [ !Ltk( ~k, $X ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal:
+   [ !Ltk( ~k, $X ) ] --[ Reveal( $X ) ]-> [ Out( ~k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_1:
+   [ Fr( ~na ) ]
+  --[
+  AUTO_OUT_TERM_0_0_1__B_1( func2($A, ~na) ),
+  AUTO_OUT_TERM_0_0_0__B_1( func2($A, ~na) )
+  ]->
+   [ Out( func2($A, ~na) ), StA( $A, $B, ~na ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_1:
+   [ In( func2(a, na) ), Fr( ~nb ), Fr( ~tb ), !Ltk( ~kbs, $B ) ]
+  --[
+  AUTO_OUT_TERM_0_0_2__S( func3($B, senc(enc2(a, na, ~tb), ~kbs), ~nb) ),
+  AUTO_OUT_TERM_0_0_1_0_2__S( enc2(a, na, ~tb) ),
+  AUTO_OUT_TERM_0_0_1_0_1__S( enc2(a, na, ~tb) ),
+  AUTO_IN_TERM_0_0_1__B_1( func2(a, na), na ),
+  AUTO_IN_TERM_0_0_0__B_1( func2(a, na), a )
+  ]->
+   [
+   Out( func3($B, senc(enc2(a, na, ~tb), ~kbs), ~nb) ),
+   StB( a, $B, na, ~nb, ~tb )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S:
+   [
+   In( func3(b, senc(enc2(a, na, tb), ~kbs), nb) ), !Ltk( ~kas, a ),
+   !Ltk( ~kbs, b ), Fr( ~kab )
+   ]
+  --[
+  AUTO_OUT_TERM_0_0_2__A_2( func3(senc(func4(b, na, ~kab, tb), ~kas),
+                                  senc(tkt(a, ~kab, tb), ~kbs), nb)
+  ),
+  AUTO_OUT_TERM_0_0_1__A_2( func3(senc(func4(b, na, ~kab, tb), ~kas),
+                                  senc(tkt(a, ~kab, tb), ~kbs), nb)
+  ),
+  AUTO_IN_TERM_0_0_2__S( func3(b, senc(enc2(a, na, tb), ~kbs), nb), nb ),
+  AUTO_IN_TERM_0_0_1_0_2__S( enc2(a, na, tb), tb ),
+  AUTO_IN_TERM_0_0_1_0_1__S( enc2(a, na, tb), na ), Running_S( a, b, ~kab )
+  ]->
+   [
+   Out( func3(senc(func4(b, na, ~kab, tb), ~kas),
+              senc(tkt(a, ~kab, tb), ~kbs), nb)
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_2:
+   [
+   In( func3(senc(func4($B, ~na, kab, tb), ~kas), tkt, nb) ),
+   !Ltk( ~kas, $A ), StA( $A, $B, ~na )
+   ]
+  --[
+  AUTO_IN_TERM_0_0_2__A_2( func3(senc(func4($B, ~na, kab, tb), ~kas), tkt,
+                                 nb),
+                           nb
+  ),
+  AUTO_IN_TERM_0_0_1__A_2( func3(senc(func4($B, ~na, kab, tb), ~kas), tkt,
+                                 nb),
+                           tkt
+  ),
+  AUTO_OUT_TERM_0_0_1__B_1( func2(tkt, senc(nb, kab)) ),
+  AUTO_OUT_TERM_0_0_0__B_1( func2(tkt, senc(nb, kab)) ),
+  Commit_A( $A, $B, kab ), Secret( $A, $B, kab )
+  ]->
+   [ Out( func2(tkt, senc(nb, kab)) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_2:
+   [
+   In( func2(senc(tkt(a, kab, ~tb), ~kbs), senc(~nb, kab)) ),
+   !Ltk( ~kbs, $B ), StB( a, $B, na, ~nb, ~tb )
+   ]
+  --[ Commit_B( a, $B, kab ), Secret( a, $B, kab ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma executability:
+  exists-trace
+  "∃ A B k #i #j #l.
+    ((((Running_S( A, B, k ) @ #i) ∧ (Commit_A( A, B, k ) @ #j)) ∧
+      (Commit_B( A, B, k ) @ #l)) ∧
+     (¬(∃ #r. Reveal( A ) @ #r))) ∧
+    (¬(∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ A B k #i #j #l.
+  (Running_S( A, B, k ) @ #i) ∧
+  (Commit_A( A, B, k ) @ #j) ∧
+  (Commit_B( A, B, k ) @ #l)
+ ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧ (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !Ltk( ~kas, $A ) ▶₁ #i )
+  case Init
+  solve( !Ltk( ~kbs, $B ) ▶₂ #i )
+    case Init
+    solve( !Ltk( ~kas.1, $A ) ▶₁ #j )
+      case Init
+      solve( StA( $A, $B, ~na.1 ) ▶₂ #j )
+        case A_1
+        solve( !Ltk( ~kbs.1, $B ) ▶₁ #l )
+          case Init
+          solve( StB( $A, $B, na.2, ~nb.2, ~tb.2 ) ▶₂ #l )
+            case B_1
+            solve( !KU( func3($B, senc(enc2($A, na, tb), ~kbs), nb) ) @ #vk )
+              case B_1
+              solve( !KU( func3(senc(func4($B, ~na.1, ~kab, tb.1), ~kas.1), tkt, nb.1)
+                     ) @ #vk.1 )
+                case S
+                solve( !KU( func2(senc(tkt($A, ~kab, ~tb.1), ~kbs.1), senc(~nb.1, ~kab))
+                       ) @ #vk.2 )
+                  case A_2
+                  solve( !KU( func3(senc(func4($B.1, ~na.2, ~kab, tb.2), ~kas.1),
+                                    senc(tkt($A, ~kab, ~tb.1), ~kbs.1), ~nb.1)
+                         ) @ #vk.5 )
+                    case S
+                    solve( !KU( func2($A, ~na) ) @ #vk.3 )
+                      case A_1
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma Secrecy:
+  all-traces
+  "¬(∃ A B k #i #j.
+      (((Secret( A, B, k ) @ #i) ∧ (K( k ) @ #j)) ∧
+       (¬(∃ #r. Reveal( A ) @ #r))) ∧
+      (¬(∃ #r. Reveal( B ) @ #r)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B k #i #j.
+  (Secret( A, B, k ) @ #i) ∧ (K( k ) @ #j)
+ ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧ (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma agreement_B:
+  all-traces
+  "∀ A B k #i.
+    (Commit_B( A, B, k ) @ #i) ⇒
+    (((∃ #j. Running_S( A, B, k ) @ #j) ∨ (∃ #r. Reveal( A ) @ #r)) ∨
+     (∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B k #i.
+  (Commit_B( A, B, k ) @ #i)
+ ∧
+  (∀ #j. (Running_S( A, B, k ) @ #j) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lemma AUTO_typing [sources]:
+  all-traces
+  "(((((((⊤) ∧
+         (∀ x m #i.
+           (AUTO_IN_TERM_0_0_0__B_1( m, x ) @ #i) ⇒
+           ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+            (∃ #j. (AUTO_OUT_TERM_0_0_0__B_1( m ) @ #j) ∧ (#j < #i))))) ∧
+        (∀ x m #i.
+          (AUTO_IN_TERM_0_0_1__B_1( m, x ) @ #i) ⇒
+          ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+           (∃ #j. (AUTO_OUT_TERM_0_0_1__B_1( m ) @ #j) ∧ (#j < #i))))) ∧
+       (∀ x m #i.
+         (AUTO_IN_TERM_0_0_1_0_1__S( m, x ) @ #i) ⇒
+         ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+          (∃ #j. (AUTO_OUT_TERM_0_0_1_0_1__S( m ) @ #j) ∧ (#j < #i))))) ∧
+      (∀ x m #i.
+        (AUTO_IN_TERM_0_0_1_0_2__S( m, x ) @ #i) ⇒
+        ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+         (∃ #j. (AUTO_OUT_TERM_0_0_1_0_2__S( m ) @ #j) ∧ (#j < #i))))) ∧
+     (∀ x m #i.
+       (AUTO_IN_TERM_0_0_2__S( m, x ) @ #i) ⇒
+       ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+        (∃ #j. (AUTO_OUT_TERM_0_0_2__S( m ) @ #j) ∧ (#j < #i))))) ∧
+    (∀ x m #i.
+      (AUTO_IN_TERM_0_0_1__A_2( m, x ) @ #i) ⇒
+      ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+       (∃ #j. (AUTO_OUT_TERM_0_0_1__A_2( m ) @ #j) ∧ (#j < #i))))) ∧
+   (∀ x m #i.
+     (AUTO_IN_TERM_0_0_2__A_2( m, x ) @ #i) ⇒
+     ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #j. (AUTO_OUT_TERM_0_0_2__A_2( m ) @ #j) ∧ (#j < #i))))"
+/*
+guarded formula characterizing all counter-examples:
+"((∃ x m #i.
+    (AUTO_IN_TERM_0_0_0__B_1( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_0__B_1( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_1__B_1( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1__B_1( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_1_0_1__S( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1_0_1__S( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_1_0_2__S( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1_0_2__S( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_2__S( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_2__S( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_1__A_2( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1__A_2( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_2__A_2( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_2__A_2( m ) @ #j) ⇒ ¬(#j < #i))))"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/NeumanStubblebine/Formats.spthy
+
+  processing time: 6.35s
+  
+  executability (exists-trace): verified (13 steps)
+  Secrecy (all-traces): analysis incomplete (1 steps)
+  agreement_B (all-traces): analysis incomplete (1 steps)
+  AUTO_typing (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+Fri Nov  6 04:48:24 PM CET 2026
+	Command being timed: "./scripts/NeumanStubblebine/tamarin-prover/Formats-AutoSources-20G/executability.sh"
+	User time (seconds): 19.05
+	System time (seconds): 0.12
+	Percent of CPU this job got: 300%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 200108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 63369
+	Voluntary context switches: 42249
+	Involuntary context switches: 546
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

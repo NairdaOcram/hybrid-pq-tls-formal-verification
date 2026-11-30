@@ -1,0 +1,90 @@
+(* Otway-Rees, UNTAGGED, fixed-arity free symbols func2..func5 WITHOUT the [data]
+   option. The attacker's ability to take funcn(...) apart is given by explicit
+   projection destructors getifuncn, as in the equations of the Tamarin
+   VariadicSymbol model (get1func2(func2(x1,x2)) = x1, ...). Processes cannot
+   pattern-match on a non-data constructor, so each tuple pattern of VariadicSymbol.pv
+   is written with projections and equality tests: a projection fails unless
+   its argument is built with that very funcn, so a role accepts exactly the
+   messages the corresponding tuple pattern accepts.
+   Same roles, same messages, same queries as VariadicSymbol.pv and VariadicSymbol-FixedArity.pv. *)
+free c: channel.
+type key.
+fun func2(bitstring, bitstring): bitstring.
+reduc forall x1, x2: bitstring; get1func2(func2(x1, x2)) = x1.
+reduc forall x1, x2: bitstring; get2func2(func2(x1, x2)) = x2.
+fun func3(bitstring, bitstring, bitstring): bitstring.
+reduc forall x1, x2, x3: bitstring; get1func3(func3(x1, x2, x3)) = x1.
+reduc forall x1, x2, x3: bitstring; get2func3(func3(x1, x2, x3)) = x2.
+reduc forall x1, x2, x3: bitstring; get3func3(func3(x1, x2, x3)) = x3.
+fun func4(bitstring, bitstring, bitstring, bitstring): bitstring.
+reduc forall x1, x2, x3, x4: bitstring; get1func4(func4(x1, x2, x3, x4)) = x1.
+reduc forall x1, x2, x3, x4: bitstring; get2func4(func4(x1, x2, x3, x4)) = x2.
+reduc forall x1, x2, x3, x4: bitstring; get3func4(func4(x1, x2, x3, x4)) = x3.
+reduc forall x1, x2, x3, x4: bitstring; get4func4(func4(x1, x2, x3, x4)) = x4.
+fun func5(bitstring, bitstring, bitstring, bitstring, bitstring): bitstring.
+reduc forall x1, x2, x3, x4, x5: bitstring; get1func5(func5(x1, x2, x3, x4, x5)) = x1.
+reduc forall x1, x2, x3, x4, x5: bitstring; get2func5(func5(x1, x2, x3, x4, x5)) = x2.
+reduc forall x1, x2, x3, x4, x5: bitstring; get3func5(func5(x1, x2, x3, x4, x5)) = x3.
+reduc forall x1, x2, x3, x4, x5: bitstring; get4func5(func5(x1, x2, x3, x4, x5)) = x4.
+reduc forall x1, x2, x3, x4, x5: bitstring; get5func5(func5(x1, x2, x3, x4, x5)) = x5.
+fun senc(bitstring, key): bitstring.
+reduc forall x: bitstring, k: key; sdec(senc(x, k), k) = x.
+fun lt(bitstring): key [private].   (* long-term key shared by an agent and S *)
+fun k2b(key): bitstring [data].     (* keys travel as bitstrings *)
+free A, B: bitstring.
+
+event AcceptA(bitstring).
+event AcceptB(bitstring).
+query x: bitstring; event(AcceptA(x)) && attacker(x).
+query x: bitstring; event(AcceptB(x)) && attacker(x).
+
+let RoleA(a: bitstring, b: bitstring) =
+  new m: bitstring; new na: bitstring;
+  out(c, func4(m, a, b, senc(func4(na, m, a, b), lt(a))));
+  in(c, z: bitstring);                                   (* (=m, y) *)
+  if get1func2(z) = m then
+  let y = get2func2(z) in
+  let w = sdec(y, lt(a)) in                              (* (=na, kab) *)
+  if get1func2(w) = na then
+  let kab = get2func2(w) in
+  event AcceptA(kab).
+
+let RoleB(b: bitstring) =
+  in(c, z: bitstring);                                   (* (m, a, =b, x) *)
+  let m = get1func4(z) in
+  let a = get2func4(z) in
+  if get3func4(z) = b then
+  let x = get4func4(z) in
+  new nb: bitstring;
+  out(c, func5(m, a, b, x, senc(func4(nb, m, a, b), lt(b))));
+  in(c, z2: bitstring);                                  (* (=m, xa, y) *)
+  if get1func3(z2) = m then
+  let xa = get2func3(z2) in
+  let y = get3func3(z2) in
+  let w = sdec(y, lt(b)) in                              (* (=nb, kab) *)
+  if get1func2(w) = nb then
+  let kab = get2func2(w) in
+  event AcceptB(kab);
+  out(c, func2(m, xa)).
+
+let RoleS =
+  in(c, z: bitstring);                                   (* (m, a, b, x, y) *)
+  let m = get1func5(z) in
+  let a = get2func5(z) in
+  let b = get3func5(z) in
+  let x = get4func5(z) in
+  let y = get5func5(z) in
+  let u = sdec(x, lt(a)) in                              (* (na, =m, =a, =b) *)
+  let na = get1func4(u) in
+  if get2func4(u) = m then
+  if get3func4(u) = a then
+  if get4func4(u) = b then
+  let v = sdec(y, lt(b)) in                              (* (nb, =m, =a, =b) *)
+  let nb = get1func4(v) in
+  if get2func4(v) = m then
+  if get3func4(v) = a then
+  if get4func4(v) = b then
+  new kab: key;
+  out(c, func3(m, senc(func2(na, k2b(kab)), lt(a)), senc(func2(nb, k2b(kab)), lt(b)))).
+
+process (!RoleA(A, B)) | (!RoleB(B)) | (!RoleS)

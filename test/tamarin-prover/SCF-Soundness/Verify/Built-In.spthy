@@ -1,0 +1,21 @@
+theory Verify_Pair
+begin
+/* A signature that is checked with the equation verify(sign(m,sk),m,pk(sk)) = true.
+   Pairs: the intruder chooses y = <b,c>, the signed 2-tuple <'a',y> is the 3-tuple <'a',b,c>, Check accepts.
+   Flat:  sign(func2('a',y),sk) never verifies against func3('a',b,c). */
+builtins: signing
+
+rule Key: [ Fr(~sk) ] --> [ !Sk(~sk), Out(pk(~sk)) ]
+
+// signs an intruder-chosen value y as the tail of a 2-tuple
+rule Sign: [ !Sk(sk), In(y) ] --[ Signed(y) ]-> [ Out(sign(<'a', y>, sk)) ]
+
+// accepts a signature over a 3-tuple
+rule Check: [ !Sk(sk), In(sig), In(b), In(c) ]
+  --[ Eq(verify(sig, <'a', b, c>, pk(sk)), true), Accepted(b, c) ]-> [ ]
+
+restriction Equality: "All x y #i. Eq(x, y)@i ==> x = y"
+
+lemma exec_sign: exists-trace "Ex y #i. Signed(y)@i"
+lemma never_accept: "not (Ex b c #i. Accepted(b, c)@i)"
+end

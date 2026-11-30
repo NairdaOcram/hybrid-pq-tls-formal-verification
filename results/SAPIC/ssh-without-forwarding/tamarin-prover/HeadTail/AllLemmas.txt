@@ -1,0 +1,1758 @@
+Wed Nov 18 05:16:09 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory temp_HeadTail] Theory loaded
+[Theory temp_HeadTail] Theory translated
+[Theory temp_HeadTail] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory temp_HeadTail begin
+
+// Function signature and definition of the equational theory E
+
+builtins: diffie-hellman
+functions: fst/1[destructor], hash/1, kdfPtoS/1, kdfStoP/1, ofst/1,
+           opair/2, osnd/1, pair/2, pk/1, sdec/2[destructor], senc/2, sign/2,
+           snd/1[destructor], true/0, verify/3[destructor]
+equations:
+    fst(<x.1, x.2>) = x.1,
+    ofst(opair(x, y)) = x,
+    osnd(opair(x, y)) = y,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+
+
+heuristic: p
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lemma secretP [reuse]:
+  all-traces "¬(∃ k #i #j. (KeyP( k ) @ #i) ∧ (!KU( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ k #i #j. (KeyP( k ) @ #i) ∧ (!KU( k ) @ #j)"
+*/
+simplify
+solve( State_111111111111111( ~a, ~skP, ~skS, B, opks, sig ) ▶₀ #i )
+  case eventAcceptPgaBpkskSpkskP_0_11111111111111
+  solve( !KU( opair(sign(opair('server_sign',
+                               hash(opair(pk(~skS), opair('g'^~a, B)))),
+                         ~skS),
+                    opair(pk(~skS), B))
+         ) @ #vk )
+    case c_opair
+    solve( !KU( sign(opair('server_sign',
+                           hash(opair(pk(~skS), opair('g'^~a, B)))),
+                     ~skS)
+           ) @ #vk.1 )
+      case c_sign
+      solve( !KU( opair(pk(~skS), B) ) @ #vk.2 )
+        case c_opair
+        solve( !KU( opair('server_sign', hash(opair(pk(~skS), opair('g'^~a, B))))
+               ) @ #vk.3 )
+          case c_opair
+          by solve( !KU( ~skS ) @ #vk.4 )
+        qed
+      next
+        case ingAbitstring_0_111111121
+        solve( !KU( 'g'^(~a*~b) ) @ #j )
+          case c_exp
+          solve( !KU( opair('server_sign',
+                            hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))
+                 ) @ #vk.3 )
+            case c_opair
+            by solve( !KU( ~skS ) @ #vk.4 )
+          qed
+        next
+          case ingAbitstring_0_111111121
+          solve( !KU( opair('server_sign',
+                            hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))
+                 ) @ #vk.3 )
+            case c_opair
+            by solve( !KU( ~skS ) @ #vk.4 )
+          qed
+        next
+          case newa_0_111111111
+          solve( !KU( opair('server_sign',
+                            hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))
+                 ) @ #vk.3 )
+            case c_opair
+            by solve( !KU( ~skS ) @ #vk.4 )
+          qed
+        qed
+      qed
+    next
+      case ingAbitstring_0_111111121
+      solve( !KU( 'g'^(~a*~b) ) @ #j )
+        case c_exp
+        solve( !KU( opair(pk(~skS), 'g'^~b) ) @ #vk.2 )
+          case c_opair
+          by solve( !KU( ~a ) @ #vk.6 )
+        next
+          case ingAbitstring_0_111111121
+          by solve( !KU( ~a ) @ #vk.6 )
+        qed
+      next
+        case ingAbitstring_0_111111121
+        by solve( !KU( ~a ) @ #vk.4 )
+      next
+        case newa_0_111111111
+        solve( !KU( opair(pk(~skS), 'g'^~b) ) @ #vk.2 )
+          case c_opair
+          by solve( !KU( ~b ) @ #vk.4 )
+        next
+          case ingAbitstring_0_111111121
+          by solve( !KU( ~b ) @ #vk.4 )
+        qed
+      qed
+    qed
+  next
+    case ingAbitstring_0_111111121
+    solve( !KU( 'g'^(~a*~b) ) @ #j )
+      case c_exp
+      by solve( !KU( ~a ) @ #vk.4 )
+    next
+      case ingAbitstring_0_111111121
+      by solve( !KU( ~a ) @ #vk.2 )
+    next
+      case newa_0_111111111
+      by solve( !KU( ~b ) @ #vk.2 )
+    qed
+  qed
+qed
+
+lemma injPS [reuse]:
+  all-traces
+  "∀ a b skS skP #i.
+    (AcceptP( a, b, skS, skP ) @ #i) ⇒
+    (∃ skP2 #j. (#j < #i) ∧ (AcceptS( a, b, skS, skP2 ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ a b skS skP #i.
+  (AcceptP( a, b, skS, skP ) @ #i)
+ ∧
+  ∀ skP2 #j. (AcceptS( a, b, skS, skP2 ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( State_11111111111111( ~a, ~skP, ~skS, b, opks, sig ) ▶₀ #i )
+  case ifverifysigopairserversignhashopairpkskSopairgaBbitstringpkskStrue_0_1111111111111
+  solve( !KU( opair(sign(opair('server_sign',
+                               hash(opair(pk(~skS), opair('g'^~a, b)))),
+                         ~skS),
+                    opair(pk(~skS), b))
+         ) @ #vk )
+    case c_opair
+    solve( !KU( sign(opair('server_sign',
+                           hash(opair(pk(~skS), opair('g'^~a, b)))),
+                     ~skS)
+           ) @ #vk.1 )
+      case c_sign
+      solve( !KU( opair(pk(~skS), b) ) @ #vk.2 )
+        case c_opair
+        solve( !KU( opair('server_sign', hash(opair(pk(~skS), opair('g'^~a, b))))
+               ) @ #vk.3 )
+          case c_opair
+          by solve( !KU( ~skS ) @ #vk.4 )
+        qed
+      next
+        case ingAbitstring_0_111111121
+        solve( !KU( opair('server_sign',
+                          hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))
+               ) @ #vk.3 )
+          case c_opair
+          by solve( !KU( ~skS ) @ #vk.4 )
+        qed
+      qed
+    next
+      case ingAbitstring_0_111111121
+      by contradiction /* from formulas */
+    qed
+  next
+    case ingAbitstring_0_111111121
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma injSP [reuse, use_induction]:
+  all-traces
+  "∀ a b skS skP #i.
+    (AcceptS2( a, b, skS, skP ) @ #i) ⇒
+    (∃ #j. (#j < #i) ∧ (AcceptP2( a, b, skS, skP ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ a b skS skP #i.
+  (AcceptS2( a, b, skS, skP ) @ #i)
+ ∧
+  ∀ #j. (AcceptP2( a, b, skS, skP ) @ #j) ⇒ ¬(#j < #i)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  simplify
+  solve( (last(#i))  ∥
+         (∃ #j.
+           (AcceptP2( a, 'g'^~b, pk(~skS), pk(~skP) ) @ #j)
+          ∧
+           (¬(last(#j))) ∧ (#j < #i)) )
+    case case_1
+    solve( State_111111121111111111111( ~b, ~skP, ~skS, mess, mess2, sig2,
+                                        signans, userauth, a
+           ) ▶₀ #i )
+      case ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_0_11111112111111111111
+      solve( !KU( senc(opair('user_answer',
+                             opair(hash(opair(pk(~skS), opair(a, 'g'^~b))),
+                                   sign(hash(opair(pk(~skS), opair(a, 'g'^~b))), ~skP))),
+                       kdfPtoS(opair(z, hash(opair(pk(~skS), opair(a, 'g'^~b))))))
+             ) @ #vk )
+        case c_senc
+        solve( !KU( kdfPtoS(opair(z, hash(opair(pk(~skS), opair(a, 'g'^~b)))))
+               ) @ #vk.4 )
+          case c_kdfPtoS
+          solve( !KU( senc(opair('user_auth', pk(~skP)),
+                           kdfPtoS(opair(z.1, hash(opair(pk(~skS), opair(a, 'g'^~b))))))
+                 ) @ #vk.2 )
+            case c_senc
+            solve( !KU( kdfPtoS(opair(z.1, hash(opair(pk(~skS), opair(a, 'g'^~b)))))
+                   ) @ #vk.7 )
+              case c_kdfPtoS
+              solve( !KU( opair('user_answer',
+                                opair(hash(opair(pk(~skS), opair(a, 'g'^~b))),
+                                      sign(hash(opair(pk(~skS), opair(a, 'g'^~b))), ~skP)))
+                     ) @ #vk.5 )
+                case c_opair
+                solve( !KU( opair(z, hash(opair(pk(~skS), opair(a, 'g'^~b)))) ) @ #vk.6 )
+                  case c_opair
+                  solve( !KU( opair('user_auth', pk(~skP)) ) @ #vk.7 )
+                    case c_opair
+                    solve( !KU( opair(z.1, hash(opair(pk(~skS), opair(a, 'g'^~b))))
+                           ) @ #vk.8 )
+                      case c_opair
+                      solve( !KU( opair(hash(opair(pk(~skS), opair(a, 'g'^~b))),
+                                        sign(hash(opair(pk(~skS), opair(a, 'g'^~b))), ~skP))
+                             ) @ #vk.10 )
+                        case c_opair
+                        solve( !KU( hash(opair(pk(~skS), opair(a, 'g'^~b))) ) @ #vk.12 )
+                          case c_hash
+                          solve( !KU( sign(hash(opair(pk(~skS), opair(a, 'g'^~b))), ~skP)
+                                 ) @ #vk.16 )
+                            case c_sign
+                            solve( !KU( opair(pk(~skS), opair(a, 'g'^~b)) ) @ #vk.17 )
+                              case c_opair
+                              by solve( !KU( ~skP ) @ #vk.18 )
+                            qed
+                          next
+                            case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                            by contradiction /* from formulas */
+                          qed
+                        next
+                          case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                          by contradiction /* cyclic */
+                        qed
+                      next
+                        case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  next
+                    case eventKeyPBa_0_111111111111111
+                    solve( State_111111121( ~skP.1, ~skS ) ▶₀ #j )
+                      case p_1_111111
+                      solve( !KU( opair(z.1, hash(opair(pk(~skS), opair(a, 'g'^~b))))
+                             ) @ #vk.9 )
+                        case c_opair
+                        solve( !KU( opair(hash(opair(pk(~skS), opair(a, 'g'^~b))),
+                                          sign(hash(opair(pk(~skS), opair(a, 'g'^~b))), ~skP))
+                               ) @ #vk.11 )
+                          case c_opair
+                          solve( !KU( hash(opair(pk(~skS), opair(a, 'g'^~b))) ) @ #vk.13 )
+                            case c_hash
+                            solve( !KU( opair('g'^(~a.1*~b.1),
+                                              hash(opair(pk(~skS), opair('g'^~a.1, 'g'^~b.1))))
+                                   ) @ #vk.15 )
+                              case c_opair
+                              by contradiction /* from formulas */
+                            qed
+                          next
+                            case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                            by contradiction /* cyclic */
+                          qed
+                        next
+                          case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case eventKeyPBa_0_111111111111111
+            solve( !KU( opair('user_answer',
+                              opair(hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))),
+                                    sign(hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))), ~skP)))
+                   ) @ #vk.4 )
+              case c_opair
+              solve( !KU( opair('g'^(~a*~b),
+                                hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))
+                     ) @ #vk.5 )
+                case c_opair
+                by contradiction /* from formulas */
+              qed
+            next
+              case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+        by contradiction /* from formulas */
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma secretS [reuse]:
+  all-traces "¬(∃ k #i #j. (KeyS2( k ) @ #i) ∧ (!KU( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ k #i #j. (KeyS2( k ) @ #i) ∧ (!KU( k ) @ #j)"
+*/
+simplify
+solve( State_1111111211111111111111( ~b, ~skP, ~skS, mess, mess2, sig2,
+                                     signans, userauth, gA
+       ) ▶₀ #i )
+  case eventAcceptSgAgbpkskSpkskP_0_111111121111111111111
+  solve( State_1111111111111111111( ~a, ~skP, ~skS, 'g'^~b, opks, sig,
+                                    userauth_answer
+         ) ▶₀ #j )
+    case ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_0_111111111111111111
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma executableS2:
+  all-traces "¬(∃ skS skP k h #i. AcceptS2( k, h, skS, skP ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ skS skP k h #i. (AcceptS2( k, h, skS, skP ) @ #i)"
+*/
+simplify
+solve( State_111111121111111111111( ~b, ~skP, ~skS, mess, mess2, sig2,
+                                    signans, userauth, 'g'^~a
+       ) ▶₀ #i )
+  case ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_0_11111112111111111111
+  solve( State_1111111111111111111( ~a, ~skP, ~skS, 'g'^~b, opks, sig,
+                                    userauth_answer
+         ) ▶₀ #j )
+    case ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_0_111111111111111111
+    solve( State_1111111111111111111( ~a, ~skP, ~skS, 'g'^~b, opks, sig,
+                                      userauth_answer
+           ) ▶₀ #j.1 )
+      case ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_0_111111111111111111
+      solve( !KU( senc(opair('user_answer',
+                             opair(hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))),
+                                   sign(hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))), ~skP))),
+                       kdfPtoS(opair('g'^(~a*~b),
+                                     hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))))
+             ) @ #vk )
+        case eventAcceptPgaBpkskSpkskP_0_1111111111111111111
+        solve( !KU( senc(opair('user_auth', pk(~skP)),
+                         kdfPtoS(opair('g'^(~a*~b),
+                                       hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))))
+               ) @ #vk.1 )
+          case eventKeyPBa_0_111111111111111
+          solve( !KU( 'g'^~a ) @ #vk.2 )
+            case newa_0_111111111
+            solve( !KU( senc('userauth_pk_ok',
+                             kdfStoP(opair('g'^(~a*~b),
+                                           hash(opair(pk(~skS), opair('g'^~a, 'g'^~b))))))
+                   ) @ #vk.3 )
+              case outsencuserauthpkokkdfStoPopairgAbhashopairpkskSopairgAbitstringgb_0_1111111211111111
+              solve( !KU( opair(sign(opair('server_sign',
+                                           hash(opair(pk(~skS), opair('g'^~a, 'g'^~b)))),
+                                     ~skS),
+                                opair(pk(~skS), 'g'^~b))
+                     ) @ #vk.4 )
+                case c_opair
+                solve( !KU( sign(opair('server_sign',
+                                       hash(opair(pk(~skS), opair('g'^~a, 'g'^~b)))),
+                                 ~skS)
+                       ) @ #vk.5 )
+                  case ingAbitstring_0_111111121
+                  solve( !KU( opair(pk(~skS), 'g'^~b) ) @ #vk.6 )
+                    case c_opair
+                    solve( !KU( 'g'^~b ) @ #vk.8 )
+                      case ingAbitstring_0_111111121
+                      solve( !KU( pk(~skS) ) @ #vk.8 )
+                        case ingAbitstring_0_111111121
+                        SOLVED // trace found
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) Init[color=#ffffff, process="!", issapicrule]:
+   [ ] --[ Init( ) ]-> [ !Semistate_1( ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) p_1_[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1( ), Fr( ~skS.1 ) ]
+  -->
+   [ !Semistate_1111( ~skS.1 ), Out( pk(~skS.1) ) ]
+
+  /*
+  rule (modulo AC) p_1_[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1( ), Fr( ~skS ) ]
+    -->
+     [ !Semistate_1111( ~skS ), Out( pk(~skS) ) ]
+  */
+
+rule (modulo E) p_1_111[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1111( ~skS.1 ), Fr( ~skP.1 ) ]
+  -->
+   [ !Semistate_1111111( ~skP.1, ~skS.1 ), Out( pk(~skP.1) ) ]
+
+  /*
+  rule (modulo AC) p_1_111[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1111( ~skS ), Fr( ~skP ) ]
+    -->
+     [ !Semistate_1111111( ~skP, ~skS ), Out( pk(~skP) ) ]
+  */
+
+rule (modulo E) newa_0_111111111[color=#408051, process="new ~a.1;",
+                                 issapicrule]:
+   [ State_111111111( ~skP.1, ~skS.1 ), Fr( ~a.1 ) ]
+  -->
+   [ State_11111111111( ~a.1, ~skP.1, ~skS.1 ), Out( 'g'^~a.1 ) ]
+
+  /*
+  rule (modulo AC) newa_0_111111111[color=#408051, process="new ~a.1;",
+                                    issapicrule]:
+     [ State_111111111( ~skP, ~skS ), Fr( ~a ) ]
+    -->
+     [ State_11111111111( ~a, ~skP, ~skS ), Out( 'g'^~a ) ]
+  */
+
+rule (modulo E) inopairsigopairopksBbitstring_0_11111111111[color=#408051,
+                                                            process="in(opair(sig.1, opair(opks.1, B.1:bitstring)));",
+                                                            issapicrule]:
+   [
+   State_11111111111( ~a.1, ~skP.1, ~skS.1 ),
+   In( opair(sig.1, opair(opks.1, B.1)) )
+   ]
+  -->
+   [ State_111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+
+  /*
+  rule (modulo AC) inopairsigopairopksBbitstring_0_11111111111[color=#408051,
+                                                               process="in(opair(sig.1, opair(opks.1, B.1:bitstring)));",
+                                                               issapicrule]:
+     [ State_11111111111( ~a, ~skP, ~skS ), In( opair(sig, opair(opks, B)) ) ]
+    -->
+     [ State_111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+  */
+
+rule (modulo E) ifpkskSopks_0_111111111111[color=#408051,
+                                           process="if pk(~skS.1)=opks.1", issapicrule]:
+   [ State_111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[ Pred_Eq( pk(~skS.1), opks.1 ) ]->
+   [ State_1111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+
+  /*
+  rule (modulo AC) ifpkskSopks_0_111111111111[color=#408051,
+                                              process="if pk(~skS.1)=opks.1", issapicrule]:
+     [ State_111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ Pred_Eq( pk(~skS), opks ) ]->
+     [ State_1111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+  */
+
+rule (modulo E) ifverifysigopairserversignhashopairpkskSopairgaBbitstringpkskStrue_0_1111111111111[color=#408051,
+                                                                                                   process="if verify(sig.1,
+       opair('server_sign',
+             hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring)))),
+       pk(~skS.1))=true",
+                                                                                                   issapicrule]:
+   [ State_1111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[
+  Pred_Eq( verify(sig.1,
+                  opair('server_sign', hash(opair(pk(~skS.1), opair('g'^~a.1, B.1)))),
+                  pk(~skS.1)),
+           true
+  )
+  ]->
+   [ State_11111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+
+  /*
+  rule (modulo AC) ifverifysigopairserversignhashopairpkskSopairgaBbitstringpkskStrue_0_1111111111111[color=#408051,
+                                                                                                      process="if verify(sig.1,
+       opair('server_sign',
+             hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring)))),
+       pk(~skS.1))=true",
+                                                                                                      issapicrule]:
+     [ State_1111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ Pred_Eq( z, true ) ]->
+     [ State_11111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    variants (modulo AC)
+    1. ~a    = ~a.9
+       ~skS  = ~skS.9
+       B     = B.9
+       sig   = sig.9
+       z     = verify(sig.9,
+                      opair('server_sign', hash(opair(pk(~skS.9), opair('g'^~a.9, B.9)))),
+                      pk(~skS.9))
+    
+    2. ~a    = ~x.9
+       ~skS  = ~x.11
+       B     = x.12
+       sig   = sign(opair('server_sign',
+                          hash(opair(pk(~x.11), opair('g'^~x.9, x.12)))),
+                    ~x.11)
+       z     = true
+  */
+
+rule (modulo E) eventAcceptPgaBpkskSpkskP_0_11111111111111[color=#408051,
+                                                           process="event AcceptP( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) );",
+                                                           issapicrule]:
+   [ State_11111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[ AcceptP( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) ) ]->
+   [ State_111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+
+  /*
+  rule (modulo AC) eventAcceptPgaBpkskSpkskP_0_11111111111111[color=#408051,
+                                                              process="event AcceptP( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) );",
+                                                              issapicrule]:
+     [ State_11111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ AcceptP( 'g'^~a, B, pk(~skS), pk(~skP) ) ]->
+     [ State_111111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+  */
+
+rule (modulo E) eventKeyPBa_0_111111111111111[color=#408051,
+                                              process="event KeyP( B.1^~a.1 );", issapicrule]:
+   [ State_111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[ KeyP( B.1^~a.1 ) ]->
+   [
+   State_11111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ),
+   Out( senc(opair('user_auth', pk(~skP.1)),
+             kdfPtoS(opair(B.1^~a.1, hash(opair(pk(~skS.1), opair('g'^~a.1, B.1))))))
+   )
+   ]
+
+  /*
+  rule (modulo AC) eventKeyPBa_0_111111111111111[color=#408051,
+                                                 process="event KeyP( B.1^~a.1 );", issapicrule]:
+     [ State_111111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ KeyP( z ) ]->
+     [
+     State_11111111111111111( ~a, ~skP, ~skS, B, opks, sig ),
+     Out( senc(opair('user_auth', pk(~skP)),
+               kdfPtoS(opair(z, hash(opair(pk(~skS), opair('g'^~a, B))))))
+     )
+     ]
+    variants (modulo AC)
+    1. ~a    = ~a.14
+       B     = B.17
+       z     = B.17^~a.14
+    
+    2. ~a    = ~a.18
+       B     = z.25^inv(~a.18)
+       z     = z.25
+    
+    3. ~a    = ~a.58
+       B     = x.112^x.113
+       z     = x.112^(~a.58*x.113)
+    
+    4. ~a    = ~a.61
+       B     = x.118^inv((~a.61*x.119))
+       z     = x.118^inv(x.119)
+    
+    5. ~a    = ~a.61
+       B     = x.118^(x.119*inv(~a.61))
+       z     = x.118^x.119
+    
+    6. ~a    = ~a.62
+       B     = x.119^(x.120*inv((~a.62*x.121)))
+       z     = x.119^(x.120*inv(x.121))
+    
+    7. B     = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) inuserauthanswer_0_11111111111111111[color=#408051,
+                                                     process="in(userauth_answer.1);", issapicrule]:
+   [
+   State_11111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ),
+   In( userauth_answer.1 )
+   ]
+  -->
+   [
+   State_111111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1,
+                             userauth_answer.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) inuserauthanswer_0_11111111111111111[color=#408051,
+                                                        process="in(userauth_answer.1);", issapicrule]:
+     [
+     State_11111111111111111( ~a, ~skP, ~skS, B, opks, sig ),
+     In( userauth_answer )
+     ]
+    -->
+     [
+     State_111111111111111111( ~a, ~skP, ~skS, B, opks, sig, userauth_answer )
+     ]
+  */
+
+rule (modulo E) ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_0_111111111111111111[color=#408051,
+                                                                                                                   process="if sdec(userauth_answer.1,
+     kdfStoP(opair(B.1^~a.1,
+                   hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring))))))='userauth_pk_ok'",
+                                                                                                                   issapicrule]:
+   [
+   State_111111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1,
+                             userauth_answer.1
+   )
+   ]
+  --[
+  Pred_Eq( sdec(userauth_answer.1,
+                kdfStoP(opair(B.1^~a.1, hash(opair(pk(~skS.1), opair('g'^~a.1, B.1)))))),
+           'userauth_pk_ok'
+  )
+  ]->
+   [
+   State_1111111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1,
+                              userauth_answer.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_0_111111111111111111[color=#408051,
+                                                                                                                      process="if sdec(userauth_answer.1,
+     kdfStoP(opair(B.1^~a.1,
+                   hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring))))))='userauth_pk_ok'",
+                                                                                                                      issapicrule]:
+     [
+     State_111111111111111111( ~a, ~skP, ~skS, B, opks, sig, userauth_answer )
+     ]
+    --[ Pred_Eq( z, 'userauth_pk_ok' ) ]->
+     [
+     State_1111111111111111111( ~a, ~skP, ~skS, B, opks, sig, userauth_answer
+     )
+     ]
+    variants (modulo AC)
+     1. ~a    = ~a.11
+        ~skS  = ~skS.13
+        B     = B.14
+        userauth_answer
+              = userauth_answer.17
+        z     = sdec(userauth_answer.17,
+                     kdfStoP(opair(B.14^~a.11,
+                                   hash(opair(pk(~skS.13), opair('g'^~a.11, B.14))))))
+    
+     2. ~a    = ~a.11
+        ~skS  = ~skS.13
+        B     = DH_neutral
+        userauth_answer
+              = userauth_answer.17
+        z     = sdec(userauth_answer.17,
+                     kdfStoP(opair(DH_neutral,
+                                   hash(opair(pk(~skS.13), opair('g'^~a.11, DH_neutral))))))
+    
+     3. ~a    = ~a.13
+        ~skS  = ~skS.15
+        B     = x.21^x.22
+        userauth_answer
+              = userauth_answer.19
+        z     = sdec(userauth_answer.19,
+                     kdfStoP(opair(x.21^(~a.13*x.22),
+                                   hash(opair(pk(~skS.15), opair('g'^~a.13, x.21^x.22))))))
+    
+     4. ~a    = ~a.15
+        ~skS  = ~skS.17
+        B     = x.26^inv(~a.15)
+        userauth_answer
+              = userauth_answer.21
+        z     = sdec(userauth_answer.21,
+                     kdfStoP(opair(x.26,
+                                   hash(opair(pk(~skS.17), opair('g'^~a.15, x.26^inv(~a.15)))))))
+    
+     5. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = DH_neutral
+        userauth_answer
+              = senc(z.23,
+                     kdfStoP(opair(DH_neutral,
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, DH_neutral))))))
+        z     = z.23
+    
+     6. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = x.27^inv((~a.16*x.28))
+        userauth_answer
+              = userauth_answer.22
+        z     = sdec(userauth_answer.22,
+                     kdfStoP(opair(x.27^inv(x.28),
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, x.27^inv((~a.16*x.28))))))))
+    
+     7. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = x.27^(x.28*inv(~a.16))
+        userauth_answer
+              = userauth_answer.22
+        z     = sdec(userauth_answer.22,
+                     kdfStoP(opair(x.27^x.28,
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, x.27^(x.28*inv(~a.16))))))))
+    
+     8. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = B.20
+        userauth_answer
+              = senc(z.24,
+                     kdfStoP(opair(B.20^~a.17,
+                                   hash(opair(pk(~skS.19), opair('g'^~a.17, B.20))))))
+        z     = z.24
+    
+     9. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = x.28^inv(~a.17)
+        userauth_answer
+              = senc(z.24,
+                     kdfStoP(opair(x.28,
+                                   hash(opair(pk(~skS.19), opair('g'^~a.17, x.28^inv(~a.17)))))))
+        z     = z.24
+    
+    10. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = x.28^(x.29*inv((~a.17*x.30)))
+        userauth_answer
+              = userauth_answer.23
+        z     = sdec(userauth_answer.23,
+                     kdfStoP(opair(x.28^(x.29*inv(x.30)),
+                                   hash(opair(pk(~skS.19),
+                                              opair('g'^~a.17, x.28^(x.29*inv((~a.17*x.30)))))))))
+    
+    11. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^x.30
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^(~a.18*x.30),
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^x.30))))))
+        z     = z.25
+    
+    12. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^inv((~a.18*x.30))
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^inv(x.30),
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^inv((~a.18*x.30))))))))
+        z     = z.25
+    
+    13. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^(x.30*inv(~a.18))
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^x.30,
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^(x.30*inv(~a.18))))))))
+        z     = z.25
+    
+    14. ~a    = ~a.19
+        ~skS  = ~skS.21
+        B     = x.30^(x.31*inv((~a.19*x.32)))
+        userauth_answer
+              = senc(z.26,
+                     kdfStoP(opair(x.30^(x.31*inv(x.32)),
+                                   hash(opair(pk(~skS.21),
+                                              opair('g'^~a.19, x.30^(x.31*inv((~a.19*x.32)))))))))
+        z     = z.26
+  */
+
+rule (modulo E) eventAcceptPgaBpkskSpkskP_0_1111111111111111111[color=#408051,
+                                                                process="event AcceptP2( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) );",
+                                                                issapicrule]:
+   [
+   State_1111111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1,
+                              userauth_answer.1
+   )
+   ]
+  --[ AcceptP2( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) ) ]->
+   [
+   Out( senc(opair('user_answer',
+                   opair(hash(opair(pk(~skS.1), opair('g'^~a.1, B.1))),
+                         sign(hash(opair(pk(~skS.1), opair('g'^~a.1, B.1))), ~skP.1))),
+             kdfPtoS(opair(B.1^~a.1, hash(opair(pk(~skS.1), opair('g'^~a.1, B.1))))))
+   )
+   ]
+
+  /*
+  rule (modulo AC) eventAcceptPgaBpkskSpkskP_0_1111111111111111111[color=#408051,
+                                                                   process="event AcceptP2( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1) );",
+                                                                   issapicrule]:
+     [
+     State_1111111111111111111( ~a, ~skP, ~skS, B, opks, sig, userauth_answer
+     )
+     ]
+    --[ AcceptP2( 'g'^~a, B, pk(~skS), pk(~skP) ) ]->
+     [
+     Out( senc(opair('user_answer',
+                     opair(hash(opair(pk(~skS), opair('g'^~a, B))),
+                           sign(hash(opair(pk(~skS), opair('g'^~a, B))), ~skP))),
+               kdfPtoS(opair(z, hash(opair(pk(~skS), opair('g'^~a, B))))))
+     )
+     ]
+    variants (modulo AC)
+    1. ~a    = ~a.16
+       B     = B.19
+       z     = B.19^~a.16
+    
+    2. ~a    = ~a.22
+       B     = z.31^inv(~a.22)
+       z     = z.31
+    
+    3. ~a    = ~a.64
+       B     = x.124^x.125
+       z     = x.124^(~a.64*x.125)
+    
+    4. ~a    = ~a.67
+       B     = x.130^inv((~a.67*x.131))
+       z     = x.130^inv(x.131)
+    
+    5. ~a    = ~a.67
+       B     = x.130^(x.131*inv(~a.67))
+       z     = x.130^x.131
+    
+    6. ~a    = ~a.68
+       B     = x.131^(x.132*inv((~a.68*x.133)))
+       z     = x.131^(x.132*inv(x.133))
+    
+    7. B     = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_1_111111111111111111[color=#408051,
+                                                                                                                   process="if sdec(userauth_answer.1,
+     kdfStoP(opair(B.1^~a.1,
+                   hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring))))))='userauth_pk_ok'",
+                                                                                                                   issapicrule]:
+   [
+   State_111111111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1,
+                             userauth_answer.1
+   )
+   ]
+  --[
+  Pred_Not_Eq( sdec(userauth_answer.1,
+                    kdfStoP(opair(B.1^~a.1, hash(opair(pk(~skS.1), opair('g'^~a.1, B.1)))))),
+               'userauth_pk_ok'
+  )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) ifsdecuserauthanswerkdfStoPopairBahashopairpkskSopairgaBbitstringuserauthpkok_1_111111111111111111[color=#408051,
+                                                                                                                      process="if sdec(userauth_answer.1,
+     kdfStoP(opair(B.1^~a.1,
+                   hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring))))))='userauth_pk_ok'",
+                                                                                                                      issapicrule]:
+     [
+     State_111111111111111111( ~a, ~skP, ~skS, B, opks, sig, userauth_answer )
+     ]
+    --[ Pred_Not_Eq( z, 'userauth_pk_ok' ) ]->
+     [ ]
+    variants (modulo AC)
+     1. ~a    = ~a.11
+        ~skS  = ~skS.13
+        B     = B.14
+        userauth_answer
+              = userauth_answer.17
+        z     = sdec(userauth_answer.17,
+                     kdfStoP(opair(B.14^~a.11,
+                                   hash(opair(pk(~skS.13), opair('g'^~a.11, B.14))))))
+    
+     2. ~a    = ~a.11
+        ~skS  = ~skS.13
+        B     = DH_neutral
+        userauth_answer
+              = userauth_answer.17
+        z     = sdec(userauth_answer.17,
+                     kdfStoP(opair(DH_neutral,
+                                   hash(opair(pk(~skS.13), opair('g'^~a.11, DH_neutral))))))
+    
+     3. ~a    = ~a.13
+        ~skS  = ~skS.15
+        B     = x.21^x.22
+        userauth_answer
+              = userauth_answer.19
+        z     = sdec(userauth_answer.19,
+                     kdfStoP(opair(x.21^(~a.13*x.22),
+                                   hash(opair(pk(~skS.15), opair('g'^~a.13, x.21^x.22))))))
+    
+     4. ~a    = ~a.15
+        ~skS  = ~skS.17
+        B     = x.26^inv(~a.15)
+        userauth_answer
+              = userauth_answer.21
+        z     = sdec(userauth_answer.21,
+                     kdfStoP(opair(x.26,
+                                   hash(opair(pk(~skS.17), opair('g'^~a.15, x.26^inv(~a.15)))))))
+    
+     5. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = DH_neutral
+        userauth_answer
+              = senc(z.23,
+                     kdfStoP(opair(DH_neutral,
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, DH_neutral))))))
+        z     = z.23
+    
+     6. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = x.27^inv((~a.16*x.28))
+        userauth_answer
+              = userauth_answer.22
+        z     = sdec(userauth_answer.22,
+                     kdfStoP(opair(x.27^inv(x.28),
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, x.27^inv((~a.16*x.28))))))))
+    
+     7. ~a    = ~a.16
+        ~skS  = ~skS.18
+        B     = x.27^(x.28*inv(~a.16))
+        userauth_answer
+              = userauth_answer.22
+        z     = sdec(userauth_answer.22,
+                     kdfStoP(opair(x.27^x.28,
+                                   hash(opair(pk(~skS.18), opair('g'^~a.16, x.27^(x.28*inv(~a.16))))))))
+    
+     8. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = B.20
+        userauth_answer
+              = senc(z.24,
+                     kdfStoP(opair(B.20^~a.17,
+                                   hash(opair(pk(~skS.19), opair('g'^~a.17, B.20))))))
+        z     = z.24
+    
+     9. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = x.28^inv(~a.17)
+        userauth_answer
+              = senc(z.24,
+                     kdfStoP(opair(x.28,
+                                   hash(opair(pk(~skS.19), opair('g'^~a.17, x.28^inv(~a.17)))))))
+        z     = z.24
+    
+    10. ~a    = ~a.17
+        ~skS  = ~skS.19
+        B     = x.28^(x.29*inv((~a.17*x.30)))
+        userauth_answer
+              = userauth_answer.23
+        z     = sdec(userauth_answer.23,
+                     kdfStoP(opair(x.28^(x.29*inv(x.30)),
+                                   hash(opair(pk(~skS.19),
+                                              opair('g'^~a.17, x.28^(x.29*inv((~a.17*x.30)))))))))
+    
+    11. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^x.30
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^(~a.18*x.30),
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^x.30))))))
+        z     = z.25
+    
+    12. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^inv((~a.18*x.30))
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^inv(x.30),
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^inv((~a.18*x.30))))))))
+        z     = z.25
+    
+    13. ~a    = ~a.18
+        ~skS  = ~skS.20
+        B     = x.29^(x.30*inv(~a.18))
+        userauth_answer
+              = senc(z.25,
+                     kdfStoP(opair(x.29^x.30,
+                                   hash(opair(pk(~skS.20), opair('g'^~a.18, x.29^(x.30*inv(~a.18))))))))
+        z     = z.25
+    
+    14. ~a    = ~a.19
+        ~skS  = ~skS.21
+        B     = x.30^(x.31*inv((~a.19*x.32)))
+        userauth_answer
+              = senc(z.26,
+                     kdfStoP(opair(x.30^(x.31*inv(x.32)),
+                                   hash(opair(pk(~skS.21),
+                                              opair('g'^~a.19, x.30^(x.31*inv((~a.19*x.32)))))))))
+        z     = z.26
+  */
+
+rule (modulo E) ifverifysigopairserversignhashopairpkskSopairgaBbitstringpkskStrue_1_1111111111111[color=#408051,
+                                                                                                   process="if verify(sig.1,
+       opair('server_sign',
+             hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring)))),
+       pk(~skS.1))=true",
+                                                                                                   issapicrule]:
+   [ State_1111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[
+  Pred_Not_Eq( verify(sig.1,
+                      opair('server_sign', hash(opair(pk(~skS.1), opair('g'^~a.1, B.1)))),
+                      pk(~skS.1)),
+               true
+  )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) ifverifysigopairserversignhashopairpkskSopairgaBbitstringpkskStrue_1_1111111111111[color=#408051,
+                                                                                                      process="if verify(sig.1,
+       opair('server_sign',
+             hash(opair(pk(~skS.1), opair('g'^~a.1, B.1:bitstring)))),
+       pk(~skS.1))=true",
+                                                                                                      issapicrule]:
+     [ State_1111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ Pred_Not_Eq( z, true ) ]->
+     [ ]
+    variants (modulo AC)
+    1. ~a    = ~a.9
+       ~skS  = ~skS.9
+       B     = B.9
+       sig   = sig.9
+       z     = verify(sig.9,
+                      opair('server_sign', hash(opair(pk(~skS.9), opair('g'^~a.9, B.9)))),
+                      pk(~skS.9))
+    
+    2. ~a    = ~x.9
+       ~skS  = ~x.11
+       B     = x.12
+       sig   = sign(opair('server_sign',
+                          hash(opair(pk(~x.11), opair('g'^~x.9, x.12)))),
+                    ~x.11)
+       z     = true
+  */
+
+rule (modulo E) ifpkskSopks_1_111111111111[color=#408051,
+                                           process="if pk(~skS.1)=opks.1", issapicrule]:
+   [ State_111111111111( ~a.1, ~skP.1, ~skS.1, B.1, opks.1, sig.1 ) ]
+  --[ Pred_Not_Eq( pk(~skS.1), opks.1 ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) ifpkskSopks_1_111111111111[color=#408051,
+                                              process="if pk(~skS.1)=opks.1", issapicrule]:
+     [ State_111111111111( ~a, ~skP, ~skS, B, opks, sig ) ]
+    --[ Pred_Not_Eq( pk(~skS), opks ) ]->
+     [ ]
+  */
+
+rule (modulo E) p_1_111111[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1111111( ~skP.1, ~skS.1 ) ]
+  -->
+   [ State_111111121( ~skP.1, ~skS.1 ), State_111111111( ~skP.1, ~skS.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_111111[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1111111( ~skP, ~skS ) ]
+    -->
+     [ State_111111121( ~skP, ~skS ), State_111111111( ~skP, ~skS ) ]
+  */
+
+rule (modulo E) ingAbitstring_0_111111121[color=#408051,
+                                          process="in(gA.2:bitstring);", issapicrule]:
+   [ State_111111121( ~skP.1, ~skS.1 ), In( gA.2 ), Fr( ~b.1 ) ]
+  --[ AcceptS( gA.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) ) ]->
+   [
+   State_1111111211111( ~b.1, ~skP.1, ~skS.1, gA.2 ),
+   Out( opair(sign(opair('server_sign',
+                         hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1)))),
+                   ~skS.1),
+              opair(pk(~skS.1), 'g'^~b.1))
+   )
+   ]
+
+  /*
+  rule (modulo AC) ingAbitstring_0_111111121[color=#408051,
+                                             process="in(gA.2:bitstring);", issapicrule]:
+     [ State_111111121( ~skP, ~skS ), In( gA ), Fr( ~b ) ]
+    --[ AcceptS( gA, 'g'^~b, pk(~skS), pk(~skP) ) ]->
+     [
+     State_1111111211111( ~b, ~skP, ~skS, gA ),
+     Out( opair(sign(opair('server_sign',
+                           hash(opair(pk(~skS), opair(gA, 'g'^~b)))),
+                     ~skS),
+                opair(pk(~skS), 'g'^~b))
+     )
+     ]
+  */
+
+rule (modulo E) inuserauth_0_1111111211111[color=#408051,
+                                           process="in(userauth.1);", issapicrule]:
+   [ State_1111111211111( ~b.1, ~skP.1, ~skS.1, gA.2 ), In( userauth.1 ) ]
+  -->
+   [
+   Let_111111121111111( <userauth.1, 
+                         kdfPtoS(opair(gA.2^~b.1, hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1)))))
+                        >,
+                        ~b.1, ~skP.1, ~skS.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) inuserauth_0_1111111211111[color=#408051,
+                                              process="in(userauth.1);", issapicrule]:
+     [ State_1111111211111( ~b, ~skP, ~skS, gA ), In( userauth ) ]
+    -->
+     [
+     Let_111111121111111( <userauth, 
+                           kdfPtoS(opair(z, hash(opair(pk(~skS), opair(gA, 'g'^~b)))))>,
+                          ~b, ~skP, ~skS, userauth, gA
+     )
+     ]
+    variants (modulo AC)
+    1. ~b    = ~b.18
+       gA    = gA.22
+       z     = gA.22^~b.18
+    
+    2. ~b    = ~b.19
+       gA    = z.24^inv(~b.19)
+       z     = z.24
+    
+    3. ~b    = ~b.43
+       gA    = x.81^x.82
+       z     = x.81^(~b.43*x.82)
+    
+    4. ~b    = ~b.47
+       gA    = x.89^inv((~b.47*x.90))
+       z     = x.89^inv(x.90)
+    
+    5. ~b    = ~b.47
+       gA    = x.89^(x.90*inv(~b.47))
+       z     = x.89^x.90
+    
+    6. ~b    = ~b.48
+       gA    = x.90^(x.91*inv((~b.48*x.92)))
+       z     = x.90^(x.91*inv(x.92))
+    
+    7. gA    = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) letmesssdecuserauthkdfPtoSopairgAbhashopairpkskSopairgAbitstringgb_1_11111112111111[color=#ffffff,
+                                                                                                    process="let mess.1=sdec(userauth.1,
+     kdfPtoS(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))))))",
+                                                                                                    issapicrule]:
+   [
+   Let_111111121111111( <senc(mess.1, x.2), x.2>, ~b.1, ~skP.1, ~skS.1,
+                        userauth.1, gA.2
+   )
+   ]
+  -->
+   [ State_111111121111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2 )
+   ]
+
+  /*
+  rule (modulo AC) letmesssdecuserauthkdfPtoSopairgAbhashopairpkskSopairgAbitstringgb_1_11111112111111[color=#ffffff,
+                                                                                                       process="let mess.1=sdec(userauth.1,
+     kdfPtoS(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))))))",
+                                                                                                       issapicrule]:
+     [ Let_111111121111111( <senc(mess, x), x>, ~b, ~skP, ~skS, userauth, gA )
+     ]
+    -->
+     [ State_111111121111111( ~b, ~skP, ~skS, mess, userauth, gA ) ]
+  */
+
+rule (modulo E) letopairuserauthpkskPmess_0_111111121111111[color=#ffffff,
+                                                            process="let opair('user_auth', pk(=~skP.1))=mess.1",
+                                                            issapicrule]:
+   [ State_111111121111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2 )
+   ]
+  -->
+   [
+   Let_1111111211111111( mess.1, ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1,
+                         gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) letopairuserauthpkskPmess_0_111111121111111[color=#ffffff,
+                                                               process="let opair('user_auth', pk(=~skP.1))=mess.1",
+                                                               issapicrule]:
+     [ State_111111121111111( ~b, ~skP, ~skS, mess, userauth, gA ) ]
+    -->
+     [ Let_1111111211111111( mess, ~b, ~skP, ~skS, mess, userauth, gA ) ]
+  */
+
+rule (modulo E) letopairuserauthpkskPmess_1_111111121111111[color=#ffffff,
+                                                            process="let opair('user_auth', pk(=~skP.1))=mess.1",
+                                                            issapicrule]:
+   [
+   Let_1111111211111111( opair('user_auth', pk(~skP.1)), ~b.1, ~skP.1,
+                         ~skS.1, mess.1, userauth.1, gA.2
+   )
+   ]
+  -->
+   [
+   State_1111111211111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2 )
+   ]
+
+  /*
+  rule (modulo AC) letopairuserauthpkskPmess_1_111111121111111[color=#ffffff,
+                                                               process="let opair('user_auth', pk(=~skP.1))=mess.1",
+                                                               issapicrule]:
+     [
+     Let_1111111211111111( opair('user_auth', pk(~skP)), ~b, ~skP, ~skS, mess,
+                           userauth, gA
+     )
+     ]
+    -->
+     [ State_1111111211111111( ~b, ~skP, ~skS, mess, userauth, gA ) ]
+  */
+
+rule (modulo E) outsencuserauthpkokkdfStoPopairgAbhashopairpkskSopairgAbitstringgb_0_1111111211111111[color=#408051,
+                                                                                                      process="out(senc('userauth_pk_ok',
+     kdfStoP(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1)))))));",
+                                                                                                      issapicrule]:
+   [
+   State_1111111211111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2 )
+   ]
+  -->
+   [
+   State_11111112111111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2
+   ),
+   Out( senc('userauth_pk_ok',
+             kdfStoP(opair(gA.2^~b.1,
+                           hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1))))))
+   )
+   ]
+
+  /*
+  rule (modulo AC) outsencuserauthpkokkdfStoPopairgAbhashopairpkskSopairgAbitstringgb_0_1111111211111111[color=#408051,
+                                                                                                         process="out(senc('userauth_pk_ok',
+     kdfStoP(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1)))))));",
+                                                                                                         issapicrule]:
+     [ State_1111111211111111( ~b, ~skP, ~skS, mess, userauth, gA ) ]
+    -->
+     [
+     State_11111112111111111( ~b, ~skP, ~skS, mess, userauth, gA ),
+     Out( senc('userauth_pk_ok',
+               kdfStoP(opair(z, hash(opair(pk(~skS), opair(gA, 'g'^~b))))))
+     )
+     ]
+    variants (modulo AC)
+    1. ~b    = ~b.17
+       gA    = gA.22
+       z     = gA.22^~b.17
+    
+    2. ~b    = ~b.19
+       gA    = z.26^inv(~b.19)
+       z     = z.26
+    
+    3. ~b    = ~b.59
+       gA    = x.113^x.114
+       z     = x.113^(~b.59*x.114)
+    
+    4. ~b    = ~b.64
+       gA    = x.123^inv((~b.64*x.124))
+       z     = x.123^inv(x.124)
+    
+    5. ~b    = ~b.64
+       gA    = x.123^(x.124*inv(~b.64))
+       z     = x.123^x.124
+    
+    6. ~b    = ~b.65
+       gA    = x.124^(x.125*inv((~b.65*x.126)))
+       z     = x.124^(x.125*inv(x.126))
+    
+    7. gA    = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) insignans_0_11111112111111111[color=#408051,
+                                              process="in(signans.1);", issapicrule]:
+   [
+   State_11111112111111111( ~b.1, ~skP.1, ~skS.1, mess.1, userauth.1, gA.2
+   ),
+   In( signans.1 )
+   ]
+  -->
+   [
+   Let_1111111211111111111( <signans.1, 
+                             kdfPtoS(opair(gA.2^~b.1, hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1)))))
+                            >,
+                            ~b.1, ~skP.1, ~skS.1, mess.1, signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) insignans_0_11111112111111111[color=#408051,
+                                                 process="in(signans.1);", issapicrule]:
+     [
+     State_11111112111111111( ~b, ~skP, ~skS, mess, userauth, gA ),
+     In( signans )
+     ]
+    -->
+     [
+     Let_1111111211111111111( <signans, 
+                               kdfPtoS(opair(z, hash(opair(pk(~skS), opair(gA, 'g'^~b)))))>,
+                              ~b, ~skP, ~skS, mess, signans, userauth, gA
+     )
+     ]
+    variants (modulo AC)
+    1. ~b    = ~b.22
+       gA    = gA.28
+       z     = gA.28^~b.22
+    
+    2. ~b    = ~b.23
+       gA    = z.30^inv(~b.23)
+       z     = z.30
+    
+    3. ~b    = ~b.51
+       gA    = x.97^x.98
+       z     = x.97^(~b.51*x.98)
+    
+    4. ~b    = ~b.57
+       gA    = x.109^inv((~b.57*x.110))
+       z     = x.109^inv(x.110)
+    
+    5. ~b    = ~b.57
+       gA    = x.109^(x.110*inv(~b.57))
+       z     = x.109^x.110
+    
+    6. ~b    = ~b.58
+       gA    = x.110^(x.111*inv((~b.58*x.112)))
+       z     = x.110^(x.111*inv(x.112))
+    
+    7. gA    = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) letmesssdecsignanskdfPtoSopairgAbhashopairpkskSopairgAbitstringgb_1_111111121111111111[color=#ffffff,
+                                                                                                       process="let mess2.1=sdec(signans.1,
+     kdfPtoS(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))))))",
+                                                                                                       issapicrule]:
+   [
+   Let_1111111211111111111( <senc(mess2.1, x.2), x.2>, ~b.1, ~skP.1, ~skS.1,
+                            mess.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  -->
+   [
+   State_1111111211111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                              signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) letmesssdecsignanskdfPtoSopairgAbhashopairpkskSopairgAbitstringgb_1_111111121111111111[color=#ffffff,
+                                                                                                          process="let mess2.1=sdec(signans.1,
+     kdfPtoS(opair(gA.2^~b.1,
+                   hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))))))",
+                                                                                                          issapicrule]:
+     [
+     Let_1111111211111111111( <senc(mess2, x), x>, ~b, ~skP, ~skS, mess,
+                              signans, userauth, gA
+     )
+     ]
+    -->
+     [
+     State_1111111211111111111( ~b, ~skP, ~skS, mess, mess2, signans,
+                                userauth, gA
+     )
+     ]
+  */
+
+rule (modulo E) letopairuseransweropairhashopairpkskSopairgAbitstringgbsigbitstringmess_0_1111111211111111111[color=#ffffff,
+                                                                                                              process="let opair('user_answer',
+      opair(hash(opair(pk(=~skS.1), opair(=gA.2:bitstring, 'g'^=~b.1))),
+            sig2.1:bitstring))=mess2.1",
+                                                                                                              issapicrule]:
+   [
+   State_1111111211111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                              signans.1, userauth.1, gA.2
+   )
+   ]
+  -->
+   [
+   Let_11111112111111111111( mess2.1, ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                             signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) letopairuseransweropairhashopairpkskSopairgAbitstringgbsigbitstringmess_0_1111111211111111111[color=#ffffff,
+                                                                                                                 process="let opair('user_answer',
+      opair(hash(opair(pk(=~skS.1), opair(=gA.2:bitstring, 'g'^=~b.1))),
+            sig2.1:bitstring))=mess2.1",
+                                                                                                                 issapicrule]:
+     [
+     State_1111111211111111111( ~b, ~skP, ~skS, mess, mess2, signans,
+                                userauth, gA
+     )
+     ]
+    -->
+     [
+     Let_11111112111111111111( mess2, ~b, ~skP, ~skS, mess, mess2, signans,
+                               userauth, gA
+     )
+     ]
+  */
+
+rule (modulo E) letopairuseransweropairhashopairpkskSopairgAbitstringgbsigbitstringmess_1_1111111211111111111[color=#ffffff,
+                                                                                                              process="let opair('user_answer',
+      opair(hash(opair(pk(=~skS.1), opair(=gA.2:bitstring, 'g'^=~b.1))),
+            sig2.1:bitstring))=mess2.1",
+                                                                                                              issapicrule]:
+   [
+   Let_11111112111111111111( opair('user_answer',
+                                   opair(hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1))), sig2.1)),
+                             ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  -->
+   [
+   State_11111112111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                               sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) letopairuseransweropairhashopairpkskSopairgAbitstringgbsigbitstringmess_1_1111111211111111111[color=#ffffff,
+                                                                                                                 process="let opair('user_answer',
+      opair(hash(opair(pk(=~skS.1), opair(=gA.2:bitstring, 'g'^=~b.1))),
+            sig2.1:bitstring))=mess2.1",
+                                                                                                                 issapicrule]:
+     [
+     Let_11111112111111111111( opair('user_answer',
+                                     opair(hash(opair(pk(~skS), opair(gA, 'g'^~b))), sig2)),
+                               ~b, ~skP, ~skS, mess, mess2, signans, userauth, gA
+     )
+     ]
+    -->
+     [
+     State_11111112111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                 userauth, gA
+     )
+     ]
+  */
+
+rule (modulo E) ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_0_11111112111111111111[color=#408051,
+                                                                                            process="if verify(sig2.1,
+       hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                            issapicrule]:
+   [
+   State_11111112111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                               sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  --[
+  Pred_Eq( verify(sig2.1, hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1))),
+                  pk(~skP.1)),
+           true
+  )
+  ]->
+   [
+   State_111111121111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                                sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_0_11111112111111111111[color=#408051,
+                                                                                               process="if verify(sig2.1,
+       hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                               issapicrule]:
+     [
+     State_11111112111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                 userauth, gA
+     )
+     ]
+    --[ Pred_Eq( z, true ) ]->
+     [
+     State_111111121111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                  userauth, gA
+     )
+     ]
+    variants (modulo AC)
+    1. ~b    = ~b.13
+       ~skP  = ~skP.13
+       ~skS  = ~skS.13
+       gA    = gA.14
+       sig2  = sig2.13
+       z     = verify(sig2.13,
+                      hash(opair(pk(~skS.13), opair(gA.14, 'g'^~b.13))), pk(~skP.13))
+    
+    2. ~b    = ~x.13
+       ~skP  = ~x.14
+       ~skS  = ~x.15
+       gA    = x.18
+       sig2  = sign(hash(opair(pk(~x.15), opair(x.18, 'g'^~x.13))), ~x.14)
+       z     = true
+  */
+
+rule (modulo E) eventAcceptSgAgbpkskSpkskP_0_111111121111111111111[color=#408051,
+                                                                   process="event AcceptS2( gA.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) );",
+                                                                   issapicrule]:
+   [
+   State_111111121111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                                sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  --[ AcceptS2( gA.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) ) ]->
+   [
+   State_1111111211111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                                 sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+
+  /*
+  rule (modulo AC) eventAcceptSgAgbpkskSpkskP_0_111111121111111111111[color=#408051,
+                                                                      process="event AcceptS2( gA.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) );",
+                                                                      issapicrule]:
+     [
+     State_111111121111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                  userauth, gA
+     )
+     ]
+    --[ AcceptS2( gA, 'g'^~b, pk(~skS), pk(~skP) ) ]->
+     [
+     State_1111111211111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                   userauth, gA
+     )
+     ]
+  */
+
+rule (modulo E) eventKeySgAb_0_1111111211111111111111[color=#408051,
+                                                      process="event KeyS2( gA.2^~b.1 );", issapicrule]:
+   [
+   State_1111111211111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                                 sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  --[ KeyS2( gA.2^~b.1 ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) eventKeySgAb_0_1111111211111111111111[color=#408051,
+                                                         process="event KeyS2( gA.2^~b.1 );", issapicrule]:
+     [
+     State_1111111211111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                   userauth, gA
+     )
+     ]
+    --[ KeyS2( z ) ]->
+     [ ]
+    variants (modulo AC)
+    1. ~b    = ~b.13
+       gA    = gA.14
+       z     = gA.14^~b.13
+    
+    2. ~b    = ~x.13
+       gA    = x.21^inv(~x.13)
+       z     = x.21
+    
+    3. ~b    = ~x.13
+       gA    = x.21^inv((~x.13*x.22))
+       z     = x.21^inv(x.22)
+    
+    4. ~b    = ~x.13
+       gA    = x.21^(x.22*inv(~x.13))
+       z     = x.21^x.22
+    
+    5. ~b    = ~x.13
+       gA    = x.21^(x.22*inv((~x.13*x.23)))
+       z     = x.21^(x.22*inv(x.23))
+    
+    6. ~b    = ~b.15
+       gA    = x.13^x.14
+       z     = x.13^(x.14*~b.15)
+    
+    7. gA    = DH_neutral
+       z     = DH_neutral
+  */
+
+rule (modulo E) ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_1_11111112111111111111[color=#408051,
+                                                                                            process="if verify(sig2.1,
+       hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                            issapicrule]:
+   [
+   State_11111112111111111111( ~b.1, ~skP.1, ~skS.1, mess.1, mess2.1,
+                               sig2.1, signans.1, userauth.1, gA.2
+   )
+   ]
+  --[
+  Pred_Not_Eq( verify(sig2.1,
+                      hash(opair(pk(~skS.1), opair(gA.2, 'g'^~b.1))), pk(~skP.1)),
+               true
+  )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) ifverifysighashopairpkskSopairgAbitstringgbpkskPtrue_1_11111112111111111111[color=#408051,
+                                                                                               process="if verify(sig2.1,
+       hash(opair(pk(~skS.1), opair(gA.2:bitstring, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                               issapicrule]:
+     [
+     State_11111112111111111111( ~b, ~skP, ~skS, mess, mess2, sig2, signans,
+                                 userauth, gA
+     )
+     ]
+    --[ Pred_Not_Eq( z, true ) ]->
+     [ ]
+    variants (modulo AC)
+    1. ~b    = ~b.13
+       ~skP  = ~skP.13
+       ~skS  = ~skS.13
+       gA    = gA.14
+       sig2  = sig2.13
+       z     = verify(sig2.13,
+                      hash(opair(pk(~skS.13), opair(gA.14, 'g'^~b.13))), pk(~skP.13))
+    
+    2. ~b    = ~x.13
+       ~skP  = ~x.14
+       ~skS  = ~x.15
+       gA    = x.18
+       sig2  = sign(hash(opair(pk(~x.15), opair(x.18, 'g'^~x.13))), ~x.14)
+       z     = true
+  */
+
+restriction predicate_eq:
+  "∀ #i a b. (Pred_Eq( a, b ) @ #i) ⇒ (a = b)"
+  // safety formula
+
+restriction predicate_not_eq:
+  "∀ #i a b. (Pred_Not_Eq( a, b ) @ #i) ⇒ (¬(a = b))"
+  // safety formula
+
+restriction single_session:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/SAPIC/ssh-without-forwarding/HeadTail.spthy
+
+  processing time: 1.04s
+  
+  secretP (all-traces): verified (26 steps)
+  injPS (all-traces): verified (11 steps)
+  injSP (all-traces): verified (36 steps)
+  secretS (all-traces): verified (4 steps)
+  executableS2 (all-traces): falsified - found trace (14 steps)
+
+==============================================================================
+Wed Nov 18 05:16:10 AM CET 2026
+	Command being timed: "./scripts/SAPIC/ssh-without-forwarding/tamarin-prover/HeadTail/AllLemmas.sh"
+	User time (seconds): 3.66
+	System time (seconds): 0.06
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 170968
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 40782
+	Voluntary context switches: 26935
+	Involuntary context switches: 137
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

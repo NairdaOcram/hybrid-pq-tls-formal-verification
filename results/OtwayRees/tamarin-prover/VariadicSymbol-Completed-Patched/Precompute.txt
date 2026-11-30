@@ -1,0 +1,37 @@
+Fri Nov  6 09:31:12 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory loaded
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory translated
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Multiset rewriting rules: 11
+Raw sources: 8 cases, 10 partial deconstructions left
+Refined sources: 8 cases, 10 partial deconstructions left
+Fri Nov  6 09:31:13 PM CET 2026
+	Command being timed: "./scripts/OtwayRees/tamarin-prover/VariadicSymbol-Completed-Patched/Precompute.sh"
+	User time (seconds): 0.14
+	System time (seconds): 0.00
+	Percent of CPU this job got: 186%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 50400
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11013
+	Voluntary context switches: 641
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

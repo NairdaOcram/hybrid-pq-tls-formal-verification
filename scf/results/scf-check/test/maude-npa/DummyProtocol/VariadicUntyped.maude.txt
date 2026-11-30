@@ -1,0 +1,5 @@
+$ npa_scf.py VariadicUntyped.maude      (in test/maude-npa/DummyProtocol; exit code 0)
+
+spec: VariadicUntyped.maude
+strands: 8; opaque patterns: 43; pool: 87; pairs checked: 1803
+RESULT: structure-confusion free (SCF) -- every concatenation is the top of a network message, where the intruder can rebuild it; attack-equivalent on knowledge-positive attack states

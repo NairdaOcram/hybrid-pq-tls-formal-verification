@@ -1,0 +1,9 @@
+$ pv_scf.py VariadicSymbol.pv      (in test/proverif/SAPIC-Reencoded/OTP; exit code 0)
+
+model: VariadicSymbol.pv
+process paths: 9 in 1 roles; opaque patterns: 17; pool after saturation: 33; pairs checked: 33
+WARNING: 1 subterms under equational symbols contain concatenation and were abstracted:
+   process:Out: shared(func2(aenc(~shared_k_4.9, pk(~skV_2.0)), rep(aenc(~shared_k_4.9, pk(~skV_2.0)), 'sloc')))
+queries and lemmas: 8 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 4 abstracted (auto; 4 may collapse to a free term; 28 links between subterms under an equational symbol)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

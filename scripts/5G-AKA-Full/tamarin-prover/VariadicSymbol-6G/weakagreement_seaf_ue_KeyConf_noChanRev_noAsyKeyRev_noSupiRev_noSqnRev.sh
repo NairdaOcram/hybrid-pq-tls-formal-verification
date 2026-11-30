@@ -1,0 +1,12 @@
+#!/bin/sh
+
+date
+echo
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+cd "${SCRIPT_DIR}/../../../../test/tamarin-prover/5G-AKA-Full"
+timeout 3600 tamarin-prover "${SCRIPT_DIR}/../../../../test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy" --derivcheck-timeout=0 --prove=weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev +RTS -M6g -N4 -RTS <<EOF
+
+EOF
+date

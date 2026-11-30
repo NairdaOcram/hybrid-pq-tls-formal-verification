@@ -1,0 +1,6 @@
+$ scf_check.py VariadicSymbol-Completed.spthy      (in test/tamarin-prover/ISO9798-2-1; exit code 3)
+
+theory: VariadicSymbol-Completed.spthy
+rules parsed: 7; opaque patterns: 32; pattern subterms: 77; seeds: 92; related pairs: 235
+lemmas and restrictions: 2 checked for KU polarity, 0 not knowledge-positive
+RESULT: SCF up to completion -- each of the 1 confusion(s) is matched by a confusion instance of the same rule. This is not a certificate: the lifting theorem does not cover completed models, so compare the verdicts of the completed and the pair model

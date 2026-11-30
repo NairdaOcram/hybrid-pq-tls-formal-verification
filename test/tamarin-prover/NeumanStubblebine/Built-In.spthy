@@ -1,0 +1,42 @@
+/*
+  Neuman-Stubblebine, UNTAGGED, built-in pairs.
+    1. A -> B : A, Na
+    2. B -> S : B, {A, Na, Tb}Kbs, Nb
+    3. S -> A : {B, Na, Kab, Tb}Kas, {A, Kab, Tb}Kbs, Nb
+    4. A -> B : {A, Kab, Tb}Kbs, {Nb}Kab
+  Type flaw (Hwang et al.): B accepts its own {A, Na, Tb}Kbs as the ticket, with
+  Kab := Na. The confused field is in the MIDDLE of a 3-tuple: both encryptions have
+  the same arity, so per-arity variadic symbols keep the confusion; per-message-type
+  formats (tags) remove it.
+*/
+theory NS_Untagged_Pair
+begin
+builtins: symmetric-encryption
+
+rule Init: [ Fr(~k) ] --> [ !Ltk(~k, $X) ]
+rule Reveal: [ !Ltk(~k, $X) ] --[ Reveal($X) ]-> [ Out(~k) ]
+
+rule A_1: [ Fr(~na) ] --> [ Out(<$A, ~na>), StA($A, $B, ~na) ]
+
+rule B_1: [ In(<a, na>), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  --> [ Out(<$B, senc(<a, na, ~tb>, ~kbs), ~nb>), StB(a, $B, na, ~nb, ~tb) ]
+
+rule S: [ In(<b, senc(<a, na, tb>, ~kbs), nb>), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(<senc(<b, na, ~kab, tb>, ~kas), senc(<a, ~kab, tb>, ~kbs), nb>) ]
+
+rule A_2: [ In(<senc(<$B, ~na, kab, tb>, ~kas), tkt, nb>), !Ltk(~kas, $A), StA($A, $B, ~na) ]
+  --[ Commit_A($A, $B, kab), Secret($A, $B, kab) ]-> [ Out(<tkt, senc(nb, kab)>) ]
+
+rule B_2: [ In(<senc(<a, kab, ~tb>, ~kbs), senc(~nb, kab)>), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]-> [ ]
+
+lemma executability: exists-trace
+  "Ex A B k #i #j #l. Running_S(A,B,k)@i & Commit_A(A,B,k)@j & Commit_B(A,B,k)@l
+     & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r)"
+lemma Secrecy:
+  "not(Ex A B k #i #j. Secret(A,B,k)@i & K(k)@j & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r))"
+lemma agreement_B:
+  "All A B k #i. Commit_B(A,B,k)@i ==> (Ex #j. Running_S(A,B,k)@j)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+end

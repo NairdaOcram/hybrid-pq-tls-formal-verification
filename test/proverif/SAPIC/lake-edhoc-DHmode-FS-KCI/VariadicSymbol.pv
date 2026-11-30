@@ -1,0 +1,393 @@
+type skey.
+const g:bitstring.
+free att:channel.
+free sAD:bitstring.
+free sAD_2:bitstring.
+free sAD_3:bitstring.
+free sC_I:bitstring.
+free sC_R:bitstring.
+free sComp:bitstring.
+free sInit:bitstring.
+free sResp:bitstring.
+free sTagK_2e:bitstring.
+free sTagK_2m:bitstring.
+free sTagK_3ae:bitstring.
+free sTagK_3m:bitstring.
+free sm1:bitstring.
+free sm2:bitstring.
+free snull:bitstring.
+fun exp(bitstring,bitstring):bitstring.
+fun func2(bitstring,bitstring):bitstring [data].
+fun func3(bitstring,bitstring,bitstring):bitstring [data].
+fun func4(bitstring,bitstring,bitstring,bitstring):bitstring [data].
+fun func7(bitstring,bitstring,bitstring,bitstring,bitstring,bitstring,bitstring):bitstring [data].
+fun hash(bitstring):bitstring.
+fun hkdfexpand(bitstring,bitstring):skey.
+fun hkdfextract(bitstring,bitstring):bitstring.
+fun okay():bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(skey):bitstring.
+fun senc(bitstring,skey):bitstring.
+fun sign(bitstring,skey):bitstring.
+event eAcceptI(bitstring,bitstring,bitstring,bitstring).
+event eAcceptR(bitstring,bitstring,bitstring).
+event eAcceptR1(bitstring,bitstring,bitstring).
+event eAcceptR2(bitstring,bitstring,bitstring).
+event eCompromise(bitstring,bitstring).
+event eDerivedR(bitstring,bitstring).
+event eHonnest(bitstring,bitstring).
+event eHonnestDH(bitstring,bitstring).
+event eLeak(bitstring).
+event eShare(bitstring).
+equation forall a:bitstring,b:bitstring; exp( exp(g,a),b) = exp(exp(g,b),a).
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:bitstring, x_2:skey;   sdec(senc(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:skey;   verify(sign(x_1, x_2), x_1, pk(x_2)) = okay.
+(*executableR1*)
+query k3:bitstring, pkI:bitstring, pkR:bitstring, i:time;
+ event(eAcceptR1( pkI, pkR, k3 ))@i
+.
+(*executableR2*)
+query k3:bitstring, pkI:bitstring, pkR:bitstring, i:time;
+ event(eAcceptR2( pkI, pkR, k3 ))@i
+.
+(*executableI*)
+query k3:bitstring, k4:bitstring, pkI:bitstring, pkR:bitstring, i:time;
+ event(eAcceptI( pkI, pkR, k3, k4 ))@i
+.
+(*secretR*)
+query k4:bitstring, pkI:bitstring, pkR:bitstring, i:time, j:time, l:time,
+      t:time;
+ (((event(eAcceptR( pkI, pkR, k4 ))@i) && (attacker( k4 )@j)) &&
+  (event(eHonnest( pkI, sInit ))@l)) ==>
+ ((event(eCompromise( pkI, sComp ))@t) && (t < i))
+.
+(*secretI*)
+query k3:bitstring, k4:bitstring, pkI:bitstring, pkR:bitstring, i:time,
+      j:time, l:time, t:time;
+ (((event(eAcceptI( pkI, pkR, k3, k4 ))@i) && (attacker( k4 )@j)) &&
+  (event(eHonnest( pkR, sResp ))@l)) ==>
+ ((event(eCompromise( pkR, sComp ))@t) && (t < i))
+.
+(*honnestauthRI*)
+query k3:bitstring, k4:bitstring, pkI:bitstring, pkR:bitstring, i:time,
+      j:time, l:time, t:time;
+ ((event(eAcceptR( pkI, pkR, k4 ))@i) &&
+  (event(eHonnest( pkI, sInit ))@l)) ==>
+ (((j < i) && (event(eAcceptI( pkI, pkR, k3, k4 ))@j)) ||
+  ((event(eCompromise( pkI, sComp ))@t) && (t < i)))
+.
+(*honnestauthIR*)
+query k3:bitstring, k4:bitstring, pkI:bitstring, pkR:bitstring, i:time,
+      j:time, l:time, t:time;
+ ((event(eAcceptI( pkI, pkR, k3, k4 ))@i) &&
+  (event(eHonnest( pkR, sResp ))@l)) ==>
+ (((j < i) && (event(eDerivedR( pkR, k3 ))@j)) ||
+  ((event(eCompromise( pkR, sComp ))@t) && (t < i)))
+.
+let I2(skI_2:skey)=
+    new x2_2:bitstring;
+    event eShare( x2_2 );
+    let gX_2:bitstring=exp(g, x2_2) in
+    out(att,func4(sm2, gX_2, sC_I, sAD));
+    in(att,func4(=sC_I, gY_2:bitstring, rC_R_2:bitstring,
+                 cypher_2_2:bitstring));
+    let TH_2_2:bitstring=hash(func7(sm2, gX_2, sC_I, sAD, sC_I, gY_2,
+                                    rC_R_2)) in
+    let PRK_2e_2:bitstring=hkdfextract(snull, exp(gY_2, x2_2)) in
+    let K_2e_2:skey=hkdfexpand(PRK_2e_2, func2(TH_2_2, sTagK_2e)) in
+    let PRK_3e2m_2:bitstring=PRK_2e_2 in
+    let K_2m_2:skey=hkdfexpand(PRK_3e2m_2, func2(TH_2_2, sTagK_2m)) in
+    let plaintext_2_2:bitstring=sdec(cypher_2_2, K_2e_2) in
+    let func3(pkR_2:bitstring, signed_2:bitstring,
+              rAD_2_2:bitstring)=plaintext_2_2 in
+    let MAC_2_2:bitstring=senc(func3(TH_2_2, pkR_2, rAD_2_2), K_2m_2) in
+    let (=verify(signed_2, func4(pkR_2, TH_2_2, rAD_2_2, MAC_2_2),
+                 pkR_2))=okay in 
+        (let TH_3_2:bitstring=hash(func3(TH_2_2, cypher_2_2, rC_R_2)) in
+         let PRK_4x3m_2:bitstring=PRK_3e2m_2 in
+         event eAcceptI( pk(skI_2), pkR_2, PRK_3e2m_2, PRK_4x3m_2 );
+         let K_3m_2:skey=hkdfexpand(PRK_4x3m_2, func2(TH_3_2, sTagK_3m)) in
+         let MAC_3_2:bitstring=senc(func3(TH_3_2, pk(skI_2), sAD_3), K_3m_2) in
+         let Signed3_2:bitstring=sign(func4(pk(skI_2), TH_3_2, sAD_3, MAC_3_2),
+                                      skI_2) in
+         let K_3ae_2:skey=hkdfexpand(PRK_3e2m_2, func2(TH_3_2, sTagK_3ae)) in
+         out(att,func3(rC_R_2, senc(func3(pk(skI_2), Signed3_2, sAD_3), K_3ae_2),
+                       sAD_3))).
+let I1(kI_2:bitstring)=
+    new x1_2:bitstring;
+    event eShare( x1_2 );
+    let gX_2:bitstring=exp(g, x1_2) in
+    let gI_2:bitstring=exp(g, kI_2) in
+    out(att,func4(sm1, gX_2, sC_I, sAD));
+    in(att,func4(=sC_I, gY_2:bitstring, rC_R_2:bitstring,
+                 cypher_2_2:bitstring));
+    let TH_2_2:bitstring=hash(func7(sm1, gX_2, sC_I, sAD, sC_I, gY_2,
+                                    rC_R_2)) in
+    let PRK_2e_2:bitstring=hkdfextract(snull, exp(gY_2, x1_2)) in
+    let K_2e_2:skey=hkdfexpand(PRK_2e_2, func2(TH_2_2, sTagK_2e)) in
+    let plaintext_2_2:bitstring=sdec(cypher_2_2, K_2e_2) in
+    let func3(gR_2:bitstring, mac_2:bitstring,
+              rAD_2_2:bitstring)=plaintext_2_2 in
+    let PRK_3e2m_2:bitstring=hkdfextract(PRK_2e_2, exp(gR_2, x1_2)) in
+    let K_2m_2:skey=hkdfexpand(PRK_3e2m_2, func2(TH_2_2, sTagK_2m)) in
+    let MAC2_2:bitstring=senc(func3(TH_2_2, gR_2, rAD_2_2), K_2m_2) in
+    let (=MAC2_2)=mac_2 in 
+        (let TH_3_2:bitstring=hash(func3(TH_2_2, cypher_2_2, rC_R_2)) in
+         let PRK_4x3m_2:bitstring=hkdfextract(PRK_3e2m_2, exp(gY_2, kI_2)) in
+         event eAcceptI( gI_2, gR_2, PRK_3e2m_2, PRK_4x3m_2 );
+         let K_3m_2:skey=hkdfexpand(PRK_4x3m_2, func2(TH_3_2, sTagK_3m)) in
+         let MAC_3_2:bitstring=senc(func3(TH_3_2, gI_2, sAD_3), K_3m_2) in
+         let K_3ae_2:skey=hkdfexpand(PRK_3e2m_2, func2(TH_3_2, sTagK_3ae)) in
+         out(att,func3(rC_R_2, senc(func3(gI_2, MAC_3_2, sAD_3), K_3ae_2),
+                       sAD_3))).
+let R(skR_2:skey, kR_2:bitstring)=
+    in(att,func4(mcorr_2:bitstring, gX_2:bitstring, rC_I_2:bitstring,
+                 rAD_2:bitstring));
+    new y_2:bitstring;
+    event eShare( y_2 );
+    let gY_2:bitstring=exp(g, y_2) in
+    let TH_2_2:bitstring=hash(func7(mcorr_2, gX_2, rC_I_2, rAD_2, rC_I_2,
+                                    gY_2, sC_R)) in
+    let PRK_2e_2:bitstring=hkdfextract(snull, exp(gX_2, y_2)) in
+    let K_2e_2:skey=hkdfexpand(PRK_2e_2, func2(TH_2_2, sTagK_2e)) in
+    let (=mcorr_2)=sm1 in 
+        (let gR_2:bitstring=exp(g, kR_2) in
+         let PRK_3e2m_3:bitstring=hkdfextract(PRK_2e_2, exp(gX_2, kR_2)) in
+         let K_2m_3:skey=hkdfexpand(PRK_3e2m_3, func2(TH_2_2, sTagK_2m)) in
+         let MAC_2_3:bitstring=senc(func3(TH_2_2, gR_2, sAD_2), K_2m_3) in
+         let cypher_2_3:bitstring=senc(func3(gR_2, MAC_2_3, sAD_2), K_2e_2) in
+         event eDerivedR( gR_2, PRK_3e2m_3 );
+         out(att,func4(rC_I_2, gY_2, sC_R, cypher_2_3));
+         in(att,func3(=sC_R, cypher_3_3:bitstring, rAD_3_3:bitstring));
+         let TH_3_3:bitstring=hash(func3(TH_2_2, cypher_2_3, sC_R)) in
+         let K_3ae_3:skey=hkdfexpand(PRK_3e2m_3, func2(TH_3_3, sTagK_3ae)) in
+         let plaintext_3_3:bitstring=sdec(cypher_3_3, K_3ae_3) in
+         let func3(gI_2:bitstring, mac3_2:bitstring, =rAD_3_3)=plaintext_3_3 in
+         let PRK_4x3m_3:bitstring=hkdfextract(PRK_3e2m_3, exp(gI_2, y_2)) in
+         let K_3m_3:skey=hkdfexpand(PRK_4x3m_3, func2(TH_3_3, sTagK_3m)) in
+         let MAC_3_3:bitstring=senc(func3(TH_3_3, gI_2, rAD_3_3), K_3m_3) in
+         let (=MAC_3_3)=mac3_2 in 
+             (event eAcceptR( gI_2, gR_2, PRK_4x3m_3 );
+              event eAcceptR1( gI_2, gR_2, PRK_4x3m_3 )))
+    else(let PRK_3e2m_4:bitstring=PRK_2e_2 in
+         let K_2m_4:skey=hkdfexpand(PRK_3e2m_4, func2(TH_2_2, sTagK_2m)) in
+         let MAC_2_4:bitstring=senc(func3(TH_2_2, pk(skR_2), sAD_2), K_2m_4) in
+         let Signed2_2:bitstring=sign(func4(pk(skR_2), TH_2_2, sAD_2, MAC_2_4),
+                                      skR_2) in
+         let cypher_2_4:bitstring=senc(func3(pk(skR_2), Signed2_2, sAD_2),
+                                       K_2e_2) in
+         event eDerivedR( pk(skR_2), PRK_3e2m_4 );
+         out(att,func4(rC_I_2, gY_2, sC_R, cypher_2_4));
+         in(att,func3(=sC_R, cypher_3_4:bitstring, rAD_3_4:bitstring));
+         let TH_3_4:bitstring=hash(func3(TH_2_2, cypher_2_4, sC_R)) in
+         let PRK_4x3m_4:bitstring=PRK_3e2m_4 in
+         let K_3ae_4:skey=hkdfexpand(PRK_3e2m_4, func2(TH_3_4, sTagK_3ae)) in
+         let plaintext_3_4:bitstring=sdec(cypher_3_4, K_3ae_4) in
+         let func3(pkI_2:bitstring, Signed3_2:bitstring,
+                   =rAD_3_4)=plaintext_3_4 in
+         let K_3m_4:skey=hkdfexpand(PRK_4x3m_4, func2(TH_3_4, sTagK_3m)) in
+         let MAC_3_4:bitstring=senc(func3(TH_3_4, pkI_2, rAD_3_4), K_3m_4) in
+         let (=verify(Signed3_2, func4(pkI_2, TH_3_4, rAD_3_4, MAC_3_4),
+                      pkI_2))=okay in 
+             (event eAcceptR( pkI_2, pk(skR_2), PRK_4x3m_4 );
+              event eAcceptR2( pkI_2, pk(skR_2), PRK_4x3m_4 ))).
+let compromise(sk_2:skey)=
+    in(att,=sComp);
+    event eCompromise( pk(sk_2), sComp );
+    out(att,sk_2).
+let compromiseDH(k_2:bitstring)=
+    in(att,=sComp);
+    event eCompromise( exp(g, k_2), sComp );
+    event eLeak( k_2 );
+    out(att,k_2).
+
+
+process
+    !
+    (new skR_2:skey;
+     new skI_2:skey;
+     new kI_2:bitstring;
+     new kR_2:bitstring;
+     out(att,func4(pk(skR_2), pk(skI_2), exp(g, kI_2), exp(g, kR_2)));
+     event eShare( kI_2 );
+     event eShare( kR_2 );
+     event eHonnest( pk(skR_2), sResp );
+     event eHonnest( pk(skI_2), sInit );
+     event eHonnestDH( exp(g, kR_2), sResp );
+     event eHonnestDH( exp(g, kI_2), sInit );
+     !
+     (((((((((((((I2(skI_2))
+               | (I1(kI_2))))
+             | (R(skR_2, kR_2))))
+           | (compromise(skR_2))))
+         | (compromiseDH(kR_2))))
+       | (compromise(skI_2))))
+     | (compromiseDH(kI_2)))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `executableR1' references action 
+    fact "AcceptR1" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableR2' references action 
+    fact "AcceptR2" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "AcceptR" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "AcceptR" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "DerivedR" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `executableR1' references action 
+    fact "AcceptR1" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableR2' references action 
+    fact "AcceptR2" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "AcceptR" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretR' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretI' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "AcceptR" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthRI' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "AcceptI" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "Compromise" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "DerivedR" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `honnestauthIR' references action 
+    fact "Honnest" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

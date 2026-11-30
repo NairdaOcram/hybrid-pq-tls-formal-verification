@@ -1,0 +1,36 @@
+Wed Nov 11 11:37:50 AM CET 2026
+
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Sibling/VariadicSymbol.spthy                        rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/KGoal/VariadicSymbol.spthy                          rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Verify/VariadicSymbol.spthy                         rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/LetDec/VariadicSymbol.spthy                         rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Sibling/Built-In.spthy                              rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/KGoal/Built-In.spthy                                rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Verify/Built-In.spthy                               rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/LetDec/Built-In.spthy                               rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/OtwayRees/VariadicSymbol.spthy                                    rc=1  2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/OtwayRees/VariadicSymbol-Completed.spthy                          rc=3  SCF up to completion -- each of the 2 confusion(s) is matched by a con
+ok    scf_check.py test/tamarin-prover/OtwayRees/Built-In.spthy                                          rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/ISO9798-2-1/VariadicSymbol.spthy                                  rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/NeumanStubblebine/VariadicSymbol.spthy                            rc=1  3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/KU-Conclusion/VariadicSymbol.spthy                                rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    pv_scf.py    test/proverif/OtwayRees/VariadicSymbol.pv                                             rc=1  2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    pv_scf.py    test/proverif/OtwayRees/Built-In.pv                                                   rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    npa_scf.py   test/maude-npa/OtwayRees/VariadicUntyped.maude                                        rc=1  3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    npa_scf.py   test/maude-npa/OtwayRees/Gather.maude                                                 rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    npa_scf.py   src/HPQTLS-VariadicUntyped.maude                                                      rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    npa_scf.py   test/maude-npa/AmendedNeedhamSchroeder/VariadicUntyped.maude                          rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    npa_scf.py   test/maude-npa/Diffie-Hellman/VariadicUntyped.maude                                   rc=0  structure-confusion free (SCF) -- every concatenation is the top of a 
+ok    npa_scf.py   test/maude-npa/DummyProtocol/VariadicUntyped.maude                                    rc=0  structure-confusion free (SCF) -- every concatenation is the top of a 
+ok    scf_check.py test/tamarin-prover/HPQTLS-Reencoded/VariadicSymbol.spthy                             rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/HPQTLS-Reencoded/VariadicSymbol.spthy          --no-shapes        rc=1  1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat
+ok    scf_check.py test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy                                  rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy               --conc ^(func|f|fmt)\d+$ rc=2  ERROR: --conc matches symbols without projections, which are not conca
+ok    scf_check.py test/tamarin-prover/PQ3-Full/VariadicSymbol.spthy                                     rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Sibling/VariadicSymbol.spthy     --engine pool      rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/KGoal/VariadicSymbol.spthy       --engine pool      rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/Verify/VariadicSymbol.spthy      --engine pool      rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+ok    scf_check.py test/tamarin-prover/SCF-Soundness/LetDec/VariadicSymbol.spthy      --engine pool      rc=0  structure-confusion free (SCF) -- flat and pair models are attack-equi
+31 of 31 expectations hold
+
+Wed Nov 11 11:38:38 AM CET 2026

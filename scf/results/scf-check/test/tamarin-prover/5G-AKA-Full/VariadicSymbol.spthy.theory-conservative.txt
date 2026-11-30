@@ -1,0 +1,26 @@
+$ scf_check.py VariadicSymbol.spthy --theory conservative      (in test/tamarin-prover/5G-AKA-Full; exit code 1)
+
+theory: VariadicSymbol.spthy
+rules parsed: 25; opaque patterns: 474; pattern subterms: 991; seeds: 4165; related pairs: 12314
+lemmas and restrictions: 24 checked for KU polarity, 1 not knowledge-positive
+   not knowledge-positive (KU negative in a counterexample): executability_resync
+equational subterms: 20 abstracted (conservative; 20 may collapse to a free term; 1128 links between subterms under an equational symbol)
+RESULT: 6 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [hss_receive_air_send_aia] func2(func2('5G', idSN@hss_receive_air_send_aia), th6@hss_receive_air_send_aia)
+   [hss_receive_air_send_aia] func3(func2('5G', idSN@hss_receive_air_send_aia), f2(~k@hss_receive_air_send_aia, ~RAND@hss_receive_air_send_aia), ~RAND@hss_receive_air_send_aia)
+   pair instance: <<'5G', v0>, f2(~v1, ~v2), ~v2>   (related through: hss_receive_air_send_aia / hss_receive_air_send_aia)
+ - [hss_receive_air_send_aia] func2(func2('5G', idSN@hss_receive_air_send_aia), th6@hss_receive_air_send_aia)
+   [ue_receive_authReq_freshness_success_send_authResp] func3(func2('5G', idSN@ue_receive_authReq_freshness_success_send_authResp), f2(~k@ue_receive_authReq_freshness_success_send_authResp, RAND@ue_receive_authReq_freshness_success_send_authResp), RAND@ue_receive_authReq_freshness_success_send_authResp)
+   pair instance: <<'5G', v0>, f2(~v1, v2), v2>   (related through: hss_receive_air_send_aia / ue_receive_authReq_freshness_success_send_authResp)
+ - [hss_receive_air_send_aia] func3(func2('5G', idSN@hss_receive_air_send_aia), f2(~k@hss_receive_air_send_aia, ~RAND@hss_receive_air_send_aia), ~RAND@hss_receive_air_send_aia)
+   [ue_receive_authReq_freshness_success_send_authResp] func2(func2('5G', idSN@ue_receive_authReq_freshness_success_send_authResp), th7@ue_receive_authReq_freshness_success_send_authResp)
+   pair instance: <<'5G', v0>, f2(~v1, ~v2), ~v2>   (related through: hss_receive_air_send_aia / ue_receive_authReq_freshness_success_send_authResp)
+ - [hss_receive_air_send_aia] func3(func2('5G', idSN@hss_receive_air_send_aia), f2(~k@hss_receive_air_send_aia, ~RAND@hss_receive_air_send_aia), ~RAND@hss_receive_air_send_aia)
+   [hss_receive_ac_send_aca] func2(func2('5G', idSN@hss_receive_ac_send_aca), th12@hss_receive_ac_send_aca)
+   pair instance: <<'5G', v0>, f2(~v1, ~v2), ~v2>   (related through: hss_receive_air_send_aia / hss_receive_ac_send_aca)
+ - [ue_receive_authReq_freshness_success_send_authResp] func2(func2('5G', idSN@ue_receive_authReq_freshness_success_send_authResp), th7@ue_receive_authReq_freshness_success_send_authResp)
+   [ue_receive_authReq_freshness_success_send_authResp] func3(func2('5G', idSN@ue_receive_authReq_freshness_success_send_authResp), f2(~k@ue_receive_authReq_freshness_success_send_authResp, RAND@ue_receive_authReq_freshness_success_send_authResp), RAND@ue_receive_authReq_freshness_success_send_authResp)
+   pair instance: <<'5G', v0>, f2(~v1, v2), v2>   (related through: ue_receive_authReq_freshness_success_send_authResp / ue_receive_authReq_freshness_success_send_authResp)
+ - [ue_receive_authReq_freshness_success_send_authResp] func3(func2('5G', idSN@ue_receive_authReq_freshness_success_send_authResp), f2(~k@ue_receive_authReq_freshness_success_send_authResp, RAND@ue_receive_authReq_freshness_success_send_authResp), RAND@ue_receive_authReq_freshness_success_send_authResp)
+   [hss_receive_ac_send_aca] func2(func2('5G', idSN@hss_receive_ac_send_aca), th12@hss_receive_ac_send_aca)
+   pair instance: <<'5G', v0>, f2(~v1, v2), v2>   (related through: ue_receive_authReq_freshness_success_send_authResp / hss_receive_ac_send_aca)

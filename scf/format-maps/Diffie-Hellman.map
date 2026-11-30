@@ -1,0 +1,2 @@
+# test/maude-npa/Diffie-Hellman/VariadicSymbol.maude -> Gather.maude
+f(A, B, C) -> A ; B ; C

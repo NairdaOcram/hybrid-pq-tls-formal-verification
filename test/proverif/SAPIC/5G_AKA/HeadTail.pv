@@ -1,0 +1,1310 @@
+free att:channel.
+free sAUTN:bitstring.
+free sFiveG:bitstring.
+free sHSS:bitstring.
+free sK_seaf:bitstring.
+free sRAND:bitstring.
+free sRES_star:bitstring.
+free sSEAF:bitstring.
+free sUE:bitstring.
+free sac:bitstring.
+free saca:bitstring.
+free saia:bitstring.
+free sair:bitstring.
+free sconfirm:bitstring.
+free sk:bitstring.
+free skey:bitstring.
+free sresync:bitstring.
+free ssecureChannel:bitstring.
+free sskHN:bitstring.
+free ssnname:bitstring.
+free ssqn:bitstring.
+free ssupi:bitstring.
+free stateChannelsqnroot:channel.
+free stateChannelsupi:channel.
+fun KDF(nat,nat):nat.
+fun SHA256(nat,nat):bitstring.
+fun aenc(nat,nat):nat.
+fun f1(nat,nat):bitstring.
+fun f1_star(nat,nat):bitstring.
+fun f2(nat,nat):bitstring.
+fun f3(nat,nat):bitstring.
+fun f4(nat,nat):bitstring.
+fun f5(nat,nat):bitstring.
+fun f5_star(nat,nat):bitstring.
+fun ofst(nat):bitstring.
+fun opair(nat,nat):nat.
+fun osnd(nat):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(nat):nat.
+fun xor(bitstring,bitstring):bitstring.
+fun zero():bitstring.
+event eCommit(nat,nat,nat).
+event eCommitConf(nat,nat,nat).
+event eCounterGS(nat,nat).
+event eCreateUser(nat,nat,nat).
+event eHSS_End().
+event eHSS_Resync_End(nat).
+event eHSS_Send_Aia().
+event eHomeNet(nat).
+event eHonest(nat).
+event eId(nat).
+event eInjected(nat).
+event eKSEAF(nat).
+event eOut_Src(nat,nat).
+event eRev(nat,nat).
+event eRevId(nat).
+event eRevk().
+event eRevsecureChannel().
+event eRevskHN().
+event eRevsqn().
+event eRevsupi().
+event eRunning(nat,nat,nat).
+event eRunningId(nat,nat).
+event eSEAF_End().
+event eSEAF_EndConf().
+event eSecret(nat,bitstring,nat).
+event eServNet(nat).
+event eSqn_Create(nat,nat,nat).
+event eSqn_HSS_Change(nat,nat).
+event eSqn_HSS_Invariance(nat,nat,nat,nat).
+event eSqn_UE_Change(nat,nat,nat).
+event eSqn_UE_Desync().
+event eSqn_UE_Invariance(nat,nat,nat,nat).
+event eSqn_UE_Nochange(nat,nat,nat).
+event eSqn_UE_Use(nat,nat,nat).
+event eSrc(nat,nat).
+event eSrcId(nat).
+event eStart_HSS_Session(nat).
+event eStart_SEAF_Session(nat).
+event eStart_UE_Session(nat).
+event eSubscribe(nat,nat).
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:nat, x_2:nat;   adec(aenc(x_1, pk(x_2)), x_2) = x_1.
+equation forall a,b:bitstring; xor(a,b)=xor(b,a).
+nounif x:bitstring; mess(new StateChannel,*x) [ignoreAFewTimes].
+nounif x:bitstring; mess(new StateChannel_1,*x) [ignoreAFewTimes].
+set nounifIgnoreNtimes = 4.
+
+
+(*dummy*)
+(*¬(⊥)*)
+(*false_executability_honest*)
+query X:nat, data:nat, i:time, r:time;
+ (event(eSEAF_End( ))@i) ==> (event(eRev( X, data ))@r)
+.
+(*false_executability_keyConf_honest*)
+query X:nat, data:nat, i:time, r:time;
+ (event(eSEAF_EndConf( ))@i) ==> (event(eRev( X, data ))@r)
+.
+(*false_executability_desync*)
+query X:nat, data:nat, dif:nat, i:time, r:time;
+ (event(eHSS_Resync_End( dif ))@i) ==> (event(eRev( X, data ))@r)
+.
+(*false_executability_resync*)
+query X:nat, data:nat, i2:time, r:time;
+ (event(eHSS_Resync_End( (1+1+1+1) ))@i2) ==> (event(eRev( X, data ))@r)
+.
+(*false_weakagreement_ue_seaf_noRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time;
+ (event(eCommit( a, b, opair(sUE, opair(sSEAF, t)) ))@i) ==>
+ (((event(eRunningId( b, a ))@j) || (event(eRevId( a ))@r1)) ||
+  (event(eRevId( b ))@r2))
+.
+(*false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommitConf( a, b, opair(sUE, opair(sSEAF, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevsecureChannel( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+(*false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommitConf( a, b, opair(sUE, opair(sSEAF, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevk( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+(*false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommit( a, b, opair(sSEAF, opair(sUE, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevk( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+(*false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommit( a, b, opair(sSEAF, opair(sUE, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevsecureChannel( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+(*false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommitConf( a, b, opair(sSEAF, opair(sUE, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevk( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+(*false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev*)
+query a:nat, b:nat, t:bitstring, i:time, j:time, r1:time, r2:time,
+      r3:time, r4:time;
+ (event(eCommitConf( a, b, opair(sSEAF, opair(sUE, t)) ))@i) ==>
+ (((((event(eRunningId( b, a ))@j) || (event(eRevsecureChannel( ))@r1)) ||
+    (event(eRevskHN( ))@r2)) ||
+   (event(eRevsqn( ))@r3)) ||
+  (event(eRevsupi( ))@r4))
+.
+
+
+process
+    new secureChan_2:channel;
+    ((((((!
+          (in(secureChan_2,opair(cid_5:nat,
+                                 opair(A_3:nat, opair(B_3:nat, m_2:nat))));
+           event eRev( B_3, ssecureChannel );
+           event eRevId( B_3 );
+           event eRevsecureChannel( );
+           out(att,opair(cid_5, m_2))))
+       | (!
+          (in(att,opair(cid_6:nat, opair(A_4:nat, opair(B_4:nat, x_2:nat))));
+           event eRev( A_4, ssecureChannel );
+           event eRevId( A_4 );
+           event eRevsecureChannel( );
+           event eInjected( x_2 );
+           out(secureChan_2,opair(cid_6, opair(A_4, opair(B_4, x_2))))))))
+     | (new idSN_4:bitstring;
+        event eServNet( idSN_4 );
+        let SNID_4:bitstring=opair(sFiveG, idSN_4) in
+        out(att,SNID_4);
+        !
+        (let SNID2_2:nat=opair(sFiveG, idSN_4) in
+         new tid_4:bitstring;
+         new cid_7:bitstring;
+         in(att,opair(conc_supi_2:nat, idHN_3:nat));
+         let suci_4:nat=opair(conc_supi_2, idHN_3) in
+         let msg_3:nat=opair(suci_4, SNID2_2) in
+         event eStart_SEAF_Session( idSN_4 );
+         event eSrcId( idSN_4 );
+         out(secureChan_2,opair(cid_7,
+                                opair(idSN_4, opair(idHN_3, opair(sair, msg_3)))));
+         in(secureChan_2,opair(=cid_7,
+                               opair(=idHN_3,
+                                     opair(=idSN_4,
+                                           opair(=saia,
+                                                 opair(RAND_4:nat,
+                                                       opair(HXRES_star_3:nat,
+                                                             opair(K_seaf_4:nat, AUTN_4:nat))))))));
+         let msgOut_4:bitstring=opair(RAND_4, opair(AUTN_4, SNID2_2)) in
+         event eOut_Src( RAND_4, AUTN_4 );
+         event eId( idHN_3 );
+         event eRunning( idSN_4, idHN_3,
+                         opair(sHSS, opair(sSEAF, opair(sK_seaf, K_seaf_4)))
+               );
+         event eRunningId( idSN_4, idHN_3 );
+         out(att,msgOut_4);
+         in(att,RES_star_3:nat);
+         let (=HXRES_star_3)=SHA256(RES_star_3, RAND_4) in 
+             (let suci2_2:nat=opair(conc_supi_2, idHN_3) in
+              let msgOut2_3:nat=opair(RES_star_3, opair(suci2_2, SNID2_2)) in
+              event eRunning( idSN_4, idHN_3,
+                              opair(sHSS, opair(sSEAF, opair(sRES_star, RES_star_3)))
+                    );
+              event eRunningId( idSN_4, idHN_3 );
+              out(secureChan_2,opair(cid_7,
+                                     opair(idSN_4, opair(idHN_3, opair(sac, msgOut2_3)))));
+              in(secureChan_2,opair(=cid_7,
+                                    opair(=idHN_3,
+                                          opair(=idSN_4, opair(=saca, opair(=sconfirm, supi_3:nat))))));
+              let msgIn_2:bitstring=opair(sconfirm, supi_3) in
+              event eSEAF_End( );
+              event eRunningId( idSN_4, supi_3 );
+              event eRunning( idSN_4, supi_3,
+                              opair(sUE, opair(sSEAF, opair(sK_seaf, K_seaf_4)))
+                    );
+              event eRunning( idSN_4, supi_3,
+                              opair(sUE, opair(sSEAF, opair(ssupi, supi_3)))
+                    );
+              event eRunning( idSN_4, supi_3,
+                              opair(sUE, opair(sSEAF, opair(ssnname, idSN_4)))
+                    );
+              event eSecret( opair(sSEAF, idSN_4), skey, K_seaf_4 );
+              event eCommit( idSN_4, idHN_3,
+                             opair(sSEAF, opair(sHSS, opair(sK_seaf, K_seaf_4)))
+                    );
+              event eCommit( idSN_4, idHN_3,
+                             opair(sSEAF, opair(sHSS, opair(ssupi, supi_3)))
+                    );
+              event eCommit( idSN_4, idHN_3,
+                             opair(sSEAF, opair(sHSS, opair(sRES_star, RES_star_3)))
+                    );
+              event eCommit( idSN_4, supi_3,
+                             opair(sSEAF, opair(sUE, opair(sK_seaf, K_seaf_4)))
+                    );
+              event eCommit( idSN_4, supi_3,
+                             opair(sSEAF, opair(sUE, opair(ssupi, supi_3)))
+                    );
+              event eCommit( idSN_4, supi_3,
+                             opair(sSEAF, opair(sUE, opair(sRES_star, RES_star_3)))
+                    );
+              event eHonest( supi_3 );
+              event eHonest( idHN_3 );
+              event eHonest( idSN_4 );
+              out(att,f1(K_seaf_4, sSEAF));
+              in(att,f2keaf_2:bitstring);
+              let (=f2keaf_2)=f1(K_seaf_4, sUE) in 
+                  (event eCommitConf( idSN_4, idHN_3,
+                                      opair(sSEAF, opair(sHSS, opair(sK_seaf, K_seaf_4)))
+                         );
+                   event eCommitConf( idSN_4, idHN_3,
+                                      opair(sSEAF, opair(sHSS, opair(ssupi, supi_3)))
+                         );
+                   event eCommitConf( idSN_4, supi_3,
+                                      opair(sSEAF, opair(sUE, opair(sK_seaf, K_seaf_4)))
+                         );
+                   event eCommitConf( idSN_4, supi_3,
+                                      opair(sSEAF, opair(sUE, opair(ssupi, supi_3)))
+                         );
+                   event eHonest( supi_3 );
+                   event eHonest( idHN_3 );
+                   event eHonest( idSN_4 );
+                   event eSEAF_EndConf( )))
+         else(in(att,opair(SqnUEXorAKS_2:nat, MACS_3:nat));
+              let AUTS_3:nat=opair(SqnUEXorAKS_2, MACS_3) in
+              let out_msg_3:nat=opair(RAND_4, AUTS_3) in
+              out(secureChan_2,opair(cid_7,
+                                     opair(idSN_4, opair(idHN_3, opair(sresync, out_msg_3))))))))))
+   | (new sk_HN_2:bitstring;
+      new idHN_4:bitstring;
+      event eHomeNet( idHN_4 );
+      out(att,opair(idHN_4, pk(sk_HN_2)));
+      new supi_4:bitstring;
+      new k_2:bitstring;
+      new sqn_root_2:bitstring;
+      event eSubscribe( supi_4, idHN_4 );
+      event eSqn_Create( supi_4, idHN_4, sqn_root_2 );
+      event eCreateUser( supi_4, k_2, idHN_4 );
+      in(stateChannelsqnroot, dumpvarsqnroot:bitstring);
+      out(stateChannelsqnroot , 1) | 
+      in(stateChannelsupi, dumpvarsupi:bitstring);
+      out(stateChannelsupi , 1) | 
+      ((((((((((event eRev( supi_4, opair(sk, k_2) );
+                event eRev( idHN_4, opair(sk, k_2) );
+                event eRevId( supi_4 );
+                event eRevId( idHN_4 );
+                event eRevk( );
+                event eRevk( );
+                out(att,k_2))
+             | (event eRev( supi_4, opair(ssqn, sqn_root_2) );
+                event eRev( idHN_4, opair(ssqn, sqn_root_2) );
+                event eRevId( supi_4 );
+                event eRevId( idHN_4 );
+                event eRevsqn( );
+                event eRevsqn( );
+                out(att,sqn_root_2))))
+           | (event eRev( supi_4, opair(ssupi, supi_4) );
+              event eRev( idHN_4, opair(ssupi, supi_4) );
+              event eRevId( supi_4 );
+              event eRevId( idHN_4 );
+              event eRevsupi( );
+              event eRevsupi( );
+              out(att,supi_4))))
+         | (event eRev( idHN_4, opair(sskHN, sk_HN_2) );
+            event eRevskHN( );
+            event eRevId( idHN_4 );
+            out(att,sk_HN_2))))
+       | (get tbl_locks_handle(=supi_4,lock_supi) in
+          in(lock_supi , counterlock_supi:nat);
+          get tbl_states_handle(=supi_4,stateChannelsupi) in
+          in(stateChannelsupi , count4_2:nat);
+          out(stateChannelsupi , count4_2) |
+          event eCounterGS( supi_4, count4_2 );
+          event eSqn_UE_Invariance( supi_4, idHN_4, sqn_root_2, (count4_2+1) );
+          event eSqn_UE_Change( supi_4, idHN_4, (count4_2+1) );
+          event eSqn_UE_Desync( );
+          in(stateChannelsupi, dumpvarsupi:bitstring);
+          out(stateChannelsupi , (count4_2+1)) | 
+          out(lock_supi , counterlock_supi+1) | 0)))
+     | (!
+        (((new R_3:bitstring;
+           new tid_5:bitstring;
+           let suci_5:bitstring=opair(aenc(opair(supi_4, R_3), pk(sk_HN_2)),
+                                      idHN_4) in
+           let msg_4:bitstring=suci_5 in
+           event eStart_UE_Session( supi_4 );
+           out(att,msg_4);
+           get tbl_locks_handle(=supi_4,lock_supi) in
+           in(lock_supi , counterlock_supi:nat);
+           get tbl_states_handle(=supi_4,stateChannelsupi) in
+           in(stateChannelsupi , count_2:nat);
+           out(stateChannelsupi , count_2) |
+           let SqnUE_3:nat=opair(sqn_root_2, count_2) in
+           in(att,opair(RAND_5:nat,
+                        opair(c2_2:nat,
+                              opair(xored_2:nat, opair(MAC_3:nat, opair(=sFiveG, idSN_5:nat))))));
+           if (xored_2 = xor(f5(k_2, RAND_5), opair(sqn_root_2, c2_2))) &&
+              (MAC_3 = f1(k_2, opair(opair(sqn_root_2, c2_2), RAND_5))) then
+               (if count_2 < c2_2 then
+                    (event eCounterGS( supi_4, count_2 );
+                     let AK_3:bitstring=f5(k_2, RAND_5) in
+                     let SqnHSS_3:bitstring=opair(sqn_root_2, c2_2) in
+                     let SNID_5:nat=opair(sFiveG, idSN_5) in
+                     let AUTN_5:nat=opair(xored_2, MAC_3) in
+                     let RES_2:nat=f2(k_2, RAND_5) in
+                     let IK_3:nat=f4(k_2, RAND_5) in
+                     let CK_3:nat=f3(k_2, RAND_5) in
+                     let RES_star_4:nat=KDF(opair(CK_3, IK_3),
+                                            opair(SNID_5, opair(RES_2, RAND_5))) in
+                     let K_seaf_5:nat=KDF(KDF(opair(CK_3, IK_3),
+                                              opair(SNID_5, xor(AK_3, SqnHSS_3))),
+                                          SNID_5) in
+                     let msgOut_5:bitstring=RES_star_4 in
+                     event eSqn_UE_Invariance( supi_4, idHN_4, sqn_root_2, c2_2 );
+                     event eSqn_UE_Change( supi_4, idHN_4, c2_2 );
+                     event eSqn_UE_Use( supi_4, idHN_4, c2_2 );
+                     event eKSEAF( K_seaf_5 );
+                     event eRunningId( supi_4, idSN_5 );
+                     event eRunningId( supi_4, idHN_4 );
+                     event eRunning( supi_4, idSN_5,
+                                     opair(sSEAF, opair(sUE, opair(sRES_star, RES_star_4)))
+                           );
+                     event eRunning( supi_4, idSN_5,
+                                     opair(sSEAF, opair(sUE, opair(sK_seaf, K_seaf_5)))
+                           );
+                     event eRunning( supi_4, idSN_5,
+                                     opair(sSEAF, opair(sUE, opair(ssupi, supi_4)))
+                           );
+                     event eRunning( supi_4, idHN_4,
+                                     opair(sHSS, opair(sUE, opair(sK_seaf, K_seaf_5)))
+                           );
+                     event eRunning( supi_4, idHN_4,
+                                     opair(sHSS, opair(sUE, opair(sRAND, RAND_5)))
+                           );
+                     event eSecret( opair(sUE, supi_4), skey, K_seaf_5 );
+                     event eSecret( opair(sUE, supi_4), ssupi, supi_4 );
+                     event eCommit( supi_4, idHN_4,
+                                    opair(sUE, opair(sHSS, opair(sAUTN, AUTN_5)))
+                           );
+                     event eCommit( supi_4, idHN_4,
+                                    opair(sUE, opair(sHSS, opair(ssupi, supi_4)))
+                           );
+                     event eCommit( supi_4, idHN_4,
+                                    opair(sUE, opair(sHSS, opair(sK_seaf, K_seaf_5)))
+                           );
+                     event eCommit( supi_4, idSN_5,
+                                    opair(sUE, opair(sSEAF, opair(sK_seaf, K_seaf_5)))
+                           );
+                     event eCommit( supi_4, idSN_5,
+                                    opair(sUE, opair(sSEAF, opair(sRAND, RAND_5)))
+                           );
+                     event eHonest( supi_4 );
+                     event eHonest( idHN_4 );
+                     event eHonest( idSN_5 );
+                     in(stateChannelsupi, dumpvarsupi:bitstring);
+                     out(stateChannelsupi , c2_2) | 
+                     out(lock_supi , counterlock_supi+1) | 
+                     out(att,msgOut_5);
+                     in(att,f1kseaf_2:bitstring);
+                     let (=f1kseaf_2)=f1(K_seaf_5, sSEAF) in 
+                         (event eCommitConf( supi_4, idHN_4,
+                                             opair(sUE, opair(sHSS, opair(sK_seaf, K_seaf_5)))
+                                );
+                          event eCommitConf( supi_4, idHN_4,
+                                             opair(sUE, opair(sHSS, opair(ssupi, supi_4)))
+                                );
+                          event eCommitConf( supi_4, idSN_5,
+                                             opair(sUE, opair(sSEAF, opair(sK_seaf, K_seaf_5)))
+                                );
+                          event eCommitConf( supi_4, idSN_5,
+                                             opair(sUE, opair(sSEAF, opair(ssupi, supi_4)))
+                                );
+                          event eCommitConf( supi_4, idSN_5,
+                                             opair(sUE, opair(sSEAF, opair(ssnname, idSN_5)))
+                                );
+                          event eHonest( supi_4 );
+                          event eHonest( idHN_4 );
+                          event eHonest( idSN_5 );
+                          out(att,f1(K_seaf_5, sUE))))
+                else
+                    (if (xored_2 = xor(f5(k_2, RAND_5), opair(sqn_root_2, c2_2))) &&
+                        (MAC_3 = f1(k_2, opair(opair(sqn_root_2, c2_2), RAND_5))) then
+                         (in(att,=count_2);
+                          let AKS_2:bitstring=f5_star(k_2, RAND_5) in
+                          let MACS_4:nat=f1_star(k_2, opair(SqnUE_3, RAND_5)) in
+                          let AUTS_4:bitstring=opair(xor(AKS_2, SqnUE_3), MACS_4) in
+                          let out_msg_4:bitstring=AUTS_4 in
+                          event eSqn_UE_Invariance( supi_4, idHN_4, sqn_root_2, count_2 );
+                          event eSqn_UE_Nochange( supi_4, idHN_4, count_2 );
+                          in(stateChannelsupi, dumpvarsupi:bitstring);
+                          out(stateChannelsupi , count_2) | 
+                          out(lock_supi , counterlock_supi+1) | 
+                          out(att,out_msg_4)))))
+        | (!
+           (get tbl_locks_handle(=sqn_root_2,lock_sqnroot) in
+            in(lock_sqnroot , counterlock_sqnroot:nat);
+            get tbl_states_handle(=sqn_root_2,stateChannelsqnroot) in
+            in(stateChannelsqnroot , count3_2:nat);
+            out(stateChannelsqnroot , count3_2) |
+            in(att,=count3_2);
+            event eCounterGS( sqn_root_2, count3_2 );
+            let SqnHSS_4:bitstring=opair(sqn_root_2, count3_2) in
+            in(att,idSN_6:nat);
+            in(secureChan_2,opair(cid_8:nat,
+                                  opair(=idSN_7,
+                                        opair(=idHN_5,
+                                              opair(=sair,
+                                                    opair(opair(cyphersupirR_2:nat, =idHN_5),
+                                                          opair(=sFiveG, =idSN_7)))))));
+            let opair(=supi_5, R_4:nat)=adec(cyphersupirR_2, sk_HN_2) in
+            event eId( idSN_7 );
+            let suci_6:nat=opair(aenc(opair(supi_5, R_4), pk(sk_HN_2)), idHN_5) in
+            new RAND_6:bitstring;
+            new tid_6:bitstring;
+            let SNID_6:nat=opair(sFiveG, idSN_7) in
+            let cnext_2:nat=(count3_2+1) in
+            let SqnNext_2:nat=opair(sqn_root_2, (count3_2+1)) in
+            let MAC_4:nat=f1(k_2, opair(SqnNext_2, RAND_6)) in
+            let XRES_2:nat=f2(k_2, RAND_6) in
+            let CK_4:nat=f3(k_2, RAND_6) in
+            let IK_4:nat=f4(k_2, RAND_6) in
+            let AK_4:bitstring=f5(k_2, RAND_6) in
+            let AUTN_6:nat=opair(xor(SqnNext_2, AK_4), MAC_4) in
+            let K_seaf_6:nat=KDF(KDF(opair(CK_4, IK_4),
+                                     opair(SNID_6, xor(SqnNext_2, AK_4))),
+                                 SNID_6) in
+            let XRES_star_2:nat=KDF(opair(CK_4, IK_4),
+                                    opair(SNID_6, opair(XRES_2, RAND_6))) in
+            let HXRES_star_4:nat=SHA256(XRES_star_2, RAND_6) in
+            let msgOut_6:nat=opair(RAND_6,
+                                   opair(HXRES_star_4, opair(K_seaf_6, AUTN_6))) in
+            event eSrc( RAND_6, AUTN_6 );
+            event eKSEAF( K_seaf_6 );
+            event eStart_HSS_Session( idHN_5 );
+            event eHSS_Send_Aia( );
+            event eRunningId( idHN_5, idSN_7 );
+            event eRunningId( idHN_5, supi_5 );
+            event eRunning( idHN_5, idSN_7,
+                            opair(sSEAF, opair(sHSS, opair(sK_seaf, K_seaf_6)))
+                  );
+            event eRunning( idHN_5, idSN_7,
+                            opair(sSEAF, opair(sHSS, opair(ssupi, supi_5)))
+                  );
+            event eRunning( idHN_5, idSN_7,
+                            opair(sSEAF, opair(sHSS, opair(sRES_star, XRES_star_2)))
+                  );
+            event eRunning( idHN_5, supi_5,
+                            opair(sUE, opair(sHSS, opair(sK_seaf, K_seaf_6)))
+                  );
+            event eRunning( idHN_5, supi_5,
+                            opair(sUE, opair(sHSS, opair(ssupi, supi_5)))
+                  );
+            event eRunning( idHN_5, supi_5,
+                            opair(sUE, opair(sHSS, opair(sAUTN, AUTN_6)))
+                  );
+            event eHonest( supi_5 );
+            event eHonest( idHN_5 );
+            event eHonest( idSN_7 );
+            event eSrcId( idHN_5 );
+            event eSqn_HSS_Invariance( idHN_5, supi_5, sqn_root_2, cnext_2 );
+            event eSqn_HSS_Change( sqn_root_2, cnext_2 );
+            out(secureChan_2,opair(cid_8,
+                                   opair(idHN_5, opair(idSN_7, opair(saia, msgOut_6)))));
+            in(stateChannelsqnroot, dumpvarsqnroot:bitstring);
+            out(stateChannelsqnroot , (count3_2+1)) | 
+            out(lock_sqnroot , counterlock_sqnroot+1) | 
+            in(secureChan_2,opair(=cid_9,
+                                  opair(=idSN_8, opair(=idHN_6, opair(rty_2:nat, msg2_2:nat)))));
+            let (=rty_2)=sac in 
+                (let opair(=XRES_star_3, opair(=suci_7, =SNID_7))=msg2_2 in
+                 let Sqn_2:bitstring=SqnNext_2 in
+                 let msgOut2_4:nat=opair(sconfirm, supi_5) in
+                 event eHSS_End( );
+                 event eSecret( opair(sHSS, idHN_6), skey, K_seaf_6 );
+                 event eCommit( idHN_6, idSN_8,
+                                opair(sHSS, opair(sSEAF, opair(sK_seaf, K_seaf_6)))
+                       );
+                 event eCommit( idHN_6, idSN_8,
+                                opair(sHSS, opair(sSEAF, opair(sRES_star, XRES_star_3)))
+                       );
+                 event eCommit( idHN_6, supi_5,
+                                opair(sHSS, opair(sUE, opair(sK_seaf, K_seaf_6)))
+                       );
+                 event eCommit( idHN_6, supi_5,
+                                opair(sHSS, opair(sUE, opair(sRAND, RAND_6)))
+                       );
+                 event eHonest( idHN_6 );
+                 event eHonest( supi_5 );
+                 event eHonest( idSN_8 );
+                 out(secureChan_2,opair(cid_9,
+                                        opair(idHN_6, opair(idSN_8, opair(saca, msgOut2_4))))))
+            else(let (=rty_2)=sresync in 
+                     (get tbl_locks_handle(=sqn_root_2,lock_sqnroot) in
+                      in(lock_sqnroot , counterlock_sqnroot:nat);
+                      get tbl_states_handle(=sqn_root_2,stateChannelsqnroot) in
+                      in(stateChannelsqnroot , count2_2:nat);
+                      out(stateChannelsqnroot , count2_2) |
+                      event eCounterGS( sqn_root_2, count2_2 );
+                      let (=count2_2)=(count3_2+1) in 
+                          (in(att,countin_2:nat);
+                           if count2_2 < countin_2 then
+                               (let SqnUE_4:nat=opair(sqn_root_2, countin_2) in
+                                let opair(=RAND_7, opair(sqnuexoredf5_2:nat, f1s_2:nat))=msg2_2 in
+                                let (=sqnuexoredf5_2)=xor(SqnUE_4, f5_star(k_2, RAND_7)) in 
+                                    (let (=f1s_2)=f1_star(k_2, opair(SqnUE_4, RAND_7)) in 
+                                         (event eSqn_HSS_Invariance( idHN_6, supi_5, sqn_root_2, countin_2 );
+                                          event eSqn_HSS_Change( sqn_root_2, countin_2 );
+                                          event eHSS_Resync_End( countin_2 );
+                                          in(stateChannelsqnroot, dumpvarsqnroot:bitstring);
+                                          out(stateChannelsqnroot , countin_2) | 
+                                          out(lock_sqnroot , counterlock_sqnroot+1) | 0))))))))))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `true_rand_autn_src' references action 
+    fact "Injected" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_rand_autn_src' references action 
+    fact "Out_Src" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_rand_autn_src' references action 
+    fact "Src" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_src' references action 
+    fact "Sqn_Create" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_src' references action 
+    fact "Sqn_UE_Invariance" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_hss_src' references action 
+    fact "Sqn_Create" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_hss_src' references action 
+    fact "Sqn_HSS_Invariance" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Change" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Change" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Nochange" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Nochange" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_unique' references action 
+    fact "Sqn_UE_Use" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_honest' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_honest' references action 
+    fact "SEAF_End" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_keyConf_honest' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_keyConf_honest' references action 
+    fact "SEAF_EndConf" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_desync' references action 
+    fact "HSS_Resync_End" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_desync' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_resync' references action 
+    fact "HSS_Resync_End" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_resync' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RevId" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RevId" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_sqn_hss_nodecrease' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_sqn_hss_nodecrease' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_intermediate' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_intermediate' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_lemma' references action 
+    fact "CounterGS" (arity 2, Linear) 
+  but no rule has such an action.
+
+Restriction actions
+===================
+
+  restriction `subscribe_once' references action 
+    fact "Subscribe" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  restriction `subscribe_once' references action 
+    fact "Subscribe" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `true_rand_autn_src' references action 
+    fact "Injected" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_rand_autn_src' references action 
+    fact "Out_Src" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_rand_autn_src' references action 
+    fact "Src" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_src' references action 
+    fact "Sqn_Create" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_src' references action 
+    fact "Sqn_UE_Invariance" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_hss_src' references action 
+    fact "Sqn_Create" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_hss_src' references action 
+    fact "Sqn_HSS_Invariance" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Change" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Change" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Nochange" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_nodecrease' references action 
+    fact "Sqn_UE_Nochange" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_sqn_ue_unique' references action 
+    fact "Sqn_UE_Use" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_honest' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_honest' references action 
+    fact "SEAF_End" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_keyConf_honest' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_keyConf_honest' references action 
+    fact "SEAF_EndConf" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_desync' references action 
+    fact "HSS_Resync_End" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_desync' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_resync' references action 
+    fact "HSS_Resync_End" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_executability_resync' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RevId" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RevId" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_noRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_ue_seaf_keyConf_noAsyKeyRev_noSupiRev_noSqnRev_noKeyRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_ue_seaf_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_noAsyKeyRev_noSupiRev_noSqnRev_noChanRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Commit" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revk" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noKeyRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevsecureChannel" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RevskHN" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsqn" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "Revsupi" (arity 0, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_weakagreement_seaf_ue_KeyConf_noChanRev_noAsyKeyRev_noSupiRev_noSqnRev' references action 
+    fact "RunningId" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "CommitConf" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Rev" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_injectiveagreement_seaf_ue_kseaf_keyConf_noKeyRev_noChanRev' references action 
+    fact "Running" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_sqn_hss_nodecrease' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_sqn_hss_nodecrease' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_intermediate' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_intermediate' references action 
+    fact "Sqn_HSS_Change" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `gsverif_lemma' references action 
+    fact "CounterGS" (arity 2, Linear) 
+  but no rule has such an action.
+
+Restriction actions
+===================
+
+  restriction `subscribe_once' references action 
+    fact "Subscribe" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  restriction `subscribe_once' references action 
+    fact "Subscribe" (arity 2, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

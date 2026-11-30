@@ -4,16 +4,17 @@ date
 echo
 
 START_SECONDS=$(date +%s)
-START_NS=$(date +%N) 
+# without leading zeros, which $(( )) would read as an octal number
+START_NS=$(date +%N | sed 's/^0*\(.\)/\1/')
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-proverif "${SCRIPT_DIR}/../../../test/proverif/HeadTail.pv" <<EOF
+proverif "${SCRIPT_DIR}/../../../test/proverif/DummyProtocol/HeadTail.pv" <<EOF
 date
 EOF
 
 END_SECONDS=$(date +%s)
-END_NS=$(date +%N)
+END_NS=$(date +%N | sed 's/^0*\(.\)/\1/')
 
 ELAPSED_SECONDS=$((END_SECONDS - START_SECONDS))
 

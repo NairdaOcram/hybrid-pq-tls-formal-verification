@@ -1,0 +1,25 @@
+$ scf_check.py VariadicSymbol.spthy      (in test/tamarin-prover/SAPIC-Reencoded/nsl-no_as-untagged; exit code 1)
+
+theory: VariadicSymbol.spthy
+rules parsed: 23; opaque patterns: 98; pattern subterms: 233; seeds: 163; related pairs: 1753
+lemmas and restrictions: 5 checked for KU polarity, 1 not knowledge-positive
+   not knowledge-positive (KU negative in a counterexample): source
+RESULT: 6 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111] func3(Na.1@eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111, xNb.1@eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111, pkB.1@eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111)
+   [eventOUTIaencfuncxNbkpkB_0_1111111111111111] func2(xNb.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111, k.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111)
+   pair instance: <v0, v1, v2>   (related through: eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111 / eventOUTIaencfuncxNbkpkB_0_1111111111111111)
+ - [eventOUTIaencfuncxNbkpkB_0_1111111111111111] func2(xNb.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111, k.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111)
+   [eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111] func3(xNa.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, Nb.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, pk(skB.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111))
+   pair instance: <v0, v1, pk(v2)>   (related through: eventOUTIaencfuncxNbkpkB_0_1111111111111111 / eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111)
+ - [eventINRnixNaaencfuncxNapkApkskB_0_12111111111] func2(xNa.1@eventINRnixNaaencfuncxNapkApkskB_0_12111111111, pkA.1@eventINRnixNaaencfuncxNapkApkskB_0_12111111111)
+   [eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111] func3(xNa.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, Nb.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, pk(skB.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111))
+   pair instance: <v0, v1, pk(v2)>   (related through: eventINRnixNaaencfuncxNapkApkskB_0_12111111111 / eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111)
+ - [letfuncNaxNbpkBmess_1_1111111111111] func3(Na.1@letfuncNaxNbpkBmess_1_1111111111111, xNb.1@letfuncNaxNbpkBmess_1_1111111111111, pkB.1@letfuncNaxNbpkBmess_1_1111111111111)
+   [eventOUTIaencfuncxNbkpkB_0_1111111111111111] func2(xNb.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111, k.1@eventOUTIaencfuncxNbkpkB_0_1111111111111111)
+   pair instance: <v0, v1, v2>   (related through: both bound to mess.1@letfuncNaxNbpkBmess_0_1111111111111)
+ - [letfuncxNapkAmess_1_1211111111] func2(xNa.1@letfuncxNapkAmess_1_1211111111, pkA.1@letfuncxNapkAmess_1_1211111111)
+   [eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111] func3(xNa.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, Nb.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, pk(skB.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111))
+   pair instance: <v0, v1, pk(v2)>   (related through: both bound to mess1.1@letfuncxNapkAmess_0_1211111111)
+ - [eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111] func3(xNa.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, Nb.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111, pk(skB.1@eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111))
+   [letfuncNbxkmess_1_12111111111111111] func2(Nb.1@letfuncNbxkmess_1_12111111111111111, xk.1@letfuncNbxkmess_1_12111111111111111)
+   pair instance: <v0, v1, pk(v2)>   (related through: both bound to mess2.1@letfuncNbxkmess_0_12111111111111111)

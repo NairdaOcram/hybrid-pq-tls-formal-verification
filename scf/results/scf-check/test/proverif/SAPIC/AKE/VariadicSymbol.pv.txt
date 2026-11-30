@@ -1,0 +1,14 @@
+$ pv_scf.py VariadicSymbol.pv      (in test/proverif/SAPIC/AKE; exit code 0)
+
+model: VariadicSymbol.pv
+process paths: 6 in 1 roles; opaque patterns: 22; pool after saturation: 31; pairs checked: 112
+WARNING: 6 subterms under equational symbols contain concatenation and were abstracted:
+   process:ePoutput: func2('sloc', in.0)
+   process:Out: func2(aenc(~k_3.1, in.0), rep(aenc(~k_3.1, in.0), func2('sloc', in.0)))
+   process:In: func2(aenc(x_1.7, pk(~skV_2.2)), rep(aenc(x_1.7, pk(~skV_2.2)), func2('sloc', pk(~skV_2.2))))
+   process:eVoutput: func2('sloc', pk(~skV_2.2))
+   process:In: func2(aenc(x_1.7, pk(~skV_2.2)), p.5)
+   process:In: func2(p.4, p.5)
+queries and lemmas: 6 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 6 abstracted (auto; 6 may collapse to a free term; 91 links between subterms under an equational symbol)
+RESULT: structure-confusion free (SCF) -- every concatenation is the top of a network message, where the intruder can rebuild it; attack-equivalent on knowledge-positive properties; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

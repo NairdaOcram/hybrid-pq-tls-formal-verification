@@ -1,0 +1,40 @@
+Fri Nov  6 09:31:41 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory DummyProtocolHeadTail] Theory loaded
+[Theory DummyProtocolHeadTail] Theory translated
+[Theory DummyProtocolHeadTail] Theory closed
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Step 3 (Max 5)
+[Saturating Sources] Done
+Multiset rewriting rules: 4
+Raw sources: 6 cases, deconstructions complete
+Refined sources: 6 cases, deconstructions complete
+Fri Nov  6 09:31:58 PM CET 2026
+	Command being timed: "./scripts/DummyProtocol/tamarin-prover/HeadTail/Precompute.sh"
+	User time (seconds): 32.13
+	System time (seconds): 0.65
+	Percent of CPU this job got: 196%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 293496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 148070
+	Voluntary context switches: 522203
+	Involuntary context switches: 1068
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

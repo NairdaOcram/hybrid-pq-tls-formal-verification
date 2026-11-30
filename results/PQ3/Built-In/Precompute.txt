@@ -1,0 +1,41 @@
+Mon Nov  9 03:30:17 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_Builtin] Theory loaded
+[Theory iMessagePQ3_Builtin] Theory translated
+[Theory iMessagePQ3_Builtin] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Multiset rewriting rules and restrictions: 24
+Raw sources: 37 cases, 418 partial deconstructions left
+Refined sources: 37 cases, deconstructions complete
+Mon Nov  9 03:31:47 AM CET 2026
+	Command being timed: "./scripts/PQ3/Built-In/Precompute.sh"
+	User time (seconds): 212.85
+	System time (seconds): 1.55
+	Percent of CPU this job got: 238%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2185168
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 544759
+	Voluntary context switches: 1360735
+	Involuntary context switches: 3186
+	Swaps: 0
+	File system inputs: 96
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

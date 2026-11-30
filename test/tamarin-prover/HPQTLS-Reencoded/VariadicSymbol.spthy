@@ -1,0 +1,412 @@
+theory HPQTLS_Builtin_Variadic begin
+
+builtins: diffie-hellman, signing, hashing
+
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1, x2)) = x1,
+           get2func2(func2(x1, x2)) = x2
+
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1, x2, x3)) = x1,
+           get2func3(func3(x1, x2, x3)) = x2,
+           get3func3(func3(x1, x2, x3)) = x3
+
+functions: func4/4, get1func4/1, get2func4/1, get3func4/1, get4func4/1
+equations: get1func4(func4(x1, x2, x3, x4)) = x1,
+           get2func4(func4(x1, x2, x3, x4)) = x2,
+           get3func4(func4(x1, x2, x3, x4)) = x3,
+           get4func4(func4(x1, x2, x3, x4)) = x4
+
+functions: func5/5, get1func5/1, get2func5/1, get3func5/1, get4func5/1, get5func5/1
+equations: get1func5(func5(x1, x2, x3, x4, x5)) = x1,
+           get2func5(func5(x1, x2, x3, x4, x5)) = x2,
+           get3func5(func5(x1, x2, x3, x4, x5)) = x3,
+           get4func5(func5(x1, x2, x3, x4, x5)) = x4,
+           get5func5(func5(x1, x2, x3, x4, x5)) = x5
+
+functions: func9/9, get1func9/1, get2func9/1, get3func9/1, get4func9/1, get5func9/1, get6func9/1, get7func9/1, get8func9/1, get9func9/1
+equations: get1func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x1,
+           get2func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x2,
+           get3func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x3,
+           get4func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x4,
+           get5func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x5,
+           get6func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x6,
+           get7func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x7,
+           get8func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x8,
+           get9func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x9
+
+functions: func10/10, get1func10/1, get2func10/1, get3func10/1, get4func10/1, get5func10/1, get6func10/1, get7func10/1, get8func10/1, get9func10/1, get10func10/1
+equations: get1func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x1,
+           get2func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x2,
+           get3func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x3,
+           get4func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x4,
+           get5func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x5,
+           get6func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x6,
+           get7func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x7,
+           get8func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x8,
+           get9func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x9,
+           get10func10(func10(x1, x2, x3, x4, x5, x6, x7, x8, x9, x10)) = x10
+
+
+functions: ses/1, cer/1, prf/2, prems/2, ms/5
+
+/*
+    A Key Encapsulation Mechanism denoted as Γ, consists of a tuple of
+    algorithms and a shared secret space K designed to enable secure
+    shared secret establishment between two parties over an untrusted
+    channel:
+
+    - Γ.KGen() $--> (pk, sk): A probabilistic algorithm for key
+      generation, which outputs a public key pk and the corresponding
+      private key sk.
+    - Γ.Enc(pk) $--> (ct, ss): A probabilistic algorithm for
+      encapsulation that uses public key pk as input to generate a
+      ciphertext ct and a shared secret ss.
+    - Γ.Dec(sk, ct) --> ss: A deterministic algorithm for
+      decapsulation, which accepts a secret key sk and a ciphertext ct
+      as inputs and yields the shared secret ss as output.
+
+    In this model, pqpk/1 serves as the Γ.Kgen() algorithm, encapss/2
+    and encapct/2 serve as the Γ.Enc(pk) algorithm, and decap/2 serves
+    as the Γ.Dec(sk, ct) algorithm.
+*/
+functions: pqpk/1, encapss/2, encapct/2, decap/2
+/*
+    Given a secret key sk and a ciphertext ct, which was generated using
+    the corresponding public key pk of the sk, the decap/2 function
+    returns the corresponding shared secret ss attached to the ct.
+
+    This equation is not subterm convergent, but it should not be a
+    problem.
+*/
+equations [convergent]: decap(sk, encapct(pqpk(sk), r)) = encapss(pqpk(sk), r)
+
+
+/*
+    This rule models the intruder breaking the discrete logarithm problem,
+    involving finding an unknown exponent x in the equation g^x ≡ y (mod p).
+*/
+rule break_discrete_logarithm [color=#FF0000]:
+    [
+        In('g'^sk),
+        !ECDH(func3($party, sk, 'g'^sk))
+    ]
+
+    --[CompromisedECDH(func2($party, 'g'^sk))]->
+
+    [Out(<sk>)]
+
+
+/*
+    The Client initiates the handshake with the Client Hello message.
+*/
+rule send_client_hello:
+    let client   = $c
+        chrandom = ~r1
+    in
+    [
+        Fr(chrandom)
+    ]
+
+    --[
+        ClientHelloSent(func2(client, chrandom))
+    ]->
+
+    [
+        Out(func3('client_hello', client, chrandom)),
+        ClientState(func2(client, chrandom))
+    ]
+
+
+/*
+    The Server sends the Server Hello message.
+*/
+rule send_server_hello_certificate_key_exchange:
+    let server          = $s
+        shrandom        = ~r2
+        shsessionrandom = ~r3
+        shsession       = ses(shsessionrandom)
+
+        sccertificaterandom = ~r4
+        sccertificate       = cer(sccertificaterandom)
+
+        skeecsk   = ~r5
+        skeecpk   = 'g'^skeecsk
+        skepqsk   = ~r6
+        skepqpk   = pqpk(skepqsk)
+        skesignsk = ~r7
+        skesign   = sign(func4(skeecpk, skepqpk, chrandom, shsession), skesignsk)
+    in
+    [
+        In(func3('client_hello', client, chrandom)),
+
+        Fr(shrandom), Fr(shsessionrandom),
+        Fr(sccertificaterandom),
+        Fr(skeecsk), Fr(skepqsk), Fr(skesignsk)
+    ]
+
+    --[
+        ServerHelloSent(func3(server, shrandom, shsession)),
+        ServerCertificateSent(func2(server, sccertificate)),
+        ServerKeyExchangeSent(func4(server, skeecpk, skepqpk, skesign)),
+        ECDHMaterial(func3(server, skeecsk, skeecpk)),
+        PQKeyGenerated(func3(server, skepqsk, skepqpk))
+    ]->
+
+    [
+        Out(func4('server_hello', server, shrandom, shsession)),
+        Out(func3('server_certificate', server, sccertificate)),
+        Out(func5('server_key_exchange', server, skeecpk, skepqpk, skesign)),
+
+        !ECDH(func3(server, skeecsk, skeecpk)),
+        !PQ(func4(server, skepqsk, skepqpk, 'empty')),
+
+        ServerState(func10(server, chrandom, shrandom, shsession, sccertificate, skeecsk, skeecpk, skepqsk, skepqpk, skesign))
+    ]
+
+/*
+    The Client sends the Client Key Exchange message.
+*/
+rule send_client_key_exchange_finished:
+    let client       = $c
+        server       = $s
+        ckeecsk      = ~r8
+        ckeecpk      = 'g'^ckeecsk
+        ckeencrandom = ~r9
+        cpqss        = encapss(skepqpk, ckeencrandom)
+        ckect        = encapct(skepqpk, ckeencrandom)
+        cecss        = skeecpk^ckeecsk
+
+        hmcf  = func9(chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect)
+        cfmsg = prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect), h(hmcf))
+    in
+    [
+        ClientState(func2(client, chrandom)),
+
+        In(func4('server_hello', server, shrandom, shsession)),
+        In(func3('server_certificate', server, sccertificate)),
+        In(func5('server_key_exchange', server, skeecpk, skepqpk, skesign)),
+
+        Fr(ckeecsk), Fr(ckeencrandom)
+    ]
+
+    --[
+        ClientKeyExchangeSent(func3(client, ckeecpk, ckect)),
+        ECDHMaterial(func3(client, ckeecsk, ckeecpk)),
+        ClientFinishedSent(func2(client, cfmsg))
+    ]->
+
+    [
+        Out(func4('client_key_exchange', client, ckeecpk, ckect)),
+        Out(func3('client_finished', client, cfmsg)),
+
+        !ECDH(func3(client, ckeecsk, ckeecpk))
+    ]
+
+
+/*
+    The Server sends the Server Finished message.
+*/
+rule send_server_finished:
+    let client  = $c
+        secss   = ckeecpk^skeecsk
+        spqss   = decap(skepqsk, ckect)
+        hmcf    = func9(chrandom, shrandom, shsession, sccertificate, skeecpk, skepqpk, skesign, ckeecpk, ckect)
+        hmsf    = func2(cfmsg, hmcf)
+        sfmsg   = prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), h(hmsf))
+    in
+    [
+        In(func4('client_key_exchange', client, ckeecpk, ckect)),
+        In(func3('client_finished', client, cfmsg)),
+
+        ServerState(func10(server, chrandom, shrandom, shsession, sccertificate, skeecsk, skeecpk, skepqsk, skepqpk, skesign))
+    ]
+
+    --[
+        Eq(cfmsg, prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), h(hmcf))),
+        ServerFinishedSent(func2(server, sfmsg)),
+        PQMaterial(func5(server, skepqsk, skepqpk, ckect, spqss))//,
+        // ServerHandshakeCompleted(<hmsf, sfmsg>)
+    ]->
+
+    [
+        Out(func3('server_finished', server, sfmsg))
+    ]
+
+/*
+    The Client receives the Server Finished message.
+*/
+rule recv_server_finished:
+    [
+        In(func3('server_finished', server, sfmsg))
+    ]
+
+    --[
+        ServerFinishedRecv(func2(server, sfmsg))]->
+    [
+
+    ]
+
+
+/*
+    Restrictions
+*/
+restriction Equality:
+    "All x y #i . Eq(x, y) @ #i ==> x = y"
+
+
+/*
+    Lemmas
+*/
+lemma skepqsk_secret [reuse]:
+    "
+    All server skepqsk skepqpk #i #k .
+        PQKeyGenerated(func3(server, skepqsk, skepqpk)) @ #i &
+        K(skepqsk) @ #k
+    ==> F
+    "
+
+lemma encap_randomness_secret [reuse]:
+    "
+    All client ckeecpk pk r #i #k .
+        ClientKeyExchangeSent(func3(client, ckeecpk, encapct(pk, r))) @ #i &
+        K(r) @ #k
+    ==> F
+    "
+
+lemma sanity_check:
+    /* Exists a trace where */
+    exists-trace
+    "
+    Ex  client server
+        chrandom shrandom shsession sccertificate
+        skeecpk skepqpk skesignsk ckeecpk ckeencrandom cfmsg sfmsg
+        #t1 #t2 #t3 #t4 .
+
+    /* a honest handshake has been completed: */
+
+    /* the Client sent its Client Hello, */
+    ClientHelloSent(func2(client, chrandom)) @ #t1 &
+
+    /* the Server answered with its Hello, Certificate and Key
+       Exchange, signed over the same chrandom and shsession
+       (one rule, hence one timepoint), */
+    ServerHelloSent(func3(server, shrandom, shsession)) @ #t2 &
+    ServerCertificateSent(func2(server, sccertificate)) @ #t2 &
+    ServerKeyExchangeSent(func4(server, skeecpk, skepqpk, sign(func4(skeecpk, skepqpk, chrandom, shsession), skesignsk))) @ #t2 &
+
+    /* the Client sent its Key Exchange, encapsulating against the
+       Server's PQ public key, together with its Finished message
+       (one rule, hence one timepoint), */
+    ClientKeyExchangeSent(func3(client, ckeecpk, encapct(skepqpk, ckeencrandom))) @ #t3 &
+    ClientFinishedSent(func2(client, cfmsg)) @ #t3 &
+
+    /* and the Server sent its Finished message */
+    ServerFinishedSent(func2(server, sfmsg)) @ #t4 &
+
+    #t1 < #t2 &
+    #t2 < #t3 &
+    #t3 < #t4
+    "
+
+lemma ecdh_secrecy_dlp_secure:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
+            #t1 #t2 #t3 #t4 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(func2(client, cfmsg)) @ #x &
+        ServerFinishedSent(func2(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(func3(client, ckeecsk, ckeecpk)) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(func2(client, ckeecpk)) @ #a) &
+        #t1 < #t2 &
+
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(func3(server, skeecsk, skeecpk)) @ #t3 &
+        K(skeecsk) @ #t4 &
+        /* the discrete logarithm problem of the server's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(func2(server, skeecpk)) @ #a) &
+        #t3 < #t4
+    )
+    "
+
+lemma ecdh_secrecy_dlp_unsecure:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
+            #t1 #t2 #t3 #t4 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(func2(client, cfmsg)) @ #x &
+        ServerFinishedSent(func2(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(func3(client, ckeecsk, ckeecpk)) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        #t1 < #t2 &
+
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(func3(server, skeecsk, skeecpk)) @ #t3 &
+        K(skeecsk) @ #t4 &
+        #t3 < #t4
+    )
+    "
+
+lemma pq_secrecy:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            skepqsk skepqpk ckect spqss
+            #x #y
+            #t1 #t2 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(func2(client, cfmsg)) @ #x &
+        ServerFinishedSent(func2(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the Post-Quantum Shared Secret */
+        PQMaterial(func5(server, skepqsk, skepqpk, ckect, spqss)) @ #t1 &
+        K(spqss) @ #t2
+    )
+    "
+
+lemma pq_secrecy_honest_client:
+    "
+    /* It cannot be that */
+    not(
+        Ex  client server
+            sfmsg
+            skepqsk skepqpk ckeecpk ckect spqss
+            #x #y #t2 .
+
+        /* an honest Client produced this Key Exchange, */
+        ClientKeyExchangeSent(func3(client, ckeecpk, ckect)) @ #x &
+
+        /* the Server completed a handshake using exactly that ckect, */
+        ServerFinishedSent(func2(server, sfmsg)) @ #y &
+        PQMaterial(func5(server, skepqsk, skepqpk, ckect, spqss)) @ #y &
+        #x < #y &
+
+        /* and the intruder knows the Post-Quantum Shared Secret */
+        K(spqss) @ #t2
+    )
+    "
+end

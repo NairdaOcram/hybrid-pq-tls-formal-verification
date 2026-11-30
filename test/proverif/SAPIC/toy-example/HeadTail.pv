@@ -1,0 +1,85 @@
+free att:channel.
+free sabort:bitstring.
+free saccept:bitstring.
+free shs:bitstring.
+fun enc(bitstring,bitstring):bitstring.
+fun ofst(bitstring):bitstring.
+fun opair(bitstring,bitstring):bitstring [data].
+fun osnd(bitstring):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+event eAccept(bitstring).
+event eHonest(bitstring).
+event eSharedKey(bitstring).
+reduc forall k:bitstring, m:bitstring;   dec(enc(m, k), k) = m.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+(*Auth*)
+query k:bitstring, i:time, j:time;
+ (event(eAccept( k ))@i) ==> ((event(eHonest( k ))@j) && (j < i))
+.
+let P(sk_2:bitstring, key_2:bitstring)=
+    event eHonest( key_2 );
+    out(att,enc(opair(key_2, shs), sk_2)).
+let Q(sk_2:bitstring)=
+    in(att,cypher_2:bitstring);
+    let opair(key_2:bitstring, =shs)=dec(cypher_2, sk_2) in
+    event eAccept( key_2 );
+    out(att,saccept)
+    else out(att,sabort).
+
+
+process
+    !
+    (new sk_2:bitstring;
+     event eSharedKey( sk_2 );
+     !
+     (((new key_3:bitstring;
+        P(sk_2, key_3))
+     | (!
+        (Q(sk_2))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `Auth' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `Auth' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `Auth' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `Auth' references action 
+    fact "Honest" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

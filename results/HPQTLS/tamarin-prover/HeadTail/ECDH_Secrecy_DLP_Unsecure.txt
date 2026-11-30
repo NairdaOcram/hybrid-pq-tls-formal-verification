@@ -5,7 +5,7 @@
 [Saturating Sources] Done
 tamarin-prover: out of memory
 Wed Jul 15 11:52:58 AM CEST 2026
-	Command being timed: "./scripts/HPQTLS/tamarin-prover/HeadTail/ECDH_DLP_Unsecure.sh"
+	Command being timed: "./scripts/HPQTLS/tamarin-prover/HeadTail/ECDH_Secrecy_DLP_Unsecure.sh"
 	User time (seconds): 4366.14
 	System time (seconds): 380.72
 	Percent of CPU this job got: 407%

@@ -1,0 +1,12 @@
+#!/bin/sh
+
+date
+echo
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+cd "${SCRIPT_DIR}/../../../../test/tamarin-prover/5G-AKA-Full"
+timeout 86400 tamarin-prover "${SCRIPT_DIR}/../../../../test/tamarin-prover/5G-AKA-Full/Built-In.spthy" --derivcheck-timeout=0 --prove=dummy +RTS -M46g -N8 -RTS <<EOF
+
+EOF
+date

@@ -1,0 +1,58 @@
+Wed Nov 25 12:53:45 PM CET 2026
+
+model: test/proverif/SAPIC/ssh-with-forwarding-bounded/VariadicSymbol.pv
+process paths: 48 in 3 roles; opaque patterns: 141; pool after saturation: 218; pairs checked: 840
+queries and lemmas: 4 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 8 abstracted (auto; 4 may collapse to a free term; 36 links between subterms under an equational symbol)
+RESULT: 9 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [P] func3('suser_answer', 'ssource', sign(func2('ssource', hash(func3(pk(~skS_2.1@P), @th1@P, p.7@P))), ~skP_2.2@P))
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <'suser_answer', 'ssource', sign(<'ssource', hash(<pk(~v0), @v1, v2>)>, ~v3)>   (related through: P / S)
+ - [P] func3(sign(func2(nest('ssource'), p.17@P), ~skP_2.2@P), nest('ssource'), 'ssign_ans')
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <sign(<nest('ssource'), v0>, ~v1), nest('ssource'), 'ssign_ans'>   (related through: P / S)
+ - [P] func3(sign(func2(nest(nest('ssource')), p.17@P), ~skP_2.2@P), nest(nest('ssource')), 'ssign_ans')
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <sign(<nest(nest('ssource')), v0>, ~v1), nest(nest('ssource')), 'ssign_ans'>   (related through: P / S)
+ - [P] func3(sign(func2(nest(nest(nest('ssource'))), p.17@P), ~skP_2.2@P), nest(nest(nest('ssource'))), 'ssign_ans')
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <sign(<nest(nest(nest('ssource'))), v0>, ~v1), nest(nest(nest('ssource'))), 'ssign_ans'>   (related through: P / S)
+ - [P] func3(sign(func2(nest(nest(nest(nest('ssource')))), p.17@P), ~skP_2.2@P), nest(nest(nest(nest('ssource')))), 'ssign_ans')
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <sign(<nest(nest(nest(nest('ssource')))), v0>, ~v1), nest(nest(nest(nest('ssource')))), 'ssign_ans'>   (related through: P / S)
+ - [P] func3(sign(func2(nest(nest(nest(nest(nest('ssource'))))), p.17@P), ~skP_2.2@P), nest(nest(nest(nest(nest('ssource'))))), 'ssign_ans')
+   [S] func2(p.24@S, p.25@S)
+   pair instance: <sign(<nest(nest(nest(nest(nest('ssource'))))), v0>, ~v1), nest(nest(nest(nest(nest('ssource'))))), 'ssign_ans'>   (related through: P / S)
+ - [S] func2('suser_auth', p.25@S)
+   [remoteP] func3(p.65@remoteP, p.66@remoteP, 'ssign_ans')
+   pair instance: <'suser_auth', v0, 'ssign_ans'>   (related through: S / remoteP)
+ - [S] func2(p.24@S, p.25@S)
+   [remoteP] func3('suser_answer', p.52@remoteP, sign(func2(p.52@remoteP, hash(func3(pk(~skS_2.1@remoteP), @th5@remoteP, p.42@remoteP))), x_2.54@remoteP))
+   pair instance: <'suser_answer', v0, sign(<v0, hash(<pk(~v1), @v2, v3>)>, v4)>   (related through: S / remoteP)
+ - [S] func2(p.24@S, p.25@S)
+   [remoteP] func3(p.65@remoteP, p.66@remoteP, 'ssign_ans')
+   pair instance: <v0, v1, 'ssign_ans'>   (related through: S / remoteP)
+Wed Nov 25 12:53:45 PM CET 2026
+	Command being timed: "./scripts/SAPIC/ssh-with-forwarding-bounded/scf-check/ProVerif-VariadicSymbol.sh"
+	User time (seconds): 0.05
+	System time (seconds): 0.00
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 17132
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3646
+	Voluntary context switches: 16
+	Involuntary context switches: 25
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

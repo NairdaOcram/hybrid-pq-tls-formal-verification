@@ -1,0 +1,250 @@
+Fri Nov  6 03:47:40 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory NS_Untagged_Pair] Theory loaded
+[Theory NS_Untagged_Pair] Theory translated
+[Theory NS_Untagged_Pair] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory NS_Untagged_Pair begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, sdec/2, senc/2, snd/1
+equations:
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Init:
+   [ Fr( ~k ) ] --> [ !Ltk( ~k, $X ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal:
+   [ !Ltk( ~k, $X ) ] --[ Reveal( $X ) ]-> [ Out( ~k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_1:
+   [ Fr( ~na ) ] --> [ Out( <$A, ~na> ), StA( $A, $B, ~na ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_1:
+   [ In( <a, na> ), Fr( ~nb ), Fr( ~tb ), !Ltk( ~kbs, $B ) ]
+  --[
+  AUTO_OUT_TERM_0_0_1_0_0_1_1__S( senc(<a, na, ~tb>, ~kbs) ),
+  AUTO_OUT_TERM_0_0_1_0_0_1_0__S( senc(<a, na, ~tb>, ~kbs) )
+  ]->
+   [ Out( <$B, senc(<a, na, ~tb>, ~kbs), ~nb> ), StB( a, $B, na, ~nb, ~tb )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S:
+   [
+   In( <b, senc(<a, na, tb>, ~kbs), nb> ), !Ltk( ~kas, a ), !Ltk( ~kbs, b ),
+   Fr( ~kab )
+   ]
+  --[
+  AUTO_IN_TERM_0_0_1_0_0_1_1__S( senc(<a, na, tb>, ~kbs), tb ),
+  AUTO_IN_TERM_0_0_1_0_0_1_0__S( senc(<a, na, tb>, ~kbs), na ),
+  Running_S( a, b, ~kab )
+  ]->
+   [ Out( <senc(<b, na, ~kab, tb>, ~kas), senc(<a, ~kab, tb>, ~kbs), nb> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_2:
+   [
+   In( <senc(<$B, ~na, kab, tb>, ~kas), tkt, nb> ), !Ltk( ~kas, $A ),
+   StA( $A, $B, ~na )
+   ]
+  --[
+  AUTO_OUT_TERM_0_0_1_0_0_1_1__S( senc(nb, kab) ),
+  AUTO_OUT_TERM_0_0_1_0_0_1_0__S( senc(nb, kab) ), Commit_A( $A, $B, kab ),
+  Secret( $A, $B, kab )
+  ]->
+   [ Out( <tkt, senc(nb, kab)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_2:
+   [
+   In( <senc(<a, kab, ~tb>, ~kbs), senc(~nb, kab)> ), !Ltk( ~kbs, $B ),
+   StB( a, $B, na, ~nb, ~tb )
+   ]
+  --[ Commit_B( a, $B, kab ), Secret( a, $B, kab ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma executability:
+  exists-trace
+  "∃ A B k #i #j #l.
+    ((((Running_S( A, B, k ) @ #i) ∧ (Commit_A( A, B, k ) @ #j)) ∧
+      (Commit_B( A, B, k ) @ #l)) ∧
+     (¬(∃ #r. Reveal( A ) @ #r))) ∧
+    (¬(∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ A B k #i #j #l.
+  (Running_S( A, B, k ) @ #i) ∧
+  (Commit_A( A, B, k ) @ #j) ∧
+  (Commit_B( A, B, k ) @ #l)
+ ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧ (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma Secrecy:
+  all-traces
+  "¬(∃ A B k #i #j.
+      (((Secret( A, B, k ) @ #i) ∧ (K( k ) @ #j)) ∧
+       (¬(∃ #r. Reveal( A ) @ #r))) ∧
+      (¬(∃ #r. Reveal( B ) @ #r)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B k #i #j.
+  (Secret( A, B, k ) @ #i) ∧ (K( k ) @ #j)
+ ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧ (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( Secret( A, B, k ) @ #i )
+  case B_2
+  solve( !Ltk( ~kbs, $B ) ▶₁ #i )
+    case Init
+    solve( StB( A, $B, na, ~nb, ~tb ) ▶₂ #i )
+      case B_1
+      solve( !KU( senc(<A, k, ~tb>, ~kbs) ) @ #vk.2 )
+        case B_1
+        solve( !KU( senc(~nb, k) ) @ #vk.4 )
+          case c_senc
+          solve( !KU( ~nb ) @ #vk.6 )
+            case B_1
+            SOLVED // trace found
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_B:
+  all-traces
+  "∀ A B k #i.
+    (Commit_B( A, B, k ) @ #i) ⇒
+    (((∃ #j. Running_S( A, B, k ) @ #j) ∨ (∃ #r. Reveal( A ) @ #r)) ∨
+     (∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B k #i.
+  (Commit_B( A, B, k ) @ #i)
+ ∧
+  (∀ #j. (Running_S( A, B, k ) @ #j) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+
+
+lemma AUTO_typing [sources]:
+  all-traces
+  "((⊤) ∧
+    (∀ x m #i.
+      (AUTO_IN_TERM_0_0_1_0_0_1_0__S( m, x ) @ #i) ⇒
+      ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+       (∃ #j. (AUTO_OUT_TERM_0_0_1_0_0_1_0__S( m ) @ #j) ∧ (#j < #i))))) ∧
+   (∀ x m #i.
+     (AUTO_IN_TERM_0_0_1_0_0_1_1__S( m, x ) @ #i) ⇒
+     ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #j. (AUTO_OUT_TERM_0_0_1_0_0_1_1__S( m ) @ #j) ∧ (#j < #i))))"
+/*
+guarded formula characterizing all counter-examples:
+"((∃ x m #i.
+    (AUTO_IN_TERM_0_0_1_0_0_1_0__S( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1_0_0_1_0__S( m ) @ #j) ⇒ ¬(#j < #i))) ∨
+  (∃ x m #i.
+    (AUTO_IN_TERM_0_0_1_0_0_1_1__S( m, x ) @ #i)
+   ∧
+    (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (AUTO_OUT_TERM_0_0_1_0_0_1_1__S( m ) @ #j) ⇒ ¬(#j < #i))))"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/NeumanStubblebine/Built-In.spthy
+
+  processing time: 0.66s
+  
+  executability (exists-trace): analysis incomplete (1 steps)
+  Secrecy (all-traces): falsified - found trace (8 steps)
+  agreement_B (all-traces): analysis incomplete (1 steps)
+  AUTO_typing (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+Fri Nov  6 03:47:41 PM CET 2026
+	Command being timed: "./scripts/NeumanStubblebine/tamarin-prover/Built-In-AutoSources-20G/Secrecy.sh"
+	User time (seconds): 1.55
+	System time (seconds): 0.01
+	Percent of CPU this job got: 225%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 68948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 21284
+	Voluntary context switches: 4452
+	Involuntary context switches: 71
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

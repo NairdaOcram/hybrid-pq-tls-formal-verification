@@ -1,0 +1,2 @@
+File "VariadicSymbol.pv", line 89, characters 8-11:
+Error: this term has type bitstring but should have type channel.

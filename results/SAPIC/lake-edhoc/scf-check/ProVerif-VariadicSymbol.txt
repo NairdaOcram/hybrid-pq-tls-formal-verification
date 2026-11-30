@@ -1,0 +1,34 @@
+Wed Nov 25 12:53:44 PM CET 2026
+
+model: test/proverif/SAPIC/lake-edhoc/VariadicSymbol.pv
+process paths: 36 in 2 roles; opaque patterns: 76; pool after saturation: 112; pairs checked: 195
+queries and lemmas: 10 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 4 abstracted (auto; 2 may collapse to a free term; 6 links between subterms under an equational symbol)
+RESULT: 1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [I2] func3(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.5@I2, p.6@I2)), senc(func3(pk(x_2.13@I2), sign(func4(pk(x_2.13@I2), hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.5@I2, p.6@I2)), p.12@I2, senc(func3(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.5@I2, p.6@I2)), pk(x_2.13@I2), p.12@I2), hkdfexpand(hkdfextract('snull', th2@I2), func2(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.5@I2, p.6@I2)), 'sTagK_2m')))), x_2.13@I2), p.12@I2), hkdfexpand(hkdfextract('snull', th2@I2), func2(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.5@I2, p.6@I2)), 'sTagK_2e'))), p.6@I2)
+   [R] func7(p.16@R, p.17@R, p.18@R, p.19@R, p.18@R, @th3@R, 'sC_R')
+   pair instance: <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), senc(<pk(v5), sign(<pk(v5), hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), v6, senc(<hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), pk(v5), v6>, hkdfexpand(hkdfextract('snull', v7), <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2m'>))>, v5), v6>, hkdfexpand(hkdfextract('snull', v7), <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2e'>)), v2, v3, v2, @v4, 'sC_R'>   (related through: I2 / R)
+Wed Nov 25 12:53:44 PM CET 2026
+	Command being timed: "./scripts/SAPIC/lake-edhoc/scf-check/ProVerif-VariadicSymbol.sh"
+	User time (seconds): 0.06
+	System time (seconds): 0.00
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3571
+	Voluntary context switches: 16
+	Involuntary context switches: 22
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

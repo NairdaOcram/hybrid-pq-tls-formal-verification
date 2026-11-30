@@ -1,0 +1,39 @@
+[2026-11-23: the 11704 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 218856127 to 1367 bytes; every other line is unchanged.]
+Thu Nov 12 08:31:56 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_Builtin] Theory loaded
+[Theory iMessagePQ3_Builtin] Theory translated
+[Theory iMessagePQ3_Builtin] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Fri Nov 13 08:31:56 PM CET 2026
+	Command being timed: "./scripts/PQ3-Full/tamarin-prover/Built-In-Patched/CkCompromise.sh"
+	User time (seconds): 106430.43
+	System time (seconds): 613.75
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15549604
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 18
+	Minor (reclaiming a frame) page faults: 24567773
+	Voluntary context switches: 625964377
+	Involuntary context switches: 2189737
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 433000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

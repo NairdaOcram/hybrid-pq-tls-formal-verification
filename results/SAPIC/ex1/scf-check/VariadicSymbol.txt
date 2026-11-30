@@ -1,0 +1,31 @@
+Wed Nov 25 12:53:43 PM CET 2026
+
+theory: test/tamarin-prover/SAPIC/ex1/VariadicSymbol.spthy
+rules parsed: 5; opaque patterns: 15; pattern subterms: 33; seeds: 16; related pairs: 43
+lemmas and restrictions: 3 checked for KU polarity, 0 not knowledge-positive
+destructor applications in rules and lemmas: 1 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties
+Wed Nov 25 12:53:43 PM CET 2026
+	Command being timed: "./scripts/SAPIC/ex1/scf-check/VariadicSymbol.sh"
+	User time (seconds): 0.03
+	System time (seconds): 0.03
+	Percent of CPU this job got: 44%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 33256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10529
+	Voluntary context switches: 530
+	Involuntary context switches: 47
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

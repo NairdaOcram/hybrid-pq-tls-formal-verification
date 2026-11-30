@@ -12,6 +12,8 @@ The verification is performed using **Maude-NPA**, using four different cryptogr
 
 - [Repository Structure](#repository-structure)
 - [Prerequisites](#prerequisites)
+- [Compressed Results](#compressed-results)
+- [Summary of the Results](#summary-of-the-results)
 - [Cryptographic Refinements](#cryptographic-refinements)
   - [Head/Tail](#headtail)
   - [Gather](#gather)
@@ -23,6 +25,9 @@ The verification is performed using **Maude-NPA**, using four different cryptogr
 
 | Folder | Description |
 |-------------------------|-----------------------------------------------------------------------------|
+| `patch/` | Contains the necessary files for the Tamarin patch. |
+| `scf` | Contains the Structure-Confusion Freeness files |
+| `tools` | Contains various tools |
 | `proofs/` | Contains Python scripts that demonstrate the state explosion behavior caused by each different message refinement strategy. |
 | `src/` | Contains the main Hybrid Post-Quantum TLS 1.2 protocol specifications in Maude, one for each of the four refinements. |
 | `test/` | Includes basic example models demonstrating each cryptographic refinement, verified in Maude-NPA, Tamarin Prover , and ProVerif. |
@@ -47,6 +52,35 @@ For the basic example refinements verified across Maude-NPA, Tamarin Prover and 
 The specific Maude-NPA tool file provided in the repository (`maude-npa.maude`) corresponds to version 3.1.4, and the supporting modules in `maude/` are compatible with Maude 3.5, which is also used in Tamarin Prover.
 
 Note: Newer versions of these tools may also work, but the results in `results/` were obtained with the versions listed above.
+
+## Compressed Results
+
+Two Tamarin Prover logs of the SAPIC+ corpus are larger than GitHub accepts (100 MB per file), because Tamarin prints the full proof of every lemma. They are stored compressed:
+
+- `results/SAPIC/ssh-with-one-forwarding/tamarin-prover/HeadTail/AllLemmas.txt.xz` (913 MB uncompressed)
+- `results/SAPIC/ssh-with-one-forwarding/tamarin-prover/VariadicSymbol/AllLemmas.txt.xz` (635 MB uncompressed)
+
+To read them, run from the repository root:
+
+```sh
+python3 tools/compressor.py decompress
+```
+
+This writes each `AllLemmas.txt` next to its `.txt.xz` and checks it against the recorded SHA-256 of the log. The script needs only Python 3.8 or later. `python3 tools/compressor.py status` shows which form of each file is present, and `python3 tools/compressor.py compress` packs them again.
+
+## Summary of the Results
+
+`tools/summarize_results.py` prints the verdict, time and peak memory of every result under `results/`, with one section per tool (Maude-NPA, Tamarin, ProVerif and the SCF checker). Run it from the repository root:
+
+```sh
+python3 tools/summarize_results.py                   # every result
+python3 tools/summarize_results.py --tool tamarin    # one tool: maude-npa, tamarin, proverif or scf
+python3 tools/summarize_results.py --grep HPQTLS     # only the results whose path contains HPQTLS
+python3 tools/summarize_results.py --latex           # verdict, time and memory as the cells of the paper's tables
+python3 tools/summarize_results.py --tsv             # tab-separated, for a spreadsheet
+```
+
+Times are in hours (`9.83e-4`, the `\ee{9.83}{-4}` of the tables) and memory is the maximum resident set size in GiB, measured as in the paper: Tamarin's own processing time, the user CPU time for Maude-NPA, and the wall-clock time for ProVerif and the SCF checker (`--time wall` or `--time user` uses one measure for every tool). The script needs only Python 3.8 or later and reads the two compressed logs directly.
 
 
 ## Cryptographic Refinements

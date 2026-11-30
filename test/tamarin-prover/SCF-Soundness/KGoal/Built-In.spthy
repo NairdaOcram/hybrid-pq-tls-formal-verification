@@ -1,0 +1,13 @@
+theory KGoal_Pair
+begin
+functions: mac/2
+
+rule Key: [ Fr(~k) ] --> [ !Key(~k) ]
+// a tag over a 3-field message, published
+rule Tag3: [ !Key(k), In(b), In(c) ] --> [ Out(mac(<'a', b, c>, k)) ]
+// claims that the tag over a 2-field message stays secret (it is never output)
+rule Claim: [ !Key(k), In(y) ] --[ Secret(mac(<'a', y>, k)) ]-> [ ]
+
+lemma claim_reachable: exists-trace "Ex x #i. Secret(x)@i"
+lemma secrecy: "All x #i. Secret(x)@i ==> not (Ex #j. K(x)@j)"
+end

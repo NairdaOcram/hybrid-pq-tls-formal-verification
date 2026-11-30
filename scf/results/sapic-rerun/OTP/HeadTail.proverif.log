@@ -1,0 +1,2 @@
+File "HeadTail.pv", line 91, characters 8-11:
+Error: this term has type bitstring but should have type channel.

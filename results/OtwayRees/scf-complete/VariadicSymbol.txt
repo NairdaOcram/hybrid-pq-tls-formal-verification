@@ -1,0 +1,141 @@
+Wed Nov 25 12:53:43 PM CET 2026
+
+chain bound L = 5
+added 2 confusion instance(s):
+  B_2_conf1: B_2: kab := func3(...) inside senc(func2(~nb, kab), ~kbs)
+  A_2_conf2: A_2: kab := func3(...) inside senc(func2(~na, kab), ~kas)
+/*
+   Otway-Rees, UNTAGGED, per-arity variadic encoding (func2..func5), obtained
+   from Pair.spthy by replacing every syntactic tuple <t1,...,tn> by
+   funcn(t1,...,tn), exactly as in the artifact's 5G-AKA/PQ3 "VariadicSymbol"
+   models.
+
+   Here {Na, M, A, B}Kas = senc(func4(Na,M,A,B), Kas) and A expects
+   senc(func2(Na, kab), Kas): the two do not unify, so the type-flaw attack of
+   Pair.spthy is NOT representable. This file is the counter-example showing
+   that an unchecked flat encoding can miss attacks.
+*/
+
+theory OtwayRees_Untagged_Variadic_Completed
+begin
+
+builtins: symmetric-encryption
+
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1,x2)) = x1,
+           get2func2(func2(x1,x2)) = x2
+
+functions: func4/4, get1func4/1, get2func4/1, get3func4/1, get4func4/1
+equations: get1func4(func4(x1,x2,x3,x4)) = x1,
+           get2func4(func4(x1,x2,x3,x4)) = x2,
+           get3func4(func4(x1,x2,x3,x4)) = x3,
+           get4func4(func4(x1,x2,x3,x4)) = x4
+
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1,x2,x3)) = x1,
+           get2func3(func3(x1,x2,x3)) = x2,
+           get3func3(func3(x1,x2,x3)) = x3
+
+functions: func5/5, get1func5/1, get2func5/1, get3func5/1, get4func5/1, get5func5/1
+equations: get1func5(func5(x1,x2,x3,x4,x5)) = x1,
+           get2func5(func5(x1,x2,x3,x4,x5)) = x2,
+           get3func5(func5(x1,x2,x3,x4,x5)) = x3,
+           get4func5(func5(x1,x2,x3,x4,x5)) = x4,
+           get5func5(func5(x1,x2,x3,x4,x5)) = x5
+
+rule Init:
+  [ Fr(~kxs) ] --[ KeyGen($X) ]-> [ !LongtermKey(~kxs,$X) ]
+
+rule Reveal_Longterm_Key:
+  [ !LongtermKey(~sk,$A) ] --[ Reveal($A) ]-> [ Out(~sk) ]
+
+rule A_1:
+  [ Fr(~m), Fr(~na), !LongtermKey(~kas,$A) ]
+  --[ Running_A($A,$B,func2(~m,~na)) ]->
+  [ Out(func4(~m, $A, $B, senc(func4(~na, ~m, $A, $B), ~kas)))
+  , StateA($A, $B, ~m, ~na, ~kas) ]
+
+rule B_1:
+  [ In(func4(m, a, $B, c)), !LongtermKey(~kbs,$B), Fr(~nb) ]
+  --[ Running_B(a,$B,func2(m,~nb)) ]->
+  [ Out(func5(m, a, $B, c, senc(func4(~nb, m, a, $B), ~kbs)))
+  , StateB(a, $B, m, ~nb, ~kbs) ]
+
+rule S:
+  [ Fr(~kab), !LongtermKey(~kas,a), !LongtermKey(~kbs,b)
+  , In(func5(m, a, b, senc(func4(na, m, a, b), ~kas), senc(func4(nb, m, a, b), ~kbs))) ]
+  --[ Secret(a, b, ~kab), Running_S(a,b,func2(m,~kab)) ]->
+  [ Out(func3(m, senc(func2(na, ~kab), ~kas), senc(func2(nb, ~kab), ~kbs))) ]
+
+rule B_2:
+  [ !LongtermKey(~kbs,$B), In(func3(m, c, senc(func2(~nb, kab), ~kbs)))
+  , StateB(a, $B, m, ~nb, ~kbs) ]
+  --[ Commit_B(a,$B,func2(m,kab)), Secret(a,$B,kab) ]->
+  [ Out(func2(m, c)) ]
+
+rule A_2:
+  [ !LongtermKey(~kas,$A), In(func2(~m, senc(func2(~na, kab), ~kas)))
+  , StateA($A, $B, ~m, ~na, ~kas) ]
+  --[ Commit_A($A,$B,func2(~m,kab)), Secret($A,$B,kab) ]->
+  [ ]
+
+// ---- confusion completion (scripts/revision/scf_complete.py) ----
+// B_2: kab := func3(...) inside senc(func2(~nb, kab), ~kbs)
+rule B_2_conf1:
+  [ !LongtermKey(~kbs, $B), In(func3(m, c, senc(func4(~nb, kab_z1, kab_z2, kab_z3), ~kbs))), StateB(a, $B, m, ~nb, ~kbs) ]
+  --[ Commit_B(a, $B, func2(m, func3(kab_z1, kab_z2, kab_z3))), Secret(a, $B, func3(kab_z1, kab_z2, kab_z3)) ]->
+  [ Out(func2(m, c)) ]
+
+// A_2: kab := func3(...) inside senc(func2(~na, kab), ~kas)
+rule A_2_conf2:
+  [ !LongtermKey(~kas, $A), In(func2(~m, senc(func4(~na, kab_z1, kab_z2, kab_z3), ~kas))), StateA($A, $B, ~m, ~na, ~kas) ]
+  --[ Commit_A($A, $B, func2(~m, func3(kab_z1, kab_z2, kab_z3))), Secret($A, $B, func3(kab_z1, kab_z2, kab_z3)) ]->
+  [  ]
+
+
+
+lemma executability:
+  exists-trace
+  "Ex A B m k #i #j #k. Running_S(A,B,func2(m,k))@i & Commit_B(A,B,func2(m,k))@j
+     & Commit_A(A,B,func2(m,k))@k
+     & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r)"
+
+lemma Secrecy:
+  "not(Ex A B m #i. Secret(A,B,m)@i & (Ex #r. K(m)@r)
+       & not(Ex #r. Reveal(B)@r) & not(Ex #r. Reveal(A)@r))"
+
+lemma agreement_A:
+  "All A B t #i. Commit_A(A,B,t)@i ==>
+     (Ex #j. Running_S(A,B,t)@j & j < i)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+
+lemma agreement_B:
+  "All A B t #i. Commit_B(A,B,t)@i ==>
+     (Ex #j. Running_S(A,B,t)@j & j < i)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+
+end
+Wed Nov 25 12:53:43 PM CET 2026
+	Command being timed: "./scripts/OtwayRees/scf-complete/VariadicSymbol.sh"
+	User time (seconds): 0.11
+	System time (seconds): 0.02
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 51420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 23300
+	Voluntary context switches: 3720
+	Involuntary context switches: 94
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

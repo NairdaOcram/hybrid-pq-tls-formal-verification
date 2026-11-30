@@ -1,0 +1,16 @@
+theory Sibling_Pair
+begin
+builtins: symmetric-encryption
+functions: mac/2
+
+rule Keys: [ Fr(~k1), Fr(~k2) ] --> [ !Keys(~k1, ~k2) ]
+
+rule Wrap: [ !Keys(k1, k2), In(y) ] --[ Wrapped(y) ]-> [ Out(senc(<'a', y>, k1)) ]
+
+rule Rekey: [ !Keys(k1, k2), In(senc(x, k1)) ] --[ Rekeyed(x) ]-> [ Out(mac(x, k2)) ]
+
+rule Accept: [ !Keys(k1, k2), In(mac(<'a', b, c>, k2)) ] --[ Accepted(b, c) ]-> [ ]
+
+lemma exec_rekey: exists-trace "Ex x #i. Rekeyed(x)@i"
+lemma never_accept: "not (Ex b c #i. Accepted(b, c)@i)"
+end

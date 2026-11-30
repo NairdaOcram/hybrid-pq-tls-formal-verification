@@ -1,0 +1,6 @@
+$ scf_check.py VariadicSymbol.spthy --conc ^f$      (in test/tamarin-prover/DummyProtocol; exit code 0)
+
+theory: VariadicSymbol.spthy
+rules parsed: 2; opaque patterns: 120; pattern subterms: 240; seeds: 300; related pairs: 360
+lemmas and restrictions: 3 checked for KU polarity, 0 not knowledge-positive
+RESULT: structure-confusion free (SCF) -- every concatenation is the top of a network message, where the intruder can rebuild it; attack-equivalent on knowledge-positive properties

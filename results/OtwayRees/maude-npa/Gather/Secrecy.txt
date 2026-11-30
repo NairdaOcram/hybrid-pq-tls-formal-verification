@@ -1,0 +1,101 @@
+Advisory: "maude-npa.maude", line 14352 (fmod BACK-NARROWING): all the variables in the left-hand side of assignment condition fragment M:Msg := downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg)))) are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14376 (fmod BACK-NARROWING): all the variables in the left-hand side of assignment condition fragment M:Msg := downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg)))) are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14392 (fmod BACK-NARROWING): all the variables in the left-hand side of assignment condition fragment M:Msg := downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M:Msg)))) are bound before the matching takes place.
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 69813713 in 25264ms cpu (25265ms real) (2763367 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 0) .
+rewrites: 93 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 1988577 in 588ms cpu (588ms real) (3381933 rewrites/second)
+result Summary: States>> 4 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 1) .
+rewrites: 160 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 8360549 in 2584ms cpu (2583ms real) (3235506 rewrites/second)
+result Summary: States>> 9 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 2) .
+rewrites: 315 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 20367307 in 5736ms cpu (5734ms real) (3550785 rewrites/second)
+result Summary: States>> 20 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 3) .
+rewrites: 675 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 78975870 in 18596ms cpu (18597ms real) (4246927 rewrites/second)
+result Summary: States>> 52 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 4) .
+rewrites: 1691 in 4ms cpu (0ms real) (422750 rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 481822021 in 98296ms cpu (98297ms real) (4901745 rewrites/second)
+result Summary: States>> 126 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 5) .
+rewrites: 4328 in 0ms cpu (0ms real) (~ rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 3014661799 in 579600ms cpu (579599ms real) (5201279 rewrites/second)
+result Summary: States>> 290 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 6) .
+rewrites: 10813 in 4ms cpu (2ms real) (2703250 rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 16607098166 in 3063748ms cpu (3063773ms real) (5420517 rewrites/second)
+result Summary: States>> 645 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 7) .
+rewrites: 26162 in 8ms cpu (6ms real) (3270250 rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+rewrites: 88302899724 in 18212952ms cpu (18217287ms real) (4848357 rewrites/second)
+result Summary: States>> 1361 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : initials(0, 8) .
+rewrites: 60343 in 20ms cpu (22ms real) (3017150 rewrites/second)
+result IdSystemSet: (empty).IdSystemSet
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+Command exited with non-zero status 124
+TIME 86400.00 4575648
+====================================================================================================
+Measured in the original run:
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00.00
+	Maximum resident set size (kbytes): 4575648
+	Exit status: 124

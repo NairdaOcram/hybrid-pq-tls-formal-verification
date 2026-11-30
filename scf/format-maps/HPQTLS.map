@@ -1,0 +1,21 @@
+# Format map from src/HPQTLS-VariadicSymbol.maude (typed format symbols) to src/HPQTLS-Gather.maude
+# (concatenation _;_ with a constant tag in front of every handshake message).
+# One rule per line, lhs -> rhs; capitalised identifiers are the variables of the rule.
+# Check:  scf/npa_sorted.py src/HPQTLS-VariadicSymbol.maude --maps-to src/HPQTLS-Gather.maude --rules THIS
+
+# the master secret takes the two fields of the ClientKeyExchange, without its tag
+ms(P, A, B, clientkeyexchange(E, C)) -> ms(P, A, B, E, C)
+
+# handshake messages: tag ; fields
+clienthello(X)             -> clienthello ; X
+serverhello(X, Y)          -> serverhello ; X ; Y
+servercertificate(X)       -> servercertificate ; X
+serverkeyexchange(X, Y, Z) -> serverkeyexchange ; X ; Y ; Z
+clientkeyexchange(X, Y)    -> clientkeyexchange ; X ; Y
+clientfinished(X)          -> clientfinished ; X
+serverfinished(X)          -> serverfinished ; X
+
+# the signed fields and the two handshake transcripts are concatenations
+sig(N, E, P, A, B)         -> sig(N, E ; P ; A ; B)
+hmcf(A, B, C, D, E)        -> A ; B ; C ; D ; E
+hmsf(A, B, C, D, E, F)     -> A ; B ; C ; D ; E ; F

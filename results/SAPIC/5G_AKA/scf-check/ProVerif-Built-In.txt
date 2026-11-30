@@ -1,0 +1,37 @@
+Wed Nov 25 12:53:43 PM CET 2026
+
+model: test/proverif/SAPIC/5G_AKA/Built-In.pv
+process paths: 77 in 1 roles; opaque patterns: 226; pool after saturation: 475; pairs checked: 1658
+NOTE: only binary pairs occur (pair/2 or 2-tuples): this is the pair model itself
+WARNING: 4 subterms under equational symbols contain concatenation and were abstracted:
+   process:In: xor(f5(~k_2.56, p.64), tup2(~sqn_root_2.57, p.66))
+   process:Out: xor(f5_star(~k_2.56, p.64), tup2(~sqn_root_2.57, in.62))
+   process:eSrc: xor(tup2(~sqn_root_2.57, natplus(in.76, '1')), f5(~k_2.56, ~RAND_6.98))
+   process:Chan: xor(tup2(~sqn_root_2.57, in.114), f5_star(~k_2.56, ~RAND_6.98))
+queries and lemmas: 11 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 7 abstracted (auto; 0 may collapse to a free term; 45 links between subterms under an equational symbol)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover
+Wed Nov 25 12:53:43 PM CET 2026
+	Command being timed: "./scripts/SAPIC/5G_AKA/scf-check/ProVerif-Built-In.sh"
+	User time (seconds): 0.10
+	System time (seconds): 0.00
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18368
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4318
+	Voluntary context switches: 17
+	Involuntary context switches: 54
+	Swaps: 0
+	File system inputs: 104
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,337 @@
+Fri Nov  6 02:09:14 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory DummyProtocolVariadicSymbol] Theory loaded
+[Theory DummyProtocolVariadicSymbol] Theory translated
+[Theory DummyProtocolVariadicSymbol] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory DummyProtocolVariadicSymbol begin
+
+// Function signature and definition of the equational theory E
+
+functions: extract1/1[destructor], extract10/1[destructor],
+           extract11/1[destructor], extract12/1[destructor],
+           extract13/1[destructor], extract14/1[destructor],
+           extract15/1[destructor], extract16/1[destructor],
+           extract17/1[destructor], extract18/1[destructor],
+           extract19/1[destructor], extract2/1[destructor], extract20/1[destructor],
+           extract21/1[destructor], extract22/1[destructor],
+           extract23/1[destructor], extract24/1[destructor],
+           extract25/1[destructor], extract26/1[destructor],
+           extract27/1[destructor], extract28/1[destructor],
+           extract29/1[destructor], extract3/1[destructor], extract30/1[destructor],
+           extract4/1[destructor], extract5/1[destructor], extract6/1[destructor],
+           extract7/1[destructor], extract8/1[destructor], extract9/1[destructor],
+           f/30, fst/1, pair/2, snd/1
+equations:
+    extract1(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = x,
+    extract10(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = o,
+    extract11(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = xx,
+    extract12(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = yy,
+    extract13(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = zz,
+    extract14(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = uu,
+    extract15(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = vv,
+    extract16(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = ww,
+    extract17(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = rr,
+    extract18(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = ss,
+    extract19(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = tt,
+    extract2(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = y,
+    extract20(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = oo,
+    extract21(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = xxx,
+    extract22(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = yyy,
+    extract23(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = zzz,
+    extract24(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = uuu,
+    extract25(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = vvv,
+    extract26(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = www,
+    extract27(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = rrr,
+    extract28(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = sss,
+    extract29(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = ttt,
+    extract3(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = z,
+    extract30(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+                tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = ooo,
+    extract4(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = u,
+    extract5(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = v,
+    extract6(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = w,
+    extract7(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = r,
+    extract8(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = s,
+    extract9(f(x, y, z, u, v, w, r, s, t, o, xx, yy, zz, uu, vv, ww, rr, ss,
+               tt, oo, xxx, yyy, zzz, uuu, vvv, www, rrr, sss, ttt, ooo))
+  = t,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+rule (modulo E) client_send_nonces:
+   [
+   Fr( ~r1 ), Fr( ~r2 ), Fr( ~r3 ), Fr( ~r4 ), Fr( ~r5 ), Fr( ~r6 ),
+   Fr( ~r7 ), Fr( ~r8 ), Fr( ~r9 ), Fr( ~r10 ), Fr( ~r11 ), Fr( ~r12 ),
+   Fr( ~r13 ), Fr( ~r14 ), Fr( ~r15 ), Fr( ~r16 ), Fr( ~r17 ), Fr( ~r18 ),
+   Fr( ~r19 ), Fr( ~r20 ), Fr( ~r21 ), Fr( ~r22 ), Fr( ~r23 ), Fr( ~r24 ),
+   Fr( ~r25 ), Fr( ~r26 ), Fr( ~r27 ), Fr( ~r28 ), Fr( ~r29 ), Fr( ~r30 )
+   ]
+  --[
+  Nonces( ~r1, ~r2, ~r3, ~r4, ~r5, ~r6, ~r7, ~r8, ~r9, ~r10, ~r11, ~r12,
+          ~r13, ~r14, ~r15, ~r16, ~r17, ~r18, ~r19, ~r20, ~r21, ~r22, ~r23, ~r24,
+          ~r25, ~r26, ~r27, ~r28, ~r29, ~r30
+  )
+  ]->
+   [
+   Out( f(~r1, ~r2, ~r3, ~r4, ~r5, ~r6, ~r7, ~r8, ~r9, ~r10, ~r11, ~r12,
+          ~r13, ~r14, ~r15, ~r16, ~r17, ~r18, ~r19, ~r20, ~r21, ~r22, ~r23, ~r24,
+          ~r25, ~r26, ~r27, ~r28, ~r29, ~r30)
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) server_receives_nonces:
+   [ In( nonces ) ] --> [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma get_1st_nonce:
+  exists-trace
+  "∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+     r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+    (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+             r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+             r29, r30
+     ) @ #i) ∧
+    (K( r1 ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+   r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+  (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+           r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+           r29, r30
+   ) @ #i) ∧
+  (K( r1 ) @ #j)"
+*/
+by sorry
+
+lemma get_15th_nonce:
+  exists-trace
+  "∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+     r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+    (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+             r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+             r29, r30
+     ) @ #i) ∧
+    (K( r15 ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+   r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+  (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+           r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+           r29, r30
+   ) @ #i) ∧
+  (K( r15 ) @ #j)"
+*/
+simplify
+solve( !KU( ~r15 ) @ #vk )
+  case client_send_nonces
+  SOLVED // trace found
+qed
+
+lemma get_30th_nonce:
+  exists-trace
+  "∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+     r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+    (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+             r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+             r29, r30
+     ) @ #i) ∧
+    (K( r30 ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20
+   r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 #i #j.
+  (Nonces( r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14,
+           r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28,
+           r29, r30
+   ) @ #i) ∧
+  (K( r30 ) @ #j)"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32 (with uncommited changes), branch: HEAD
+Compiled at: 2026-10-22 11:26:27.159279688 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/DummyProtocol/VariadicSymbol-Marked.spthy
+
+  processing time: 1.53s
+  
+  get_1st_nonce (exists-trace): analysis incomplete (1 steps)
+  get_15th_nonce (exists-trace): verified (3 steps)
+  get_30th_nonce (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================
+Fri Nov  6 02:09:15 PM CET 2026
+	Command being timed: "./scripts/DummyProtocol/tamarin-prover/VariadicSymbol-Patched-6G/get_15th_nonce.sh"
+	User time (seconds): 1.67
+	System time (seconds): 0.05
+	Percent of CPU this job got: 111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 52704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16475
+	Voluntary context switches: 45986
+	Involuntary context switches: 19
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

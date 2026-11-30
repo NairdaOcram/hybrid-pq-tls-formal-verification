@@ -1,0 +1,98 @@
+diff -ru b/lib/term/src/Term/Term.hs c/lib/term/src/Term/Term.hs
+--- b/lib/term/src/Term/Term.hs	2026-10-22 13:05:19.259422410 +0200
++++ c/lib/term/src/Term/Term.hs	2026-10-23 16:54:22.560296771 +0200
+@@ -32,6 +32,7 @@
+     -- ** Destructors and classifiers
+     , isPair
+     , isTransparent
++    , transparentPart
+     , transparentArgs
+     , isDiff
+     , isInverse
+@@ -181,6 +182,17 @@
+     isPair t || (k > 0 && f `elem` transparentSyms)
+ isTransparent _ = False
+ 
++-- | Whether a part of the transparent treatment is enabled, for ablation. The
++-- parts are the letters of TAMARIN_TRANSPARENT_PARTS (default "SDCH", all):
++-- S no KU source, D eager KU decomposition, C no coerce, H goal ranking.
++-- N (off by default, a control) removes that goal ranking for pairs too.
++transparentPart :: Char -> Bool
++transparentPart c = c `elem` transparentParts
++
++transparentParts :: String
++transparentParts = unsafePerformIO $ maybe "SDCH" id <$> lookupEnv "TAMARIN_TRANSPARENT_PARTS"
++{-# NOINLINE transparentParts #-}
++
+ -- | The arguments of a pair or of a transparent application.
+ transparentArgs :: Term a -> [Term a]
+ transparentArgs (viewTerm -> FApp _ as) = as
+diff -ru b/lib/theory/src/Theory/Constraint/Solver/Goals.hs c/lib/theory/src/Theory/Constraint/Solver/Goals.hs
+--- b/lib/theory/src/Theory/Constraint/Solver/Goals.hs	2026-10-22 13:05:08.731312001 +0200
++++ c/lib/theory/src/Theory/Constraint/Solver/Goals.hs	2026-10-23 16:54:22.560296771 +0200
+@@ -83,7 +83,7 @@
+                     || sortOfLNTerm m == LSortPub
+                     || sortOfLNTerm m == LSortNat
+                     -- handled by 'insertAction'
+-                    || isTransparent m || isInverse m || isProduct m --- || isXor m
++                    || isPair m || transparentPart 'D' && isTransparent m || isInverse m || isProduct m --- || isXor m
+                     || isUnion m || isNullaryPublicFunction m
+         ActionG _ _                               -> not solved
+         PremiseG _ _                              -> not solved
+@@ -157,7 +157,7 @@
+         return $ m `elem` derivedMsgs &&
+                  not (j `S.member` D.reachableSet [i] existingDeps)
+ 
+-    toplevelTerms t | isTransparent t =
++    toplevelTerms t | not (transparentPart 'N') && (isPair t || transparentPart 'H' && isTransparent t) =
+         t : concatMap toplevelTerms (transparentArgs t)
+     toplevelTerms t@(viewTerm2 -> FInv t1) = t : toplevelTerms t1
+     toplevelTerms t = [t]
+@@ -367,7 +367,7 @@
+ 
+     -- Contradicts normal form condition N2:
+     -- No coerce of a pair of inverse.
+-    illegalCoerce pRule mPrem = isCoerceRule pRule && isTransparent mPrem ||
++    illegalCoerce pRule mPrem = isCoerceRule pRule && (isPair mPrem || transparentPart 'C' && isTransparent mPrem) ||
+                                 isCoerceRule pRule && isInverse mPrem ||
+     -- Also: Coercing of products is unnecessary, since the protocol is *-restricted.
+                                 isCoerceRule pRule && isProduct mPrem
+diff -ru b/lib/theory/src/Theory/Constraint/Solver/Reduction.hs c/lib/theory/src/Theory/Constraint/Solver/Reduction.hs
+--- b/lib/theory/src/Theory/Constraint/Solver/Reduction.hs	2026-10-22 13:05:08.731312001 +0200
++++ c/lib/theory/src/Theory/Constraint/Solver/Reduction.hs	2026-10-23 11:19:54.696249282 +0200
+@@ -316,7 +316,7 @@
+ 
+                 -- Transparent user symbols are handled like pairs: KU(f(t1..tn))
+                 -- is never a goal of its own, only its arguments are.
+-                Just (UpK, m) | not isdiff && isTransparent m && not (isPair m) -> do
++                Just (UpK, m) | not isdiff && transparentPart 'D' && isTransparent m && not (isPair m) -> do
+                     insertGoal goal False
+                     mapM_ requiresKU (transparentArgs m) *> return Changed
+ 
+diff -ru b/lib/theory/src/Theory/Constraint/Solver/Sources.hs c/lib/theory/src/Theory/Constraint/Solver/Sources.hs
+--- b/lib/theory/src/Theory/Constraint/Solver/Sources.hs	2026-10-22 13:25:40.673949830 +0200
++++ c/lib/theory/src/Theory/Constraint/Solver/Sources.hs	2026-10-23 11:19:54.696249282 +0200
+@@ -444,9 +444,9 @@
+         | o@(_,(k,priv,constr)) <- S.toList . noEqFunSyms  $ msig
+         , NoEq o `S.notMember` implicitFunSig, k > 0 || priv==Private
+         -- KU goals of transparent symbols are decomposed, never solved by a source
+-        , not (isTransparent (fAppNoEq o (nMsgVars k) :: LNTerm))
++        , not (transparentPart 'S' && isTransparent (fAppNoEq o (nMsgVars k) :: LNTerm))
+         -- the intruder cannot construct an irreducible destructor application
+-        , constr /= Destructor]
++        , not (transparentPart 'S' && constr == Destructor)]
+       ]
+ 
+     msig = mhMaudeSig . get pcMaudeHandle $ ctxt
+diff -ru b/lib/theory/src/Theory/Constraint/System.hs c/lib/theory/src/Theory/Constraint/System.hs
+--- b/lib/theory/src/Theory/Constraint/System.hs	2026-10-22 13:05:08.731312001 +0200
++++ c/lib/theory/src/Theory/Constraint/System.hs	2026-10-23 16:54:22.560296771 +0200
+@@ -1783,7 +1783,7 @@
+         return $ m `elem` derivedMsgs &&
+                  not (j `S.member` D.reachableSet [i] existingDeps)
+ 
+-    toplevelTerms t | isTransparent t =
++    toplevelTerms t | not (transparentPart 'N') && (isPair t || transparentPart 'H' && isTransparent t) =
+         t : concatMap toplevelTerms (transparentArgs t)
+     toplevelTerms t@(viewTerm2 -> FInv t1) = t : toplevelTerms t1
+     toplevelTerms t = [t]

@@ -1,0 +1,19 @@
+[2026-11-23: the 11701 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 239513130 to 1510 bytes; every other line is unchanged.]
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_VariadicSymbol] Theory loaded
+[Theory iMessagePQ3_VariadicSymbol] Theory translated
+[Theory iMessagePQ3_VariadicSymbol] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Command exited with non-zero status 124
+TIME 86400.03 14119680
+SUMMARY | ./VariadicSymbol.spthy | NO-VERDICT rc=124 timeout after 86400s | TIME 86400.03 14119680
+====================================================================================================
+Measured in the original run:
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00.03
+	Maximum resident set size (kbytes): 14119680
+	Exit status: 124

@@ -1,0 +1,310 @@
+Sun Nov  8 12:11:50 AM CET 2026
+
+Linear part: No equation.
+Convergent part:
+first(func2(x,y)) = x
+Completing equations...
+Completed equations:
+first(func2(x,y)) = x
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}in(att, pkV_2: bitstring);
+    {3}!
+    {4}new k_3: bitstring;
+    {5}event eSessionP(pkV_2,k_3);
+    {6}let signed_3: bitstring = rep(aenc(k_3,pkV_2),func2(sloc,pkV_2)) in
+    {7}event ePoutput(aenc(k_3,pkV_2),signed_3);
+    {8}out(att, func2(aenc(k_3,pkV_2),signed_3))
+) | (
+    {9}!
+    {10}new skV_2: skey;
+    {11}event eHonestP(pk(skV_2),spubkey);
+    {12}out(att, pk(skV_2));
+    {13}in(att, func2(cypher_2: bitstring,signed_4: bitstring));
+    {14}let k_4: bitstring = adec(cypher_2,skV_2) in
+    {15}event eTest;
+    {16}let =cypher_2 = check_rep(signed_4,func2(sloc,pk(skV_2))) in
+    {17}event eVoutput(aenc(k_4,pk(skV_2)),signed_4);
+    {18}event eSessionV(pk(skV_2),k_4)
+) | (
+    {19}in(att, (x: bitstring,y: bitstring));
+    {20}if (first(y) ≠ sloc) then
+    {21}out(att, rep(x,y))
+)
+
+-- Query not event(ePoutput(h1,h2))@t encoded as not event(ePoutput(h1,h2)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(ePoutput(h1,h2))@t
+goal reachable: attacker(pkV) -> event(ePoutput(aenc(k,pkV),rep(aenc(k,pkV),func2(sloc[],pkV))))
+Abbreviations:
+k = k_3[!2 = @sid,pkV_2 = pkV,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+k = k_3[!2 = @sid,pkV_2 = pkV,!1 = @sid_1]
+
+1. We assume as hypothesis that
+attacker(pkV).
+
+2. The message pkV that the attacker may have by 1 may be received at input {2}.
+So event ePoutput(aenc(k,pkV),rep(aenc(k,pkV),func2(sloc[],pkV))) may be executed at {7}.
+event(ePoutput(aenc(k,pkV),rep(aenc(k,pkV),func2(sloc[],pkV)))).
+
+3. By 2, event(ePoutput(aenc(k,pkV),rep(aenc(k,pkV),func2(sloc[],pkV)))).
+The goal is reached, represented in the following fact:
+event(ePoutput(aenc(k,pkV),rep(aenc(k,pkV),func2(sloc[],pkV)))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+in(att, a) at {2} in copy a_1
+
+new k_3: bitstring creating k_1 at {4} in copy a_1, a_2
+
+event eSessionP(a,k_1) at {5} in copy a_1, a_2
+
+event ePoutput(aenc(k_1,a),rep(aenc(k_1,a),func2(sloc,a))) at {7} in copy a_1, a_2 (goal)
+
+The event ePoutput(aenc(k_1,a),rep(aenc(k_1,a),func2(sloc,a))) is executed at {7} in copy a_1, a_2.
+A trace has been found.
+RESULT not event(ePoutput(h1,h2))@t is false.
+-- Query not event(eVoutput(h1,h2))@t encoded as not event(eVoutput(h1,h2)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eVoutput(h1,h2))@t
+goal reachable: event(eVoutput(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))))
+Abbreviations:
+skV = skV_2[!1 = @sid]
+k = k_3[!2 = @sid_1,pkV_2 = pk(skV),!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+skV = skV_2[!1 = @sid]
+k = k_3[!2 = @sid_1,pkV_2 = pk(skV),!1 = @sid_2]
+
+1. The message pk(skV) may be sent to the attacker at output {12}.
+attacker(pk(skV)).
+
+2. The message pk(skV) that the attacker may have by 1 may be received at input {2}.
+So the message func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))) may be sent to the attacker at output {8}.
+attacker(func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+3. By 2, the attacker may know func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+Using the function 2-proj-func2 the attacker may obtain rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))).
+attacker(rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+
+4. By 2, the attacker may know func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+Using the function 1-proj-func2 the attacker may obtain aenc(k,pk(skV)).
+attacker(aenc(k,pk(skV))).
+
+5. By 4, the attacker may know aenc(k,pk(skV)).
+By 3, the attacker may know rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))).
+Using the function func2 the attacker may obtain func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+attacker(func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+6. The message func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))) that the attacker may have by 5 may be received at input {13}.
+So event eVoutput(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))) may be executed at {17}.
+event(eVoutput(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+7. By 6, event(eVoutput(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+The goal is reached, represented in the following fact:
+event(eVoutput(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skV_2: skey creating skV_1 at {10} in copy a
+
+event eHonestP(pk(skV_1),spubkey) at {11} in copy a
+
+out(att, ~M) with ~M = pk(skV_1) at {12} in copy a
+
+in(att, ~M) with ~M = pk(skV_1) at {2} in copy a_1
+
+new k_3: bitstring creating k_1 at {4} in copy a_1, a_2
+
+event eSessionP(pk(skV_1),k_1) at {5} in copy a_1, a_2
+
+event ePoutput(aenc(k_1,pk(skV_1)),rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1)))) at {7} in copy a_1, a_2
+
+out(att, func2(~M_1,~M_2)) with ~M_1 = aenc(k_1,pk(skV_1)), ~M_2 = rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1))) at {8} in copy a_1, a_2
+
+in(att, func2(~M_1,~M_2)) with ~M_1 = aenc(k_1,pk(skV_1)), ~M_2 = rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1))) at {13} in copy a
+
+event eTest at {15} in copy a
+
+event eVoutput(aenc(k_1,pk(skV_1)),rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1)))) at {17} in copy a (goal)
+
+The event eVoutput(aenc(k_1,pk(skV_1)),rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1)))) is executed at {17} in copy a.
+A trace has been found.
+RESULT not event(eVoutput(h1,h2))@t is false.
+-- Query not event(eSessionP(pka,k))@t1 encoded as not event(eSessionP(pka,k)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eSessionP(pka,k))@t1
+goal reachable: attacker(pka) -> event(eSessionP(pka,k))
+Abbreviations:
+k = k_3[!2 = @sid,pkV_2 = pka,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+k = k_3[!2 = @sid,pkV_2 = pka,!1 = @sid_1]
+
+1. We assume as hypothesis that
+attacker(pka).
+
+2. The message pka that the attacker may have by 1 may be received at input {2}.
+So event eSessionP(pka,k) may be executed at {5}.
+event(eSessionP(pka,k)).
+
+3. By 2, event(eSessionP(pka,k)).
+The goal is reached, represented in the following fact:
+event(eSessionP(pka,k)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+in(att, a) at {2} in copy a_1
+
+new k_3: bitstring creating k_1 at {4} in copy a_1, a_2
+
+event eSessionP(a,k_1) at {5} in copy a_1, a_2 (goal)
+
+The event eSessionP(a,k_1) is executed at {5} in copy a_1, a_2.
+A trace has been found.
+RESULT not event(eSessionP(pka,k))@t1 is false.
+-- Query not event(eSessionV(pka,k))@t1 encoded as not event(eSessionV(pka,k)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eSessionV(pka,k))@t1
+goal reachable: event(eSessionV(pk(skV),k))
+Abbreviations:
+skV = skV_2[!1 = @sid]
+k = k_3[!2 = @sid_1,pkV_2 = pk(skV),!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+skV = skV_2[!1 = @sid]
+k = k_3[!2 = @sid_1,pkV_2 = pk(skV),!1 = @sid_2]
+
+1. The message pk(skV) may be sent to the attacker at output {12}.
+attacker(pk(skV)).
+
+2. The message pk(skV) that the attacker may have by 1 may be received at input {2}.
+So the message func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))) may be sent to the attacker at output {8}.
+attacker(func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+3. By 2, the attacker may know func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+Using the function 2-proj-func2 the attacker may obtain rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))).
+attacker(rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+
+4. By 2, the attacker may know func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+Using the function 1-proj-func2 the attacker may obtain aenc(k,pk(skV)).
+attacker(aenc(k,pk(skV))).
+
+5. By 4, the attacker may know aenc(k,pk(skV)).
+By 3, the attacker may know rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))).
+Using the function func2 the attacker may obtain func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))).
+attacker(func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV))))).
+
+6. The message func2(aenc(k,pk(skV)),rep(aenc(k,pk(skV)),func2(sloc[],pk(skV)))) that the attacker may have by 5 may be received at input {13}.
+So event eSessionV(pk(skV),k) may be executed at {18}.
+event(eSessionV(pk(skV),k)).
+
+7. By 6, event(eSessionV(pk(skV),k)).
+The goal is reached, represented in the following fact:
+event(eSessionV(pk(skV),k)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skV_2: skey creating skV_1 at {10} in copy a
+
+event eHonestP(pk(skV_1),spubkey) at {11} in copy a
+
+out(att, ~M) with ~M = pk(skV_1) at {12} in copy a
+
+in(att, ~M) with ~M = pk(skV_1) at {2} in copy a_1
+
+new k_3: bitstring creating k_1 at {4} in copy a_1, a_2
+
+event eSessionP(pk(skV_1),k_1) at {5} in copy a_1, a_2
+
+event ePoutput(aenc(k_1,pk(skV_1)),rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1)))) at {7} in copy a_1, a_2
+
+out(att, func2(~M_1,~M_2)) with ~M_1 = aenc(k_1,pk(skV_1)), ~M_2 = rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1))) at {8} in copy a_1, a_2
+
+in(att, func2(~M_1,~M_2)) with ~M_1 = aenc(k_1,pk(skV_1)), ~M_2 = rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1))) at {13} in copy a
+
+event eTest at {15} in copy a
+
+event eVoutput(aenc(k_1,pk(skV_1)),rep(aenc(k_1,pk(skV_1)),func2(sloc,pk(skV_1)))) at {17} in copy a
+
+event eSessionV(pk(skV_1),k_1) at {18} in copy a (goal)
+
+The event eSessionV(pk(skV_1),k_1) is executed at {18} in copy a.
+A trace has been found.
+RESULT not event(eSessionV(pka,k))@t1 is false.
+-- Query event(eSessionV(pka,k))@t1 ==> event(eSessionP(pka,k))@t2 && t1 > t2 encoded as event(eSessionV(pka,k))@i ==> event(eSessionP(pka,k))@i_1 && i > i_1 in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(eSessionV(pka,k))@t1 ==> event(eSessionP(pka,k))@t2 && t1 > t2
+goal reachable: b-event(eSessionP(pk(skV),k)) -> event(eSessionV(pk(skV),k))
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+skV = skV_2[!1 = @sid]
+k = k_3[!2 = @sid_1,pkV_2 = pk(skV),!1 = @sid_2]
+RESULT event(eSessionV(pka,k))@t1 ==> event(eSessionP(pka,k))@t2 && t1 > t2 is true.
+-- Query not (event(eSessionV(pka,k))@t1 && attacker(k)@t2) encoded as not (event(eSessionV(pka,k)) && attacker(k)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(eSessionV(pka,k))@t1 && attacker(k)@t2)
+RESULT not (event(eSessionV(pka,k))@t1 && attacker(k)@t2) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(ePoutput(h1,h2))@t is false.
+
+Query not event(eVoutput(h1,h2))@t is false.
+
+Query not event(eSessionP(pka,k))@t1 is false.
+
+Query not event(eSessionV(pka,k))@t1 is false.
+
+Query event(eSessionV(pka,k))@t1 ==> event(eSessionP(pka,k))@t2 && t1 > t2 is true.
+
+Query not (event(eSessionV(pka,k))@t1 && attacker(k)@t2) is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.004 seconds
+	Command being timed: "./scripts/SAPIC/AKE/proverif/VariadicSymbol.sh"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9904
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2098
+	Voluntary context switches: 24
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

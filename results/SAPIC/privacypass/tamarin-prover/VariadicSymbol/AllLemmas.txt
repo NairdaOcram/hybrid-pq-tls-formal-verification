@@ -1,0 +1,628 @@
+Wed Nov 18 05:35:28 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory privpass_Variadic] Theory loaded
+[Theory privpass_Variadic] Theory translated
+[Theory privpass_Variadic] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory privpass_Variadic begin
+
+// Function signature and definition of the equational theory E
+
+functions: F/2, H2/1, MVBlind/2, VEvaluate/3, VFinalize/4[destructor],
+           VUnblind/4, fst/1[destructor], func2/2, func3/3, get1func2/1,
+           get1func3/1, get2func2/1, get2func3/1, get3func3/1, pair/2, pkV/1,
+           rVBlind/2, snd/1[destructor]
+equations:
+    VFinalize(x, pkV(sk),
+              VUnblind(rVBlind(x, r), pkV(sk), MVBlind(x, r),
+                       VEvaluate(sk, pkV(sk), MVBlind(x, r))),
+              aux)
+  = H2(func2(H2(func2(x, F(sk, x))), aux)),
+    fst(<x.1, x.2>) = x.1,
+    get1func2(func2(x1, x2)) = x1,
+    get1func3(func3(x1, x2, x3)) = x1,
+    get2func2(func2(x1, x2)) = x2,
+    get2func3(func3(x1, x2, x3)) = x2,
+    get3func3(func3(x1, x2, x3)) = x3,
+    snd(<x.1, x.2>) = x.2
+
+
+
+heuristic: p
+
+
+
+
+
+
+
+
+
+
+
+lemma true_honnestauthRI:
+  all-traces
+  "∀ x #i.
+    (Accept( x ) @ #i) ⇒ (∃ r #j. (#j < #i) ∧ (Issue( MVBlind(x, r) ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x #i.
+  (Accept( x ) @ #i) ∧ ∀ r #j. (Issue( MVBlind(x, r) ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( State_111121111( ~sk, final, aux, redeem, x ) ▶₀ #i )
+  case ifredeemHfuncHfuncxFskxaux_0_11112111
+  solve( !KU( H2(func2(H2(func2(x, F(~sk, x))), aux)) ) @ #vk.2 )
+    case c_H2
+    solve( !KU( func2(H2(func2(x, F(~sk, x))), aux) ) @ #vk.4 )
+      case c_func2
+      solve( !KU( H2(func2(x, F(~sk, x))) ) @ #vk.5 )
+        case c_H2
+        solve( !KU( func2(x, F(~sk, x)) ) @ #vk.6 )
+          case c_func2
+          solve( !KU( F(~sk, x) ) @ #vk.7 )
+            case c_F
+            by solve( !KU( ~sk ) @ #vk.8 )
+          qed
+        qed
+      next
+        case inbtok_0_1111121
+        solve( !KU( F(~sk, H2(func2(x, F(~sk.1, x)))) ) @ #vk.9 )
+          case c_F
+          solve( !KU( H2(func2(x, F(~sk.1, x))) ) @ #vk.5 )
+            case c_H2
+            solve( !KU( func2(x, F(~sk.1, x)) ) @ #vk.12 )
+              case c_func2
+              solve( !KU( F(~sk.1, x) ) @ #vk.13 )
+                case c_F
+                by solve( !KU( ~sk ) @ #vk.13 )
+              qed
+            qed
+          next
+            case inbtok_0_1111121
+            solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+              case c_rVBlind
+              solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.15 )
+                case c_F
+                solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.9 )
+                  case c_MVBlind
+                  by solve( !KU( ~sk ) @ #vk.12 )
+                qed
+              qed
+            qed
+          next
+            case p_1__case_1
+            solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+              case c_rVBlind
+              solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.15 )
+                case c_F
+                solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                  case c_MVBlind
+                  by solve( !KU( ~sk ) @ #vk.14 )
+                qed
+              qed
+            qed
+          next
+            case p_1__case_2
+            solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+              case c_rVBlind
+              solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.14 )
+                case c_F
+                solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+                  case c_MVBlind
+                  by solve( !KU( ~sk ) @ #vk.13 )
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case p_1__case_1
+        solve( !KU( F(~sk, H2(func2(x, F(~sk.1, x)))) ) @ #vk.9 )
+          case c_F
+          solve( !KU( VEvaluate(~sk.1, pkV(~sk.1), MVBlind(x, r)) ) @ #vk.12 )
+            case c_VEvaluate
+            solve( !KU( H2(func2(x, F(~sk.1, x))) ) @ #vk.8 )
+              case c_H2
+              solve( !KU( func2(x, F(~sk.1, x)) ) @ #vk.15 )
+                case c_func2
+                solve( !KU( F(~sk.1, x) ) @ #vk.16 )
+                  case c_F
+                  by solve( !KU( ~sk ) @ #vk.15 )
+                qed
+              qed
+            next
+              case inbtok_0_1111121
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.18 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r.1) ) @ #vk.13 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.14 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_1
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.12 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.18 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.15 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.16 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_2
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.17 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.14 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.15 )
+                  qed
+                qed
+              qed
+            qed
+          next
+            case inbtok_0_1111121
+            solve( !KU( H2(func2(x, F(~sk.1, x))) ) @ #vk.8 )
+              case c_H2
+              solve( !KU( func2(x, F(~sk.1, x)) ) @ #vk.14 )
+                case c_func2
+                solve( !KU( F(~sk.1, x) ) @ #vk.15 )
+                  case c_F
+                  by solve( !KU( ~sk ) @ #vk.15 )
+                qed
+              qed
+            next
+              case inbtok_0_1111121
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.17 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.13 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.14 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_1
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.12 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.17 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.15 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.16 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_2
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.16 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.14 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.15 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case p_1__case_2
+        solve( !KU( F(~sk, H2(func2(x, F(~sk.1, x)))) ) @ #vk.8 )
+          case c_F
+          solve( !KU( VEvaluate(~sk.1, pkV(~sk.1), MVBlind(x, r)) ) @ #vk.11 )
+            case c_VEvaluate
+            solve( !KU( H2(func2(x, F(~sk.1, x))) ) @ #vk.7 )
+              case c_H2
+              solve( !KU( func2(x, F(~sk.1, x)) ) @ #vk.14 )
+                case c_func2
+                solve( !KU( F(~sk.1, x) ) @ #vk.15 )
+                  case c_F
+                  by solve( !KU( ~sk ) @ #vk.14 )
+                qed
+              qed
+            next
+              case inbtok_0_1111121
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.17 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r.1) ) @ #vk.12 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.13 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_1
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.17 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.14 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.15 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_2
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.16 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.13 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.14 )
+                  qed
+                qed
+              qed
+            qed
+          next
+            case inbtok_0_1111121
+            solve( !KU( H2(func2(x, F(~sk.1, x))) ) @ #vk.7 )
+              case c_H2
+              solve( !KU( func2(x, F(~sk.1, x)) ) @ #vk.13 )
+                case c_func2
+                solve( !KU( F(~sk.1, x) ) @ #vk.14 )
+                  case c_F
+                  by solve( !KU( ~sk ) @ #vk.14 )
+                qed
+              qed
+            next
+              case inbtok_0_1111121
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.16 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.12 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.13 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_1
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.11 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.16 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.14 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.15 )
+                  qed
+                qed
+              qed
+            next
+              case p_1__case_2
+              solve( !KU( rVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.10 )
+                case c_rVBlind
+                solve( !KU( F(~sk.2, H2(func2(x, F(~sk.1, x)))) ) @ #vk.15 )
+                  case c_F
+                  solve( !KU( MVBlind(H2(func2(x, F(~sk.1, x))), r) ) @ #vk.13 )
+                    case c_MVBlind
+                    by solve( !KU( ~sk ) @ #vk.14 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case inbtok_0_1111121
+    by contradiction /* from formulas */
+  next
+    case p_1__case_1
+    solve( !KU( VEvaluate(~sk, pkV(~sk), MVBlind(x, r)) ) @ #vk.8 )
+      case c_VEvaluate
+      by solve( !KU( ~sk ) @ #vk.9 )
+    next
+      case inbtok_0_1111121
+      by contradiction /* from formulas */
+    qed
+  next
+    case p_1__case_2
+    solve( !KU( VEvaluate(~sk, pkV(~sk), MVBlind(x, r)) ) @ #vk.7 )
+      case c_VEvaluate
+      by solve( !KU( ~sk ) @ #vk.8 )
+    next
+      case inbtok_0_1111121
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+lemma false_exec:
+  all-traces "¬(∃ x #i. Accept( x ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x #i. (Accept( x ) @ #i)"
+*/
+simplify
+solve( State_111121111( ~sk, final, aux, redeem, x ) ▶₀ #i )
+  case ifredeemHfuncHfuncxFskxaux_0_11112111
+  solve( !KU( H2(func2(H2(func2(x, F(~sk, x))), aux)) ) @ #vk.2 )
+    case inbtok_0_1111121
+    solve( !KU( rVBlind(x, r) ) @ #vk.6 )
+      case c_rVBlind
+      solve( !KU( MVBlind(x, r) ) @ #vk.5 )
+        case c_MVBlind
+        solve( !KU( pkV(~sk) ) @ #vk.6 )
+          case p_1_
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) Init[color=#ffffff, process="!", issapicrule]:
+   [ ] --[ Init( ) ]-> [ !Semistate_1( ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) p_1_[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1( ), Fr( ~sk.1 ) ]
+  -->
+   [ !Semistate_1111( ~sk.1 ), Out( pkV(~sk.1) ) ]
+
+  /*
+  rule (modulo AC) p_1_[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1( ), Fr( ~sk ) ]
+    -->
+     [ !Semistate_1111( ~sk ), Out( pkV(~sk) ) ]
+  */
+
+rule (modulo E) newx_0_111111[color=#ffffff, process="new x.1;",
+                              issapicrule]:
+   [ State_111111( ~sk.1 ), Fr( x.1 ), Fr( r.1 ) ]
+  -->
+   [ State_1111111111( ~sk.1, r.1, x.1 ), Out( MVBlind(x.1, r.1) ) ]
+
+  /*
+  rule (modulo AC) newx_0_111111[color=#ffffff, process="new x.1;",
+                                 issapicrule]:
+     [ State_111111( ~sk ), Fr( x ), Fr( r ) ]
+    -->
+     [ State_1111111111( ~sk, r, x ), Out( MVBlind(x, r) ) ]
+  */
+
+rule (modulo E) inbtok_0_1111121[color=#408066, process="in(btok.1);",
+                                 issapicrule]:
+   [ State_1111121( ~sk.1 ), In( btok.1 ) ]
+  --[ Issue( btok.1 ) ]->
+   [ Out( VEvaluate(~sk.1, pkV(~sk.1), btok.1) ) ]
+
+  /*
+  rule (modulo AC) inbtok_0_1111121[color=#408066, process="in(btok.1);",
+                                    issapicrule]:
+     [ State_1111121( ~sk ), In( btok ) ]
+    --[ Issue( btok ) ]->
+     [ Out( VEvaluate(~sk, pkV(~sk), btok) ) ]
+  */
+
+rule (modulo E) p_1_111[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1111( ~sk.1 ) ]
+  -->
+   [ State_111121( ~sk.1 ), State_1111121( ~sk.1 ), State_111111( ~sk.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_111[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1111( ~sk ) ]
+    -->
+     [ State_111121( ~sk ), State_1111121( ~sk ), State_111111( ~sk ) ]
+  */
+
+rule (modulo E) infinal_0_111121[color=#408073, process="in(final.1);",
+                                 issapicrule]:
+   [ State_111121( ~sk.1 ), In( final.1 ) ]
+  -->
+   [ Let_11112111( final.1, ~sk.1, final.1 ) ]
+
+  /*
+  rule (modulo AC) infinal_0_111121[color=#408073, process="in(final.1);",
+                                    issapicrule]:
+     [ State_111121( ~sk ), In( final ) ]
+    -->
+     [ Let_11112111( final, ~sk, final ) ]
+  */
+
+rule (modulo E) letfuncxredeemauxfinal_1_1111211[color=#ffffff,
+                                                 process="let func3(x.2, redeem.2, aux.2)=final.1",
+                                                 issapicrule]:
+   [ Let_11112111( func3(x.2, redeem.2, aux.2), ~sk.1, final.1 ) ]
+  -->
+   [ State_11112111( ~sk.1, final.1, aux.2, redeem.2, x.2 ) ]
+
+  /*
+  rule (modulo AC) letfuncxredeemauxfinal_1_1111211[color=#ffffff,
+                                                    process="let func3(x.2, redeem.2, aux.2)=final.1",
+                                                    issapicrule]:
+     [ Let_11112111( func3(x, redeem, aux), ~sk, final ) ]
+    -->
+     [ State_11112111( ~sk, final, aux, redeem, x ) ]
+  */
+
+rule (modulo E) ifredeemHfuncHfuncxFskxaux_0_11112111[color=#408073,
+                                                      process="if redeem.2=H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2))",
+                                                      issapicrule]:
+   [ State_11112111( ~sk.1, final.1, aux.2, redeem.2, x.2 ) ]
+  --[ Pred_Eq( redeem.2, H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2)) )
+  ]->
+   [ State_111121111( ~sk.1, final.1, aux.2, redeem.2, x.2 ) ]
+
+  /*
+  rule (modulo AC) ifredeemHfuncHfuncxFskxaux_0_11112111[color=#408073,
+                                                         process="if redeem.2=H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2))",
+                                                         issapicrule]:
+     [ State_11112111( ~sk, final, aux, redeem, x ) ]
+    --[ Pred_Eq( redeem, H2(func2(H2(func2(x, F(~sk, x))), aux)) ) ]->
+     [ State_111121111( ~sk, final, aux, redeem, x ) ]
+  */
+
+rule (modulo E) eventAcceptx_0_111121111[color=#408073,
+                                         process="event Accept( x.2 );", issapicrule]:
+   [ State_111121111( ~sk.1, final.1, aux.2, redeem.2, x.2 ) ]
+  --[ Accept( x.2 ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) eventAcceptx_0_111121111[color=#408073,
+                                            process="event Accept( x.2 );", issapicrule]:
+     [ State_111121111( ~sk, final, aux, redeem, x ) ] --[ Accept( x ) ]-> [ ]
+  */
+
+rule (modulo E) ifredeemHfuncHfuncxFskxaux_1_11112111[color=#408073,
+                                                      process="if redeem.2=H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2))",
+                                                      issapicrule]:
+   [ State_11112111( ~sk.1, final.1, aux.2, redeem.2, x.2 ) ]
+  --[
+  Pred_Not_Eq( redeem.2, H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2)) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) ifredeemHfuncHfuncxFskxaux_1_11112111[color=#408073,
+                                                         process="if redeem.2=H2(func2(H2(func2(x.2, F(~sk.1, x.2))), aux.2))",
+                                                         issapicrule]:
+     [ State_11112111( ~sk, final, aux, redeem, x ) ]
+    --[ Pred_Not_Eq( redeem, H2(func2(H2(func2(x, F(~sk, x))), aux)) ) ]->
+     [ ]
+  */
+
+restriction predicate_eq:
+  "∀ #i a b. (Pred_Eq( a, b ) @ #i) ⇒ (a = b)"
+  // safety formula
+
+restriction predicate_not_eq:
+  "∀ #i a b. (Pred_Not_Eq( a, b ) @ #i) ⇒ (¬(a = b))"
+  // safety formula
+
+restriction single_session:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+/*
+WARNING: the following wellformedness checks failed!
+
+Subterm Convergence Warning
+===========================
+
+  User-defined equations must be convergent and have the finite variant property. The following equations are not subterm convergent. If you are sure that the set of equations is nevertheless convergent and has the finite variant property, you can ignore this warning and continue 
+
+    VFinalize(x, pkV(sk),
+              VUnblind(rVBlind(x, r), pkV(sk), MVBlind(x, r),
+                       VEvaluate(sk, pkV(sk), MVBlind(x, r))),
+              aux)
+  = H2(func2(H2(func2(x, F(sk, x))), aux))
+   
+ For more information, please refer to the manual : https://tamarin-prover.com/manual/master/book/010_modeling-issues.html 
+*/
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/SAPIC/privacypass/VariadicSymbol.spthy
+
+  processing time: 0.69s
+  
+  WARNING: 1 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  true_honnestauthRI (all-traces): verified (100 steps)
+  false_exec (all-traces): falsified - found trace (7 steps)
+
+==============================================================================
+Wed Nov 18 05:35:28 AM CET 2026
+	Command being timed: "./scripts/SAPIC/privacypass/tamarin-prover/VariadicSymbol/AllLemmas.sh"
+	User time (seconds): 1.56
+	System time (seconds): 0.06
+	Percent of CPU this job got: 227%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 95192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 33173
+	Voluntary context switches: 17048
+	Involuntary context switches: 76
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

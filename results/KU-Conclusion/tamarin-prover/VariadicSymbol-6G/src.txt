@@ -1,0 +1,154 @@
+Fri Nov  6 01:04:53 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory KuMinVariadic] Theory loaded
+[Theory KuMinVariadic] Theory translated
+[Theory KuMinVariadic] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory KuMinVariadic begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, func2/2, get1func2/1, get2func2/1,
+           pair/2, pk/1, snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    get1func2(func2(x1, x2)) = x1,
+    get2func2(func2(x1, x2)) = x2,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Ltk:
+   [ Fr( ~sk ) ] --> [ !Ltk( $X, ~sk ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Init:
+   [ Fr( ~na ), !Ltk( $A, ~sa ), In( pkB ) ]
+  --[ Sent( aenc(func2(~na, pk(~sa)), pkB) ) ]->
+   [ Out( aenc(func2(~na, pk(~sa)), pkB) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Resp:
+   [ !Ltk( $B, ~sb ), In( aenc(func2(x, y), pk(~sb)) ) ]
+  --[ Recv( x, aenc(func2(x, y), pk(~sb)) ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma src:
+  all-traces
+  "∀ x m #i.
+    (Recv( x, m ) @ #i) ⇒
+    ((∃ #j. (!KU( x ) @ #j) ∧ (#j < #i)) ∨ (∃ #j. Sent( m ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x m #i.
+  (Recv( x, m ) @ #i)
+ ∧
+  (∀ #j. (!KU( x ) @ #j) ⇒ ¬(#j < #i)) ∧ (∀ #j. (Sent( m ) @ #j) ⇒ ⊥)"
+*/
+simplify
+solve( !Ltk( $B, ~sb ) ▶₀ #i )
+  case Ltk
+  solve( !KU( aenc(func2(x, y), pk(~sb)) ) @ #vk )
+    case c_aenc
+    solve( !KU( func2(x, y) ) @ #vk.1 )
+      case Init
+      solve( !KU( pk(~sb) ) @ #vk.2 )
+        case Init
+        solve( !KU( pk(x) ) @ #vk.3 )
+          case c_pk
+          solve( !KU( pk(x.1) ) @ #vk.5 )
+            case c_pk
+            SOLVED // trace found
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma reach:
+  exists-trace "∃ x m #i. Recv( x, m ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ x m #i. (Recv( x, m ) @ #i)"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/KU-Conclusion/VariadicSymbol.spthy
+
+  processing time: 0.04s
+  
+  src (all-traces): falsified - found trace (8 steps)
+  reach (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================
+Fri Nov  6 01:04:53 PM CET 2026
+	Command being timed: "./scripts/KU-Conclusion/tamarin-prover/VariadicSymbol-6G/src.sh"
+	User time (seconds): 0.07
+	System time (seconds): 0.00
+	Percent of CPU this job got: 127%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 44008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8628
+	Voluntary context switches: 482
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

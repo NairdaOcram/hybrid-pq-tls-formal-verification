@@ -1,0 +1,1599 @@
+Wed Nov 25 01:10:00 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory NeedhamSchroeder_Variadic] Theory loaded
+[Theory NeedhamSchroeder_Variadic] Theory translated
+[Theory NeedhamSchroeder_Variadic] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory NeedhamSchroeder_Variadic begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2[destructor], aenc/2, fst/1[destructor], func2/2,
+           func3/3, get1func2/1[destructor], get1func3/1[destructor],
+           get2func2/1[destructor], get2func3/1[destructor],
+           get3func3/1[destructor], pair/2, pk/1, snd/1[destructor]
+equations:
+    adec(aenc(m, pk(sk)), sk) = m,
+    fst(<x.1, x.2>) = x.1,
+    get1func2(func2(x1, x2)) = x1,
+    get1func3(func3(x1, x2, x3)) = x1,
+    get2func2(func2(x1, x2)) = x2,
+    get2func3(func3(x1, x2, x3)) = x2,
+    get3func3(func3(x1, x2, x3)) = x3,
+    snd(<x.1, x.2>) = x.2
+
+
+
+heuristic: p
+
+
+
+
+
+
+
+
+
+
+
+lemma source [sources, reuse, output=[msr]]:
+  all-traces
+  "(∀ ni m1 #i.
+     (IN_R_1_ni( ni, m1 ) @ #i) ⇒
+     (((∃ #j. (!KU( ni ) @ #j) ∧ (#j < #i)) ∨ (∃ #j. OUT_I_1( m1 ) @ #j)) ∨
+      (∃ #j. OUT_I_2( m1 ) @ #j))) ∧
+   (∀ nr m2 #i.
+     (IN_I_2_nr( nr, m2 ) @ #i) ⇒
+     ((∃ #j. (!KU( nr ) @ #j) ∧ (#j < #i)) ∨ (∃ #j. OUT_R_1( m2 ) @ #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"((∃ ni m1 #i.
+    (IN_R_1_ni( ni, m1 ) @ #i)
+   ∧
+    (∀ #j. (!KU( ni ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (OUT_I_1( m1 ) @ #j) ⇒ ⊥) ∧
+    (∀ #j. (OUT_I_2( m1 ) @ #j) ⇒ ⊥)) ∨
+  (∃ nr m2 #i.
+    (IN_I_2_nr( nr, m2 ) @ #i)
+   ∧
+    (∀ #j. (!KU( nr ) @ #j) ⇒ ¬(#j < #i)) ∧
+    (∀ #j. (OUT_R_1( m2 ) @ #j) ⇒ ⊥)))"
+*/
+induction
+  case non_empty_trace
+  simplify
+  solve( (∃ ni m1 #i.
+           (IN_R_1_ni( ni, m1 ) @ #i)
+          ∧
+           (∀ #j. (!KU( ni ) @ #j) ⇒ ¬(#j < #i)) ∧
+           (∀ #j. (OUT_I_1( m1 ) @ #j) ⇒ ⊥) ∧
+           (∀ #j. (OUT_I_2( m1 ) @ #j) ⇒ ⊥))  ∥
+         (∃ nr m2 #i.
+           (IN_I_2_nr( nr, m2 ) @ #i)
+          ∧
+           (∀ #j. (!KU( nr ) @ #j) ⇒ ¬(#j < #i)) ∧
+           (∀ #j. (OUT_R_1( m2 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    solve( (last(#i))  ∥
+           (∃ #j. (!KU( ni ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i))  ∥
+           (∃ #j. (OUT_I_1( aenc(func2(ni, pkA), pk(skB)) ) @ #j) ∧ ¬(last(#j)))  ∥
+           (∃ #j. (OUT_I_2( aenc(func2(ni, pkA), pk(skB)) ) @ #j) ∧ ¬(last(#j))) )
+      case case_1
+      solve( State_12111111111( cypher1, mess1, pkA, skB, ni ) ▶₀ #i )
+        case letfuncxNapkAmess_1_1211111111
+        solve( !KU( aenc(func2(ni, pkA), pk(~n)) ) @ #vk )
+          case c_aenc
+          solve( !KU( func2(ni, pkA) ) @ #vk.1 )
+            case p_1_111111
+            solve( !KU( pk(~n.2) ) @ #vk.2 )
+              case p_1_12
+              solve( !KU( pk(sk) ) @ #vk.3 )
+                case c_pk
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy [reuse, output=[proverif,msr]]:
+  all-traces
+  "¬(∃ pka pkb k #t1 #t2 #i1 #i2.
+      (((SessionA( pka, pkb, k ) @ #t1) ∧ (!KU( k ) @ #t2)) ∧
+       (HonestA( pka ) @ #i1)) ∧
+      (HonestB( pkb ) @ #i2))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pka pkb k #t1 #t2 #i1 #i2.
+  (SessionA( pka, pkb, k ) @ #t1) ∧
+  (!KU( k ) @ #t2) ∧
+  (HonestA( pka ) @ #i1) ∧
+  (HonestB( pkb ) @ #i2)"
+*/
+simplify
+solve( State_111111111111111111( Na, cypher, k, mess, pk(~n), ~n.1, xNb
+       ) ▶₀ #t1 )
+  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+  solve( (∃ #j. (!KU( xNb ) @ #j) ∧ #j < #vr.1)  ∥
+         (∃ #j. (OUT_R_1( aenc(func3(~n.2, xNb, pk(~n.1)), pk(~n)) ) @ #j)) )
+    case case_1
+    solve( !Semistate_121( ) ▶₀ #i2 )
+      case p_1_
+      solve( !KU( aenc(func3(~n.2, xNb, pk(~n.1)), pk(~n)) ) @ #vk )
+        case c_aenc
+        solve( !KU( ~n.3 ) @ #t2 )
+          case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+          solve( !KU( pk(~n.1) ) @ #vk.1 )
+            case c_pk
+            solve( !KU( func3(~n.2, xNb, pk(~n.1)) ) @ #vk.2 )
+              case c_func3
+              solve( !KU( pk(~n) ) @ #vk.3 )
+                case c_pk
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              next
+                case newskA_0_11
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              next
+                case p_1_111111
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( (∃ #j. (!KU( ~n.2 ) @ #j) ∧ #j < #vr.14)  ∥
+                     (∃ #j. (OUT_I_1( aenc(func2(~n.2, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                     (∃ #j. (OUT_I_2( aenc(func2(~n.2, pk(sk)), pk(~n.1)) ) @ #j)) )
+                case case_1
+                solve( !KU( pk(~n) ) @ #vk.3 )
+                  case c_pk
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case newskA_0_11
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                qed
+              next
+                case case_2
+                solve( !KU( pk(~n) ) @ #vk.3 )
+                  case c_pk
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case newskA_0_11
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                qed
+              next
+                case case_3
+                by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                  skA, ~n.2
+                          ) ▶₀ #j )
+              qed
+            qed
+          next
+            case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+            solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.15)  ∥
+                   (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                   (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+              case case_1
+              solve( !KU( func3(~n.2, xNb, pk(~n.1)) ) @ #vk.2 )
+                case c_func3
+                solve( !KU( pk(~n) ) @ #vk.3 )
+                  case c_pk
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case newskA_0_11
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                qed
+              next
+                case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                solve( (∃ #j. (!KU( ~n.2 ) @ #j) ∧ #j < #vr.22)  ∥
+                       (∃ #j. (OUT_I_1( aenc(func2(~n.2, pk(sk.1)), pk(~n.1)) ) @ #j))  ∥
+                       (∃ #j. (OUT_I_2( aenc(func2(~n.2, pk(sk.1)), pk(~n.1)) ) @ #j)) )
+                  case case_1
+                  solve( !KU( pk(~n) ) @ #vk.3 )
+                    case c_pk
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  next
+                    case newskA_0_11
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  qed
+                next
+                  case case_2
+                  solve( !KU( pk(~n) ) @ #vk.3 )
+                    case c_pk
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  next
+                    case newskA_0_11
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.4 )
+                  qed
+                next
+                  case case_3
+                  by solve( State_1111111111111111( Na, cypher, pk(sk.1), mess, pk(~n.1),
+                                                    skA, ~n.2
+                            ) ▶₀ #j )
+                qed
+              qed
+            next
+              case case_2
+              by contradiction /* cyclic */
+            next
+              case case_3
+              by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                skA, xNa
+                        ) ▶₀ #j )
+            qed
+          next
+            case p_1_12
+            solve( !KU( func3(~n.2, xNb, pk(~n.1)) ) @ #vk.2 )
+              case c_func3
+              solve( !KU( pk(~n) ) @ #vk.3 )
+                case c_pk
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              next
+                case newskA_0_11
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              next
+                case p_1_111111
+                by solve( !KU( ~n.1 ) @ #vk.4 )
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( (∃ #j. (!KU( ~n.2 ) @ #j) ∧ #j < #vr.14)  ∥
+                     (∃ #j. (OUT_I_1( aenc(func2(~n.2, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                     (∃ #j. (OUT_I_2( aenc(func2(~n.2, pk(sk)), pk(~n.1)) ) @ #j)) )
+                case case_1
+                solve( !KU( pk(~n) ) @ #vk.3 )
+                  case c_pk
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case newskA_0_11
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                qed
+              next
+                case case_2
+                solve( !KU( pk(~n) ) @ #vk.3 )
+                  case c_pk
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case newskA_0_11
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.4 )
+                qed
+              next
+                case case_3
+                by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                  skA, ~n.2
+                          ) ▶₀ #j )
+              qed
+            qed
+          qed
+        qed
+      next
+        case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+        solve( (∃ #j. (!KU( ~n.2 ) @ #j) ∧ #j < #vr.11)  ∥
+               (∃ #j. (OUT_I_1( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+               (∃ #j. (OUT_I_2( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #j)) )
+          case case_1
+          solve( !KU( ~n.4 ) @ #t2 )
+            case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+            solve( !KU( pk(~n.1) ) @ #vk.1 )
+              case c_pk
+              solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                case c_aenc
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.23)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              next
+                case p_1_111111
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.23)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.21)  ∥
+                     (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                     (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                case case_1
+                solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j )
+                    case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                    by contradiction /* cyclic */
+                  next
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.31)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j )
+                    case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                    by contradiction /* cyclic */
+                  next
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.31)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                by contradiction /* cyclic */
+              next
+                case case_3
+                by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                  skA, xNa
+                          ) ▶₀ #j )
+              qed
+            next
+              case p_1_12
+              solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                case c_aenc
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.23)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              next
+                case p_1_111111
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.23)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case case_2
+          solve( !KU( ~n.4 ) @ #t2 )
+            case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+            solve( !KU( pk(~n.1) ) @ #vk.1 )
+              case c_pk
+              solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                case c_aenc
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              next
+                case p_1_111111
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.21)  ∥
+                     (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                     (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                case case_1
+                solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j )
+                    case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                    by contradiction /* cyclic */
+                  next
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j )
+                    case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                    by contradiction /* cyclic */
+                  next
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              next
+                case case_2
+                by contradiction /* cyclic */
+              next
+                case case_3
+                by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                  skA, xNa
+                          ) ▶₀ #j )
+              qed
+            next
+              case p_1_12
+              solve( !KU( aenc(func2(~n.2, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                case c_aenc
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              next
+                case p_1_111111
+                solve( !KU( ~n.3 ) @ #j )
+                  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+                  by contradiction /* cyclic */
+                next
+                  case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              qed
+            qed
+          qed
+        next
+          case case_3
+          by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                            skA, ~n.2
+                    ) ▶₀ #j )
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( !Semistate_121( ) ▶₀ #i2 )
+      case p_1_
+      solve( State_1211111111111( xNb, cypher1, mess1, pk(~n), ~n.1, ~n.2
+             ) ▶₀ #j )
+        case eventINRnixNaaencfuncxNapkApkskB_0_12111111111
+        solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.10)  ∥
+               (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+               (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+          case case_1
+          solve( !KU( ~n.4 ) @ #t2 )
+            case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+            solve( !KU( aenc(func3(~n.3, ~n.2, pk(~n.1)), pk(~n)) ) @ #vk )
+              case c_aenc
+              solve( !KU( pk(~n.1) ) @ #vk.1 )
+                case c_pk
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              next
+                case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.20)  ∥
+                       (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                       (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                  case case_1
+                  solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                    case c_aenc
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.28)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  next
+                    case p_1_111111
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.28)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  qed
+                next
+                  case case_2
+                  by contradiction /* cyclic */
+                next
+                  case case_3
+                  by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                    skA, xNa
+                            ) ▶₀ #j.1 )
+                qed
+              next
+                case p_1_12
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( !KU( pk(~n.1) ) @ #vk.1 )
+                case c_pk
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              next
+                case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.20)  ∥
+                       (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                       (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                  case case_1
+                  solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                    case c_aenc
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.28)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  next
+                    case p_1_111111
+                    solve( !KU( ~n.3 ) @ #j.1 )
+                      case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                      solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.28)  ∥
+                             (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                             (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                        case case_1
+                        by contradiction /* cyclic */
+                      next
+                        case case_2
+                        by solve( !KU( ~n.1 ) @ #vk.3 )
+                      next
+                        case case_3
+                        by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                          skA, ~n.3
+                                  ) ▶₀ #j.2 )
+                      qed
+                    next
+                      case p_1_111111
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    qed
+                  qed
+                next
+                  case case_2
+                  by contradiction /* cyclic */
+                next
+                  case case_3
+                  by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                    skA, xNa
+                            ) ▶₀ #j.1 )
+                qed
+              next
+                case p_1_12
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case p_1_111111
+                  solve( !KU( ~n.3 ) @ #j.1 )
+                    case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                    solve( (∃ #j. (!KU( ~n.3 ) @ #j) ∧ #j < #vr.20)  ∥
+                           (∃ #j. (OUT_I_1( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j))  ∥
+                           (∃ #j. (OUT_I_2( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #j)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      by solve( !KU( ~n.1 ) @ #vk.3 )
+                    next
+                      case case_3
+                      by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                                        skA, ~n.3
+                                ) ▶₀ #j.2 )
+                    qed
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case case_2
+          solve( !KU( ~n.4 ) @ #t2 )
+            case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+            solve( !KU( aenc(func3(~n.3, ~n.2, pk(~n.1)), pk(~n)) ) @ #vk )
+              case c_aenc
+              solve( !KU( pk(~n.1) ) @ #vk.1 )
+                case c_pk
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              next
+                case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.20)  ∥
+                       (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                       (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                  case case_1
+                  solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                    case c_aenc
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case case_2
+                  by contradiction /* cyclic */
+                next
+                  case case_3
+                  by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                    skA, xNa
+                            ) ▶₀ #j.1 )
+                qed
+              next
+                case p_1_12
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              qed
+            next
+              case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+              solve( !KU( pk(~n.1) ) @ #vk.1 )
+                case c_pk
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              next
+                case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+                solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.20)  ∥
+                       (∃ #j. (OUT_I_1( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j))  ∥
+                       (∃ #j. (OUT_I_2( aenc(func2(xNa, pk(sk)), pk(~n.1)) ) @ #j)) )
+                  case case_1
+                  solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                    case c_aenc
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  next
+                    case p_1_111111
+                    by solve( !KU( ~n.1 ) @ #vk.3 )
+                  qed
+                next
+                  case case_2
+                  by contradiction /* cyclic */
+                next
+                  case case_3
+                  by solve( State_1111111111111111( Na, cypher, pk(sk), mess, pk(~n.1),
+                                                    skA, xNa
+                            ) ▶₀ #j.1 )
+                qed
+              next
+                case p_1_12
+                solve( !KU( aenc(func2(~n.3, pk(~n)), pk(~n.1)) ) @ #vk.2 )
+                  case c_aenc
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                next
+                  case p_1_111111
+                  by solve( !KU( ~n.1 ) @ #vk.3 )
+                qed
+              qed
+            qed
+          qed
+        next
+          case case_3
+          by solve( State_1111111111111111( Na, cypher, pk(~n), mess, pk(~n.1),
+                                            skA, ~n.3
+                    ) ▶₀ #j.1 )
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma sanity1:
+  exists-trace "∃ pka pkb k #t1. SessionA( pka, pkb, k ) @ #t1"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ pka pkb k #t1. (SessionA( pka, pkb, k ) @ #t1)"
+*/
+simplify
+solve( State_111111111111111111( Na, cypher, k, mess, pkb, skA, xNb
+       ) ▶₀ #t1 )
+  case eventOUTIaencfuncxNbkpkB_0_1111111111111111
+  solve( (∃ #j. (!KU( xNb ) @ #j) ∧ #j < #vr.1)  ∥
+         (∃ #j. (OUT_R_1( aenc(func3(~n, xNb, pkb), pk(~n.1)) ) @ #j)) )
+    case case_1
+    solve( !KU( aenc(func3(~n, xNb, pkb), pk(~n.1)) ) @ #vk )
+      case c_aenc
+      solve( !KU( func3(~n, xNb, pkb) ) @ #vk.2 )
+        case c_func3
+        solve( !KU( ~n ) @ #vk.4 )
+          case p_1_111111
+          solve( !KU( pk(sk) ) @ #vk.3 )
+            case c_pk
+            solve( !KU( pk(~n.1) ) @ #vk.4 )
+              case newskA_0_11
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma sanity2:
+  exists-trace "∃ pka pkb k #t1. SessionB( pka, pkb, k ) @ #t1"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ pka pkb k #t1. (SessionB( pka, pkb, k ) @ #t1)"
+*/
+simplify
+solve( State_121111111111111111( Nb, cypher1, cypher2, mess1, mess2, pka,
+                                 skB, xNa, k
+       ) ▶₀ #t1 )
+  case letfuncNbxkmess_1_12111111111111111
+  solve( (∃ #j. (!KU( xNa ) @ #j) ∧ #j < #vr.5)  ∥
+         (∃ #j. (OUT_I_1( aenc(func2(xNa, pka), pk(~n.1)) ) @ #j))  ∥
+         (∃ #j. (OUT_I_2( aenc(func2(xNa, pka), pk(~n.1)) ) @ #j)) )
+    case case_1
+    solve( !KU( aenc(func2(~n, k), pk(~n.1)) ) @ #vk )
+      case c_aenc
+      solve( !KU( aenc(func2(xNa, pka), pk(~n.1)) ) @ #vk.1 )
+        case c_aenc
+        solve( !KU( func2(~n, k) ) @ #vk.2 )
+          case c_func2
+          solve( !KU( ~n ) @ #vk.5 )
+            case eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111
+            solve( !KU( pk(~n.1) ) @ #vk.4 )
+              case p_1_12
+              solve( !KU( func2(xNa, pk(sk)) ) @ #vk.5 )
+                case c_func2
+                solve( !KU( pk(sk) ) @ #vk.8 )
+                  case c_pk
+                  SOLVED // trace found
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) Init[color=#ffffff, process="!", issapicrule]:
+   [ ] --[ Init( ) ]-> [ !Semistate_1( ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) newskA_0_11[color=#ffffff, process="new skA.1;",
+                            issapicrule]:
+   [ State_11( ), Fr( skA.1 ) ]
+  --[ HonestA( pk(skA.1) ) ]->
+   [ !Semistate_1111111( skA.1 ), Out( pk(skA.1) ) ]
+
+  /*
+  rule (modulo AC) newskA_0_11[color=#ffffff, process="new skA.1;",
+                               issapicrule]:
+     [ State_11( ), Fr( skA ) ]
+    --[ HonestA( pk(skA) ) ]->
+     [ !Semistate_1111111( skA ), Out( pk(skA) ) ]
+  */
+
+rule (modulo E) p_1_111111[color=#408051, process="!", issapicrule]:
+   [ !Semistate_1111111( skA.1 ), In( pkB.1 ), Fr( Na.1 ) ]
+  --[ OUT_I_1( aenc(func2(Na.1, pk(skA.1)), pkB.1) ) ]->
+   [
+   State_11111111111( Na.1, pkB.1, skA.1 ),
+   Out( aenc(func2(Na.1, pk(skA.1)), pkB.1) )
+   ]
+
+  /*
+  rule (modulo AC) p_1_111111[color=#408051, process="!", issapicrule]:
+     [ !Semistate_1111111( skA ), In( pkB ), Fr( Na ) ]
+    --[ OUT_I_1( aenc(func2(Na, pk(skA)), pkB) ) ]->
+     [ State_11111111111( Na, pkB, skA ), Out( aenc(func2(Na, pk(skA)), pkB) )
+     ]
+  */
+
+rule (modulo E) incypher_0_11111111111[color=#408051,
+                                       process="in(cypher.1);", issapicrule]:
+   [ State_11111111111( Na.1, pkB.1, skA.1 ), In( cypher.1 ) ]
+  -->
+   [ Let_1111111111111( <cypher.1, skA.1>, Na.1, cypher.1, pkB.1, skA.1 ) ]
+
+  /*
+  rule (modulo AC) incypher_0_11111111111[color=#408051,
+                                          process="in(cypher.1);", issapicrule]:
+     [ State_11111111111( Na, pkB, skA ), In( cypher ) ]
+    -->
+     [ Let_1111111111111( <cypher, skA>, Na, cypher, pkB, skA ) ]
+  */
+
+rule (modulo E) letmessadeccypherskA_1_111111111111[color=#ffffff,
+                                                    process="let mess.1=adec(cypher.1, skA.1)", issapicrule]:
+   [
+   Let_1111111111111( <aenc(mess.1, pk(sk)), sk>, Na.1, cypher.1, pkB.1,
+                      skA.1
+   )
+   ]
+  -->
+   [ State_1111111111111( Na.1, cypher.1, mess.1, pkB.1, skA.1 ) ]
+
+  /*
+  rule (modulo AC) letmessadeccypherskA_1_111111111111[color=#ffffff,
+                                                       process="let mess.1=adec(cypher.1, skA.1)",
+                                                       issapicrule]:
+     [ Let_1111111111111( <aenc(mess, pk(sk)), sk>, Na, cypher, pkB, skA ) ]
+    -->
+     [ State_1111111111111( Na, cypher, mess, pkB, skA ) ]
+  */
+
+rule (modulo E) letfuncNaxNbpkBmess_0_1111111111111[color=#ffffff,
+                                                    process="let func3(=Na.1, xNb.1, =pkB.1)=mess.1",
+                                                    issapicrule]:
+   [ State_1111111111111( Na.1, cypher.1, mess.1, pkB.1, skA.1 ) ]
+  -->
+   [ Let_11111111111111( mess.1, Na.1, cypher.1, mess.1, pkB.1, skA.1 ) ]
+
+  /*
+  rule (modulo AC) letfuncNaxNbpkBmess_0_1111111111111[color=#ffffff,
+                                                       process="let func3(=Na.1, xNb.1, =pkB.1)=mess.1",
+                                                       issapicrule]:
+     [ State_1111111111111( Na, cypher, mess, pkB, skA ) ]
+    -->
+     [ Let_11111111111111( mess, Na, cypher, mess, pkB, skA ) ]
+  */
+
+rule (modulo E) letfuncNaxNbpkBmess_1_1111111111111[color=#ffffff,
+                                                    process="let func3(=Na.1, xNb.1, =pkB.1)=mess.1",
+                                                    issapicrule]:
+   [
+   Let_11111111111111( func3(Na.1, xNb.1, pkB.1), Na.1, cypher.1, mess.1,
+                       pkB.1, skA.1
+   )
+   ]
+  -->
+   [ State_11111111111111( Na.1, cypher.1, mess.1, pkB.1, skA.1, xNb.1 ) ]
+
+  /*
+  rule (modulo AC) letfuncNaxNbpkBmess_1_1111111111111[color=#ffffff,
+                                                       process="let func3(=Na.1, xNb.1, =pkB.1)=mess.1",
+                                                       issapicrule]:
+     [ Let_11111111111111( func3(Na, xNb, pkB), Na, cypher, mess, pkB, skA ) ]
+    -->
+     [ State_11111111111111( Na, cypher, mess, pkB, skA, xNb ) ]
+  */
+
+rule (modulo E) eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111[color=#408051,
+                                                                    process="event IN_I_2_nr( xNb.1, aenc(func3(Na.1, xNb.1, pkB.1), pk(skA.1)) );",
+                                                                    issapicrule]:
+   [
+   State_11111111111111( Na.1, cypher.1, mess.1, pkB.1, skA.1, xNb.1 ),
+   Fr( k.1 )
+   ]
+  --[ IN_I_2_nr( xNb.1, aenc(func3(Na.1, xNb.1, pkB.1), pk(skA.1)) ) ]->
+   [
+   State_1111111111111111( Na.1, cypher.1, k.1, mess.1, pkB.1, skA.1, xNb.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) eventINInrxNbaencfuncNaxNbpkBpkskA_0_11111111111111[color=#408051,
+                                                                       process="event IN_I_2_nr( xNb.1, aenc(func3(Na.1, xNb.1, pkB.1), pk(skA.1)) );",
+                                                                       issapicrule]:
+     [ State_11111111111111( Na, cypher, mess, pkB, skA, xNb ), Fr( k ) ]
+    --[ IN_I_2_nr( xNb, aenc(func3(Na, xNb, pkB), pk(skA)) ) ]->
+     [ State_1111111111111111( Na, cypher, k, mess, pkB, skA, xNb ) ]
+  */
+
+rule (modulo E) eventOUTIaencfuncxNbkpkB_0_1111111111111111[color=#408051,
+                                                            process="event OUT_I_2( aenc(func2(xNb.1, k.1), pkB.1) );",
+                                                            issapicrule]:
+   [
+   State_1111111111111111( Na.1, cypher.1, k.1, mess.1, pkB.1, skA.1, xNb.1
+   )
+   ]
+  --[ OUT_I_2( aenc(func2(xNb.1, k.1), pkB.1) ) ]->
+   [
+   State_111111111111111111( Na.1, cypher.1, k.1, mess.1, pkB.1, skA.1,
+                             xNb.1
+   ),
+   Out( aenc(func2(xNb.1, k.1), pkB.1) )
+   ]
+
+  /*
+  rule (modulo AC) eventOUTIaencfuncxNbkpkB_0_1111111111111111[color=#408051,
+                                                               process="event OUT_I_2( aenc(func2(xNb.1, k.1), pkB.1) );",
+                                                               issapicrule]:
+     [ State_1111111111111111( Na, cypher, k, mess, pkB, skA, xNb ) ]
+    --[ OUT_I_2( aenc(func2(xNb, k), pkB) ) ]->
+     [
+     State_111111111111111111( Na, cypher, k, mess, pkB, skA, xNb ),
+     Out( aenc(func2(xNb, k), pkB) )
+     ]
+  */
+
+rule (modulo E) eventSessionApkskApkBk_0_111111111111111111[color=#408051,
+                                                            process="event SessionA( pk(skA.1), pkB.1, k.1 );",
+                                                            issapicrule]:
+   [
+   State_111111111111111111( Na.1, cypher.1, k.1, mess.1, pkB.1, skA.1,
+                             xNb.1
+   )
+   ]
+  --[ SessionA( pk(skA.1), pkB.1, k.1 ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) eventSessionApkskApkBk_0_111111111111111111[color=#408051,
+                                                               process="event SessionA( pk(skA.1), pkB.1, k.1 );",
+                                                               issapicrule]:
+     [ State_111111111111111111( Na, cypher, k, mess, pkB, skA, xNb ) ]
+    --[ SessionA( pk(skA), pkB, k ) ]->
+     [ ]
+  */
+
+rule (modulo E) p_1_[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1( ) ] --> [ !Semistate_121( ), State_11( ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) p_1_12[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_121( ), Fr( skB.1 ) ]
+  --[ HonestB( pk(skB.1) ) ]->
+   [ !Semistate_1211111( skB.1 ), Out( pk(skB.1) ) ]
+
+  /*
+  rule (modulo AC) p_1_12[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_121( ), Fr( skB ) ]
+    --[ HonestB( pk(skB) ) ]->
+     [ !Semistate_1211111( skB ), Out( pk(skB) ) ]
+  */
+
+rule (modulo E) p_1_121111[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1211111( skB.1 ), In( cypher1.1 ) ]
+  -->
+   [ Let_1211111111( <cypher1.1, skB.1>, cypher1.1, skB.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_121111[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1211111( skB ), In( cypher1 ) ]
+    -->
+     [ Let_1211111111( <cypher1, skB>, cypher1, skB ) ]
+  */
+
+rule (modulo E) letmessadeccypherskB_1_121111111[color=#ffffff,
+                                                 process="let mess1.1=adec(cypher1.1, skB.1)", issapicrule]:
+   [ Let_1211111111( <aenc(mess1.1, pk(sk)), sk>, cypher1.1, skB.1 ) ]
+  -->
+   [ State_1211111111( cypher1.1, mess1.1, skB.1 ) ]
+
+  /*
+  rule (modulo AC) letmessadeccypherskB_1_121111111[color=#ffffff,
+                                                    process="let mess1.1=adec(cypher1.1, skB.1)",
+                                                    issapicrule]:
+     [ Let_1211111111( <aenc(mess1, pk(sk)), sk>, cypher1, skB ) ]
+    -->
+     [ State_1211111111( cypher1, mess1, skB ) ]
+  */
+
+rule (modulo E) letfuncxNapkAmess_0_1211111111[color=#ffffff,
+                                               process="let func2(xNa.1, pkA.1)=mess1.1", issapicrule]:
+   [ State_1211111111( cypher1.1, mess1.1, skB.1 ) ]
+  -->
+   [ Let_12111111111( mess1.1, cypher1.1, mess1.1, skB.1 ) ]
+
+  /*
+  rule (modulo AC) letfuncxNapkAmess_0_1211111111[color=#ffffff,
+                                                  process="let func2(xNa.1, pkA.1)=mess1.1", issapicrule]:
+     [ State_1211111111( cypher1, mess1, skB ) ]
+    -->
+     [ Let_12111111111( mess1, cypher1, mess1, skB ) ]
+  */
+
+rule (modulo E) letfuncxNapkAmess_1_1211111111[color=#ffffff,
+                                               process="let func2(xNa.1, pkA.1)=mess1.1", issapicrule]:
+   [ Let_12111111111( func2(xNa.1, pkA.1), cypher1.1, mess1.1, skB.1 ) ]
+  -->
+   [ State_12111111111( cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ) ]
+
+  /*
+  rule (modulo AC) letfuncxNapkAmess_1_1211111111[color=#ffffff,
+                                                  process="let func2(xNa.1, pkA.1)=mess1.1", issapicrule]:
+     [ Let_12111111111( func2(xNa, pkA), cypher1, mess1, skB ) ]
+    -->
+     [ State_12111111111( cypher1, mess1, pkA, skB, xNa ) ]
+  */
+
+rule (modulo E) eventINRnixNaaencfuncxNapkApkskB_0_12111111111[color=#408065,
+                                                               process="event IN_R_1_ni( xNa.1, aenc(func2(xNa.1, pkA.1), pk(skB.1)) );",
+                                                               issapicrule]:
+   [
+   State_12111111111( cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ), Fr( Nb.1 )
+   ]
+  --[ IN_R_1_ni( xNa.1, aenc(func2(xNa.1, pkA.1), pk(skB.1)) ) ]->
+   [ State_1211111111111( Nb.1, cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ) ]
+
+  /*
+  rule (modulo AC) eventINRnixNaaencfuncxNapkApkskB_0_12111111111[color=#408065,
+                                                                  process="event IN_R_1_ni( xNa.1, aenc(func2(xNa.1, pkA.1), pk(skB.1)) );",
+                                                                  issapicrule]:
+     [ State_12111111111( cypher1, mess1, pkA, skB, xNa ), Fr( Nb ) ]
+    --[ IN_R_1_ni( xNa, aenc(func2(xNa, pkA), pk(skB)) ) ]->
+     [ State_1211111111111( Nb, cypher1, mess1, pkA, skB, xNa ) ]
+  */
+
+rule (modulo E) eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111[color=#408065,
+                                                               process="event OUT_R_1( aenc(func3(xNa.1, Nb.1, pk(skB.1)), pkA.1) );",
+                                                               issapicrule]:
+   [ State_1211111111111( Nb.1, cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ) ]
+  --[ OUT_R_1( aenc(func3(xNa.1, Nb.1, pk(skB.1)), pkA.1) ) ]->
+   [
+   State_121111111111111( Nb.1, cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ),
+   Out( aenc(func3(xNa.1, Nb.1, pk(skB.1)), pkA.1) )
+   ]
+
+  /*
+  rule (modulo AC) eventOUTRaencfuncxNaNbpkskBpkA_0_1211111111111[color=#408065,
+                                                                  process="event OUT_R_1( aenc(func3(xNa.1, Nb.1, pk(skB.1)), pkA.1) );",
+                                                                  issapicrule]:
+     [ State_1211111111111( Nb, cypher1, mess1, pkA, skB, xNa ) ]
+    --[ OUT_R_1( aenc(func3(xNa, Nb, pk(skB)), pkA) ) ]->
+     [
+     State_121111111111111( Nb, cypher1, mess1, pkA, skB, xNa ),
+     Out( aenc(func3(xNa, Nb, pk(skB)), pkA) )
+     ]
+  */
+
+rule (modulo E) incypher_0_121111111111111[color=#408065,
+                                           process="in(cypher2.1);", issapicrule]:
+   [
+   State_121111111111111( Nb.1, cypher1.1, mess1.1, pkA.1, skB.1, xNa.1 ),
+   In( cypher2.1 )
+   ]
+  -->
+   [
+   Let_12111111111111111( <cypher2.1, skB.1>, Nb.1, cypher1.1, cypher2.1,
+                          mess1.1, pkA.1, skB.1, xNa.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) incypher_0_121111111111111[color=#408065,
+                                              process="in(cypher2.1);", issapicrule]:
+     [
+     State_121111111111111( Nb, cypher1, mess1, pkA, skB, xNa ), In( cypher2 )
+     ]
+    -->
+     [
+     Let_12111111111111111( <cypher2, skB>, Nb, cypher1, cypher2, mess1, pkA,
+                            skB, xNa
+     )
+     ]
+  */
+
+rule (modulo E) letmessadeccypherskB_1_1211111111111111[color=#ffffff,
+                                                        process="let mess2.1=adec(cypher2.1, skB.1)",
+                                                        issapicrule]:
+   [
+   Let_12111111111111111( <aenc(mess2.1, pk(sk)), sk>, Nb.1, cypher1.1,
+                          cypher2.1, mess1.1, pkA.1, skB.1, xNa.1
+   )
+   ]
+  -->
+   [
+   State_12111111111111111( Nb.1, cypher1.1, cypher2.1, mess1.1, mess2.1,
+                            pkA.1, skB.1, xNa.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) letmessadeccypherskB_1_1211111111111111[color=#ffffff,
+                                                           process="let mess2.1=adec(cypher2.1, skB.1)",
+                                                           issapicrule]:
+     [
+     Let_12111111111111111( <aenc(mess2, pk(sk)), sk>, Nb, cypher1, cypher2,
+                            mess1, pkA, skB, xNa
+     )
+     ]
+    -->
+     [
+     State_12111111111111111( Nb, cypher1, cypher2, mess1, mess2, pkA, skB,
+                              xNa
+     )
+     ]
+  */
+
+rule (modulo E) letfuncNbxkmess_0_12111111111111111[color=#ffffff,
+                                                    process="let func2(=Nb.1, xk.1)=mess2.1", issapicrule]:
+   [
+   State_12111111111111111( Nb.1, cypher1.1, cypher2.1, mess1.1, mess2.1,
+                            pkA.1, skB.1, xNa.1
+   )
+   ]
+  -->
+   [
+   Let_121111111111111111( mess2.1, Nb.1, cypher1.1, cypher2.1, mess1.1,
+                           mess2.1, pkA.1, skB.1, xNa.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) letfuncNbxkmess_0_12111111111111111[color=#ffffff,
+                                                       process="let func2(=Nb.1, xk.1)=mess2.1", issapicrule]:
+     [
+     State_12111111111111111( Nb, cypher1, cypher2, mess1, mess2, pkA, skB,
+                              xNa
+     )
+     ]
+    -->
+     [
+     Let_121111111111111111( mess2, Nb, cypher1, cypher2, mess1, mess2, pkA,
+                             skB, xNa
+     )
+     ]
+  */
+
+rule (modulo E) letfuncNbxkmess_1_12111111111111111[color=#ffffff,
+                                                    process="let func2(=Nb.1, xk.1)=mess2.1", issapicrule]:
+   [
+   Let_121111111111111111( func2(Nb.1, xk.1), Nb.1, cypher1.1, cypher2.1,
+                           mess1.1, mess2.1, pkA.1, skB.1, xNa.1
+   )
+   ]
+  -->
+   [
+   State_121111111111111111( Nb.1, cypher1.1, cypher2.1, mess1.1, mess2.1,
+                             pkA.1, skB.1, xNa.1, xk.1
+   )
+   ]
+
+  /*
+  rule (modulo AC) letfuncNbxkmess_1_12111111111111111[color=#ffffff,
+                                                       process="let func2(=Nb.1, xk.1)=mess2.1", issapicrule]:
+     [
+     Let_121111111111111111( func2(Nb, xk), Nb, cypher1, cypher2, mess1,
+                             mess2, pkA, skB, xNa
+     )
+     ]
+    -->
+     [
+     State_121111111111111111( Nb, cypher1, cypher2, mess1, mess2, pkA, skB,
+                               xNa, xk
+     )
+     ]
+  */
+
+rule (modulo E) eventSessionBpkApkskBxk_0_121111111111111111[color=#408065,
+                                                             process="event SessionB( pkA.1, pk(skB.1), xk.1 );",
+                                                             issapicrule]:
+   [
+   State_121111111111111111( Nb.1, cypher1.1, cypher2.1, mess1.1, mess2.1,
+                             pkA.1, skB.1, xNa.1, xk.1
+   )
+   ]
+  --[ SessionB( pkA.1, pk(skB.1), xk.1 ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) eventSessionBpkApkskBxk_0_121111111111111111[color=#408065,
+                                                                process="event SessionB( pkA.1, pk(skB.1), xk.1 );",
+                                                                issapicrule]:
+     [
+     State_121111111111111111( Nb, cypher1, cypher2, mess1, mess2, pkA, skB,
+                               xNa, xk
+     )
+     ]
+    --[ SessionB( pkA, pk(skB), xk ) ]->
+     [ ]
+  */
+
+restriction single_session:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/SAPIC/nsl-no_as-untagged/VariadicSymbol-Marked.spthy
+
+  processing time: 11.41s
+  
+  source (all-traces): falsified - found trace (10 steps)
+  secrecy (all-traces): verified (259 steps)
+  sanity1 (exists-trace): verified (9 steps)
+  sanity2 (exists-trace): verified (11 steps)
+
+==============================================================================
+Wed Nov 25 01:10:11 PM CET 2026
+	Command being timed: "./scripts/SAPIC/nsl-no_as-untagged/tamarin-prover/VariadicSymbol-Marked-6G/AllLemmas.sh"
+	User time (seconds): 32.06
+	System time (seconds): 0.32
+	Percent of CPU this job got: 281%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 542280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 151441
+	Voluntary context switches: 57098
+	Involuntary context switches: 1063
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

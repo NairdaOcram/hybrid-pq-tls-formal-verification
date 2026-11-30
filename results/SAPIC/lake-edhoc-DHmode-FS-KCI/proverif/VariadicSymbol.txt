@@ -1,0 +1,1096 @@
+Sun Nov  8 12:08:30 AM CET 2026
+
+Linear part:
+exp(exp(g,a),b) = exp(exp(g,b),a)
+Completing equations...
+Completed equations:
+exp(exp(g,a),b) = exp(exp(g,b),a)
+Convergent part: No equation.
+Process 0 (that is, the initial process):
+{1}!
+{2}new skR_2: skey;
+{3}new skI_2: skey;
+{4}new kI_2: bitstring;
+{5}new kR_2: bitstring;
+{6}out(att, func4(pk(skR_2),pk(skI_2),exp(g,kI_2),exp(g,kR_2)));
+{7}event eShare(kI_2);
+{8}event eShare(kR_2);
+{9}event eHonnest(pk(skR_2),sResp);
+{10}event eHonnest(pk(skI_2),sInit);
+{11}event eHonnestDH(exp(g,kR_2),sResp);
+{12}event eHonnestDH(exp(g,kI_2),sInit);
+{13}!
+(
+    {14}let skI: skey = skI_2 in
+    {15}new x2_2: bitstring;
+    {16}event eShare(x2_2);
+    {17}let gX_2: bitstring = exp(g,x2_2) in
+    {18}out(att, func4(sm2,gX_2,sC_I,sAD));
+    {19}in(att, func4(=sC_I,gY_2: bitstring,rC_R_2: bitstring,cypher_2_2: bitstring));
+    {20}let TH_2_2: bitstring = hash(func7(sm2,gX_2,sC_I,sAD,sC_I,gY_2,rC_R_2)) in
+    {21}let PRK_2e_2: bitstring = hkdfextract(snull,exp(gY_2,x2_2)) in
+    {22}let K_2e_2: skey = hkdfexpand(PRK_2e_2,func2(TH_2_2,sTagK_2e)) in
+    {23}let PRK_3e2m_2: bitstring = PRK_2e_2 in
+    {24}let K_2m_2: skey = hkdfexpand(PRK_3e2m_2,func2(TH_2_2,sTagK_2m)) in
+    {25}let plaintext_2_2: bitstring = sdec(cypher_2_2,K_2e_2) in
+    {26}let func3(pkR_2: bitstring,signed_2: bitstring,rAD_2_2: bitstring) = plaintext_2_2 in
+    {27}let MAC_2_2: bitstring = senc(func3(TH_2_2,pkR_2,rAD_2_2),K_2m_2) in
+    {28}let =verify(signed_2,func4(pkR_2,TH_2_2,rAD_2_2,MAC_2_2),pkR_2) = okay in
+    {29}let TH_3_2: bitstring = hash(func3(TH_2_2,cypher_2_2,rC_R_2)) in
+    {30}let PRK_4x3m_2: bitstring = PRK_3e2m_2 in
+    {31}event eAcceptI(pk(skI),pkR_2,PRK_3e2m_2,PRK_4x3m_2);
+    {32}let K_3m_2: skey = hkdfexpand(PRK_4x3m_2,func2(TH_3_2,sTagK_3m)) in
+    {33}let MAC_3_2: bitstring = senc(func3(TH_3_2,pk(skI),sAD_3),K_3m_2) in
+    {34}let Signed3_2: bitstring = sign(func4(pk(skI),TH_3_2,sAD_3,MAC_3_2),skI) in
+    {35}let K_3ae_2: skey = hkdfexpand(PRK_3e2m_2,func2(TH_3_2,sTagK_3ae)) in
+    {36}out(att, func3(rC_R_2,senc(func3(pk(skI),Signed3_2,sAD_3),K_3ae_2),sAD_3))
+) | (
+    {37}let kI: bitstring = kI_2 in
+    {38}new x1_2: bitstring;
+    {39}event eShare(x1_2);
+    {40}let gX: bitstring = exp(g,x1_2) in
+    {41}let gI_2: bitstring = exp(g,kI) in
+    {42}out(att, func4(sm1,gX,sC_I,sAD));
+    {43}in(att, func4(=sC_I,gY: bitstring,rC_R: bitstring,cypher_2: bitstring));
+    {44}let TH_2: bitstring = hash(func7(sm1,gX,sC_I,sAD,sC_I,gY,rC_R)) in
+    {45}let PRK_2e: bitstring = hkdfextract(snull,exp(gY,x1_2)) in
+    {46}let K_2e: skey = hkdfexpand(PRK_2e,func2(TH_2,sTagK_2e)) in
+    {47}let plaintext_2: bitstring = sdec(cypher_2,K_2e) in
+    {48}let func3(gR_2: bitstring,mac_2: bitstring,rAD_2: bitstring) = plaintext_2 in
+    {49}let PRK_3e2m: bitstring = hkdfextract(PRK_2e,exp(gR_2,x1_2)) in
+    {50}let K_2m: skey = hkdfexpand(PRK_3e2m,func2(TH_2,sTagK_2m)) in
+    {51}let MAC2_2: bitstring = senc(func3(TH_2,gR_2,rAD_2),K_2m) in
+    {52}let =MAC2_2 = mac_2 in
+    {53}let TH_3: bitstring = hash(func3(TH_2,cypher_2,rC_R)) in
+    {54}let PRK_4x3m: bitstring = hkdfextract(PRK_3e2m,exp(gY,kI)) in
+    {55}event eAcceptI(gI_2,gR_2,PRK_3e2m,PRK_4x3m);
+    {56}let K_3m: skey = hkdfexpand(PRK_4x3m,func2(TH_3,sTagK_3m)) in
+    {57}let MAC_3: bitstring = senc(func3(TH_3,gI_2,sAD_3),K_3m) in
+    {58}let K_3ae: skey = hkdfexpand(PRK_3e2m,func2(TH_3,sTagK_3ae)) in
+    {59}out(att, func3(rC_R,senc(func3(gI_2,MAC_3,sAD_3),K_3ae),sAD_3))
+) | (
+    {60}let skR: skey = skR_2 in
+    {61}let kR: bitstring = kR_2 in
+    {62}in(att, func4(mcorr_2: bitstring,gX_1: bitstring,rC_I_2: bitstring,rAD_2: bitstring));
+    {63}new y_2: bitstring;
+    {64}event eShare(y_2);
+    {65}let gY_1: bitstring = exp(g,y_2) in
+    {66}let TH_2_1: bitstring = hash(func7(mcorr_2,gX_1,rC_I_2,rAD_2,rC_I_2,gY_1,sC_R)) in
+    {67}let PRK_2e_1: bitstring = hkdfextract(snull,exp(gX_1,y_2)) in
+    {68}let K_2e_1: skey = hkdfexpand(PRK_2e_1,func2(TH_2_1,sTagK_2e)) in
+    {69}let =mcorr_2 = sm1 in
+    (
+        {70}let gR: bitstring = exp(g,kR) in
+        {71}let PRK_3e2m_3: bitstring = hkdfextract(PRK_2e_1,exp(gX_1,kR)) in
+        {72}let K_2m_3: skey = hkdfexpand(PRK_3e2m_3,func2(TH_2_1,sTagK_2m)) in
+        {73}let MAC_2_3: bitstring = senc(func3(TH_2_1,gR,sAD_2),K_2m_3) in
+        {74}let cypher_2_3: bitstring = senc(func3(gR,MAC_2_3,sAD_2),K_2e_1) in
+        {75}event eDerivedR(gR,PRK_3e2m_3);
+        {76}out(att, func4(rC_I_2,gY_1,sC_R,cypher_2_3));
+        {77}in(att, func3(=sC_R,cypher_3_3: bitstring,rAD_3_3: bitstring));
+        {78}let TH_3_3: bitstring = hash(func3(TH_2_1,cypher_2_3,sC_R)) in
+        {79}let K_3ae_3: skey = hkdfexpand(PRK_3e2m_3,func2(TH_3_3,sTagK_3ae)) in
+        {80}let plaintext_3_3: bitstring = sdec(cypher_3_3,K_3ae_3) in
+        {81}let func3(gI: bitstring,mac3_2: bitstring,=rAD_3_3) = plaintext_3_3 in
+        {82}let PRK_4x3m_3: bitstring = hkdfextract(PRK_3e2m_3,exp(gI,y_2)) in
+        {83}let K_3m_3: skey = hkdfexpand(PRK_4x3m_3,func2(TH_3_3,sTagK_3m)) in
+        {84}let MAC_3_3: bitstring = senc(func3(TH_3_3,gI,rAD_3_3),K_3m_3) in
+        {85}let =MAC_3_3 = mac3_2 in
+        {86}event eAcceptR(gI,gR,PRK_4x3m_3);
+        {87}event eAcceptR1(gI,gR,PRK_4x3m_3)
+    )
+    else
+        {88}let PRK_3e2m_4: bitstring = PRK_2e_1 in
+        {89}let K_2m_4: skey = hkdfexpand(PRK_3e2m_4,func2(TH_2_1,sTagK_2m)) in
+        {90}let MAC_2_4: bitstring = senc(func3(TH_2_1,pk(skR),sAD_2),K_2m_4) in
+        {91}let Signed2_2: bitstring = sign(func4(pk(skR),TH_2_1,sAD_2,MAC_2_4),skR) in
+        {92}let cypher_2_4: bitstring = senc(func3(pk(skR),Signed2_2,sAD_2),K_2e_1) in
+        {93}event eDerivedR(pk(skR),PRK_3e2m_4);
+        {94}out(att, func4(rC_I_2,gY_1,sC_R,cypher_2_4));
+        {95}in(att, func3(=sC_R,cypher_3_4: bitstring,rAD_3_4: bitstring));
+        {96}let TH_3_4: bitstring = hash(func3(TH_2_1,cypher_2_4,sC_R)) in
+        {97}let PRK_4x3m_4: bitstring = PRK_3e2m_4 in
+        {98}let K_3ae_4: skey = hkdfexpand(PRK_3e2m_4,func2(TH_3_4,sTagK_3ae)) in
+        {99}let plaintext_3_4: bitstring = sdec(cypher_3_4,K_3ae_4) in
+        {100}let func3(pkI_2: bitstring,Signed3: bitstring,=rAD_3_4) = plaintext_3_4 in
+        {101}let K_3m_4: skey = hkdfexpand(PRK_4x3m_4,func2(TH_3_4,sTagK_3m)) in
+        {102}let MAC_3_4: bitstring = senc(func3(TH_3_4,pkI_2,rAD_3_4),K_3m_4) in
+        {103}let =verify(Signed3,func4(pkI_2,TH_3_4,rAD_3_4,MAC_3_4),pkI_2) = okay in
+        {104}event eAcceptR(pkI_2,pk(skR),PRK_4x3m_4);
+        {105}event eAcceptR2(pkI_2,pk(skR),PRK_4x3m_4)
+) | (
+    {106}let sk_2: skey = skR_2 in
+    {107}in(att, =sComp);
+    {108}event eCompromise(pk(sk_2),sComp);
+    {109}out(att, sk_2)
+) | (
+    {110}let k_2: bitstring = kR_2 in
+    {111}in(att, =sComp);
+    {112}event eCompromise(exp(g,k_2),sComp);
+    {113}event eLeak(k_2);
+    {114}out(att, k_2)
+) | (
+    {115}let sk: skey = skI_2 in
+    {116}in(att, =sComp);
+    {117}event eCompromise(pk(sk),sComp);
+    {118}out(att, sk)
+) | (
+    {119}let k: bitstring = kI_2 in
+    {120}in(att, =sComp);
+    {121}event eCompromise(exp(g,k),sComp);
+    {122}event eLeak(k);
+    {123}out(att, k)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+{2}new skR_2: skey;
+{3}new skI_2: skey;
+{4}new kI_2: bitstring;
+{5}new kR_2: bitstring;
+{6}out(att, func4(pk(skR_2),pk(skI_2),exp(g,kI_2),exp(g,kR_2)));
+{7}event eShare(kI_2);
+{8}event eShare(kR_2);
+{9}event eHonnest(pk(skR_2),sResp);
+{10}event eHonnest(pk(skI_2),sInit);
+{11}event eHonnestDH(exp(g,kR_2),sResp);
+{12}event eHonnestDH(exp(g,kI_2),sInit);
+{13}!
+(
+    {15}new x2_2: bitstring;
+    {16}event eShare(x2_2);
+    {17}let gX_2: bitstring = exp(g,x2_2) in
+    {18}out(att, func4(sm2,gX_2,sC_I,sAD));
+    {19}in(att, func4(=sC_I,gY_2: bitstring,rC_R_2: bitstring,cypher_2_2: bitstring));
+    {21}let PRK_2e_2: bitstring = hkdfextract(snull,exp(gY_2,x2_2)) in
+    {20}let TH_2_2: bitstring = hash(func7(sm2,gX_2,sC_I,sAD,sC_I,gY_2,rC_R_2)) in
+    {22}let K_2e_2: skey = hkdfexpand(PRK_2e_2,func2(TH_2_2,sTagK_2e)) in
+    {25}let plaintext_2_2: bitstring = sdec(cypher_2_2,K_2e_2) in
+    {26}let func3(pkR_2: bitstring,signed_2: bitstring,rAD_2_2: bitstring) = plaintext_2_2 in
+    {23}let PRK_3e2m_2: bitstring = PRK_2e_2 in
+    {24}let K_2m_2: skey = hkdfexpand(PRK_3e2m_2,func2(TH_2_2,sTagK_2m)) in
+    {27}let MAC_2_2: bitstring = senc(func3(TH_2_2,pkR_2,rAD_2_2),K_2m_2) in
+    {28}let =verify(signed_2,func4(pkR_2,TH_2_2,rAD_2_2,MAC_2_2),pkR_2) = okay in
+    {30}let PRK_4x3m_2: bitstring = PRK_3e2m_2 in
+    {14}let skI: skey = skI_2 in
+    {31}event eAcceptI(pk(skI),pkR_2,PRK_3e2m_2,PRK_4x3m_2);
+    {29}let TH_3_2: bitstring = hash(func3(TH_2_2,cypher_2_2,rC_R_2)) in
+    {35}let K_3ae_2: skey = hkdfexpand(PRK_3e2m_2,func2(TH_3_2,sTagK_3ae)) in
+    {32}let K_3m_2: skey = hkdfexpand(PRK_4x3m_2,func2(TH_3_2,sTagK_3m)) in
+    {33}let MAC_3_2: bitstring = senc(func3(TH_3_2,pk(skI),sAD_3),K_3m_2) in
+    {34}let Signed3_2: bitstring = sign(func4(pk(skI),TH_3_2,sAD_3,MAC_3_2),skI) in
+    {36}out(att, func3(rC_R_2,senc(func3(pk(skI),Signed3_2,sAD_3),K_3ae_2),sAD_3))
+) | (
+    {38}new x1_2: bitstring;
+    {39}event eShare(x1_2);
+    {40}let gX: bitstring = exp(g,x1_2) in
+    {42}out(att, func4(sm1,gX,sC_I,sAD));
+    {43}in(att, func4(=sC_I,gY: bitstring,rC_R: bitstring,cypher_2: bitstring));
+    {45}let PRK_2e: bitstring = hkdfextract(snull,exp(gY,x1_2)) in
+    {44}let TH_2: bitstring = hash(func7(sm1,gX,sC_I,sAD,sC_I,gY,rC_R)) in
+    {46}let K_2e: skey = hkdfexpand(PRK_2e,func2(TH_2,sTagK_2e)) in
+    {47}let plaintext_2: bitstring = sdec(cypher_2,K_2e) in
+    {48}let func3(gR_2: bitstring,mac_2: bitstring,rAD_2: bitstring) = plaintext_2 in
+    {49}let PRK_3e2m: bitstring = hkdfextract(PRK_2e,exp(gR_2,x1_2)) in
+    {50}let K_2m: skey = hkdfexpand(PRK_3e2m,func2(TH_2,sTagK_2m)) in
+    {51}let MAC2_2: bitstring = senc(func3(TH_2,gR_2,rAD_2),K_2m) in
+    {52}let =MAC2_2 = mac_2 in
+    {37}let kI: bitstring = kI_2 in
+    {54}let PRK_4x3m: bitstring = hkdfextract(PRK_3e2m,exp(gY,kI)) in
+    {41}let gI_2: bitstring = exp(g,kI) in
+    {55}event eAcceptI(gI_2,gR_2,PRK_3e2m,PRK_4x3m);
+    {53}let TH_3: bitstring = hash(func3(TH_2,cypher_2,rC_R)) in
+    {58}let K_3ae: skey = hkdfexpand(PRK_3e2m,func2(TH_3,sTagK_3ae)) in
+    {56}let K_3m: skey = hkdfexpand(PRK_4x3m,func2(TH_3,sTagK_3m)) in
+    {57}let MAC_3: bitstring = senc(func3(TH_3,gI_2,sAD_3),K_3m) in
+    {59}out(att, func3(rC_R,senc(func3(gI_2,MAC_3,sAD_3),K_3ae),sAD_3))
+) | (
+    {62}in(att, func4(mcorr_2: bitstring,gX_1: bitstring,rC_I_2: bitstring,rAD_2: bitstring));
+    {63}new y_2: bitstring;
+    {64}event eShare(y_2);
+    {67}let PRK_2e_1: bitstring = hkdfextract(snull,exp(gX_1,y_2)) in
+    {65}let gY_1: bitstring = exp(g,y_2) in
+    {66}let TH_2_1: bitstring = hash(func7(mcorr_2,gX_1,rC_I_2,rAD_2,rC_I_2,gY_1,sC_R)) in
+    {68}let K_2e_1: skey = hkdfexpand(PRK_2e_1,func2(TH_2_1,sTagK_2e)) in
+    {69}let =mcorr_2 = sm1 in
+    (
+        {61}let kR: bitstring = kR_2 in
+        {71}let PRK_3e2m_3: bitstring = hkdfextract(PRK_2e_1,exp(gX_1,kR)) in
+        {70}let gR: bitstring = exp(g,kR) in
+        {75}event eDerivedR(gR,PRK_3e2m_3);
+        {72}let K_2m_3: skey = hkdfexpand(PRK_3e2m_3,func2(TH_2_1,sTagK_2m)) in
+        {73}let MAC_2_3: bitstring = senc(func3(TH_2_1,gR,sAD_2),K_2m_3) in
+        {74}let cypher_2_3: bitstring = senc(func3(gR,MAC_2_3,sAD_2),K_2e_1) in
+        {76}out(att, func4(rC_I_2,gY_1,sC_R,cypher_2_3));
+        {77}in(att, func3(=sC_R,cypher_3_3: bitstring,rAD_3_3: bitstring));
+        {78}let TH_3_3: bitstring = hash(func3(TH_2_1,cypher_2_3,sC_R)) in
+        {79}let K_3ae_3: skey = hkdfexpand(PRK_3e2m_3,func2(TH_3_3,sTagK_3ae)) in
+        {80}let plaintext_3_3: bitstring = sdec(cypher_3_3,K_3ae_3) in
+        {81}let func3(gI: bitstring,mac3_2: bitstring,=rAD_3_3) = plaintext_3_3 in
+        {82}let PRK_4x3m_3: bitstring = hkdfextract(PRK_3e2m_3,exp(gI,y_2)) in
+        {83}let K_3m_3: skey = hkdfexpand(PRK_4x3m_3,func2(TH_3_3,sTagK_3m)) in
+        {84}let MAC_3_3: bitstring = senc(func3(TH_3_3,gI,rAD_3_3),K_3m_3) in
+        {85}let =MAC_3_3 = mac3_2 in
+        {86}event eAcceptR(gI,gR,PRK_4x3m_3);
+        {87}event eAcceptR1(gI,gR,PRK_4x3m_3)
+    )
+    else
+        {88}let PRK_3e2m_4: bitstring = PRK_2e_1 in
+        {60}let skR: skey = skR_2 in
+        {93}event eDerivedR(pk(skR),PRK_3e2m_4);
+        {89}let K_2m_4: skey = hkdfexpand(PRK_3e2m_4,func2(TH_2_1,sTagK_2m)) in
+        {90}let MAC_2_4: bitstring = senc(func3(TH_2_1,pk(skR),sAD_2),K_2m_4) in
+        {91}let Signed2_2: bitstring = sign(func4(pk(skR),TH_2_1,sAD_2,MAC_2_4),skR) in
+        {92}let cypher_2_4: bitstring = senc(func3(pk(skR),Signed2_2,sAD_2),K_2e_1) in
+        {94}out(att, func4(rC_I_2,gY_1,sC_R,cypher_2_4));
+        {95}in(att, func3(=sC_R,cypher_3_4: bitstring,rAD_3_4: bitstring));
+        {96}let TH_3_4: bitstring = hash(func3(TH_2_1,cypher_2_4,sC_R)) in
+        {98}let K_3ae_4: skey = hkdfexpand(PRK_3e2m_4,func2(TH_3_4,sTagK_3ae)) in
+        {99}let plaintext_3_4: bitstring = sdec(cypher_3_4,K_3ae_4) in
+        {100}let func3(pkI_2: bitstring,Signed3: bitstring,=rAD_3_4) = plaintext_3_4 in
+        {97}let PRK_4x3m_4: bitstring = PRK_3e2m_4 in
+        {101}let K_3m_4: skey = hkdfexpand(PRK_4x3m_4,func2(TH_3_4,sTagK_3m)) in
+        {102}let MAC_3_4: bitstring = senc(func3(TH_3_4,pkI_2,rAD_3_4),K_3m_4) in
+        {103}let =verify(Signed3,func4(pkI_2,TH_3_4,rAD_3_4,MAC_3_4),pkI_2) = okay in
+        {104}event eAcceptR(pkI_2,pk(skR),PRK_4x3m_4);
+        {105}event eAcceptR2(pkI_2,pk(skR),PRK_4x3m_4)
+) | (
+    {107}in(att, =sComp);
+    {106}let sk_2: skey = skR_2 in
+    {108}event eCompromise(pk(sk_2),sComp);
+    {109}out(att, sk_2)
+) | (
+    {111}in(att, =sComp);
+    {110}let k_2: bitstring = kR_2 in
+    {112}event eCompromise(exp(g,k_2),sComp);
+    {113}event eLeak(k_2);
+    {114}out(att, k_2)
+) | (
+    {116}in(att, =sComp);
+    {115}let sk: skey = skI_2 in
+    {117}event eCompromise(pk(sk),sComp);
+    {118}out(att, sk)
+) | (
+    {120}in(att, =sComp);
+    {119}let k: bitstring = kI_2 in
+    {121}event eCompromise(exp(g,k),sComp);
+    {122}event eLeak(k);
+    {123}out(att, k)
+)
+
+-- Query not event(eAcceptR1(pkI,pkR,k3))@i encoded as not event(eAcceptR1(pkI,pkR,k3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 184 rules (78 with conclusion selected). Queue: 56 rules.
+400 rules inserted. Base: 347 rules (94 with conclusion selected). Queue: 101 rules.
+600 rules inserted. Base: 455 rules (96 with conclusion selected). Queue: 138 rules.
+800 rules inserted. Base: 570 rules (96 with conclusion selected). Queue: 147 rules.
+1000 rules inserted. Base: 627 rules (96 with conclusion selected). Queue: 174 rules.
+1200 rules inserted. Base: 770 rules (96 with conclusion selected). Queue: 153 rules.
+1400 rules inserted. Base: 851 rules (96 with conclusion selected). Queue: 139 rules.
+1600 rules inserted. Base: 943 rules (97 with conclusion selected). Queue: 82 rules.
+1800 rules inserted. Base: 1013 rules (105 with conclusion selected). Queue: 10 rules.
+Starting query not event(eAcceptR1(pkI,pkR,k3))@i
+goal reachable: attacker(rC_I) && attacker(rAD) -> event(eAcceptR1(g,exp(g,kR_1),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y))))
+Abbreviations:
+kR_1 = kR_2[!1 = @sid]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = sm1[],!2 = @sid_1,!1 = @sid]
+
+Derivation:
+Abbreviations:
+kR_1 = kR_2[!1 = @sid]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = sm1[],!2 = @sid_1,!1 = @sid]
+skR_1 = skR_2[!1 = @sid]
+skI_1 = skI_2[!1 = @sid]
+kI_1 = kI_2[!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(rAD).
+
+2. We assume as hypothesis that
+attacker(rC_I).
+
+3. Using the function g the attacker may obtain g.
+attacker(g).
+
+4. The attacker initially knows sm1[].
+attacker(sm1[]).
+
+5. By 4, the attacker may know sm1[].
+By 3, the attacker may know g.
+By 2, the attacker may know rC_I.
+By 1, the attacker may know rAD.
+Using the function func4 the attacker may obtain func4(sm1[],g,rC_I,rAD).
+attacker(func4(sm1[],g,rC_I,rAD)).
+
+6. The attacker has some term rAD_3.
+attacker(rAD_3).
+
+7. The attacker initially knows sTagK_3ae[].
+attacker(sTagK_3ae[]).
+
+8. The attacker initially knows sC_R[].
+attacker(sC_R[]).
+
+9. The message func4(sm1[],g,rC_I,rAD) that the attacker may have by 5 may be received at input {62}.
+So the message func4(rC_I,exp(g,y),sC_R[],senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))) may be sent to the attacker at output {76}.
+attacker(func4(rC_I,exp(g,y),sC_R[],senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))))).
+
+10. By 9, the attacker may know func4(rC_I,exp(g,y),sC_R[],senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+Using the function 4-proj-func4 the attacker may obtain senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))).
+attacker(senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+
+11. By 9, the attacker may know func4(rC_I,exp(g,y),sC_R[],senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+Using the function 2-proj-func4 the attacker may obtain exp(g,y).
+attacker(exp(g,y)).
+
+12. By 4, the attacker may know sm1[].
+By 3, the attacker may know g.
+By 2, the attacker may know rC_I.
+By 1, the attacker may know rAD.
+By 2, the attacker may know rC_I.
+By 11, the attacker may know exp(g,y).
+By 8, the attacker may know sC_R[].
+Using the function func7 the attacker may obtain func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[]).
+attacker(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+
+13. By 12, the attacker may know func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[]).
+Using the function hash the attacker may obtain hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+attacker(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[]))).
+
+14. By 13, the attacker may know hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+By 10, the attacker may know senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))).
+By 8, the attacker may know sC_R[].
+Using the function func3 the attacker may obtain func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]).
+attacker(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+
+15. By 14, the attacker may know func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]).
+Using the function hash the attacker may obtain hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+attacker(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]))).
+
+16. By 15, the attacker may know hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 7, the attacker may know sTagK_3ae[].
+Using the function func2 the attacker may obtain func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]).
+attacker(func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+
+17. The message func4(pk(skR_1),pk(skI_1),exp(g,kI_1),exp(g,kR_1)) may be sent to the attacker at output {6}.
+attacker(func4(pk(skR_1),pk(skI_1),exp(g,kI_1),exp(g,kR_1))).
+
+18. By 17, the attacker may know func4(pk(skR_1),pk(skI_1),exp(g,kI_1),exp(g,kR_1)).
+Using the function 4-proj-func4 the attacker may obtain exp(g,kR_1).
+attacker(exp(g,kR_1)).
+
+19. The attacker initially knows snull[].
+attacker(snull[]).
+
+20. By 19, the attacker may know snull[].
+By 11, the attacker may know exp(g,y).
+Using the function hkdfextract the attacker may obtain hkdfextract(snull[],exp(g,y)).
+attacker(hkdfextract(snull[],exp(g,y))).
+
+21. By 20, the attacker may know hkdfextract(snull[],exp(g,y)).
+By 18, the attacker may know exp(g,kR_1).
+Using the function hkdfextract the attacker may obtain hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)).
+attacker(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1))).
+
+22. By 21, the attacker may know hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)).
+By 16, the attacker may know func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+attacker(hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+
+23. The attacker initially knows sTagK_3m[].
+attacker(sTagK_3m[]).
+
+24. By 15, the attacker may know hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 23, the attacker may know sTagK_3m[].
+Using the function func2 the attacker may obtain func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]).
+attacker(func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+
+25. By 21, the attacker may know hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)).
+By 11, the attacker may know exp(g,y).
+Using the function hkdfextract the attacker may obtain hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)).
+attacker(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y))).
+
+26. By 25, the attacker may know hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)).
+By 24, the attacker may know func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+attacker(hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+
+27. By 15, the attacker may know hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 3, the attacker may know g.
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3).
+attacker(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3)).
+
+28. By 27, the attacker may know func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3).
+By 26, the attacker may know hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+Using the function senc the attacker may obtain senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+attacker(senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))).
+
+29. By 3, the attacker may know g.
+By 28, the attacker may know senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3).
+attacker(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3)).
+
+30. By 29, the attacker may know func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3).
+By 22, the attacker may know hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+Using the function senc the attacker may obtain senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+attacker(senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])))).
+
+31. By 8, the attacker may know sC_R[].
+By 30, the attacker may know senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(sC_R[],senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3).
+attacker(func3(sC_R[],senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3)).
+
+32. The message func4(sm1[],g,rC_I,rAD) that the attacker may have by 5 may be received at input {62}.
+The message func3(sC_R[],senc(func3(g,senc(func3(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),g,rAD_3),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))),rAD_3),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(exp(g,kR_1),senc(func3(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),exp(g,kR_1),sAD_2[]),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[]))),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(sm1[],g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3) that the attacker may have by 31 may be received at input {77}.
+So event eAcceptR1(g,exp(g,kR_1),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y))) may be executed at {87}.
+event(eAcceptR1(g,exp(g,kR_1),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)))).
+
+33. By 32, event(eAcceptR1(g,exp(g,kR_1),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)))).
+The goal is reached, represented in the following fact:
+event(eAcceptR1(g,exp(g,kR_1),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,y)),exp(g,kR_1)),exp(g,y)))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skR_2: skey creating skR_3 at {2} in copy a
+
+new skI_2: skey creating skI_3 at {3} in copy a
+
+new kI_2: bitstring creating kI_3 at {4} in copy a
+
+new kR_2: bitstring creating kR_3 at {5} in copy a
+
+out(att, func4(~M,~M_1,~M_2,~M_3)) with ~M = pk(skR_3), ~M_1 = pk(skI_3), ~M_2 = exp(g,kI_3), ~M_3 = exp(g,kR_3) at {6} in copy a
+
+event eShare(kI_3) at {7} in copy a
+
+event eShare(kR_3) at {8} in copy a
+
+event eHonnest(pk(skR_3),sResp) at {9} in copy a
+
+event eHonnest(pk(skI_3),sInit) at {10} in copy a
+
+event eHonnestDH(exp(g,kR_3),sResp) at {11} in copy a
+
+event eHonnestDH(exp(g,kI_3),sInit) at {12} in copy a
+
+new x1_2: bitstring creating x1 at {38} in copy a, a_1
+
+event eShare(x1) at {39} in copy a, a_1
+
+out(att, func4(~M_4,~M_5,~M_6,~M_7)) with ~M_4 = sm1, ~M_5 = exp(g,x1), ~M_6 = sC_I, ~M_7 = sAD at {42} in copy a, a_1
+
+new x2_2: bitstring creating x2 at {15} in copy a, a_1
+
+event eShare(x2) at {16} in copy a, a_1
+
+out(att, func4(~M_8,~M_9,~M_10,~M_11)) with ~M_8 = sm2, ~M_9 = exp(g,x2), ~M_10 = sC_I, ~M_11 = sAD at {18} in copy a, a_1
+
+in(att, func4(sm1,g,a_2,a_3)) at {62} in copy a, a_1
+
+new y_2: bitstring creating y_1 at {63} in copy a, a_1
+
+event eShare(y_1) at {64} in copy a, a_1
+
+event eDerivedR(exp(g,kR_3),hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3))) at {75} in copy a, a_1
+
+out(att, func4(~M_12,~M_13,~M_14,~M_15)) with ~M_12 = a_2, ~M_13 = exp(g,y_1), ~M_14 = sC_R, ~M_15 = senc(func3(exp(g,kR_3),senc(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),exp(g,kR_3),sAD_2),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2m))),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2e))) at {76} in copy a, a_1
+
+in(att, func3(sC_R,senc(func3(g,senc(func3(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),g,a_4),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull,~M_13),~M_3),~M_13),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),sTagK_3m))),a_4),hkdfexpand(hkdfextract(hkdfextract(snull,~M_13),~M_3),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),sTagK_3ae))),a_4)) with senc(func3(g,senc(func3(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),g,a_4),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull,~M_13),~M_3),~M_13),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),sTagK_3m))),a_4),hkdfexpand(hkdfextract(hkdfextract(snull,~M_13),~M_3),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,~M_13,sC_R)),~M_15,sC_R)),sTagK_3ae))) = senc(func3(g,senc(func3(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),senc(func3(exp(g,kR_3),senc(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),exp(g,kR_3),sAD_2),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2m))),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),g,a_4),hkdfexpand(hkdfextract(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),exp(g,y_1)),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),senc(func3(exp(g,kR_3),senc(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),exp(g,kR_3),sAD_2),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2m))),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),sTagK_3m))),a_4),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),func2(hash(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),senc(func3(exp(g,kR_3),senc(func3(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),exp(g,kR_3),sAD_2),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2m))),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(sm1,g,a_2,a_3,a_2,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),sTagK_3ae))) at {77} in copy a, a_1
+
+event eAcceptR(g,exp(g,kR_3),hkdfextract(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),exp(g,y_1))) at {86} in copy a, a_1
+
+event eAcceptR1(g,exp(g,kR_3),hkdfextract(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),exp(g,y_1))) at {87} in copy a, a_1 (goal)
+
+The event eAcceptR1(g,exp(g,kR_3),hkdfextract(hkdfextract(hkdfextract(snull,exp(g,y_1)),exp(g,kR_3)),exp(g,y_1))) is executed at {87} in copy a, a_1.
+A trace has been found.
+RESULT not event(eAcceptR1(pkI,pkR,k3))@i is false.
+-- Query not event(eAcceptR2(pkI,pkR,k3))@i encoded as not event(eAcceptR2(pkI,pkR,k3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 182 rules (78 with conclusion selected). Queue: 50 rules.
+400 rules inserted. Base: 317 rules (90 with conclusion selected). Queue: 91 rules.
+600 rules inserted. Base: 393 rules (90 with conclusion selected). Queue: 110 rules.
+800 rules inserted. Base: 432 rules (90 with conclusion selected). Queue: 107 rules.
+1000 rules inserted. Base: 573 rules (92 with conclusion selected). Queue: 13 rules.
+Starting query not event(eAcceptR2(pkI,pkR,k3))@i
+goal reachable: mcorr ≠ sm1[] && attacker(x_2) && attacker(mcorr) && attacker(rC_I) && attacker(rAD) -> event(eAcceptR2(pk(x_2),pk(skR_1),hkdfextract(snull[],exp(g,y))))
+Abbreviations:
+skR_1 = skR_2[!1 = @sid]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = mcorr,!2 = @sid_1,!1 = @sid]
+
+Derivation:
+Abbreviations:
+skR_1 = skR_2[!1 = @sid]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = mcorr,!2 = @sid_1,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(rAD).
+
+2. We assume as hypothesis that
+attacker(rC_I).
+
+3. Using the function g the attacker may obtain g.
+attacker(g).
+
+4. We assume as hypothesis that
+attacker(mcorr).
+
+5. By 4, the attacker may know mcorr.
+By 3, the attacker may know g.
+By 2, the attacker may know rC_I.
+By 1, the attacker may know rAD.
+Using the function func4 the attacker may obtain func4(mcorr,g,rC_I,rAD).
+attacker(func4(mcorr,g,rC_I,rAD)).
+
+6. The attacker has some term rAD_3.
+attacker(rAD_3).
+
+7. The attacker initially knows sTagK_3ae[].
+attacker(sTagK_3ae[]).
+
+8. The attacker initially knows sC_R[].
+attacker(sC_R[]).
+
+9. The message func4(mcorr,g,rC_I,rAD) that the attacker may have by 5 may be received at input {62}.
+We have mcorr ≠ sm1[].
+So the message func4(rC_I,exp(g,y),sC_R[],senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))) may be sent to the attacker at output {94}.
+attacker(func4(rC_I,exp(g,y),sC_R[],senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))))).
+
+10. By 9, the attacker may know func4(rC_I,exp(g,y),sC_R[],senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+Using the function 4-proj-func4 the attacker may obtain senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))).
+attacker(senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+
+11. By 9, the attacker may know func4(rC_I,exp(g,y),sC_R[],senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[])))).
+Using the function 2-proj-func4 the attacker may obtain exp(g,y).
+attacker(exp(g,y)).
+
+12. By 4, the attacker may know mcorr.
+By 3, the attacker may know g.
+By 2, the attacker may know rC_I.
+By 1, the attacker may know rAD.
+By 2, the attacker may know rC_I.
+By 11, the attacker may know exp(g,y).
+By 8, the attacker may know sC_R[].
+Using the function func7 the attacker may obtain func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[]).
+attacker(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+
+13. By 12, the attacker may know func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[]).
+Using the function hash the attacker may obtain hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+attacker(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[]))).
+
+14. By 13, the attacker may know hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])).
+By 10, the attacker may know senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))).
+By 8, the attacker may know sC_R[].
+Using the function func3 the attacker may obtain func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]).
+attacker(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+
+15. By 14, the attacker may know func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]).
+Using the function hash the attacker may obtain hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+attacker(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[]))).
+
+16. By 15, the attacker may know hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 7, the attacker may know sTagK_3ae[].
+Using the function func2 the attacker may obtain func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]).
+attacker(func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+
+17. The attacker initially knows snull[].
+attacker(snull[]).
+
+18. By 17, the attacker may know snull[].
+By 11, the attacker may know exp(g,y).
+Using the function hkdfextract the attacker may obtain hkdfextract(snull[],exp(g,y)).
+attacker(hkdfextract(snull[],exp(g,y))).
+
+19. By 18, the attacker may know hkdfextract(snull[],exp(g,y)).
+By 16, the attacker may know func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+attacker(hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+
+20. We assume as hypothesis that
+attacker(x_2).
+
+21. The attacker initially knows sTagK_3m[].
+attacker(sTagK_3m[]).
+
+22. By 15, the attacker may know hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 21, the attacker may know sTagK_3m[].
+Using the function func2 the attacker may obtain func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]).
+attacker(func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+
+23. By 18, the attacker may know hkdfextract(snull[],exp(g,y)).
+By 22, the attacker may know func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+attacker(hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+
+24. By 20, the attacker may know x_2.
+Using the function pk the attacker may obtain pk(x_2).
+attacker(pk(x_2)).
+
+25. By 15, the attacker may know hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 24, the attacker may know pk(x_2).
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3).
+attacker(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3)).
+
+26. By 25, the attacker may know func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3).
+By 23, the attacker may know hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])).
+Using the function senc the attacker may obtain senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+attacker(senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))).
+
+27. By 24, the attacker may know pk(x_2).
+By 15, the attacker may know hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])).
+By 6, the attacker may know rAD_3.
+By 26, the attacker may know senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))).
+Using the function func4 the attacker may obtain func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))).
+attacker(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[]))))).
+
+28. By 27, the attacker may know func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))).
+By 20, the attacker may know x_2.
+Using the function sign the attacker may obtain sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2).
+attacker(sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2)).
+
+29. By 24, the attacker may know pk(x_2).
+By 28, the attacker may know sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2).
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3).
+attacker(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3)).
+
+30. By 29, the attacker may know func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3).
+By 19, the attacker may know hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])).
+Using the function senc the attacker may obtain senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+attacker(senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[])))).
+
+31. By 8, the attacker may know sC_R[].
+By 30, the attacker may know senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))).
+By 6, the attacker may know rAD_3.
+Using the function func3 the attacker may obtain func3(sC_R[],senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3).
+attacker(func3(sC_R[],senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3)).
+
+32. The message func4(mcorr,g,rC_I,rAD) that the attacker may have by 5 may be received at input {62}.
+The message func3(sC_R[],senc(func3(pk(x_2),sign(func4(pk(x_2),hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),rAD_3,senc(func3(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),pk(x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3m[])))),x_2),rAD_3),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),senc(func3(pk(skR_1),sign(func4(pk(skR_1),hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sAD_2[],senc(func3(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),pk(skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2m[])))),skR_1),sAD_2[]),hkdfexpand(hkdfextract(snull[],exp(g,y)),func2(hash(func7(mcorr,g,rC_I,rAD,rC_I,exp(g,y),sC_R[])),sTagK_2e[]))),sC_R[])),sTagK_3ae[]))),rAD_3) that the attacker may have by 31 may be received at input {95}.
+We have mcorr ≠ sm1[].
+So event eAcceptR2(pk(x_2),pk(skR_1),hkdfextract(snull[],exp(g,y))) may be executed at {105}.
+event(eAcceptR2(pk(x_2),pk(skR_1),hkdfextract(snull[],exp(g,y)))).
+
+33. By 32, event(eAcceptR2(pk(x_2),pk(skR_1),hkdfextract(snull[],exp(g,y)))).
+The goal is reached, represented in the following fact:
+event(eAcceptR2(pk(x_2),pk(skR_1),hkdfextract(snull[],exp(g,y)))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skR_2: skey creating skR_3 at {2} in copy a
+
+new skI_2: skey creating skI_1 at {3} in copy a
+
+new kI_2: bitstring creating kI_1 at {4} in copy a
+
+new kR_2: bitstring creating kR_1 at {5} in copy a
+
+out(att, func4(~M,~M_1,~M_2,~M_3)) with ~M = pk(skR_3), ~M_1 = pk(skI_1), ~M_2 = exp(g,kI_1), ~M_3 = exp(g,kR_1) at {6} in copy a
+
+event eShare(kI_1) at {7} in copy a
+
+event eShare(kR_1) at {8} in copy a
+
+event eHonnest(pk(skR_3),sResp) at {9} in copy a
+
+event eHonnest(pk(skI_1),sInit) at {10} in copy a
+
+event eHonnestDH(exp(g,kR_1),sResp) at {11} in copy a
+
+event eHonnestDH(exp(g,kI_1),sInit) at {12} in copy a
+
+new x1_2: bitstring creating x1 at {38} in copy a, a_1
+
+event eShare(x1) at {39} in copy a, a_1
+
+out(att, func4(~M_4,~M_5,~M_6,~M_7)) with ~M_4 = sm1, ~M_5 = exp(g,x1), ~M_6 = sC_I, ~M_7 = sAD at {42} in copy a, a_1
+
+new x2_2: bitstring creating x2 at {15} in copy a, a_1
+
+event eShare(x2) at {16} in copy a, a_1
+
+out(att, func4(~M_8,~M_9,~M_10,~M_11)) with ~M_8 = sm2, ~M_9 = exp(g,x2), ~M_10 = sC_I, ~M_11 = sAD at {18} in copy a, a_1
+
+in(att, func4(a_2,g,a_3,a_4)) at {62} in copy a, a_1
+
+new y_2: bitstring creating y_1 at {63} in copy a, a_1
+
+event eShare(y_1) at {64} in copy a, a_1
+
+event eDerivedR(pk(skR_3),hkdfextract(snull,exp(g,y_1))) at {93} in copy a, a_1
+
+out(att, func4(~M_12,~M_13,~M_14,~M_15)) with ~M_12 = a_3, ~M_13 = exp(g,y_1), ~M_14 = sC_R, ~M_15 = senc(func3(pk(skR_3),sign(func4(pk(skR_3),hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sAD_2,senc(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),pk(skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2m)))),skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2e))) at {94} in copy a, a_1
+
+in(att, func3(sC_R,senc(func3(pk(a_5),sign(func4(pk(a_5),hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),a_6,senc(func3(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),pk(a_5),a_6),hkdfexpand(hkdfextract(snull,~M_13),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),sTagK_3m)))),a_5),a_6),hkdfexpand(hkdfextract(snull,~M_13),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),sTagK_3ae))),a_6)) with senc(func3(pk(a_5),sign(func4(pk(a_5),hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),a_6,senc(func3(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),pk(a_5),a_6),hkdfexpand(hkdfextract(snull,~M_13),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),sTagK_3m)))),a_5),a_6),hkdfexpand(hkdfextract(snull,~M_13),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,~M_13,sC_R)),~M_15,sC_R)),sTagK_3ae))) = senc(func3(pk(a_5),sign(func4(pk(a_5),hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),senc(func3(pk(skR_3),sign(func4(pk(skR_3),hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sAD_2,senc(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),pk(skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2m)))),skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),a_6,senc(func3(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),senc(func3(pk(skR_3),sign(func4(pk(skR_3),hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sAD_2,senc(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),pk(skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2m)))),skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),pk(a_5),a_6),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),senc(func3(pk(skR_3),sign(func4(pk(skR_3),hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sAD_2,senc(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),pk(skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2m)))),skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),sTagK_3m)))),a_5),a_6),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),senc(func3(pk(skR_3),sign(func4(pk(skR_3),hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sAD_2,senc(func3(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),pk(skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2m)))),skR_3),sAD_2),hkdfexpand(hkdfextract(snull,exp(g,y_1)),func2(hash(func7(a_2,g,a_3,a_4,a_3,exp(g,y_1),sC_R)),sTagK_2e))),sC_R)),sTagK_3ae))) at {95} in copy a, a_1
+
+event eAcceptR(pk(a_5),pk(skR_3),hkdfextract(snull,exp(g,y_1))) at {104} in copy a, a_1
+
+event eAcceptR2(pk(a_5),pk(skR_3),hkdfextract(snull,exp(g,y_1))) at {105} in copy a, a_1 (goal)
+
+The event eAcceptR2(pk(a_5),pk(skR_3),hkdfextract(snull,exp(g,y_1))) is executed at {105} in copy a, a_1.
+A trace has been found.
+RESULT not event(eAcceptR2(pkI,pkR,k3))@i is false.
+-- Query not event(eAcceptI(pkI,pkR,k3,k4))@i encoded as not event(eAcceptI(pkI,pkR,k3,k4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 182 rules (78 with conclusion selected). Queue: 69 rules.
+400 rules inserted. Base: 340 rules (98 with conclusion selected). Queue: 67 rules.
+600 rules inserted. Base: 434 rules (98 with conclusion selected). Queue: 173 rules.
+800 rules inserted. Base: 476 rules (98 with conclusion selected). Queue: 195 rules.
+1000 rules inserted. Base: 498 rules (100 with conclusion selected). Queue: 208 rules.
+1200 rules inserted. Base: 575 rules (108 with conclusion selected). Queue: 200 rules.
+1400 rules inserted. Base: 754 rules (116 with conclusion selected). Queue: 19 rules.
+Starting query not event(eAcceptI(pkI,pkR,k3,k4))@i
+goal reachable: event(eAcceptI(exp(g,kI_1),g,hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),exp(g,kI_1))))
+Abbreviations:
+kI_1 = kI_2[!1 = @sid]
+x1 = x1_2[!2 = @sid_1,!1 = @sid]
+
+Derivation:
+Abbreviations:
+kI_1 = kI_2[!1 = @sid]
+x1 = x1_2[!2 = @sid_1,!1 = @sid]
+
+1. The attacker initially knows sTagK_2e[].
+attacker(sTagK_2e[]).
+
+2. The attacker has some term rC_R_1.
+attacker(rC_R_1).
+
+3. Using the function g the attacker may obtain g.
+attacker(g).
+
+4. The attacker initially knows sC_I[].
+attacker(sC_I[]).
+
+5. The attacker initially knows sAD[].
+attacker(sAD[]).
+
+6. The message func4(sm1[],exp(g,x1),sC_I[],sAD[]) may be sent to the attacker at output {42}.
+attacker(func4(sm1[],exp(g,x1),sC_I[],sAD[])).
+
+7. By 6, the attacker may know func4(sm1[],exp(g,x1),sC_I[],sAD[]).
+Using the function 2-proj-func4 the attacker may obtain exp(g,x1).
+attacker(exp(g,x1)).
+
+8. The attacker initially knows sm1[].
+attacker(sm1[]).
+
+9. By 8, the attacker may know sm1[].
+By 7, the attacker may know exp(g,x1).
+By 4, the attacker may know sC_I[].
+By 5, the attacker may know sAD[].
+By 4, the attacker may know sC_I[].
+By 3, the attacker may know g.
+By 2, the attacker may know rC_R_1.
+Using the function func7 the attacker may obtain func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1).
+attacker(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)).
+
+10. By 9, the attacker may know func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1).
+Using the function hash the attacker may obtain hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)).
+attacker(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1))).
+
+11. By 10, the attacker may know hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)).
+By 1, the attacker may know sTagK_2e[].
+Using the function func2 the attacker may obtain func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]).
+attacker(func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])).
+
+12. The attacker initially knows snull[].
+attacker(snull[]).
+
+13. By 12, the attacker may know snull[].
+By 7, the attacker may know exp(g,x1).
+Using the function hkdfextract the attacker may obtain hkdfextract(snull[],exp(g,x1)).
+attacker(hkdfextract(snull[],exp(g,x1))).
+
+14. By 13, the attacker may know hkdfextract(snull[],exp(g,x1)).
+By 11, the attacker may know func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])).
+attacker(hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]))).
+
+15. The attacker has some term rAD_2_1.
+attacker(rAD_2_1).
+
+16. The attacker initially knows sTagK_2m[].
+attacker(sTagK_2m[]).
+
+17. By 10, the attacker may know hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)).
+By 16, the attacker may know sTagK_2m[].
+Using the function func2 the attacker may obtain func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]).
+attacker(func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[])).
+
+18. By 13, the attacker may know hkdfextract(snull[],exp(g,x1)).
+By 7, the attacker may know exp(g,x1).
+Using the function hkdfextract the attacker may obtain hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)).
+attacker(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1))).
+
+19. By 18, the attacker may know hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)).
+By 17, the attacker may know func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]).
+Using the function hkdfexpand the attacker may obtain hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[])).
+attacker(hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))).
+
+20. By 10, the attacker may know hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)).
+By 3, the attacker may know g.
+By 15, the attacker may know rAD_2_1.
+Using the function func3 the attacker may obtain func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1).
+attacker(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1)).
+
+21. By 20, the attacker may know func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1).
+By 19, the attacker may know hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[])).
+Using the function senc the attacker may obtain senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))).
+attacker(senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[])))).
+
+22. By 3, the attacker may know g.
+By 21, the attacker may know senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))).
+By 15, the attacker may know rAD_2_1.
+Using the function func3 the attacker may obtain func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1).
+attacker(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1)).
+
+23. By 22, the attacker may know func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1).
+By 14, the attacker may know hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])).
+Using the function senc the attacker may obtain senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]))).
+attacker(senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])))).
+
+24. By 4, the attacker may know sC_I[].
+By 3, the attacker may know g.
+By 2, the attacker may know rC_R_1.
+By 23, the attacker may know senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]))).
+Using the function func4 the attacker may obtain func4(sC_I[],g,rC_R_1,senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])))).
+attacker(func4(sC_I[],g,rC_R_1,senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[]))))).
+
+25. The message func4(sC_I[],g,rC_R_1,senc(func3(g,senc(func3(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),g,rAD_2_1),hkdfexpand(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2m[]))),rAD_2_1),hkdfexpand(hkdfextract(snull[],exp(g,x1)),func2(hash(func7(sm1[],exp(g,x1),sC_I[],sAD[],sC_I[],g,rC_R_1)),sTagK_2e[])))) that the attacker may have by 24 may be received at input {43}.
+So event eAcceptI(exp(g,kI_1),g,hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),exp(g,kI_1))) may be executed at {55}.
+event(eAcceptI(exp(g,kI_1),g,hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),exp(g,kI_1)))).
+
+26. By 25, event(eAcceptI(exp(g,kI_1),g,hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),exp(g,kI_1)))).
+The goal is reached, represented in the following fact:
+event(eAcceptI(exp(g,kI_1),g,hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),hkdfextract(hkdfextract(hkdfextract(snull[],exp(g,x1)),exp(g,x1)),exp(g,kI_1)))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skR_2: skey creating skR_1 at {2} in copy a
+
+new skI_2: skey creating skI_1 at {3} in copy a
+
+new kI_2: bitstring creating kI_3 at {4} in copy a
+
+new kR_2: bitstring creating kR_1 at {5} in copy a
+
+out(att, func4(~M,~M_1,~M_2,~M_3)) with ~M = pk(skR_1), ~M_1 = pk(skI_1), ~M_2 = exp(g,kI_3), ~M_3 = exp(g,kR_1) at {6} in copy a
+
+event eShare(kI_3) at {7} in copy a
+
+event eShare(kR_1) at {8} in copy a
+
+event eHonnest(pk(skR_1),sResp) at {9} in copy a
+
+event eHonnest(pk(skI_1),sInit) at {10} in copy a
+
+event eHonnestDH(exp(g,kR_1),sResp) at {11} in copy a
+
+event eHonnestDH(exp(g,kI_3),sInit) at {12} in copy a
+
+new x1_2: bitstring creating x1_1 at {38} in copy a, a_1
+
+event eShare(x1_1) at {39} in copy a, a_1
+
+out(att, func4(~M_4,~M_5,~M_6,~M_7)) with ~M_4 = sm1, ~M_5 = exp(g,x1_1), ~M_6 = sC_I, ~M_7 = sAD at {42} in copy a, a_1
+
+new x2_2: bitstring creating x2 at {15} in copy a, a_1
+
+event eShare(x2) at {16} in copy a, a_1
+
+out(att, func4(~M_8,~M_9,~M_10,~M_11)) with ~M_8 = sm2, ~M_9 = exp(g,x2), ~M_10 = sC_I, ~M_11 = sAD at {18} in copy a, a_1
+
+in(att, func4(sC_I,g,a_2,senc(func3(g,senc(func3(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),g,a_3),hkdfexpand(hkdfextract(hkdfextract(snull,~M_5),~M_5),func2(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),sTagK_2m))),a_3),hkdfexpand(hkdfextract(snull,~M_5),func2(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),sTagK_2e))))) with senc(func3(g,senc(func3(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),g,a_3),hkdfexpand(hkdfextract(hkdfextract(snull,~M_5),~M_5),func2(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),sTagK_2m))),a_3),hkdfexpand(hkdfextract(snull,~M_5),func2(hash(func7(sm1,~M_5,sC_I,sAD,sC_I,g,a_2)),sTagK_2e))) = senc(func3(g,senc(func3(hash(func7(sm1,exp(g,x1_1),sC_I,sAD,sC_I,g,a_2)),g,a_3),hkdfexpand(hkdfextract(hkdfextract(snull,exp(g,x1_1)),exp(g,x1_1)),func2(hash(func7(sm1,exp(g,x1_1),sC_I,sAD,sC_I,g,a_2)),sTagK_2m))),a_3),hkdfexpand(hkdfextract(snull,exp(g,x1_1)),func2(hash(func7(sm1,exp(g,x1_1),sC_I,sAD,sC_I,g,a_2)),sTagK_2e))) at {43} in copy a, a_1
+
+event eAcceptI(exp(g,kI_3),g,hkdfextract(hkdfextract(snull,exp(g,x1_1)),exp(g,x1_1)),hkdfextract(hkdfextract(hkdfextract(snull,exp(g,x1_1)),exp(g,x1_1)),exp(g,kI_3))) at {55} in copy a, a_1 (goal)
+
+The event eAcceptI(exp(g,kI_3),g,hkdfextract(hkdfextract(snull,exp(g,x1_1)),exp(g,x1_1)),hkdfextract(hkdfextract(hkdfextract(snull,exp(g,x1_1)),exp(g,x1_1)),exp(g,kI_3))) is executed at {55} in copy a, a_1.
+A trace has been found.
+RESULT not event(eAcceptI(pkI,pkR,k3,k4))@i is false.
+-- Query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l && attacker(k4)@j ==> event(eCompromise(pkI,sComp[]))@t && i > t encoded as event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[])) && attacker(k4) ==> event(eCompromise(pkI,sComp[]))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 194 rules (89 with conclusion selected). Queue: 63 rules.
+400 rules inserted. Base: 357 rules (101 with conclusion selected). Queue: 114 rules.
+600 rules inserted. Base: 489 rules (110 with conclusion selected). Queue: 149 rules.
+800 rules inserted. Base: 620 rules (112 with conclusion selected). Queue: 203 rules.
+1000 rules inserted. Base: 688 rules (112 with conclusion selected). Queue: 224 rules.
+1200 rules inserted. Base: 735 rules (113 with conclusion selected). Queue: 267 rules.
+1400 rules inserted. Base: 809 rules (115 with conclusion selected). Queue: 309 rules.
+1600 rules inserted. Base: 959 rules (115 with conclusion selected). Queue: 263 rules.
+1800 rules inserted. Base: 1017 rules (115 with conclusion selected). Queue: 230 rules.
+2000 rules inserted. Base: 1152 rules (116 with conclusion selected). Queue: 166 rules.
+2200 rules inserted. Base: 1216 rules (118 with conclusion selected). Queue: 127 rules.
+2400 rules inserted. Base: 1266 rules (123 with conclusion selected). Queue: 64 rules.
+Starting query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l && attacker(k4)@j ==> event(eCompromise(pkI,sComp[]))@t && i > t
+goal reachable: mcorr ≠ sm1[] && b-event(eCompromise(pk(skI_1),sComp[])) && attacker(mcorr) && attacker(rC_I) && attacker(rAD) -> event(eAcceptR(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(g,y)))) && event(eHonnest(pk(skI_1),sInit[])) && attacker(hkdfextract(snull[],exp(g,y)))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd, 3rd, 4th hypotheses occur before the 1st conclusion.
+The 2nd, 3rd, 4th hypotheses occur before the 3rd conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = mcorr,!2 = @sid_2,!1 = @sid_1]
+goal reachable: mcorr ≠ sm1[] && b-event(eCompromise(pk(skI_1),sComp[])) && attacker(mcorr) && attacker(rC_I) && attacker(rAD) && attacker(a) -> event(eAcceptR(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,y),a)))) && event(eHonnest(pk(skI_1),sInit[])) && attacker(hkdfextract(snull[],exp(exp(g,y),a)))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th hypotheses occur before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th hypotheses occur before the 3rd conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = exp(g,a),mcorr_2 = mcorr,!2 = @sid_2,!1 = @sid_1]
+RESULT event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l && attacker(k4)@j ==> event(eCompromise(pkI,sComp[]))@t && i > t is true.
+-- Query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l && attacker(k4)@j ==> event(eCompromise(pkR,sComp[]))@t && i > t encoded as event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[])) && attacker(k4) ==> event(eCompromise(pkR,sComp[]))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 191 rules (89 with conclusion selected). Queue: 74 rules.
+400 rules inserted. Base: 351 rules (109 with conclusion selected). Queue: 63 rules.
+600 rules inserted. Base: 462 rules (111 with conclusion selected). Queue: 134 rules.
+800 rules inserted. Base: 518 rules (112 with conclusion selected). Queue: 290 rules.
+1000 rules inserted. Base: 540 rules (112 with conclusion selected). Queue: 312 rules.
+1200 rules inserted. Base: 544 rules (114 with conclusion selected). Queue: 309 rules.
+1400 rules inserted. Base: 571 rules (119 with conclusion selected). Queue: 312 rules.
+1600 rules inserted. Base: 634 rules (123 with conclusion selected). Queue: 342 rules.
+1800 rules inserted. Base: 819 rules (127 with conclusion selected). Queue: 167 rules.
+2000 rules inserted. Base: 979 rules (133 with conclusion selected). Queue: 13 rules.
+Starting query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l && attacker(k4)@j ==> event(eCompromise(pkR,sComp[]))@t && i > t
+goal reachable: b-event(eCompromise(pk(skR_1),sComp[])) -> event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(g,x2)),hkdfextract(snull[],exp(g,x2)))) && event(eHonnest(pk(skR_1),sResp[])) && attacker(hkdfextract(snull[],exp(g,x2)))
+The hypothesis occurs strictly before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+goal reachable: b-event(eCompromise(pk(skR_1),sComp[])) && attacker(a) -> event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,x2),a)),hkdfextract(snull[],exp(exp(g,x2),a)))) && event(eHonnest(pk(skR_1),sResp[])) && attacker(hkdfextract(snull[],exp(exp(g,x2),a)))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd hypothesis occurs before the 1st conclusion.
+The 2nd hypothesis occurs before the 3rd conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+RESULT event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l && attacker(k4)@j ==> event(eCompromise(pkR,sComp[]))@t && i > t is true.
+-- Query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l ==> (i > j && event(eAcceptI(pkI,pkR,k3,k4))@j) || (event(eCompromise(pkI,sComp[]))@t && i > t) encoded as event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[])) ==> (event(eAcceptI(pkI,pkR,k3,k4))@i_1 && i > i_1) || (event(eCompromise(pkI,sComp[]))@i_2 && i > i_2) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 194 rules (89 with conclusion selected). Queue: 63 rules.
+400 rules inserted. Base: 357 rules (101 with conclusion selected). Queue: 114 rules.
+600 rules inserted. Base: 489 rules (110 with conclusion selected). Queue: 149 rules.
+800 rules inserted. Base: 620 rules (112 with conclusion selected). Queue: 203 rules.
+1000 rules inserted. Base: 688 rules (112 with conclusion selected). Queue: 224 rules.
+1200 rules inserted. Base: 735 rules (113 with conclusion selected). Queue: 267 rules.
+1400 rules inserted. Base: 809 rules (115 with conclusion selected). Queue: 309 rules.
+1600 rules inserted. Base: 959 rules (115 with conclusion selected). Queue: 263 rules.
+1800 rules inserted. Base: 1017 rules (115 with conclusion selected). Queue: 230 rules.
+2000 rules inserted. Base: 1152 rules (116 with conclusion selected). Queue: 166 rules.
+2200 rules inserted. Base: 1216 rules (118 with conclusion selected). Queue: 127 rules.
+2400 rules inserted. Base: 1266 rules (123 with conclusion selected). Queue: 64 rules.
+Starting query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l ==> (i > j && event(eAcceptI(pkI,pkR,k3,k4))@j) || (event(eCompromise(pkI,sComp[]))@t && i > t)
+goal reachable: b-event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,y),x2)),hkdfextract(snull[],exp(exp(g,y),x2)))) -> event(eAcceptR(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,y),x2)))) && event(eHonnest(pk(skI_1),sInit[]))
+The hypothesis occurs strictly before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+y = y_2[rAD_2 = sAD[],rC_I_2 = sC_I[],gX_1 = exp(g,x2),mcorr_2 = sm2[],!2 = @sid_3,!1 = @sid_1]
+goal reachable: mcorr ≠ sm1[] && b-event(eCompromise(pk(skI_1),sComp[])) && attacker(mcorr) && attacker(rC_I) && attacker(rAD) -> event(eAcceptR(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(g,y)))) && event(eHonnest(pk(skI_1),sInit[]))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd, 3rd, 4th hypotheses occur before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = g,mcorr_2 = mcorr,!2 = @sid_2,!1 = @sid_1]
+goal reachable: mcorr ≠ sm1[] && b-event(eCompromise(pk(skI_1),sComp[])) && attacker(mcorr) && attacker(b) && attacker(rC_I) && attacker(rAD) -> event(eAcceptR(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,b),y)))) && event(eHonnest(pk(skI_1),sInit[]))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th hypotheses occur before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+y = y_2[rAD_2 = rAD,rC_I_2 = rC_I,gX_1 = exp(g,b),mcorr_2 = mcorr,!2 = @sid_2,!1 = @sid_1]
+RESULT event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l ==> (i > j && event(eAcceptI(pkI,pkR,k3,k4))@j) || (event(eCompromise(pkI,sComp[]))@t && i > t) is true.
+-- Query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l ==> (i > j && event(eDerivedR(pkR,k3))@j) || (event(eCompromise(pkR,sComp[]))@t && i > t) encoded as event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[])) ==> (event(eDerivedR(pkR,k3))@i_1 && i > i_1) || (event(eCompromise(pkR,sComp[]))@i_2 && i > i_2) in process 1.
+Translating the process into Horn clauses...
+select attacker(exp(g,a))/-5000
+Completing...
+200 rules inserted. Base: 162 rules (66 with conclusion selected). Queue: 46 rules.
+400 rules inserted. Base: 339 rules (91 with conclusion selected). Queue: 60 rules.
+600 rules inserted. Base: 441 rules (109 with conclusion selected). Queue: 48 rules.
+800 rules inserted. Base: 552 rules (125 with conclusion selected). Queue: 14 rules.
+Starting query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l ==> (i > j && event(eDerivedR(pkR,k3))@j) || (event(eCompromise(pkR,sComp[]))@t && i > t)
+goal reachable: b-event(eDerivedR(pk(skR_1),hkdfextract(snull[],exp(exp(g,y),x2)))) -> event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,y),x2)),hkdfextract(snull[],exp(exp(g,y),x2)))) && event(eHonnest(pk(skR_1),sResp[]))
+The hypothesis occurs strictly before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+y = y_2[rAD_2 = sAD[],rC_I_2 = sC_I[],gX_1 = exp(g,x2),mcorr_2 = sm2[],!2 = @sid_3,!1 = @sid_1]
+goal reachable: b-event(eCompromise(pk(skR_1),sComp[])) -> event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(g,x2)),hkdfextract(snull[],exp(g,x2)))) && event(eHonnest(pk(skR_1),sResp[]))
+The hypothesis occurs strictly before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+goal reachable: b-event(eCompromise(pk(skR_1),sComp[])) && attacker(b) && attacker(exp(g,b)) -> event(eAcceptI(pk(skI_1),pk(skR_1),hkdfextract(snull[],exp(exp(g,b),x2)),hkdfextract(snull[],exp(exp(g,b),x2)))) && event(eHonnest(pk(skR_1),sResp[]))
+The 1st hypothesis occurs strictly before the 1st conclusion.
+The 2nd, 3rd hypotheses occur before the 1st conclusion.
+Abbreviations:
+skI_1 = skI_2[!1 = @sid]
+skR_1 = skR_2[!1 = @sid_1]
+x2 = x2_2[!2 = @sid_2,!1 = @sid]
+RESULT event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l ==> (i > j && event(eDerivedR(pkR,k3))@j) || (event(eCompromise(pkR,sComp[]))@t && i > t) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(eAcceptR1(pkI,pkR,k3))@i is false.
+
+Query not event(eAcceptR2(pkI,pkR,k3))@i is false.
+
+Query not event(eAcceptI(pkI,pkR,k3,k4))@i is false.
+
+Query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l && attacker(k4)@j ==> event(eCompromise(pkI,sComp[]))@t && i > t is true.
+
+Query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l && attacker(k4)@j ==> event(eCompromise(pkR,sComp[]))@t && i > t is true.
+
+Query event(eAcceptR(pkI,pkR,k4))@i && event(eHonnest(pkI,sInit[]))@l ==> (i > j && event(eAcceptI(pkI,pkR,k3,k4))@j) || (event(eCompromise(pkI,sComp[]))@t && i > t) is true.
+
+Query event(eAcceptI(pkI,pkR,k3,k4))@i && event(eHonnest(pkR,sResp[]))@l ==> (i > j && event(eDerivedR(pkR,k3))@j) || (event(eCompromise(pkR,sComp[]))@t && i > t) is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 1.498 seconds
+	Command being timed: "./scripts/SAPIC/lake-edhoc-DHmode-FS-KCI/proverif/VariadicSymbol.sh"
+	User time (seconds): 1.49
+	System time (seconds): 0.00
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41736
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16507
+	Voluntary context switches: 26
+	Involuntary context switches: 29
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 272
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

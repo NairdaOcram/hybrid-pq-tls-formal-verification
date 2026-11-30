@@ -1,0 +1,439 @@
+Fri Nov 27 01:22:21 PM CET 2026
+
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}let a: bitstring = A in
+    {3}let b: bitstring = B in
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {6}out(c, pair(m,pair(a,pair(b,senc(pair(na,pair(m,pair(a,b))),lt(a))))));
+    {7}in(c, pair(=m,y: bitstring));
+    {8}let pair(=na,kab: bitstring) = sdec(y,lt(a)) in
+    {9}event AcceptA(kab)
+) | (
+    {10}!
+    {11}let b_1: bitstring = B in
+    {12}in(c, pair(m_1: bitstring,pair(a_1: bitstring,pair(=b_1,x: bitstring))));
+    {13}new nb: bitstring;
+    {14}out(c, pair(m_1,pair(a_1,pair(b_1,pair(x,senc(pair(nb,pair(m_1,pair(a_1,b_1))),lt(b_1)))))));
+    {15}in(c, pair(=m_1,pair(xa: bitstring,y_1: bitstring)));
+    {16}let pair(=nb,kab_1: bitstring) = sdec(y_1,lt(b_1)) in
+    {17}event AcceptB(kab_1);
+    {18}out(c, pair(m_1,xa))
+) | (
+    {19}!
+    {20}in(c, pair(m_2: bitstring,pair(a_2: bitstring,pair(b_2: bitstring,pair(x_1: bitstring,y_2: bitstring)))));
+    {21}let pair(na_1: bitstring,pair(=m_2,pair(=a_2,=b_2))) = sdec(x_1,lt(a_2)) in
+    {22}let pair(nb_1: bitstring,pair(=m_2,pair(=a_2,=b_2))) = sdec(y_2,lt(b_2)) in
+    {23}new kab_2: key;
+    {24}out(c, pair(m_2,pair(senc(pair(na_1,k2b(kab_2)),lt(a_2)),senc(pair(nb_1,k2b(kab_2)),lt(b_2)))))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {3}let b: bitstring = B in
+    {2}let a: bitstring = A in
+    {6}out(c, pair(m,pair(a,pair(b,senc(pair(na,pair(m,pair(a,b))),lt(a))))));
+    {7}in(c, pair(=m,y: bitstring));
+    {8}let pair(=na,kab: bitstring) = sdec(y,lt(a)) in
+    {9}event AcceptA(kab)
+) | (
+    {10}!
+    {11}let b_1: bitstring = B in
+    {12}in(c, pair(m_1: bitstring,pair(a_1: bitstring,pair(=b_1,x: bitstring))));
+    {13}new nb: bitstring;
+    {14}out(c, pair(m_1,pair(a_1,pair(b_1,pair(x,senc(pair(nb,pair(m_1,pair(a_1,b_1))),lt(b_1)))))));
+    {15}in(c, pair(=m_1,pair(xa: bitstring,y_1: bitstring)));
+    {16}let pair(=nb,kab_1: bitstring) = sdec(y_1,lt(b_1)) in
+    {17}event AcceptB(kab_1);
+    {18}out(c, pair(m_1,xa))
+) | (
+    {19}!
+    {20}in(c, pair(m_2: bitstring,pair(a_2: bitstring,pair(b_2: bitstring,pair(x_1: bitstring,y_2: bitstring)))));
+    {21}let pair(na_1: bitstring,pair(=m_2,pair(=a_2,=b_2))) = sdec(x_1,lt(a_2)) in
+    {22}let pair(nb_1: bitstring,pair(=m_2,pair(=a_2,=b_2))) = sdec(y_2,lt(b_2)) in
+    {23}new kab_2: key;
+    {24}out(c, pair(m_2,pair(senc(pair(na_1,k2b(kab_2)),lt(a_2)),senc(pair(nb_1,k2b(kab_2)),lt(b_2)))))
+)
+
+-- Query not event(AcceptA(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(AcceptA(x_2))
+goal reachable: event(AcceptA(pair(m_3,pair(A[],B[]))))
+Abbreviations:
+m_3 = m[!1 = @sid]
+
+Derivation:
+Abbreviations:
+m_3 = m[!1 = @sid]
+na_2 = na[!1 = @sid]
+
+1. The message pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))) may be sent to the attacker at output {6}.
+attacker(pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))))).
+
+2. By 1, the attacker may know pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+Using the function 2-proj-pair the attacker may obtain pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+attacker(pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+
+3. By 2, the attacker may know pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+Using the function 2-proj-pair the attacker may obtain pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+attacker(pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+
+4. By 3, the attacker may know pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+Using the function 2-proj-pair the attacker may obtain senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])).
+attacker(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+
+5. By 1, the attacker may know pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+Using the function 1-proj-pair the attacker may obtain m_3.
+attacker(m_3).
+
+6. By 5, the attacker may know m_3.
+By 4, the attacker may know senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])).
+Using the function pair the attacker may obtain pair(m_3,senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+attacker(pair(m_3,senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+
+7. The message pair(m_3,senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))) that the attacker may have by 6 may be received at input {7}.
+So event AcceptA(pair(m_3,pair(A[],B[]))) may be executed at {9}.
+event(AcceptA(pair(m_3,pair(A[],B[])))).
+
+8. By 7, event(AcceptA(pair(m_3,pair(A[],B[])))).
+The goal is reached, represented in the following fact:
+event(AcceptA(pair(m_3,pair(A[],B[])))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new m: bitstring creating m_4 at {4} in copy a_3
+
+new na: bitstring creating na_3 at {5} in copy a_3
+
+out(c, pair(~M,pair(~M_1,pair(~M_2,~M_3)))) with ~M = m_4, ~M_1 = A, ~M_2 = B, ~M_3 = senc(pair(na_3,pair(m_4,pair(A,B))),lt(A)) at {6} in copy a_3
+
+in(c, pair(~M,~M_3)) with ~M = m_4, ~M_3 = senc(pair(na_3,pair(m_4,pair(A,B))),lt(A)) at {7} in copy a_3
+
+event AcceptA(pair(m_4,pair(A,B))) at {9} in copy a_3 (goal)
+
+The event AcceptA(pair(m_4,pair(A,B))) is executed at {9} in copy a_3.
+A trace has been found.
+RESULT not event(AcceptA(x_2)) is false.
+-- Query not event(AcceptB(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(AcceptB(x_2))
+goal reachable: attacker(m_3) && attacker(a_3) -> event(AcceptB(pair(m_3,pair(a_3,B[]))))
+
+Derivation:
+Abbreviations:
+nb_2 = nb[x = x_2,a_1 = a_3,m_1 = m_3,!1 = @sid]
+
+1. The attacker has some term x_2.
+attacker(x_2).
+
+2. The attacker initially knows B[].
+attacker(B[]).
+
+3. By 2, the attacker may know B[].
+By 1, the attacker may know x_2.
+Using the function pair the attacker may obtain pair(B[],x_2).
+attacker(pair(B[],x_2)).
+
+4. We assume as hypothesis that
+attacker(a_3).
+
+5. By 4, the attacker may know a_3.
+By 3, the attacker may know pair(B[],x_2).
+Using the function pair the attacker may obtain pair(a_3,pair(B[],x_2)).
+attacker(pair(a_3,pair(B[],x_2))).
+
+6. We assume as hypothesis that
+attacker(m_3).
+
+7. By 6, the attacker may know m_3.
+By 5, the attacker may know pair(a_3,pair(B[],x_2)).
+Using the function pair the attacker may obtain pair(m_3,pair(a_3,pair(B[],x_2))).
+attacker(pair(m_3,pair(a_3,pair(B[],x_2)))).
+
+8. The message pair(m_3,pair(a_3,pair(B[],x_2))) that the attacker may have by 7 may be received at input {12}.
+So the message pair(m_3,pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))))) may be sent to the attacker at output {14}.
+attacker(pair(m_3,pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))))))).
+
+9. By 8, the attacker may know pair(m_3,pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))))).
+Using the function 2-proj-pair the attacker may obtain pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))))).
+attacker(pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))))).
+
+10. By 9, the attacker may know pair(a_3,pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))))).
+Using the function 2-proj-pair the attacker may obtain pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))).
+attacker(pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))))).
+
+11. By 10, the attacker may know pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))).
+Using the function 2-proj-pair the attacker may obtain pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))).
+attacker(pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))).
+
+12. By 11, the attacker may know pair(x_2,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))).
+Using the function 2-proj-pair the attacker may obtain senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])).
+attacker(senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))).
+
+13. The attacker has some term xa_1.
+attacker(xa_1).
+
+14. By 13, the attacker may know xa_1.
+By 12, the attacker may know senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])).
+Using the function pair the attacker may obtain pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))).
+attacker(pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))).
+
+15. By 6, the attacker may know m_3.
+By 14, the attacker may know pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))).
+Using the function pair the attacker may obtain pair(m_3,pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))).
+attacker(pair(m_3,pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[]))))).
+
+16. The message pair(m_3,pair(a_3,pair(B[],x_2))) that the attacker may have by 7 may be received at input {12}.
+The message pair(m_3,pair(xa_1,senc(pair(nb_2,pair(m_3,pair(a_3,B[]))),lt(B[])))) that the attacker may have by 15 may be received at input {15}.
+So event AcceptB(pair(m_3,pair(a_3,B[]))) may be executed at {17}.
+event(AcceptB(pair(m_3,pair(a_3,B[])))).
+
+17. By 16, event(AcceptB(pair(m_3,pair(a_3,B[])))).
+The goal is reached, represented in the following fact:
+event(AcceptB(pair(m_3,pair(a_3,B[])))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+in(c, pair(a_4,pair(a_5,pair(B,a_6)))) at {12} in copy a_7
+
+new nb: bitstring creating nb_3 at {13} in copy a_7
+
+out(c, pair(~M,pair(~M_1,pair(~M_2,pair(~M_3,~M_4))))) with ~M = a_4, ~M_1 = a_5, ~M_2 = B, ~M_3 = a_6, ~M_4 = senc(pair(nb_3,pair(a_4,pair(a_5,B))),lt(B)) at {14} in copy a_7
+
+in(c, pair(a_4,pair(a_8,~M_4))) with ~M_4 = senc(pair(nb_3,pair(a_4,pair(a_5,B))),lt(B)) at {15} in copy a_7
+
+event AcceptB(pair(a_4,pair(a_5,B))) at {17} in copy a_7 (goal)
+
+The event AcceptB(pair(a_4,pair(a_5,B))) is executed at {17} in copy a_7.
+A trace has been found.
+RESULT not event(AcceptB(x_2)) is false.
+-- Query not (event(AcceptA(x_2)) && event(AcceptB(x_2))) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(AcceptA(x_2)) && event(AcceptB(x_2)))
+goal reachable: attacker(x_2) -> event(AcceptA(k2b(kab_3))) && event(AcceptB(k2b(kab_3)))
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])),x_1 = senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])),x_1 = senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+1. We assume as hypothesis that
+attacker(x_2).
+
+2. The attacker initially knows B[].
+attacker(B[]).
+
+3. By 2, the attacker may know B[].
+By 1, the attacker may know x_2.
+Using the function pair the attacker may obtain pair(B[],x_2).
+attacker(pair(B[],x_2)).
+
+4. The attacker initially knows A[].
+attacker(A[]).
+
+5. By 4, the attacker may know A[].
+By 3, the attacker may know pair(B[],x_2).
+Using the function pair the attacker may obtain pair(A[],pair(B[],x_2)).
+attacker(pair(A[],pair(B[],x_2))).
+
+6. The message pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))) may be sent to the attacker at output {6}.
+attacker(pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))))).
+
+7. By 6, the attacker may know pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+Using the function 1-proj-pair the attacker may obtain m_3.
+attacker(m_3).
+
+8. By 7, the attacker may know m_3.
+By 5, the attacker may know pair(A[],pair(B[],x_2)).
+Using the function pair the attacker may obtain pair(m_3,pair(A[],pair(B[],x_2))).
+attacker(pair(m_3,pair(A[],pair(B[],x_2)))).
+
+9. The message pair(m_3,pair(A[],pair(B[],x_2))) that the attacker may have by 8 may be received at input {12}.
+So the message pair(m_3,pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))) may be sent to the attacker at output {14}.
+attacker(pair(m_3,pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))))).
+
+10. By 9, the attacker may know pair(m_3,pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))).
+Using the function 2-proj-pair the attacker may obtain pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+attacker(pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))).
+
+11. By 10, the attacker may know pair(A[],pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+Using the function 2-proj-pair the attacker may obtain pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+attacker(pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+
+12. By 11, the attacker may know pair(B[],pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+Using the function 2-proj-pair the attacker may obtain pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))).
+attacker(pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+
+13. By 12, the attacker may know pair(x_2,senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))).
+Using the function 2-proj-pair the attacker may obtain senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])).
+attacker(senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))).
+
+14. By 6, the attacker may know pair(m_3,pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+Using the function 2-proj-pair the attacker may obtain pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+attacker(pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))))).
+
+15. By 14, the attacker may know pair(A[],pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+Using the function 2-proj-pair the attacker may obtain pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+attacker(pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])))).
+
+16. By 15, the attacker may know pair(B[],senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+Using the function 2-proj-pair the attacker may obtain senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])).
+attacker(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[]))).
+
+17. By 16, the attacker may know senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])).
+By 13, the attacker may know senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])).
+Using the function pair the attacker may obtain pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))).
+attacker(pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+
+18. By 2, the attacker may know B[].
+By 17, the attacker may know pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))).
+Using the function pair the attacker may obtain pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+attacker(pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+
+19. By 4, the attacker may know A[].
+By 18, the attacker may know pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))).
+Using the function pair the attacker may obtain pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+attacker(pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))).
+
+20. By 7, the attacker may know m_3.
+By 19, the attacker may know pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))).
+Using the function pair the attacker may obtain pair(m_3,pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))).
+attacker(pair(m_3,pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[]))))))).
+
+21. The message pair(m_3,pair(A[],pair(B[],pair(senc(pair(na_2,pair(m_3,pair(A[],B[]))),lt(A[])),senc(pair(nb_2,pair(m_3,pair(A[],B[]))),lt(B[])))))) that the attacker may have by 20 may be received at input {20}.
+So the message pair(m_3,pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[])))) may be sent to the attacker at output {24}.
+attacker(pair(m_3,pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[]))))).
+
+22. By 21, the attacker may know pair(m_3,pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[])))).
+Using the function 2-proj-pair the attacker may obtain pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+attacker(pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[])))).
+
+23. By 22, the attacker may know pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 2-proj-pair the attacker may obtain senc(pair(nb_2,k2b(kab_3)),lt(B[])).
+attacker(senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+
+24. The attacker has some term xa_1.
+attacker(xa_1).
+
+25. By 24, the attacker may know xa_1.
+By 23, the attacker may know senc(pair(nb_2,k2b(kab_3)),lt(B[])).
+Using the function pair the attacker may obtain pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+attacker(pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[])))).
+
+26. By 7, the attacker may know m_3.
+By 25, the attacker may know pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+Using the function pair the attacker may obtain pair(m_3,pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[])))).
+attacker(pair(m_3,pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[]))))).
+
+27. The message pair(m_3,pair(A[],pair(B[],x_2))) that the attacker may have by 8 may be received at input {12}.
+The message pair(m_3,pair(xa_1,senc(pair(nb_2,k2b(kab_3)),lt(B[])))) that the attacker may have by 26 may be received at input {15}.
+So event AcceptB(k2b(kab_3)) may be executed at {17}.
+event(AcceptB(k2b(kab_3))).
+
+28. By 22, the attacker may know pair(senc(pair(na_2,k2b(kab_3)),lt(A[])),senc(pair(nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 1-proj-pair the attacker may obtain senc(pair(na_2,k2b(kab_3)),lt(A[])).
+attacker(senc(pair(na_2,k2b(kab_3)),lt(A[]))).
+
+29. By 7, the attacker may know m_3.
+By 28, the attacker may know senc(pair(na_2,k2b(kab_3)),lt(A[])).
+Using the function pair the attacker may obtain pair(m_3,senc(pair(na_2,k2b(kab_3)),lt(A[]))).
+attacker(pair(m_3,senc(pair(na_2,k2b(kab_3)),lt(A[])))).
+
+30. The message pair(m_3,senc(pair(na_2,k2b(kab_3)),lt(A[]))) that the attacker may have by 29 may be received at input {7}.
+So event AcceptA(k2b(kab_3)) may be executed at {9}.
+event(AcceptA(k2b(kab_3))).
+
+31. By 30, event(AcceptA(k2b(kab_3))).
+By 27, event(AcceptB(k2b(kab_3))).
+The goals are reached, combined in the following fact:
+event(AcceptA(k2b(kab_3))) && event(AcceptB(k2b(kab_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new m: bitstring creating m_4 at {4} in copy a_3
+
+new na: bitstring creating na_3 at {5} in copy a_3
+
+out(c, pair(~M,pair(~M_1,pair(~M_2,~M_3)))) with ~M = m_4, ~M_1 = A, ~M_2 = B, ~M_3 = senc(pair(na_3,pair(m_4,pair(A,B))),lt(A)) at {6} in copy a_3
+
+in(c, pair(~M,pair(A,pair(B,a_4)))) with ~M = m_4 at {12} in copy a_5
+
+new nb: bitstring creating nb_3 at {13} in copy a_5
+
+out(c, pair(~M_4,pair(~M_5,pair(~M_6,pair(~M_7,~M_8))))) with ~M_4 = m_4, ~M_5 = A, ~M_6 = B, ~M_7 = a_4, ~M_8 = senc(pair(nb_3,pair(m_4,pair(A,B))),lt(B)) at {14} in copy a_5
+
+in(c, pair(~M,pair(A,pair(B,pair(~M_3,~M_8))))) with ~M = m_4, ~M_3 = senc(pair(na_3,pair(m_4,pair(A,B))),lt(A)), ~M_8 = senc(pair(nb_3,pair(m_4,pair(A,B))),lt(B)) at {20} in copy a_6
+
+new kab_2: key creating kab_4 at {23} in copy a_6
+
+out(c, pair(~M_9,pair(~M_10,~M_11))) with ~M_9 = m_4, ~M_10 = senc(pair(na_3,k2b(kab_4)),lt(A)), ~M_11 = senc(pair(nb_3,k2b(kab_4)),lt(B)) at {24} in copy a_6
+
+in(c, pair(~M,~M_10)) with ~M = m_4, ~M_10 = senc(pair(na_3,k2b(kab_4)),lt(A)) at {7} in copy a_3
+
+event AcceptA(k2b(kab_4)) at {9} in copy a_3 (goal)
+
+in(c, pair(~M,pair(a_7,~M_11))) with ~M = m_4, ~M_11 = senc(pair(nb_3,k2b(kab_4)),lt(B)) at {15} in copy a_5
+
+event AcceptB(k2b(kab_4)) at {17} in copy a_5 (goal)
+
+The event AcceptA(k2b(kab_4)) is executed at {9} in copy a_3.
+The event AcceptB(k2b(kab_4)) is executed at {17} in copy a_5.
+A trace has been found.
+RESULT not (event(AcceptA(x_2)) && event(AcceptB(x_2))) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(AcceptA(x_2)) is false.
+
+Query not event(AcceptB(x_2)) is false.
+
+Query not (event(AcceptA(x_2)) && event(AcceptB(x_2))) is false.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.006 seconds
+	Command being timed: "./scripts/OtwayRees/proverif/Built-In-Reachability.sh"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 114%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2494
+	Voluntary context switches: 28
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

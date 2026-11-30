@@ -1,0 +1,465 @@
+Fri Nov 27 01:22:21 PM CET 2026
+
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}let a: bitstring = A in
+    {3}let b: bitstring = B in
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {6}out(c, (m,a,b,senc((na,m,a,b),lt(a))));
+    {7}in(c, (=m,y: bitstring));
+    {8}let (=na,kab: bitstring) = sdec(y,lt(a)) in
+    {9}event AcceptA(kab)
+) | (
+    {10}!
+    {11}let b_1: bitstring = B in
+    {12}in(c, (m_1: bitstring,a_1: bitstring,=b_1,x: bitstring));
+    {13}new nb: bitstring;
+    {14}out(c, (m_1,a_1,b_1,x,senc((nb,m_1,a_1,b_1),lt(b_1))));
+    {15}in(c, (=m_1,xa: bitstring,y_1: bitstring));
+    {16}let (=nb,kab_1: bitstring) = sdec(y_1,lt(b_1)) in
+    {17}event AcceptB(kab_1);
+    {18}out(c, (m_1,xa))
+) | (
+    {19}!
+    {20}in(c, (m_2: bitstring,a_2: bitstring,b_2: bitstring,x_1: bitstring,y_2: bitstring));
+    {21}let (na_1: bitstring,=m_2,=a_2,=b_2) = sdec(x_1,lt(a_2)) in
+    {22}let (nb_1: bitstring,=m_2,=a_2,=b_2) = sdec(y_2,lt(b_2)) in
+    {23}new kab_2: key;
+    {24}out(c, (m_2,senc((na_1,k2b(kab_2)),lt(a_2)),senc((nb_1,k2b(kab_2)),lt(b_2))))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {3}let b: bitstring = B in
+    {2}let a: bitstring = A in
+    {6}out(c, (m,a,b,senc((na,m,a,b),lt(a))));
+    {7}in(c, (=m,y: bitstring));
+    {8}let (=na,kab: bitstring) = sdec(y,lt(a)) in
+    {9}event AcceptA(kab)
+) | (
+    {10}!
+    {11}let b_1: bitstring = B in
+    {12}in(c, (m_1: bitstring,a_1: bitstring,=b_1,x: bitstring));
+    {13}new nb: bitstring;
+    {14}out(c, (m_1,a_1,b_1,x,senc((nb,m_1,a_1,b_1),lt(b_1))));
+    {15}in(c, (=m_1,xa: bitstring,y_1: bitstring));
+    {16}let (=nb,kab_1: bitstring) = sdec(y_1,lt(b_1)) in
+    {17}event AcceptB(kab_1);
+    {18}out(c, (m_1,xa))
+) | (
+    {19}!
+    {20}in(c, (m_2: bitstring,a_2: bitstring,b_2: bitstring,x_1: bitstring,y_2: bitstring));
+    {21}let (na_1: bitstring,=m_2,=a_2,=b_2) = sdec(x_1,lt(a_2)) in
+    {22}let (nb_1: bitstring,=m_2,=a_2,=b_2) = sdec(y_2,lt(b_2)) in
+    {23}new kab_2: key;
+    {24}out(c, (m_2,senc((na_1,k2b(kab_2)),lt(a_2)),senc((nb_1,k2b(kab_2)),lt(b_2))))
+)
+
+-- Query not event(AcceptA(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(AcceptA(x_2))
+goal reachable: attacker(x_2) -> event(AcceptA(k2b(kab_3)))
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,A[],B[]),lt(B[])),x_1 = senc((na_2,m_3,A[],B[]),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,A[],B[]),lt(B[])),x_1 = senc((na_2,m_3,A[],B[]),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+1. We assume as hypothesis that
+attacker(x_2).
+
+2. The attacker initially knows B[].
+attacker(B[]).
+
+3. The attacker initially knows A[].
+attacker(A[]).
+
+4. The message (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))) may be sent to the attacker at output {6}.
+attacker((m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])))).
+
+5. By 4, the attacker may know (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))).
+Using the function 1-proj-4-tuple the attacker may obtain m_3.
+attacker(m_3).
+
+6. By 5, the attacker may know m_3.
+By 3, the attacker may know A[].
+By 2, the attacker may know B[].
+By 1, the attacker may know x_2.
+Using the function 4-tuple the attacker may obtain (m_3,A[],B[],x_2).
+attacker((m_3,A[],B[],x_2)).
+
+7. The message (m_3,A[],B[],x_2) that the attacker may have by 6 may be received at input {12}.
+So the message (m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[]))) may be sent to the attacker at output {14}.
+attacker((m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[])))).
+
+8. By 7, the attacker may know (m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[]))).
+Using the function 5-proj-5-tuple the attacker may obtain senc((nb_2,m_3,A[],B[]),lt(B[])).
+attacker(senc((nb_2,m_3,A[],B[]),lt(B[]))).
+
+9. By 4, the attacker may know (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))).
+Using the function 4-proj-4-tuple the attacker may obtain senc((na_2,m_3,A[],B[]),lt(A[])).
+attacker(senc((na_2,m_3,A[],B[]),lt(A[]))).
+
+10. By 5, the attacker may know m_3.
+By 3, the attacker may know A[].
+By 2, the attacker may know B[].
+By 9, the attacker may know senc((na_2,m_3,A[],B[]),lt(A[])).
+By 8, the attacker may know senc((nb_2,m_3,A[],B[]),lt(B[])).
+Using the function 5-tuple the attacker may obtain (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[]))).
+attacker((m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[])))).
+
+11. The message (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[]))) that the attacker may have by 10 may be received at input {20}.
+So the message (m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[]))) may be sent to the attacker at output {24}.
+attacker((m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[])))).
+
+12. By 11, the attacker may know (m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 2-proj-3-tuple the attacker may obtain senc((na_2,k2b(kab_3)),lt(A[])).
+attacker(senc((na_2,k2b(kab_3)),lt(A[]))).
+
+13. By 5, the attacker may know m_3.
+By 12, the attacker may know senc((na_2,k2b(kab_3)),lt(A[])).
+Using the function 2-tuple the attacker may obtain (m_3,senc((na_2,k2b(kab_3)),lt(A[]))).
+attacker((m_3,senc((na_2,k2b(kab_3)),lt(A[])))).
+
+14. The message (m_3,senc((na_2,k2b(kab_3)),lt(A[]))) that the attacker may have by 13 may be received at input {7}.
+So event AcceptA(k2b(kab_3)) may be executed at {9}.
+event(AcceptA(k2b(kab_3))).
+
+15. By 14, event(AcceptA(k2b(kab_3))).
+The goal is reached, represented in the following fact:
+event(AcceptA(k2b(kab_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new m: bitstring creating m_4 at {4} in copy a_3
+
+new na: bitstring creating na_3 at {5} in copy a_3
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = m_4, ~M_1 = A, ~M_2 = B, ~M_3 = senc((na_3,m_4,A,B),lt(A)) at {6} in copy a_3
+
+in(c, (~M,A,B,a_4)) with ~M = m_4 at {12} in copy a_5
+
+new nb: bitstring creating nb_3 at {13} in copy a_5
+
+out(c, (~M_4,~M_5,~M_6,~M_7,~M_8)) with ~M_4 = m_4, ~M_5 = A, ~M_6 = B, ~M_7 = a_4, ~M_8 = senc((nb_3,m_4,A,B),lt(B)) at {14} in copy a_5
+
+in(c, (~M,A,B,~M_3,~M_8)) with ~M = m_4, ~M_3 = senc((na_3,m_4,A,B),lt(A)), ~M_8 = senc((nb_3,m_4,A,B),lt(B)) at {20} in copy a_6
+
+new kab_2: key creating kab_4 at {23} in copy a_6
+
+out(c, (~M_9,~M_10,~M_11)) with ~M_9 = m_4, ~M_10 = senc((na_3,k2b(kab_4)),lt(A)), ~M_11 = senc((nb_3,k2b(kab_4)),lt(B)) at {24} in copy a_6
+
+in(c, (~M,~M_10)) with ~M = m_4, ~M_10 = senc((na_3,k2b(kab_4)),lt(A)) at {7} in copy a_3
+
+event AcceptA(k2b(kab_4)) at {9} in copy a_3 (goal)
+
+The event AcceptA(k2b(kab_4)) is executed at {9} in copy a_3.
+A trace has been found.
+RESULT not event(AcceptA(x_2)) is false.
+-- Query not event(AcceptB(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(AcceptB(x_2))
+goal reachable: attacker(x_2) && attacker(m_3) && attacker(x_3) -> event(AcceptB(k2b(kab_3)))
+Abbreviations:
+nb_2 = nb[x = x_2,a_1 = B[],m_1 = m_3,!1 = @sid]
+nb_3 = nb[x = x_3,a_1 = B[],m_1 = m_3,!1 = @sid_1]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,B[],B[]),lt(B[])),x_1 = senc((nb_3,m_3,B[],B[]),lt(B[])),b_2 = B[],a_2 = B[],m_2 = m_3,!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+nb_2 = nb[x = x_2,a_1 = B[],m_1 = m_3,!1 = @sid]
+nb_3 = nb[x = x_3,a_1 = B[],m_1 = m_3,!1 = @sid_1]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,B[],B[]),lt(B[])),x_1 = senc((nb_3,m_3,B[],B[]),lt(B[])),b_2 = B[],a_2 = B[],m_2 = m_3,!1 = @sid_2]
+
+1. We assume as hypothesis that
+attacker(x_3).
+
+2. The attacker initially knows B[].
+attacker(B[]).
+
+3. We assume as hypothesis that
+attacker(m_3).
+
+4. By 3, the attacker may know m_3.
+By 2, the attacker may know B[].
+By 2, the attacker may know B[].
+By 1, the attacker may know x_3.
+Using the function 4-tuple the attacker may obtain (m_3,B[],B[],x_3).
+attacker((m_3,B[],B[],x_3)).
+
+5. We assume as hypothesis that
+attacker(x_2).
+
+6. By 3, the attacker may know m_3.
+By 2, the attacker may know B[].
+By 2, the attacker may know B[].
+By 5, the attacker may know x_2.
+Using the function 4-tuple the attacker may obtain (m_3,B[],B[],x_2).
+attacker((m_3,B[],B[],x_2)).
+
+7. The message (m_3,B[],B[],x_2) that the attacker may have by 6 may be received at input {12}.
+So the message (m_3,B[],B[],x_2,senc((nb_2,m_3,B[],B[]),lt(B[]))) may be sent to the attacker at output {14}.
+attacker((m_3,B[],B[],x_2,senc((nb_2,m_3,B[],B[]),lt(B[])))).
+
+8. By 7, the attacker may know (m_3,B[],B[],x_2,senc((nb_2,m_3,B[],B[]),lt(B[]))).
+Using the function 5-proj-5-tuple the attacker may obtain senc((nb_2,m_3,B[],B[]),lt(B[])).
+attacker(senc((nb_2,m_3,B[],B[]),lt(B[]))).
+
+9. The message (m_3,B[],B[],x_3) that the attacker may have by 4 may be received at input {12}.
+So the message (m_3,B[],B[],x_3,senc((nb_3,m_3,B[],B[]),lt(B[]))) may be sent to the attacker at output {14}.
+attacker((m_3,B[],B[],x_3,senc((nb_3,m_3,B[],B[]),lt(B[])))).
+
+10. By 9, the attacker may know (m_3,B[],B[],x_3,senc((nb_3,m_3,B[],B[]),lt(B[]))).
+Using the function 5-proj-5-tuple the attacker may obtain senc((nb_3,m_3,B[],B[]),lt(B[])).
+attacker(senc((nb_3,m_3,B[],B[]),lt(B[]))).
+
+11. By 3, the attacker may know m_3.
+By 2, the attacker may know B[].
+By 2, the attacker may know B[].
+By 10, the attacker may know senc((nb_3,m_3,B[],B[]),lt(B[])).
+By 8, the attacker may know senc((nb_2,m_3,B[],B[]),lt(B[])).
+Using the function 5-tuple the attacker may obtain (m_3,B[],B[],senc((nb_3,m_3,B[],B[]),lt(B[])),senc((nb_2,m_3,B[],B[]),lt(B[]))).
+attacker((m_3,B[],B[],senc((nb_3,m_3,B[],B[]),lt(B[])),senc((nb_2,m_3,B[],B[]),lt(B[])))).
+
+12. The message (m_3,B[],B[],senc((nb_3,m_3,B[],B[]),lt(B[])),senc((nb_2,m_3,B[],B[]),lt(B[]))) that the attacker may have by 11 may be received at input {20}.
+So the message (m_3,senc((nb_3,k2b(kab_3)),lt(B[])),senc((nb_2,k2b(kab_3)),lt(B[]))) may be sent to the attacker at output {24}.
+attacker((m_3,senc((nb_3,k2b(kab_3)),lt(B[])),senc((nb_2,k2b(kab_3)),lt(B[])))).
+
+13. By 12, the attacker may know (m_3,senc((nb_3,k2b(kab_3)),lt(B[])),senc((nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 2-proj-3-tuple the attacker may obtain senc((nb_3,k2b(kab_3)),lt(B[])).
+attacker(senc((nb_3,k2b(kab_3)),lt(B[]))).
+
+14. The attacker has some term xa_1.
+attacker(xa_1).
+
+15. By 3, the attacker may know m_3.
+By 14, the attacker may know xa_1.
+By 13, the attacker may know senc((nb_3,k2b(kab_3)),lt(B[])).
+Using the function 3-tuple the attacker may obtain (m_3,xa_1,senc((nb_3,k2b(kab_3)),lt(B[]))).
+attacker((m_3,xa_1,senc((nb_3,k2b(kab_3)),lt(B[])))).
+
+16. The message (m_3,B[],B[],x_3) that the attacker may have by 4 may be received at input {12}.
+The message (m_3,xa_1,senc((nb_3,k2b(kab_3)),lt(B[]))) that the attacker may have by 15 may be received at input {15}.
+So event AcceptB(k2b(kab_3)) may be executed at {17}.
+event(AcceptB(k2b(kab_3))).
+
+17. By 16, event(AcceptB(k2b(kab_3))).
+The goal is reached, represented in the following fact:
+event(AcceptB(k2b(kab_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+in(c, (a_3,B,B,a_4)) at {12} in copy a_5
+
+new nb: bitstring creating nb_4 at {13} in copy a_5
+
+out(c, (~M,~M_1,~M_2,~M_3,~M_4)) with ~M = a_3, ~M_1 = B, ~M_2 = B, ~M_3 = a_4, ~M_4 = senc((nb_4,a_3,B,B),lt(B)) at {14} in copy a_5
+
+in(c, (a_3,B,B,a_6)) at {12} in copy a_7
+
+new nb: bitstring creating nb_5 at {13} in copy a_7
+
+out(c, (~M_5,~M_6,~M_7,~M_8,~M_9)) with ~M_5 = a_3, ~M_6 = B, ~M_7 = B, ~M_8 = a_6, ~M_9 = senc((nb_5,a_3,B,B),lt(B)) at {14} in copy a_7
+
+in(c, (a_3,B,B,~M_9,~M_4)) with ~M_9 = senc((nb_5,a_3,B,B),lt(B)), ~M_4 = senc((nb_4,a_3,B,B),lt(B)) at {20} in copy a_8
+
+new kab_2: key creating kab_4 at {23} in copy a_8
+
+out(c, (~M_10,~M_11,~M_12)) with ~M_10 = a_3, ~M_11 = senc((nb_5,k2b(kab_4)),lt(B)), ~M_12 = senc((nb_4,k2b(kab_4)),lt(B)) at {24} in copy a_8
+
+in(c, (a_3,a_9,~M_11)) with ~M_11 = senc((nb_5,k2b(kab_4)),lt(B)) at {15} in copy a_7
+
+event AcceptB(k2b(kab_4)) at {17} in copy a_7 (goal)
+
+The event AcceptB(k2b(kab_4)) is executed at {17} in copy a_7.
+A trace has been found.
+RESULT not event(AcceptB(x_2)) is false.
+-- Query not (event(AcceptA(x_2)) && event(AcceptB(x_2))) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(AcceptA(x_2)) && event(AcceptB(x_2)))
+goal reachable: attacker(x_2) -> event(AcceptA(k2b(kab_3))) && event(AcceptB(k2b(kab_3)))
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,A[],B[]),lt(B[])),x_1 = senc((na_2,m_3,A[],B[]),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+m_3 = m[!1 = @sid]
+nb_2 = nb[x = x_2,a_1 = A[],m_1 = m_3,!1 = @sid_1]
+na_2 = na[!1 = @sid]
+kab_3 = kab_2[y_2 = senc((nb_2,m_3,A[],B[]),lt(B[])),x_1 = senc((na_2,m_3,A[],B[]),lt(A[])),b_2 = B[],a_2 = A[],m_2 = m_3,!1 = @sid_2]
+
+1. We assume as hypothesis that
+attacker(x_2).
+
+2. The attacker initially knows B[].
+attacker(B[]).
+
+3. The attacker initially knows A[].
+attacker(A[]).
+
+4. The message (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))) may be sent to the attacker at output {6}.
+attacker((m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])))).
+
+5. By 4, the attacker may know (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))).
+Using the function 1-proj-4-tuple the attacker may obtain m_3.
+attacker(m_3).
+
+6. By 5, the attacker may know m_3.
+By 3, the attacker may know A[].
+By 2, the attacker may know B[].
+By 1, the attacker may know x_2.
+Using the function 4-tuple the attacker may obtain (m_3,A[],B[],x_2).
+attacker((m_3,A[],B[],x_2)).
+
+7. The message (m_3,A[],B[],x_2) that the attacker may have by 6 may be received at input {12}.
+So the message (m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[]))) may be sent to the attacker at output {14}.
+attacker((m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[])))).
+
+8. By 7, the attacker may know (m_3,A[],B[],x_2,senc((nb_2,m_3,A[],B[]),lt(B[]))).
+Using the function 5-proj-5-tuple the attacker may obtain senc((nb_2,m_3,A[],B[]),lt(B[])).
+attacker(senc((nb_2,m_3,A[],B[]),lt(B[]))).
+
+9. By 4, the attacker may know (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[]))).
+Using the function 4-proj-4-tuple the attacker may obtain senc((na_2,m_3,A[],B[]),lt(A[])).
+attacker(senc((na_2,m_3,A[],B[]),lt(A[]))).
+
+10. By 5, the attacker may know m_3.
+By 3, the attacker may know A[].
+By 2, the attacker may know B[].
+By 9, the attacker may know senc((na_2,m_3,A[],B[]),lt(A[])).
+By 8, the attacker may know senc((nb_2,m_3,A[],B[]),lt(B[])).
+Using the function 5-tuple the attacker may obtain (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[]))).
+attacker((m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[])))).
+
+11. The message (m_3,A[],B[],senc((na_2,m_3,A[],B[]),lt(A[])),senc((nb_2,m_3,A[],B[]),lt(B[]))) that the attacker may have by 10 may be received at input {20}.
+So the message (m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[]))) may be sent to the attacker at output {24}.
+attacker((m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[])))).
+
+12. By 11, the attacker may know (m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 3-proj-3-tuple the attacker may obtain senc((nb_2,k2b(kab_3)),lt(B[])).
+attacker(senc((nb_2,k2b(kab_3)),lt(B[]))).
+
+13. The attacker has some term xa_1.
+attacker(xa_1).
+
+14. By 5, the attacker may know m_3.
+By 13, the attacker may know xa_1.
+By 12, the attacker may know senc((nb_2,k2b(kab_3)),lt(B[])).
+Using the function 3-tuple the attacker may obtain (m_3,xa_1,senc((nb_2,k2b(kab_3)),lt(B[]))).
+attacker((m_3,xa_1,senc((nb_2,k2b(kab_3)),lt(B[])))).
+
+15. The message (m_3,A[],B[],x_2) that the attacker may have by 6 may be received at input {12}.
+The message (m_3,xa_1,senc((nb_2,k2b(kab_3)),lt(B[]))) that the attacker may have by 14 may be received at input {15}.
+So event AcceptB(k2b(kab_3)) may be executed at {17}.
+event(AcceptB(k2b(kab_3))).
+
+16. By 11, the attacker may know (m_3,senc((na_2,k2b(kab_3)),lt(A[])),senc((nb_2,k2b(kab_3)),lt(B[]))).
+Using the function 2-proj-3-tuple the attacker may obtain senc((na_2,k2b(kab_3)),lt(A[])).
+attacker(senc((na_2,k2b(kab_3)),lt(A[]))).
+
+17. By 5, the attacker may know m_3.
+By 16, the attacker may know senc((na_2,k2b(kab_3)),lt(A[])).
+Using the function 2-tuple the attacker may obtain (m_3,senc((na_2,k2b(kab_3)),lt(A[]))).
+attacker((m_3,senc((na_2,k2b(kab_3)),lt(A[])))).
+
+18. The message (m_3,senc((na_2,k2b(kab_3)),lt(A[]))) that the attacker may have by 17 may be received at input {7}.
+So event AcceptA(k2b(kab_3)) may be executed at {9}.
+event(AcceptA(k2b(kab_3))).
+
+19. By 18, event(AcceptA(k2b(kab_3))).
+By 15, event(AcceptB(k2b(kab_3))).
+The goals are reached, combined in the following fact:
+event(AcceptA(k2b(kab_3))) && event(AcceptB(k2b(kab_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new m: bitstring creating m_4 at {4} in copy a_3
+
+new na: bitstring creating na_3 at {5} in copy a_3
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = m_4, ~M_1 = A, ~M_2 = B, ~M_3 = senc((na_3,m_4,A,B),lt(A)) at {6} in copy a_3
+
+in(c, (~M,A,B,a_4)) with ~M = m_4 at {12} in copy a_5
+
+new nb: bitstring creating nb_3 at {13} in copy a_5
+
+out(c, (~M_4,~M_5,~M_6,~M_7,~M_8)) with ~M_4 = m_4, ~M_5 = A, ~M_6 = B, ~M_7 = a_4, ~M_8 = senc((nb_3,m_4,A,B),lt(B)) at {14} in copy a_5
+
+in(c, (~M,A,B,~M_3,~M_8)) with ~M = m_4, ~M_3 = senc((na_3,m_4,A,B),lt(A)), ~M_8 = senc((nb_3,m_4,A,B),lt(B)) at {20} in copy a_6
+
+new kab_2: key creating kab_4 at {23} in copy a_6
+
+out(c, (~M_9,~M_10,~M_11)) with ~M_9 = m_4, ~M_10 = senc((na_3,k2b(kab_4)),lt(A)), ~M_11 = senc((nb_3,k2b(kab_4)),lt(B)) at {24} in copy a_6
+
+in(c, (~M,~M_10)) with ~M = m_4, ~M_10 = senc((na_3,k2b(kab_4)),lt(A)) at {7} in copy a_3
+
+event AcceptA(k2b(kab_4)) at {9} in copy a_3 (goal)
+
+in(c, (~M,a_7,~M_11)) with ~M = m_4, ~M_11 = senc((nb_3,k2b(kab_4)),lt(B)) at {15} in copy a_5
+
+event AcceptB(k2b(kab_4)) at {17} in copy a_5 (goal)
+
+The event AcceptA(k2b(kab_4)) is executed at {9} in copy a_3.
+The event AcceptB(k2b(kab_4)) is executed at {17} in copy a_5.
+A trace has been found.
+RESULT not (event(AcceptA(x_2)) && event(AcceptB(x_2))) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(AcceptA(x_2)) is false.
+
+Query not event(AcceptB(x_2)) is false.
+
+Query not (event(AcceptA(x_2)) && event(AcceptB(x_2))) is false.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.007 seconds
+	Command being timed: "./scripts/OtwayRees/proverif/VariadicSymbol-Reachability.sh"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10044
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2576
+	Voluntary context switches: 30
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

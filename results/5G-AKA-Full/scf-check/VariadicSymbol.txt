@@ -1,0 +1,32 @@
+Wed Nov 25 12:53:42 PM CET 2026
+
+theory: test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy
+rules parsed: 25; opaque patterns: 474; pattern subterms: 988; seeds: 4165; related pairs: 11716
+lemmas and restrictions: 24 checked for KU polarity, 1 not knowledge-positive
+   not knowledge-positive (KU negative in a counterexample): executability_resync
+equational subterms: 20 abstracted (auto; 1 may collapse to a free term; 406 links between subterms under an equational symbol)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties, which excludes the lemmas listed above; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover
+Wed Nov 25 12:53:42 PM CET 2026
+	Command being timed: "./scripts/5G-AKA-Full/scf-check/VariadicSymbol.sh"
+	User time (seconds): 0.52
+	System time (seconds): 0.04
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 103104
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 28231
+	Voluntary context switches: 20981
+	Involuntary context switches: 231
+	Swaps: 0
+	File system inputs: 88
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

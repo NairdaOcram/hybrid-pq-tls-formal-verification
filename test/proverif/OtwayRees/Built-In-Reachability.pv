@@ -1,0 +1,49 @@
+(* Built-In-Reachability.pv: Built-In.pv with reachability queries only.
+   It checks that the honest roles can run to the end, so that a "true"
+   (secure) verdict for Built-In.pv is not vacuous. *)
+(* Otway-Rees, UNTAGGED, nested binary pairs (the "pair" encoding).
+   pair/2 is a [data] constructor (the attacker can project it) and every
+   tuple is right-nested, as in Tamarin: <x1,...,xn> = pair(x1, <x2,...,xn>).
+   Here (na, kab) and (na, m, a, b) unify with kab = pair(m, pair(a, b)). *)
+free c: channel.
+type key.
+fun pair(bitstring, bitstring): bitstring [data].
+fun senc(bitstring, key): bitstring.
+reduc forall x: bitstring, k: key; sdec(senc(x, k), k) = x.
+fun lt(bitstring): key [private].
+fun k2b(key): bitstring [data].
+free A, B: bitstring.
+
+event AcceptA(bitstring).
+event AcceptB(bitstring).
+(* Reachability (sanity) queries, replacing the two secrecy queries of the
+   original model; nothing else changes. ProVerif answers "false", with a
+   trace, when A (or B, or both with the same key) can finish a session. *)
+query x: bitstring; event(AcceptA(x)).
+query x: bitstring; event(AcceptB(x)).
+query x: bitstring; event(AcceptA(x)) && event(AcceptB(x)).
+
+let RoleA(a: bitstring, b: bitstring) =
+  new m: bitstring; new na: bitstring;
+  out(c, pair(m, pair(a, pair(b, senc(pair(na, pair(m, pair(a, b))), lt(a))))));
+  in(c, pair(=m, y: bitstring));
+  let pair(=na, kab: bitstring) = sdec(y, lt(a)) in
+  event AcceptA(kab).
+
+let RoleB(b: bitstring) =
+  in(c, pair(m: bitstring, pair(a: bitstring, pair(=b, x: bitstring))));
+  new nb: bitstring;
+  out(c, pair(m, pair(a, pair(b, pair(x, senc(pair(nb, pair(m, pair(a, b))), lt(b)))))));
+  in(c, pair(=m, pair(xa: bitstring, y: bitstring)));
+  let pair(=nb, kab: bitstring) = sdec(y, lt(b)) in
+  event AcceptB(kab);
+  out(c, pair(m, xa)).
+
+let RoleS =
+  in(c, pair(m: bitstring, pair(a: bitstring, pair(b: bitstring, pair(x: bitstring, y: bitstring)))));
+  let pair(na: bitstring, pair(=m, pair(=a, =b))) = sdec(x, lt(a)) in
+  let pair(nb: bitstring, pair(=m, pair(=a, =b))) = sdec(y, lt(b)) in
+  new kab: key;
+  out(c, pair(m, pair(senc(pair(na, k2b(kab)), lt(a)), senc(pair(nb, k2b(kab)), lt(b))))).
+
+process (!RoleA(A, B)) | (!RoleB(B)) | (!RoleS)

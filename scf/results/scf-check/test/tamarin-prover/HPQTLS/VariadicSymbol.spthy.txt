@@ -1,0 +1,9 @@
+$ scf_check.py VariadicSymbol.spthy      (in test/tamarin-prover/HPQTLS; exit code 0)
+
+theory: VariadicSymbol.spthy
+rules parsed: 6; opaque patterns: 145; pattern subterms: 227; seeds: 384; related pairs: 709
+NOTE: symbols with a projection for every argument that --conc does not treat as concatenation (they stay as they are in both models): clientkeyexchange, serverhello, serverkeyexchange
+lemmas and restrictions: 8 checked for KU polarity, 0 not knowledge-positive
+equational subterms: 5 abstracted (auto; 2 may collapse to a free term; 15 links between subterms under an equational symbol)
+destructor applications in rules and lemmas: 1 (one narrowing step each)
+RESULT: structure-confusion free (SCF), vacuously -- no concatenation symbol or tuple occurs in the rules, so the flat and pair models coincide

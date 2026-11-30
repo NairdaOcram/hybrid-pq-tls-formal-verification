@@ -1,0 +1,249 @@
+Wed Nov 18 05:35:28 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory Toy] Theory loaded
+[Theory Toy] Theory translated
+[Theory Toy] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory Toy begin
+
+// Function signature and definition of the equational theory E
+
+functions: dec/2[destructor], enc/2, fst/1[destructor], pair/2,
+           snd/1[destructor]
+equations:
+    dec(enc(m, k), k) = m,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+heuristic: p
+
+
+
+
+
+
+
+
+
+lemma Auth:
+  all-traces
+  "∀ k #i. (Accept( k ) @ #i) ⇒ (∃ #j. (Honest( k ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ k #i. (Accept( k ) @ #i) ∧ ∀ #j. (Honest( k ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( State_111121111( ~sk, cypher, k ) ▶₀ #i )
+  case letkeyhsdeccyphersk_1_11112111
+  solve( !KU( enc(<k, 'hs'>, ~sk) ) @ #vk )
+    case c_enc
+    by solve( !KU( ~sk ) @ #vk.2 )
+  next
+    case newkey_0_11111
+    by contradiction /* from formulas */
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) Init[color=#ffffff, process="!", issapicrule]:
+   [ ] --[ Init( ) ]-> [ !Semistate_1( ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) p_1_[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1( ), Fr( ~sk.1 ) ]
+  --[ SharedKey( ~sk.1 ) ]->
+   [ !Semistate_1111( ~sk.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1( ), Fr( ~sk ) ]
+    --[ SharedKey( ~sk ) ]->
+     [ !Semistate_1111( ~sk ) ]
+  */
+
+rule (modulo E) newkey_0_11111[color=#ffffff, process="new key.1;",
+                               issapicrule]:
+   [ State_11111( ~sk.1 ), Fr( key.1 ) ]
+  --[ Honest( key.1 ) ]->
+   [ Out( enc(<key.1, 'hs'>, ~sk.1) ) ]
+
+  /*
+  rule (modulo AC) newkey_0_11111[color=#ffffff, process="new key.1;",
+                                  issapicrule]:
+     [ State_11111( ~sk ), Fr( key ) ]
+    --[ Honest( key ) ]->
+     [ Out( enc(<key, 'hs'>, ~sk) ) ]
+  */
+
+rule (modulo E) p_1_111[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_1111( ~sk.1 ) ]
+  -->
+   [ !Semistate_111121( ~sk.1 ), State_11111( ~sk.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_111[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_1111( ~sk ) ]
+    -->
+     [ !Semistate_111121( ~sk ), State_11111( ~sk ) ]
+  */
+
+rule (modulo E) p_1_11112[color=#ffffff, process="!", issapicrule]:
+   [ !Semistate_111121( ~sk.1 ), In( cypher.1 ) ]
+  -->
+   [ Let_111121111( dec(cypher.1, ~sk.1), ~sk.1, cypher.1 ) ]
+
+  /*
+  rule (modulo AC) p_1_11112[color=#ffffff, process="!", issapicrule]:
+     [ !Semistate_111121( ~sk ), In( cypher ) ]
+    -->
+     [ Let_111121111( z, ~sk, cypher ) ]
+    variants (modulo AC)
+    1. ~sk   = ~sk.5
+       cypher
+             = cypher.5
+       z     = dec(cypher.5, ~sk.5)
+    
+    2. ~sk   = ~x.5
+       cypher
+             = enc(x.6, ~x.5)
+       z     = x.6
+  */
+
+rule (modulo E) letkeyhsdeccyphersk_1_11112111[color=#ffffff,
+                                               process="let <key.2, 'hs'>=dec(cypher.1, ~sk.1)", issapicrule]:
+   [ Let_111121111( <key.2, 'hs'>, ~sk.1, cypher.1 ) ]
+  -->
+   [ State_111121111( ~sk.1, cypher.1, key.2 ) ]
+
+  /*
+  rule (modulo AC) letkeyhsdeccyphersk_1_11112111[color=#ffffff,
+                                                  process="let <key.2, 'hs'>=dec(cypher.1, ~sk.1)",
+                                                  issapicrule]:
+     [ Let_111121111( <key, 'hs'>, ~sk, cypher ) ]
+    -->
+     [ State_111121111( ~sk, cypher, key ) ]
+  */
+
+rule (modulo E) eventAcceptkey_0_111121111[color=#408065,
+                                           process="event Accept( key.2 );", issapicrule]:
+   [ State_111121111( ~sk.1, cypher.1, key.2 ) ]
+  --[ Accept( key.2 ) ]->
+   [ Out( 'accept' ) ]
+
+  /*
+  rule (modulo AC) eventAcceptkey_0_111121111[color=#408065,
+                                              process="event Accept( key.2 );", issapicrule]:
+     [ State_111121111( ~sk, cypher, key ) ]
+    --[ Accept( key ) ]->
+     [ Out( 'accept' ) ]
+  */
+
+restriction Restr_letkeyhsdeccyphersk_2_11112111_1:
+  "∀ x #NOW.
+    (Restr_letkeyhsdeccyphersk_2_11112111_1( x ) @ #NOW) ⇒
+    (∀ key. (<key, 'hs'> = x) ⇒ (⊥))"
+  // safety formula
+
+rule (modulo E) letkeyhsdeccyphersk_2_11112111[color=#ffffff,
+                                               process="let <key.2, 'hs'>=dec(cypher.1, ~sk.1)", issapicrule]:
+   [ Let_111121111( dec(cypher.1, ~sk.1), ~sk.1, cypher.1 ) ]
+  --[ Restr_letkeyhsdeccyphersk_2_11112111_1( dec(cypher.1, ~sk.1) ) ]->
+   [ State_111121112( ~sk.1, cypher.1 ) ]
+
+  /*
+  rule (modulo AC) letkeyhsdeccyphersk_2_11112111[color=#ffffff,
+                                                  process="let <key.2, 'hs'>=dec(cypher.1, ~sk.1)",
+                                                  issapicrule]:
+     [ Let_111121111( z, ~sk, cypher ) ]
+    --[ Restr_letkeyhsdeccyphersk_2_11112111_1( z ) ]->
+     [ State_111121112( ~sk, cypher ) ]
+    variants (modulo AC)
+    1. ~sk   = ~sk.5
+       cypher
+             = cypher.5
+       z     = dec(cypher.5, ~sk.5)
+    
+    2. ~sk   = ~x.5
+       cypher
+             = enc(x.6, ~x.5)
+       z     = x.6
+  */
+
+rule (modulo E) outabort_0_111121112[color=#408065,
+                                     process="out('abort');", issapicrule]:
+   [ State_111121112( ~sk.1, cypher.1 ) ] --> [ Out( 'abort' ) ]
+
+  /*
+  rule (modulo AC) outabort_0_111121112[color=#408065,
+                                        process="out('abort');", issapicrule]:
+     [ State_111121112( ~sk, cypher ) ] --> [ Out( 'abort' ) ]
+  */
+
+restriction single_session:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/SAPIC/toy-example/Built-In.spthy
+
+  processing time: 0.03s
+  
+  Auth (all-traces): verified (5 steps)
+
+==============================================================================
+Wed Nov 18 05:35:28 AM CET 2026
+	Command being timed: "./scripts/SAPIC/toy-example/tamarin-prover/Built-In/AllLemmas.sh"
+	User time (seconds): 0.05
+	System time (seconds): 0.01
+	Percent of CPU this job got: 142%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 59144
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12666
+	Voluntary context switches: 665
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

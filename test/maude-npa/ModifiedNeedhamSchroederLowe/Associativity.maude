@@ -1,0 +1,74 @@
+--- Modified Needham-Schroeder-Lowe (Cortier, Delaune, Lafourcade, JCS 2006, Sec. 3.1)
+---   1. A -> B : {A, Na}pk(B)
+---   2. B -> A : {[Na, Nb], B}pk(A)          (note the LEFT-nested pair)
+---   3. A -> B : {Nb}pk(B)
+--- The attack needs [[I,Nb],B] = [I,[Nb,B]], i.e. ASSOCIATIVE concatenation,
+--- and two type confusions (a name and a list occupy nonce fields). Nonce fields
+--- are therefore List-sorted here; agent names are Name-sorted.
+fmod PROTOCOL-EXAMPLE-SYMBOLS is
+    protecting DEFINITION-PROTOCOL-RULES .
+    sorts Name Nonce Key List Elem .
+    subsort Name Nonce < Elem .
+    subsort Elem < List .
+    subsort List Key < Msg .
+    subsort Name < Public .
+    ops a b i : -> Name .
+    op n : Name Fresh -> Nonce [frozen] .
+    op pk : Name Msg -> Msg [frozen] .
+    op sk : Name Msg -> Msg [frozen] .
+    op _;_ : List List -> List [frozen assoc] .
+endfm
+fmod PROTOCOL-EXAMPLE-ALGEBRAIC is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+    eq pk(A:Name, sk(A:Name, Z:Msg)) = Z:Msg [variant] .
+    eq sk(A:Name, pk(A:Name, Z:Msg)) = Z:Msg [variant] .
+endfm
+fmod PROTOCOL-SPECIFICATION is
+    protecting PROTOCOL-EXAMPLE-SYMBOLS .
+    protecting DEFINITION-PROTOCOL-RULES .
+    protecting DEFINITION-CONSTRAINTS-INPUT .
+    vars A B : Name .
+    vars NA NB : List .
+    vars X Y : List .
+    var E : Elem .
+    var Z : Msg .
+    vars r r' : Fresh .
+    eq STRANDS-DOLEVYAO =
+        :: nil :: [ nil | -(E ; X), +(E), nil ] &
+        :: nil :: [ nil | -(X ; E), +(E), nil ] &
+        :: nil :: [ nil | -(X ; E ; Y), +(E), nil ] &
+        :: nil :: [ nil | -(X), -(Y), +(X ; Y), nil ] &
+        :: nil :: [ nil | -(Z), +(pk(A, Z)), nil ] &
+        :: nil :: [ nil | -(Z), +(sk(i, Z)), nil ] &
+        :: r ::   [ nil | +(n(i,r)), nil ] &
+        :: nil :: [ nil | +(A), nil ]
+    [nonexec] .
+    eq STRANDS-PROTOCOL =
+        :: r ::
+        [ nil | +(pk(B, A ; n(A,r))),
+                -(pk(A, n(A,r) ; NB ; B)),
+                +(pk(B, NB)), nil ]
+        &
+        :: r ::
+        [ nil | -(pk(B, A ; NA)),
+                +(pk(A, NA ; n(B,r) ; B)),
+                -(pk(B, n(B,r))), nil ]
+    [nonexec] .
+    --- 0: authentication of the initiator: b finishes a responder run with a,
+    ---    but a never ran an initiator session with b
+    eq ATTACK-STATE(0)
+      = :: r ::
+        [ nil, -(pk(b, a ; NA)),
+               +(pk(a, NA ; n(b,r) ; b)),
+               -(pk(b, n(b,r))) | nil ]
+        || empty
+        || nil
+        || nil
+        || never(:: r' ::
+                 [ nil | +(pk(b, a ; n(a,r'))),
+                         -(pk(a, n(a,r') ; n(b,r) ; b)),
+                         +(pk(b, n(b,r))), nil ]
+                 & S:StrandSet || K:IntruderKnowledge)
+    [nonexec] .
+endfm
+select MAUDE-NPA .

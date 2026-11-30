@@ -1,0 +1,191 @@
+Mon Nov  9 03:17:12 AM CET 2026
+
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	     Maude 3.5 built: Sep 25 2024 12:00:00
+	     Copyright 1997-2024 SRI International
+		   Mon Nov  9 03:17:12 2026
+Advisory: "maude-npa.maude", line 14352 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14376 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14392 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M:Msg))))
+    are bound before the matching takes place.
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 69858461 in 18540ms cpu (18539ms real) (3767986 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 2193035 in 628ms cpu (628ms real) (3492093 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 2820218 in 916ms cpu (914ms real) (3078840 rewrites/second)
+result Summary: States>> 5 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 9486638 in 2820ms cpu (2820ms real) (3364056 rewrites/second)
+result Summary: States>> 10 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 27159916 in 8396ms cpu (8395ms real) (3234863 rewrites/second)
+result Summary: States>> 16 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 47940574 in 13296ms cpu (13296ms real) (3605638 rewrites/second)
+result Summary: States>> 18 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 77988858 in 22176ms cpu (22176ms real) (3516813 rewrites/second)
+result Summary: States>> 19 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 97071218 in 26016ms cpu (26015ms real) (3731212 rewrites/second)
+result Summary: States>> 19 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(0, 7) .
+rewrites: 1695 in 0ms cpu (0ms real) (~ rewrites/second)
+result ShortIdSystem: < 1 . 15 . 3 . 2 . 16 . 2 . 1 . 1 > (
+:: #1:Fresh ::
+[ nil | 
+   +(a), 
+   -(e(mkey(b, s), f2(a, n(b, #2:Fresh)))), 
+   +(f4(a, b, n(a, #1:Fresh), e(mkey(b, s), f2(a, n(b, #2:Fresh))))), 
+   -(e(mkey(a, s), f4(n(a, #1:Fresh), b, seskey(a, b, #0:Fresh), e(mkey(b, s),
+    f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))))), 
+   +(e(mkey(b, s), f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))), 
+   -(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+   +(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), nil]  & 
+:: #0:Fresh ::
+[ nil | 
+   -(f4(a, b, n(a, #1:Fresh), e(mkey(b, s), f2(a, n(b, #2:Fresh))))), 
+   +(e(mkey(a, s), f4(n(a, #1:Fresh), b, seskey(a, b, #0:Fresh), e(mkey(b, s),
+    f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))))), nil]  & 
+:: #2:Fresh, #3:Fresh ::
+[ nil | 
+   -(a), 
+   +(e(mkey(b, s), f2(a, n(b, #2:Fresh)))), 
+   -(e(mkey(b, s), f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))), 
+   +(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+   -(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), nil] )
+| 
+e(mkey(a, s), f4(n(a, #1:Fresh), b, seskey(a, b, #0:Fresh), e(mkey(b, s), f3(
+    seskey(a, b, #0:Fresh), n(b, #2:Fresh), a)))) !inI,
+e(mkey(b, s), f2(a, n(b, #2:Fresh))) !inI,
+e(mkey(b, s), f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a)) !inI,
+e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh))) !inI,
+e(seskey(a, b, #0:Fresh), n(b, #3:Fresh)) !inI,
+f4(a, b, n(a, #1:Fresh), e(mkey(b, s), f2(a, n(b, #2:Fresh)))) !inI
+| 
+-(a), 
++(e(mkey(b, s), f2(a, n(b, #2:Fresh)))), 
++(a), 
+-(e(mkey(b, s), f2(a, n(b, #2:Fresh)))), 
++(f4(a, b, n(a, #1:Fresh), e(mkey(b, s), f2(a, n(b, #2:Fresh))))), 
+-(f4(a, b, n(a, #1:Fresh), e(mkey(b, s), f2(a, n(b, #2:Fresh))))), 
++(e(mkey(a, s), f4(n(a, #1:Fresh), b, seskey(a, b, #0:Fresh), e(mkey(b, s), f3(
+    seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))))), 
+-(e(mkey(a, s), f4(n(a, #1:Fresh), b, seskey(a, b, #0:Fresh), e(mkey(b, s), f3(
+    seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))))), 
++(e(mkey(b, s), f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))), 
+-(e(mkey(b, s), f3(seskey(a, b, #0:Fresh), n(b, #2:Fresh), a))), 
++(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
+-(e(seskey(a, b, #0:Fresh), n(b, #3:Fresh))), 
++(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh)))), 
+-(e(seskey(a, b, #0:Fresh), p(n(b, #3:Fresh))))
+| 
+nil
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+rewrites: 110592607 in 32340ms cpu (32342ms real) (3419684 rewrites/second)
+result Summary: States>> 19 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+rewrites: 69445350 in 19580ms cpu (19577ms real) (3546749 rewrites/second)
+result Summary: States>> 16 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 10) .
+rewrites: 89294423 in 23396ms cpu (23398ms real) (3816653 rewrites/second)
+result Summary: States>> 14 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 11) .
+rewrites: 45512365 in 13112ms cpu (13112ms real) (3471046 rewrites/second)
+result Summary: States>> 9 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 12) .
+rewrites: 45933820 in 12240ms cpu (12239ms real) (3752763 rewrites/second)
+result Summary: States>> 11 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 13) .
+rewrites: 68240921 in 19276ms cpu (19275ms real) (3540201 rewrites/second)
+result Summary: States>> 14 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 14) .
+rewrites: 95454561 in 24164ms cpu (24163ms real) (3950279 rewrites/second)
+result Summary: States>> 11 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 15) .
+rewrites: 33987013 in 9628ms cpu (9626ms real) (3530017 rewrites/second)
+result Summary: States>> 4 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 16) .
+rewrites: 4343740 in 1028ms cpu (1027ms real) (4225428 rewrites/second)
+result Summary: States>> 3 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 17) .
+rewrites: 5710011 in 1832ms cpu (1832ms real) (3116818 rewrites/second)
+result Summary: States>> 2 Solutions>> 2
+Bye.
+Mon Nov  9 03:21:22 AM CET 2026
+	Command being timed: "./scripts/AmendedNeedhamSchroeder/maude-npa/VariadicUntyped/RegularExecution.sh"
+	User time (seconds): 249.48
+	System time (seconds): 0.19
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:09.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 982156
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 254008
+	Voluntary context switches: 15
+	Involuntary context switches: 1187
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,158 @@
+Fri Nov 27 01:22:21 PM CET 2026
+
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}let a: bitstring = A in
+    {3}let b: bitstring = B in
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {6}out(c, func4(m,a,b,senc(func4(na,m,a,b),lt(a))));
+    {7}in(c, z: bitstring);
+    {8}if (get1func2(z) = m) then
+    {9}let y: bitstring = get2func2(z) in
+    {10}let w: bitstring = sdec(y,lt(a)) in
+    {11}if (get1func2(w) = na) then
+    {12}let kab: bitstring = get2func2(w) in
+    {13}event AcceptA(kab)
+) | (
+    {14}!
+    {15}let b_1: bitstring = B in
+    {16}in(c, z_1: bitstring);
+    {17}let m_1: bitstring = get1func4(z_1) in
+    {18}let a_1: bitstring = get2func4(z_1) in
+    {19}if (get3func4(z_1) = b_1) then
+    {20}let x: bitstring = get4func4(z_1) in
+    {21}new nb: bitstring;
+    {22}out(c, func5(m_1,a_1,b_1,x,senc(func4(nb,m_1,a_1,b_1),lt(b_1))));
+    {23}in(c, z2: bitstring);
+    {24}if (get1func3(z2) = m_1) then
+    {25}let xa: bitstring = get2func3(z2) in
+    {26}let y_1: bitstring = get3func3(z2) in
+    {27}let w_1: bitstring = sdec(y_1,lt(b_1)) in
+    {28}if (get1func2(w_1) = nb) then
+    {29}let kab_1: bitstring = get2func2(w_1) in
+    {30}event AcceptB(kab_1);
+    {31}out(c, func2(m_1,xa))
+) | (
+    {32}!
+    {33}in(c, z_2: bitstring);
+    {34}let m_2: bitstring = get1func5(z_2) in
+    {35}let a_2: bitstring = get2func5(z_2) in
+    {36}let b_2: bitstring = get3func5(z_2) in
+    {37}let x_1: bitstring = get4func5(z_2) in
+    {38}let y_2: bitstring = get5func5(z_2) in
+    {39}let u: bitstring = sdec(x_1,lt(a_2)) in
+    {40}let na_1: bitstring = get1func4(u) in
+    {41}if (get2func4(u) = m_2) then
+    {42}if (get3func4(u) = a_2) then
+    {43}if (get4func4(u) = b_2) then
+    {44}let v: bitstring = sdec(y_2,lt(b_2)) in
+    {45}let nb_1: bitstring = get1func4(v) in
+    {46}if (get2func4(v) = m_2) then
+    {47}if (get3func4(v) = a_2) then
+    {48}if (get4func4(v) = b_2) then
+    {49}new kab_2: key;
+    {50}out(c, func3(m_2,senc(func2(na_1,k2b(kab_2)),lt(a_2)),senc(func2(nb_1,k2b(kab_2)),lt(b_2))))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {4}new m: bitstring;
+    {5}new na: bitstring;
+    {3}let b: bitstring = B in
+    {2}let a: bitstring = A in
+    {6}out(c, func4(m,a,b,senc(func4(na,m,a,b),lt(a))));
+    {7}in(c, z: bitstring);
+    {8}if (get1func2(z) = m) then
+    {9}let y: bitstring = get2func2(z) in
+    {10}let w: bitstring = sdec(y,lt(a)) in
+    {11}if (get1func2(w) = na) then
+    {12}let kab: bitstring = get2func2(w) in
+    {13}event AcceptA(kab)
+) | (
+    {14}!
+    {16}in(c, z_1: bitstring);
+    {17}let m_1: bitstring = get1func4(z_1) in
+    {18}let a_1: bitstring = get2func4(z_1) in
+    {15}let b_1: bitstring = B in
+    {19}if (get3func4(z_1) = b_1) then
+    {20}let x: bitstring = get4func4(z_1) in
+    {21}new nb: bitstring;
+    {22}out(c, func5(m_1,a_1,b_1,x,senc(func4(nb,m_1,a_1,b_1),lt(b_1))));
+    {23}in(c, z2: bitstring);
+    {24}if (get1func3(z2) = m_1) then
+    {25}let xa: bitstring = get2func3(z2) in
+    {26}let y_1: bitstring = get3func3(z2) in
+    {27}let w_1: bitstring = sdec(y_1,lt(b_1)) in
+    {28}if (get1func2(w_1) = nb) then
+    {29}let kab_1: bitstring = get2func2(w_1) in
+    {30}event AcceptB(kab_1);
+    {31}out(c, func2(m_1,xa))
+) | (
+    {32}!
+    {33}in(c, z_2: bitstring);
+    {34}let m_2: bitstring = get1func5(z_2) in
+    {35}let a_2: bitstring = get2func5(z_2) in
+    {36}let b_2: bitstring = get3func5(z_2) in
+    {37}let x_1: bitstring = get4func5(z_2) in
+    {38}let y_2: bitstring = get5func5(z_2) in
+    {39}let u: bitstring = sdec(x_1,lt(a_2)) in
+    {40}let na_1: bitstring = get1func4(u) in
+    {41}if (get2func4(u) = m_2) then
+    {42}if (get3func4(u) = a_2) then
+    {43}if (get4func4(u) = b_2) then
+    {44}let v: bitstring = sdec(y_2,lt(b_2)) in
+    {45}let nb_1: bitstring = get1func4(v) in
+    {46}if (get2func4(v) = m_2) then
+    {47}if (get3func4(v) = a_2) then
+    {48}if (get4func4(v) = b_2) then
+    {49}new kab_2: key;
+    {50}out(c, func3(m_2,senc(func2(na_1,k2b(kab_2)),lt(a_2)),senc(func2(nb_1,k2b(kab_2)),lt(b_2))))
+)
+
+-- Query not (event(AcceptA(x_2)) && attacker(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(AcceptA(x_2)) && attacker(x_2))
+RESULT not (event(AcceptA(x_2)) && attacker(x_2)) is true.
+-- Query not (event(AcceptB(x_2)) && attacker(x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(AcceptB(x_2)) && attacker(x_2))
+RESULT not (event(AcceptB(x_2)) && attacker(x_2)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not (event(AcceptA(x_2)) && attacker(x_2)) is true.
+
+Query not (event(AcceptB(x_2)) && attacker(x_2)) is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.007 seconds
+	Command being timed: "./scripts/OtwayRees/proverif/VariadicSymbol-FixedArity-Destructors.sh"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2679
+	Voluntary context switches: 31
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

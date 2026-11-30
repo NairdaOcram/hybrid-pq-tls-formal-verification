@@ -1,0 +1,71 @@
+Wed Nov 11 11:38:48 AM CET 2026
+
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/nsl-no_as-untagged/Built-In.spthy
+  processing time: 5.84s
+  source (all-traces): verified (40 steps)
+  secrecy (all-traces): verified (244 steps)
+  sanity1 (exists-trace): verified (8 steps)
+  sanity2 (exists-trace): verified (9 steps)
+--- proverif SAPIC-Reencoded/nsl-no_as-untagged/Built-In.pv
+RESULT not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) is true.
+RESULT not event(eSessionA(pka,pkb,k))@t1 is false.
+RESULT not event(eSessionB(pka,pkb,k))@t1 is false.
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/nsl-no_as-untagged/VariadicSymbol.spthy
+  processing time: 14.17s
+  source (all-traces): falsified - found trace (10 steps)
+  secrecy (all-traces): verified (259 steps)
+  sanity1 (exists-trace): verified (9 steps)
+  sanity2 (exists-trace): verified (11 steps)
+--- proverif SAPIC-Reencoded/nsl-no_as-untagged/VariadicSymbol.pv
+RESULT not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) is true.
+RESULT not event(eSessionA(pka,pkb,k))@t1 is false.
+RESULT not event(eSessionB(pka,pkb,k))@t1 is false.
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/nsl-no_as-untagged/HeadTail.spthy
+  processing time: 16.81s
+  source (all-traces): falsified - found trace (14 steps)
+  secrecy (all-traces): verified (259 steps)
+  sanity1 (exists-trace): verified (10 steps)
+  sanity2 (exists-trace): verified (11 steps)
+--- proverif SAPIC-Reencoded/nsl-no_as-untagged/HeadTail.pv
+RESULT not (event(eSessionA(pka,pkb,k))@t1 && event(eHonestA(pka))@i1 && event(eHonestB(pkb))@i2 && attacker(k)@t2) is true.
+RESULT not event(eSessionA(pka,pkb,k))@t1 is false.
+RESULT not event(eSessionB(pka,pkb,k))@t1 is false.
+
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/OTP/Built-In.spthy
+  processing time: 5.26s
+  reachV (exists-trace): verified (4 steps)
+  secrecy_key (all-traces): verified (8 steps)
+  key_ex (all-traces): verified (17 steps)
+  secrecy_ex (all-traces): verified (11 steps)
+  unic (all-traces): verified (2 steps)
+  secrecy_chall (all-traces): verified (62 steps)
+  valid (all-traces): verified (55 steps)
+  unic_2 (all-traces): verified (8 steps)
+--- proverif SAPIC-Reencoded/OTP/Built-In.pv
+Error: this term has type bitstring but should have type channel.
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/OTP/VariadicSymbol.spthy
+  processing time: 5.64s
+  reachV (exists-trace): verified (4 steps)
+  secrecy_key (all-traces): verified (8 steps)
+  key_ex (all-traces): verified (24 steps)
+  secrecy_ex (all-traces): verified (11 steps)
+  unic (all-traces): verified (2 steps)
+  secrecy_chall (all-traces): verified (62 steps)
+  valid (all-traces): verified (68 steps)
+  unic_2 (all-traces): verified (8 steps)
+--- proverif SAPIC-Reencoded/OTP/VariadicSymbol.pv
+Error: this term has type bitstring but should have type channel.
+--- tamarin-prover --prove --derivcheck-timeout=0 SAPIC-Reencoded/OTP/HeadTail.spthy
+  processing time: 5.60s
+  reachV (exists-trace): verified (4 steps)
+  secrecy_key (all-traces): verified (8 steps)
+  key_ex (all-traces): verified (24 steps)
+  secrecy_ex (all-traces): verified (11 steps)
+  unic (all-traces): verified (2 steps)
+  secrecy_chall (all-traces): verified (62 steps)
+  valid (all-traces): verified (68 steps)
+  unic_2 (all-traces): verified (8 steps)
+--- proverif SAPIC-Reencoded/OTP/HeadTail.pv
+Error: this term has type bitstring but should have type channel.
+
+Wed Nov 11 11:39:41 AM CET 2026

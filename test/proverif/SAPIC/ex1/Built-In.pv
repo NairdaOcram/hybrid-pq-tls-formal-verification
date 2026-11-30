@@ -1,0 +1,87 @@
+type skey.
+free att:channel.
+free stest:bitstring.
+fun bij(bitstring):bitstring.
+fun kdf(bitstring):skey.
+fun pair(bitstring,bitstring):bitstring.
+fun senc(bitstring,skey):bitstring.
+fun unbij(bitstring):bitstring.
+event eReceived(bitstring).
+event eSecret(bitstring).
+equation forall x:bitstring;   bij(unbij(x)) = x.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:bitstring, x_2:skey;   sdec(senc(x_1, x_2), x_2) = x_1.
+(* This query was added manualy, and the other one automatically from the lemmas. *)
+ query x:bitstring; event(eSecret(x)) && (attacker(x)).
+ 
+(*secret*)
+query x:bitstring, i:time, j:time;
+ (event(eSecret( x ))@i) && (attacker( x )@j)
+.
+(*received*)
+query x:bitstring, i:time; event(eReceived( x ))@i .
+let P(sk_2:skey)=
+    new a_2:bitstring;
+    event eSecret( a_2 );
+    out(att,senc((a_2, stest), sk_2)).
+let Q(m_3:bitstring, sk_2:skey)=
+    in(att,m_4:bitstring);
+    let (md_2:bitstring, =stest)=sdec(m_4, sk_2) in
+    event eReceived( md_2 ).
+
+
+process
+    new sk_2:skey;
+    ((new a_2:bitstring;
+      event eSecret( a_2 );
+      out(att,senc((a_2, stest), sk_2)))
+   | (in(att,m_2:bitstring);
+      let (md_2:bitstring, =stest)=sdec(m_2, sk_2) in
+      event eReceived( md_2 )))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `secret' references action 
+    fact "Secret" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `received' references action 
+    fact "Received" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `secret' references action 
+    fact "Secret" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `received' references action 
+    fact "Received" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

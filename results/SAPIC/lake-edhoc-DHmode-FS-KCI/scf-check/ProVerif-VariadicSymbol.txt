@@ -1,0 +1,37 @@
+Wed Nov 25 12:53:43 PM CET 2026
+
+model: test/proverif/SAPIC/lake-edhoc-DHmode-FS-KCI/VariadicSymbol.pv
+process paths: 70 in 5 roles; opaque patterns: 201; pool after saturation: 266; pairs checked: 1571
+queries and lemmas: 7 checked for attacker polarity, 0 not knowledge-positive
+equational subterms: 20 abstracted (auto; 7 may collapse to a free term; 66 links between subterms under an equational symbol)
+RESULT: 2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [I2] func3(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.7@I2, p.8@I2)), senc(func3(pk(x_2.16@I2), sign(func4(pk(x_2.16@I2), hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.7@I2, p.8@I2)), p.14@I2, senc(func3(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.7@I2, p.8@I2)), pk(x_2.16@I2), p.14@I2), hkdfexpand(hkdfextract('snull', th2@I2), func2(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.7@I2, p.8@I2)), 'sTagK_2m')))), x_2.16@I2), p.14@I2), hkdfexpand(hkdfextract('snull', th2@I2), func2(hash(func7('sm2', @th1@I2, 'sC_I', 'sAD', 'sC_I', p.7@I2, p.8@I2)), 'sTagK_2e'))), p.8@I2)
+   [R] func7(p.29@R, p.30@R, p.31@R, p.32@R, p.31@R, @th11@R, 'sC_R')
+   pair instance: <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), senc(<pk(v5), sign(<pk(v5), hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), v6, senc(<hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), pk(v5), v6>, hkdfexpand(hkdfextract('snull', v7), <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2m'>))>, v5), v6>, hkdfexpand(hkdfextract('snull', v7), <hash(<'sm2', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2e'>)), v2, v3, v2, @v4, 'sC_R'>   (related through: I2 / R)
+ - [I1] func3(hash(func7('sm1', @th5@I1, 'sC_I', 'sAD', 'sC_I', p.20@I1, p.21@I1)), senc(func3(p.25@I1, senc(func3(hash(func7('sm1', @th5@I1, 'sC_I', 'sAD', 'sC_I', p.20@I1, p.21@I1)), p.25@I1, p.27@I1), hkdfexpand(hkdfextract(hkdfextract('snull', th6@I1), th7@I1), func2(hash(func7('sm1', @th5@I1, 'sC_I', 'sAD', 'sC_I', p.20@I1, p.21@I1)), 'sTagK_2m'))), p.27@I1), hkdfexpand(hkdfextract('snull', th6@I1), func2(hash(func7('sm1', @th5@I1, 'sC_I', 'sAD', 'sC_I', p.20@I1, p.21@I1)), 'sTagK_2e'))), p.21@I1)
+   [R] func7(p.29@R, p.30@R, p.31@R, p.32@R, p.31@R, @th11@R, 'sC_R')
+   pair instance: <hash(<'sm1', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), senc(<v5, senc(<hash(<'sm1', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), v5, v6>, hkdfexpand(hkdfextract(hkdfextract('snull', v7), v8), <hash(<'sm1', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2m'>)), v6>, hkdfexpand(hkdfextract('snull', v7), <hash(<'sm1', @v0, 'sC_I', 'sAD', 'sC_I', v1, v2, v3, v2, @v4, 'sC_R'>), 'sTagK_2e'>)), v2, v3, v2, @v4, 'sC_R'>   (related through: I1 / R)
+Wed Nov 25 12:53:44 PM CET 2026
+	Command being timed: "./scripts/SAPIC/lake-edhoc-DHmode-FS-KCI/scf-check/ProVerif-VariadicSymbol.sh"
+	User time (seconds): 0.12
+	System time (seconds): 0.00
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3909
+	Voluntary context switches: 18
+	Involuntary context switches: 15
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,11 @@
+theory KuMinPair
+begin
+builtins: asymmetric-encryption
+
+rule Ltk: [Fr(~sk)] --> [!Ltk($X, ~sk), Out(pk(~sk))]
+rule Init: [Fr(~na), !Ltk($A, ~sa), In(pkB)] --[Sent(aenc(<~na, pk(~sa)>, pkB))]-> [Out(aenc(<~na, pk(~sa)>, pkB))]
+rule Resp: [!Ltk($B, ~sb), In(aenc(<x, y>, pk(~sb)))] --[Recv(x, aenc(<x, y>, pk(~sb)))]-> []
+
+lemma src: "All x m #i. Recv(x, m)@i ==> (Ex #j. KU(x)@j & j < i) | (Ex #j. Sent(m)@j)"
+lemma reach: exists-trace "Ex x m #i. Recv(x, m)@i"
+end

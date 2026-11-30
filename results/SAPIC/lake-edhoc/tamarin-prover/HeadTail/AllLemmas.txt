@@ -1,0 +1,37 @@
+Tue Nov 17 10:16:01 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory edhoc_HeadTail] Theory loaded
+[Theory edhoc_HeadTail] Theory translated
+[Theory edhoc_HeadTail] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 49392123904 bytes (47104 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+Wed Nov 18 05:33:50 AM CET 2026
+	Command being timed: "./scripts/SAPIC/lake-edhoc/tamarin-prover/HeadTail/AllLemmas.sh"
+	User time (seconds): 70214.37
+	System time (seconds): 13.03
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:17:49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 54421672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12248488
+	Voluntary context switches: 8684984
+	Involuntary context switches: 329784
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

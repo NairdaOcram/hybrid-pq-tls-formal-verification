@@ -1,0 +1,13 @@
+theory KuMinVariadic
+begin
+builtins: asymmetric-encryption
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1, x2)) = x1, get2func2(func2(x1, x2)) = x2
+
+rule Ltk: [Fr(~sk)] --> [!Ltk($X, ~sk), Out(pk(~sk))]
+rule Init: [Fr(~na), !Ltk($A, ~sa), In(pkB)] --[Sent(aenc(func2(~na, pk(~sa)), pkB))]-> [Out(aenc(func2(~na, pk(~sa)), pkB))]
+rule Resp: [!Ltk($B, ~sb), In(aenc(func2(x, y), pk(~sb)))] --[Recv(x, aenc(func2(x, y), pk(~sb)))]-> []
+
+lemma src: "All x m #i. Recv(x, m)@i ==> (Ex #j. KU(x)@j & j < i) | (Ex #j. Sent(m)@j)"
+lemma reach: exists-trace "Ex x m #i. Recv(x, m)@i"
+end

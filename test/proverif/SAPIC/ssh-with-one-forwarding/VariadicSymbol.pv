@@ -1,0 +1,278 @@
+const g:bitstring.
+free att:channel.
+free snested:bitstring.
+free sserver_sign:bitstring.
+free ssign_ans:bitstring.
+free ssign_req:bitstring.
+free ssource:bitstring.
+free suser_answer:bitstring.
+free suser_auth:bitstring.
+free suserauth_pk_ok:bitstring.
+fun exp(bitstring,bitstring):bitstring.
+fun func2(bitstring,bitstring):bitstring [data].
+fun func3(bitstring,bitstring,bitstring):bitstring [data].
+fun hash(bitstring):bitstring.
+fun kdfPtoS(bitstring):bitstring.
+fun kdfStoP(bitstring):bitstring.
+fun okay():bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(bitstring):bitstring.
+fun senc(bitstring,bitstring):bitstring.
+fun sign(bitstring,bitstring):bitstring.
+event eAcceptP(bitstring,bitstring,bitstring,bitstring,bitstring).
+event eAcceptP2(bitstring,bitstring,bitstring,bitstring,bitstring).
+event eAcceptS(bitstring,bitstring,bitstring,bitstring).
+event eAcceptS2(bitstring,bitstring,bitstring,bitstring,bitstring).
+event eAcceptS2TT(bitstring,bitstring,bitstring,bitstring,bitstring,bitstring).
+event eHonnest(bitstring).
+event eKey(bitstring).
+event eKeyP(bitstring).
+event eKeyS2(bitstring).
+event eShare(bitstring).
+event eSig(bitstring).
+equation forall a:bitstring,b:bitstring; exp( exp(g,a),b) = exp(exp(g,b),a).
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   sdec(senc(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:bitstring, x_2:bitstring;   verify(sign(x_1, x_2), x_1, pk(x_2)) = okay.
+(*reach*)
+query a:bitstring, b:bitstring, skP:bitstring, skS:bitstring, i:time,
+      j:time;
+ (event(eAcceptS2( a, b, skS, skP, ssource ))@i) &&
+ (event(eHonnest( a ))@j)
+.
+(*reach_nested*)
+query a:bitstring, b:bitstring, skP:bitstring, skS:bitstring, i:time,
+      j:time;
+ (event(eAcceptS2( a, b, skS, skP, snested ))@i) &&
+ (event(eHonnest( a ))@j)
+.
+(*secretP*)
+query k:bitstring, i:time, j:time;
+ (event(eKeyP( k ))@i) && (attacker( k )@j)
+.
+(*injPS*)
+query a:bitstring, b:bitstring, skP:bitstring, skP2:bitstring,
+      skS:bitstring, t:bitstring, i:time, j:time;
+ (event(eAcceptP( a, b, skS, skP, t ))@i) ==>
+ ((j < i) && (event(eAcceptS( a, b, skS, skP2 ))@j))
+.
+(*injSP*)
+query a:bitstring, b:bitstring, skP:bitstring, skS:bitstring,
+      t:bitstring, i:time, j:time;
+ (event(eAcceptS2( a, b, skS, skP, t ))@i) ==>
+ ((j < i) && (event(eAcceptP2( a, b, skS, skP, t ))@j))
+.
+(*secretS*)
+query k:bitstring, i:time, j:time;
+ (event(eKeyS2( k ))@i) && (attacker( k )@j)
+.
+let P(pkS_2:bitstring, skP_2:bitstring, pkP_2:bitstring)=
+    new a_2:bitstring;
+    event eShare( a_2 );
+    let A_2:bitstring=exp(g, a_2) in
+    event eHonnest( A_2 );
+    out(att,A_2);
+    in(att,func3(sig_2:bitstring, =pkS_2, B_2:bitstring));
+    let h_2:bitstring=hash(func3(pkS_2, A_2, B_2)) in
+    let k_2:bitstring=exp(B_2, a_2) in
+    let (=verify(sig_2, func2(sserver_sign, h_2), pkS_2))=okay in 
+        (event eAcceptP( A_2, B_2, pkS_2, pkP_2, ssource );
+         event eKeyP( k_2 );
+         let kPS_2:bitstring=kdfPtoS(func2(k_2, h_2)) in
+         let kSP_2:bitstring=kdfStoP(func2(k_2, h_2)) in
+         out(att,senc(func2(suser_auth, pkP_2), kPS_2));
+         in(att,userauth_answer_2:bitstring);
+         let (=sdec(userauth_answer_2, kSP_2))=suserauth_pk_ok in 
+             (let payload_2:bitstring=func2(ssource, h_2) in
+              let sig2_2:bitstring=sign(payload_2, skP_2) in
+              event eSig( sig2_2 );
+              event eAcceptP2( A_2, B_2, pkS_2, pkP_2, ssource );
+              out(att,senc(func3(suser_answer, ssource, sig2_2), kPS_2));
+              !
+              (in(att,signreq_2:bitstring);
+               let func3(=snested, ms_2:bitstring, =ssign_req)=sdec(signreq_2, kSP_2) in
+               event eSig( sign(func2(snested, ms_2), skP_2) );
+               out(att,senc(func2(sign(func2(snested, ms_2), skP_2), ssign_ans),
+                            kPS_2))))).
+let remoteP(pkS_2:bitstring, remote_2:channel)=
+    in(remote_2,func3(pkP_2:bitstring, b2_2:bitstring, A2_2:bitstring));
+    new aR_2:bitstring;
+    event eShare( aR_2 );
+    let A_2:bitstring=exp(g, aR_2) in
+    event eHonnest( A_2 );
+    out(att,A_2);
+    in(att,func3(sig_2:bitstring, =pkS_2, B_2:bitstring));
+    let h_2:bitstring=hash(func3(pkS_2, A_2, B_2)) in
+    let k_2:bitstring=exp(B_2, aR_2) in
+    let (=verify(sig_2, func2(sserver_sign, h_2), pkS_2))=okay in 
+        (event eAcceptP( A_2, B_2, pkS_2, pkP_2, snested );
+         event eKeyP( k_2 );
+         let kPS_2:bitstring=kdfPtoS(func2(k_2, h_2)) in
+         let kSP_2:bitstring=kdfStoP(func2(k_2, h_2)) in
+         out(att,senc(func2(suser_auth, pkP_2), kPS_2));
+         in(att,userauth_answer_2:bitstring);
+         let (=sdec(userauth_answer_2, kSP_2))=suserauth_pk_ok in 
+             (let B2_2:bitstring=exp(g, b2_2) in
+              let h2_2:bitstring=hash(func3(pkS_2, A2_2, B2_2)) in
+              let k2_2:bitstring=exp(A2_2, b2_2) in
+              let kPS2_2:bitstring=kdfPtoS(func2(k2_2, h2_2)) in
+              let kSP2_2:bitstring=kdfStoP(func2(k2_2, h2_2)) in
+              out(att,senc(func3(snested, h_2, ssign_req), kSP2_2));
+              in(att,signans_2:bitstring);
+              let func2(sig2_2:bitstring, =ssign_ans)=sdec(signans_2, kPS2_2) in
+              let (=verify(sig2_2, func2(snested, h_2), pkP_2))=okay in 
+                  (event eAcceptP2( A_2, B_2, pkS_2, pkP_2, snested );
+                   out(att,senc(func3(suser_answer, snested, sig2_2), kPS_2))))).
+let S(skS_2:bitstring, pkS_2:bitstring, pkP_2:bitstring,
+      remote_2:channel)=
+    in(att,A_2:bitstring);
+    new b_2:bitstring;
+    event eShare( b_2 );
+    let B_2:bitstring=exp(g, b_2) in
+    let h_2:bitstring=hash(func3(pkS_2, A_2, B_2)) in
+    let k_2:bitstring=exp(A_2, b_2) in
+    event eAcceptS( A_2, B_2, pkS_2, pkP_2 );
+    let sig_2:bitstring=sign(func2(sserver_sign, h_2), skS_2) in
+    event eSig( sig_2 );
+    out(att,func3(sig_2, pkS_2, B_2));
+    let kPS_2:bitstring=kdfPtoS(func2(k_2, h_2)) in
+    let kSP_2:bitstring=kdfStoP(func2(k_2, h_2)) in
+    in(att,userauth_2:bitstring);
+    let func2(=suser_auth, =pkP_2)=sdec(userauth_2, kPS_2) in
+    out(att,senc(suserauth_pk_ok, kSP_2));
+    in(att,signans_2:bitstring);
+    let func3(=suser_answer, nestlvl_2:bitstring,
+              sig2_2:bitstring)=sdec(signans_2, kPS_2) in
+    event eAcceptS2TT( A_2, B_2, pkS_2, pkP_2, sig2_2, h_2 );
+    let (=verify(sig2_2, func2(nestlvl_2, h_2), pkP_2))=okay in 
+        (event eAcceptS2( A_2, B_2, pkS_2, pkP_2, nestlvl_2 );
+         event eKeyS2( k_2 );
+         let (=nestlvl_2)=ssource in 
+             (out(remote_2,func3(pkP_2, b_2, A_2)))).
+
+
+process
+    new remote_2:channel;
+    !
+    (new skS_2:bitstring;
+     event eKey( skS_2 );
+     out(att,pk(skS_2));
+     !
+     (new skP_2:bitstring;
+      event eKey( skP_2 );
+      out(att,pk(skP_2));
+      !
+      (((((P(pk(skS_2), skP_2, pk(skP_2)))
+        | (S(skS_2, pk(skS_2), pk(skP_2), remote_2))))
+      | (remoteP(pk(skS_2), remote_2))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `reach' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach' references action 
+    fact "Honnest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach_nested' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach_nested' references action 
+    fact "Honnest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretP' references action 
+    fact "KeyP" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptP" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptS" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptP2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretS' references action 
+    fact "KeyS2" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `reach' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach' references action 
+    fact "Honnest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach_nested' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `reach_nested' references action 
+    fact "Honnest" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretP' references action 
+    fact "KeyP" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptP" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptS" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptP2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptS2" (arity 5, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretS' references action 
+    fact "KeyS2" (arity 1, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

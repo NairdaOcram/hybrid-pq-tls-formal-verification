@@ -1,0 +1,40 @@
+Fri Nov  6 02:47:08 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory loaded
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory translated
+[Theory OtwayRees_Untagged_Variadic_Completed] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Fri Nov  6 03:47:08 PM CET 2026
+	Command being timed: "./scripts/OtwayRees/tamarin-prover/VariadicSymbol-Completed-AutoSources-20G/Secrecy.sh"
+	User time (seconds): 5296.01
+	System time (seconds): 10.51
+	Percent of CPU this job got: 147%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 23565700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4890718
+	Voluntary context switches: 4109115
+	Involuntary context switches: 99615
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

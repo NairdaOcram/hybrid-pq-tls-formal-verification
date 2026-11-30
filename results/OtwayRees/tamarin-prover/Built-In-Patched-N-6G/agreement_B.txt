@@ -1,0 +1,226 @@
+Fri Nov  6 05:38:12 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory OtwayRees_Untagged_Pair] Theory loaded
+[Theory OtwayRees_Untagged_Pair] Theory translated
+[Theory OtwayRees_Untagged_Pair] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory OtwayRees_Untagged_Pair begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, sdec/2, senc/2, snd/1
+equations:
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Init:
+   [ Fr( ~kxs ) ] --[ KeyGen( $X ) ]-> [ !LongtermKey( ~kxs, $X ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Longterm_Key:
+   [ !LongtermKey( ~sk, $A ) ] --[ Reveal( $A ) ]-> [ Out( ~sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_1:
+   [ Fr( ~m ), Fr( ~na ), !LongtermKey( ~kas, $A ) ]
+  --[ Running_A( $A, $B, <~m, ~na> ) ]->
+   [
+   Out( <~m, $A, $B, senc(<~na, ~m, $A, $B>, ~kas)> ),
+   StateA( $A, $B, ~m, ~na, ~kas )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_1:
+   [ In( <m, a, $B, c> ), !LongtermKey( ~kbs, $B ), Fr( ~nb ) ]
+  --[ Running_B( a, $B, <m, ~nb> ) ]->
+   [
+   Out( <m, a, $B, c, senc(<~nb, m, a, $B>, ~kbs)> ),
+   StateB( a, $B, m, ~nb, ~kbs )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S:
+   [
+   Fr( ~kab ), !LongtermKey( ~kas, a ), !LongtermKey( ~kbs, b ),
+   In( <m, a, b, senc(<na, m, a, b>, ~kas), senc(<nb, m, a, b>, ~kbs)> )
+   ]
+  --[ Secret( a, b, ~kab ), Running_S( a, b, <m, ~kab> ) ]->
+   [ Out( <m, senc(<na, ~kab>, ~kas), senc(<nb, ~kab>, ~kbs)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_2:
+   [
+   !LongtermKey( ~kbs, $B ), In( <m, c, senc(<~nb, kab>, ~kbs)> ),
+   StateB( a, $B, m, ~nb, ~kbs )
+   ]
+  --[ Commit_B( a, $B, <m, kab> ), Secret( a, $B, kab ) ]->
+   [ Out( <m, c> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_2:
+   [
+   !LongtermKey( ~kas, $A ), In( <~m, senc(<~na, kab>, ~kas)> ),
+   StateA( $A, $B, ~m, ~na, ~kas )
+   ]
+  --[ Commit_A( $A, $B, <~m, kab> ), Secret( $A, $B, kab ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma executability:
+  exists-trace
+  "∃ A B m k #i #j #k.1.
+    ((((Running_S( A, B, <m, k> ) @ #i) ∧ (Commit_B( A, B, <m, k> ) @ #j)) ∧
+      (Commit_A( A, B, <m, k> ) @ #k.1)) ∧
+     (¬(∃ #r. Reveal( A ) @ #r))) ∧
+    (¬(∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ A B m k #i #j #k.1.
+  (Running_S( A, B, <m, k> ) @ #i) ∧
+  (Commit_B( A, B, <m, k> ) @ #j) ∧
+  (Commit_A( A, B, <m, k> ) @ #k.1)
+ ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧ (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma Secrecy:
+  all-traces
+  "¬(∃ A B m #i.
+      (((Secret( A, B, m ) @ #i) ∧ (∃ #r. K( m ) @ #r)) ∧
+       (¬(∃ #r. Reveal( B ) @ #r))) ∧
+      (¬(∃ #r. Reveal( A ) @ #r)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B m #i.
+  (Secret( A, B, m ) @ #i)
+ ∧
+  (∃ #r. (K( m ) @ #r)) ∧
+  (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma agreement_A:
+  all-traces
+  "∀ A B t #i.
+    (Commit_A( A, B, t ) @ #i) ⇒
+    (((∃ #j. (Running_S( A, B, t ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. Reveal( A ) @ #r)) ∨
+     (∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B t #i.
+  (Commit_A( A, B, t ) @ #i)
+ ∧
+  (∀ #j. (Running_S( A, B, t ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma agreement_B:
+  all-traces
+  "∀ A B t #i.
+    (Commit_B( A, B, t ) @ #i) ⇒
+    (((∃ #j. (Running_S( A, B, t ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. Reveal( A ) @ #r)) ∨
+     (∃ #r. Reveal( B ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A B t #i.
+  (Commit_B( A, B, t ) @ #i)
+ ∧
+  (∀ #j. (Running_S( A, B, t ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (Reveal( B ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !LongtermKey( ~kbs, $B ) ▶₀ #i )
+  case Init
+  solve( StateB( A, $B, m, ~nb, ~kbs ) ▶₂ #i )
+    case B_1
+    solve( !KU( senc(<~nb, kab>, ~kbs) ) @ #vk.5 )
+      case B_1
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32 (with uncommited changes), branch: HEAD
+Compiled at: 2026-10-22 11:26:27.159279688 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/OtwayRees/Built-In.spthy
+
+  processing time: 0.10s
+  
+  executability (exists-trace): analysis incomplete (1 steps)
+  Secrecy (all-traces): analysis incomplete (1 steps)
+  agreement_A (all-traces): analysis incomplete (1 steps)
+  agreement_B (all-traces): falsified - found trace (5 steps)
+
+==============================================================================
+Fri Nov  6 05:38:12 PM CET 2026
+	Command being timed: "./scripts/OtwayRees/tamarin-prover/Built-In-Patched-N-6G/agreement_B.sh"
+	User time (seconds): 0.19
+	System time (seconds): 0.02
+	Percent of CPU this job got: 172%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 54400
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11843
+	Voluntary context switches: 855
+	Involuntary context switches: 19
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

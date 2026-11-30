@@ -1,0 +1,49 @@
+/*
+  Neuman-Stubblebine, UNTAGGED, per-arity variadic func2/func3/func4.
+    1. A -> B : A, Na
+    2. B -> S : B, {A, Na, Tb}Kbs, Nb
+    3. S -> A : {B, Na, Kab, Tb}Kas, {A, Kab, Tb}Kbs, Nb
+    4. A -> B : {A, Kab, Tb}Kbs, {Nb}Kab
+  Type flaw (Hwang et al.): B accepts its own {A, Na, Tb}Kbs as the ticket, with
+  Kab := Na. The confused field is in the MIDDLE of a 3-tuple: both encryptions have
+  the same arity, so per-arity variadic symbols keep the confusion; per-message-type
+  formats (tags) remove it.
+*/
+theory NS_Untagged_Variadic
+begin
+builtins: symmetric-encryption
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1,x2)) = x1, get2func2(func2(x1,x2)) = x2
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1,x2,x3)) = x1, get2func3(func3(x1,x2,x3)) = x2, get3func3(func3(x1,x2,x3)) = x3
+functions: func4/4, get1func4/1, get2func4/1, get3func4/1, get4func4/1
+equations: get1func4(func4(x1,x2,x3,x4)) = x1, get2func4(func4(x1,x2,x3,x4)) = x2,
+           get3func4(func4(x1,x2,x3,x4)) = x3, get4func4(func4(x1,x2,x3,x4)) = x4
+
+rule Init: [ Fr(~k) ] --> [ !Ltk(~k, $X) ]
+rule Reveal: [ !Ltk(~k, $X) ] --[ Reveal($X) ]-> [ Out(~k) ]
+
+rule A_1: [ Fr(~na) ] --> [ Out(func2($A, ~na)), StA($A, $B, ~na) ]
+
+rule B_1: [ In(func2(a, na)), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  --> [ Out(func3($B, senc(func3(a, na, ~tb), ~kbs), ~nb)), StB(a, $B, na, ~nb, ~tb) ]
+
+rule S: [ In(func3(b, senc(func3(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(func3(a, ~kab, tb), ~kbs), nb)) ]
+
+rule A_2: [ In(func3(senc(func4($B, ~na, kab, tb), ~kas), tkt, nb)), !Ltk(~kas, $A), StA($A, $B, ~na) ]
+  --[ Commit_A($A, $B, kab), Secret($A, $B, kab) ]-> [ Out(func2(tkt, senc(nb, kab))) ]
+
+rule B_2: [ In(func2(senc(func3(a, kab, ~tb), ~kbs), senc(~nb, kab))), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]-> [ ]
+
+lemma executability: exists-trace
+  "Ex A B k #i #j #l. Running_S(A,B,k)@i & Commit_A(A,B,k)@j & Commit_B(A,B,k)@l
+     & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r)"
+lemma Secrecy:
+  "not(Ex A B k #i #j. Secret(A,B,k)@i & K(k)@j & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r))"
+lemma agreement_B:
+  "All A B k #i. Commit_B(A,B,k)@i ==> (Ex #j. Running_S(A,B,k)@j)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+end

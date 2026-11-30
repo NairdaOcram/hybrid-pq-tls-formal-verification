@@ -1,0 +1,832 @@
+Sun Nov  8 12:08:27 AM CET 2026
+
+Process 0 (that is, the initial process):
+{1}!
+(
+    {2}let var_2: bitstring = snull in
+    {3}out(att, sTCPSYN);
+    {4}in(att, =sTCPACK);
+    {5}new ske_2: skey;
+    {6}let pke_2: bitstring = kempk(ske_2) in
+    {7}new rc_2: bitstring;
+    {8}let ES_2: bitstring = hkdfext(sempty,sempty) in
+    {9}let dES_2: bitstring = hkdfexp(ES_2,sderived,snull) in
+    {10}out(att, opair(sCLIENTHello,opair(pke_2,rc_2)));
+    {11}in(att, opair(=sSERVERHello,opair(cte_2: bitstring,rs_2: bitstring)));
+    {12}event eTest;
+    {13}let CHSH_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,rs_2)))) in
+    {14}let sse_2: bitstring = kemdec(cte_2,ske_2) in
+    {15}let HS_2: bitstring = hkdfext(dES_2,sse_2) in
+    {16}let CHTS_2: bitstring = hkdfexp(HS_2,schsts,CHSH_2) in
+    {17}let SHTS_2: bitstring = hkdfexp(HS_2,sshsts,CHSH_2) in
+    {18}let dHS_2: bitstring = hkdfexp(HS_2,sderived,snull) in
+    {19}in(att, servercert_2: bitstring);
+    {20}let decservercert_2: bitstring = sdec(servercert_2,SHTS_2) in
+    {21}let opair(=sServerCert,certpk_2: bitstring) = decservercert_2 in
+    {22}let pks_2: bitstring = getcert(certpk_2) in
+    {23}new sss_2: bitstring;
+    {24}let cts_2: bitstring = kemenc(sss_2,pks_2) in
+    {25}out(att, senc(opair(sClientKem,cts_2),CHTS_2));
+    {26}let AHS_2: bitstring = hkdfext(dES_2,sss_2) in
+    {27}let CHCKC_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,opair(rs_2,opair(pks_2,cts_2)))))) in
+    {28}let CAHTS_2: bitstring = hkdfexp(AHS_2,scahstr,CHCKC_2) in
+    {29}let SAHTS_2: bitstring = hkdfexp(AHS_2,ssahstr,CHCKC_2) in
+    {30}let dAHS_2: bitstring = hkdfexp(AHS_2,sderived,CHCKC_2) in
+    {31}let MS_2: bitstring = hkdfext(dAHS_2,sempty) in
+    {32}let fkc_2: bitstring = hkdfexp(MS_2,scfinished,snull) in
+    {33}let fks_2: bitstring = hkdfexp(MS_2,ssfinished,snull) in
+    {34}let CF_2: bitstring = hmac(fkc_2,CHCKC_2) in
+    {35}out(att, senc(opair(sClientFinished,CF_2),CAHTS_2));
+    {36}let CHCF_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,opair(rs_2,opair(pks_2,opair(cts_2,CF_2))))))) in
+    {37}let CATS_2: bitstring = hkdfexp(AHS_2,scaptr,CHCF_2) in
+    {38}let SATS_2: bitstring = hkdfexp(AHS_2,ssaptr,CHCF_2) in
+    {39}in(att, serverfin_2: bitstring);
+    {40}let decserverfin_2: bitstring = sdec(serverfin_2,SAHTS_2) in
+    {41}let opair(=sServerFinished,SF_2: bitstring) = decserverfin_2 in
+    {42}let =SF_2 = hmac(fks_2,CHCKC_2) in
+    {43}event eClientKey(CATS_2);
+    {44}event eAcceptP
+) | (
+    {45}!
+    {46}new skS_2: skey;
+    {47}!
+    (
+        {48}let skS: skey = skS_2 in
+        {49}let pkS_2: bitstring = kempk(skS) in
+        {50}!
+        {51}in(att, =sTCPSYN);
+        {52}out(att, sTCPACK);
+        {53}in(att, opair(=sCLIENTHello,opair(pke: bitstring,rc: bitstring)));
+        {54}let ES: bitstring = hkdfext(sempty,sempty) in
+        {55}let dES: bitstring = hkdfexp(ES,sderived,snull) in
+        {56}new sse: bitstring;
+        {57}new rs: bitstring;
+        {58}let cte: bitstring = kemenc(sse,pke) in
+        {59}out(att, opair(sSERVERHello,opair(cte,rs)));
+        {60}let CHSH: bitstring = htrans(opair(pke,opair(rc,opair(cte,rs)))) in
+        {61}let HS: bitstring = hkdfext(dES,sse) in
+        {62}let CHTS: bitstring = hkdfexp(HS,schsts,CHSH) in
+        {63}let SHTS: bitstring = hkdfexp(HS,sshsts,CHSH) in
+        {64}let dHS: bitstring = hkdfexp(HS,sderived,snull) in
+        {65}out(att, senc(opair(sServerCert,cert(pkS_2)),SHTS));
+        {66}in(att, clientkem_2: bitstring);
+        {67}let decclientkem_2: bitstring = sdec(clientkem_2,CHTS) in
+        {68}let opair(=sClientKem,cts: bitstring) = decclientkem_2 in
+        {69}let sss: bitstring = kemdec(cts,skS) in
+        {70}let AHS: bitstring = hkdfext(dES,sss) in
+        {71}let CHCKC: bitstring = htrans(opair(pke,opair(rc,opair(cte,opair(rs,opair(pkS_2,cts)))))) in
+        {72}let CAHTS: bitstring = hkdfexp(AHS,scahstr,CHCKC) in
+        {73}let SAHTS: bitstring = hkdfexp(AHS,ssahstr,CHCKC) in
+        {74}event eServerKey(SAHTS);
+        {75}let dAHS: bitstring = hkdfexp(AHS,sderived,CHCKC) in
+        {76}let MS: bitstring = hkdfext(dAHS,sempty) in
+        {77}let fkc: bitstring = hkdfexp(MS,scfinished,snull) in
+        {78}let fks: bitstring = hkdfexp(MS,ssfinished,snull) in
+        {79}in(att, clientfin_2: bitstring);
+        {80}let decclientfin_2: bitstring = sdec(clientfin_2,CAHTS) in
+        {81}let opair(=sClientFinished,CF: bitstring) = decclientfin_2 in
+        {82}let =CF = hmac(fkc,CHCKC) in
+        {83}event eAcceptS;
+        {84}let SF: bitstring = hmac(fks,CHCKC) in
+        {85}let CHCF: bitstring = htrans(opair(pke,opair(rc,opair(cte,opair(rs,opair(pkS_2,opair(cts,CF))))))) in
+        {86}let CATS: bitstring = hkdfexp(AHS,scaptr,CHCF) in
+        {87}let SATS: bitstring = hkdfexp(AHS,ssaptr,CHCF) in
+        {88}out(att, senc(opair(sServerFinished,SF),SAHTS))
+    ) | (
+        {89}in(att, =scompromise);
+        {90}event eCompromise;
+        {91}out(att, skS_2)
+    )
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+(
+    {3}out(att, sTCPSYN);
+    {4}in(att, =sTCPACK);
+    {5}new ske_2: skey;
+    {7}new rc_2: bitstring;
+    {6}let pke_2: bitstring = kempk(ske_2) in
+    {10}out(att, opair(sCLIENTHello,opair(pke_2,rc_2)));
+    {11}in(att, opair(=sSERVERHello,opair(cte_2: bitstring,rs_2: bitstring)));
+    {12}event eTest;
+    {14}let sse_2: bitstring = kemdec(cte_2,ske_2) in
+    {19}in(att, servercert_2: bitstring);
+    {8}let ES_2: bitstring = hkdfext(sempty,sempty) in
+    {9}let dES_2: bitstring = hkdfexp(ES_2,sderived,snull) in
+    {15}let HS_2: bitstring = hkdfext(dES_2,sse_2) in
+    {13}let CHSH_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,rs_2)))) in
+    {17}let SHTS_2: bitstring = hkdfexp(HS_2,sshsts,CHSH_2) in
+    {20}let decservercert_2: bitstring = sdec(servercert_2,SHTS_2) in
+    {21}let opair(=sServerCert,certpk_2: bitstring) = decservercert_2 in
+    {22}let pks_2: bitstring = getcert(certpk_2) in
+    {23}new sss_2: bitstring;
+    {24}let cts_2: bitstring = kemenc(sss_2,pks_2) in
+    {16}let CHTS_2: bitstring = hkdfexp(HS_2,schsts,CHSH_2) in
+    {25}out(att, senc(opair(sClientKem,cts_2),CHTS_2));
+    {27}let CHCKC_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,opair(rs_2,opair(pks_2,cts_2)))))) in
+    {26}let AHS_2: bitstring = hkdfext(dES_2,sss_2) in
+    {30}let dAHS_2: bitstring = hkdfexp(AHS_2,sderived,CHCKC_2) in
+    {31}let MS_2: bitstring = hkdfext(dAHS_2,sempty) in
+    {32}let fkc_2: bitstring = hkdfexp(MS_2,scfinished,snull) in
+    {34}let CF_2: bitstring = hmac(fkc_2,CHCKC_2) in
+    {28}let CAHTS_2: bitstring = hkdfexp(AHS_2,scahstr,CHCKC_2) in
+    {35}out(att, senc(opair(sClientFinished,CF_2),CAHTS_2));
+    {39}in(att, serverfin_2: bitstring);
+    {29}let SAHTS_2: bitstring = hkdfexp(AHS_2,ssahstr,CHCKC_2) in
+    {40}let decserverfin_2: bitstring = sdec(serverfin_2,SAHTS_2) in
+    {41}let opair(=sServerFinished,SF_2: bitstring) = decserverfin_2 in
+    {33}let fks_2: bitstring = hkdfexp(MS_2,ssfinished,snull) in
+    {42}let =SF_2 = hmac(fks_2,CHCKC_2) in
+    {36}let CHCF_2: bitstring = htrans(opair(pke_2,opair(rc_2,opair(cte_2,opair(rs_2,opair(pks_2,opair(cts_2,CF_2))))))) in
+    {37}let CATS_2: bitstring = hkdfexp(AHS_2,scaptr,CHCF_2) in
+    {43}event eClientKey(CATS_2);
+    {44}event eAcceptP
+) | (
+    {45}!
+    {46}new skS_2: skey;
+    {47}!
+    (
+        {50}!
+        {51}in(att, =sTCPSYN);
+        {52}out(att, sTCPACK);
+        {53}in(att, opair(=sCLIENTHello,opair(pke: bitstring,rc: bitstring)));
+        {56}new sse: bitstring;
+        {57}new rs: bitstring;
+        {58}let cte: bitstring = kemenc(sse,pke) in
+        {59}out(att, opair(sSERVERHello,opair(cte,rs)));
+        {54}let ES: bitstring = hkdfext(sempty,sempty) in
+        {55}let dES: bitstring = hkdfexp(ES,sderived,snull) in
+        {61}let HS: bitstring = hkdfext(dES,sse) in
+        {60}let CHSH: bitstring = htrans(opair(pke,opair(rc,opair(cte,rs)))) in
+        {63}let SHTS: bitstring = hkdfexp(HS,sshsts,CHSH) in
+        {48}let skS: skey = skS_2 in
+        {49}let pkS_2: bitstring = kempk(skS) in
+        {65}out(att, senc(opair(sServerCert,cert(pkS_2)),SHTS));
+        {66}in(att, clientkem_2: bitstring);
+        {62}let CHTS: bitstring = hkdfexp(HS,schsts,CHSH) in
+        {67}let decclientkem_2: bitstring = sdec(clientkem_2,CHTS) in
+        {68}let opair(=sClientKem,cts: bitstring) = decclientkem_2 in
+        {69}let sss: bitstring = kemdec(cts,skS) in
+        {71}let CHCKC: bitstring = htrans(opair(pke,opair(rc,opair(cte,opair(rs,opair(pkS_2,cts)))))) in
+        {70}let AHS: bitstring = hkdfext(dES,sss) in
+        {73}let SAHTS: bitstring = hkdfexp(AHS,ssahstr,CHCKC) in
+        {74}event eServerKey(SAHTS);
+        {79}in(att, clientfin_2: bitstring);
+        {72}let CAHTS: bitstring = hkdfexp(AHS,scahstr,CHCKC) in
+        {80}let decclientfin_2: bitstring = sdec(clientfin_2,CAHTS) in
+        {81}let opair(=sClientFinished,CF: bitstring) = decclientfin_2 in
+        {75}let dAHS: bitstring = hkdfexp(AHS,sderived,CHCKC) in
+        {76}let MS: bitstring = hkdfext(dAHS,sempty) in
+        {77}let fkc: bitstring = hkdfexp(MS,scfinished,snull) in
+        {82}let =CF = hmac(fkc,CHCKC) in
+        {83}event eAcceptS;
+        {78}let fks: bitstring = hkdfexp(MS,ssfinished,snull) in
+        {84}let SF: bitstring = hmac(fks,CHCKC) in
+        {88}out(att, senc(opair(sServerFinished,SF),SAHTS))
+    ) | (
+        {89}in(att, =scompromise);
+        {90}event eCompromise;
+        {91}out(att, skS_2)
+    )
+)
+
+-- Query not event(eAcceptP)@t encoded as not event(eAcceptP) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eAcceptP)@t
+goal reachable: event(eAcceptP)
+
+Derivation:
+Abbreviations:
+skS_1 = skS_2[!2 = @sid,!1 = @sid_1]
+rc_1 = rc_2[!1 = @sid_2]
+ske = ske_2[!1 = @sid_2]
+sse_1 = sse[rc = rc_1,pke = kempk(ske),!4 = @sid_3,!3 = @sid_4,!2 = @sid,!1 = @sid_1]
+rs_1 = rs[rc = rc_1,pke = kempk(ske),!4 = @sid_3,!3 = @sid_4,!2 = @sid,!1 = @sid_1]
+sss_1 = sss_2[servercert_2 = senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))),rs_2 = rs_1,cte_2 = kemenc(sse_1,kempk(ske)),!1 = @sid_2]
+
+1. The attacker initially knows sTCPACK[].
+attacker(sTCPACK[]).
+
+2. The attacker initially knows sTCPSYN[].
+attacker(sTCPSYN[]).
+
+3. The message sTCPACK[] that the attacker may have by 1 may be received at input {4}.
+So the message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) may be sent to the attacker at output {10}.
+attacker(opair(sCLIENTHello[],opair(kempk(ske),rc_1))).
+
+4. By 3, the attacker may know opair(sCLIENTHello[],opair(kempk(ske),rc_1)).
+Using the function 2-proj-opair the attacker may obtain opair(kempk(ske),rc_1).
+attacker(opair(kempk(ske),rc_1)).
+
+5. By 4, the attacker may know opair(kempk(ske),rc_1).
+Using the function 2-proj-opair the attacker may obtain rc_1.
+attacker(rc_1).
+
+6. By 4, the attacker may know opair(kempk(ske),rc_1).
+Using the function 1-proj-opair the attacker may obtain kempk(ske).
+attacker(kempk(ske)).
+
+7. By 6, the attacker may know kempk(ske).
+By 5, the attacker may know rc_1.
+Using the function opair the attacker may obtain opair(kempk(ske),rc_1).
+attacker(opair(kempk(ske),rc_1)).
+
+8. The attacker initially knows sCLIENTHello[].
+attacker(sCLIENTHello[]).
+
+9. By 8, the attacker may know sCLIENTHello[].
+By 7, the attacker may know opair(kempk(ske),rc_1).
+Using the function opair the attacker may obtain opair(sCLIENTHello[],opair(kempk(ske),rc_1)).
+attacker(opair(sCLIENTHello[],opair(kempk(ske),rc_1))).
+
+10. The message sTCPSYN[] that the attacker may have by 2 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+So the message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) may be sent to the attacker at output {59}.
+attacker(opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1))).
+
+11. By 10, the attacker may know opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)).
+Using the function 2-proj-opair the attacker may obtain opair(kemenc(sse_1,kempk(ske)),rs_1).
+attacker(opair(kemenc(sse_1,kempk(ske)),rs_1)).
+
+12. By 11, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function 2-proj-opair the attacker may obtain rs_1.
+attacker(rs_1).
+
+13. By 11, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function 1-proj-opair the attacker may obtain kemenc(sse_1,kempk(ske)).
+attacker(kemenc(sse_1,kempk(ske))).
+
+14. By 13, the attacker may know kemenc(sse_1,kempk(ske)).
+By 12, the attacker may know rs_1.
+Using the function opair the attacker may obtain opair(kemenc(sse_1,kempk(ske)),rs_1).
+attacker(opair(kemenc(sse_1,kempk(ske)),rs_1)).
+
+15. The attacker initially knows sSERVERHello[].
+attacker(sSERVERHello[]).
+
+16. By 15, the attacker may know sSERVERHello[].
+By 14, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function opair the attacker may obtain opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)).
+attacker(opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1))).
+
+17. The message sTCPSYN[] that the attacker may have by 2 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+So the message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) may be sent to the attacker at output {65}.
+attacker(senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1))))))).
+
+18. The message sTCPACK[] that the attacker may have by 1 may be received at input {4}.
+The message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) that the attacker may have by 16 may be received at input {11}.
+The message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 17 may be received at input {19}.
+So the message senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) may be sent to the attacker at output {25}.
+attacker(senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1))))))).
+
+19. The message sTCPACK[] that the attacker may have by 1 may be received at input {4}.
+The message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) that the attacker may have by 16 may be received at input {11}.
+The message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 17 may be received at input {19}.
+So the message senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) may be sent to the attacker at output {35}.
+attacker(senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))).
+
+20. The message sTCPSYN[] that the attacker may have by 2 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+The message senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 18 may be received at input {66}.
+The message senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) that the attacker may have by 19 may be received at input {79}.
+So the message senc(opair(sServerFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),ssfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) may be sent to the attacker at output {88}.
+attacker(senc(opair(sServerFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),ssfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))).
+
+21. The message sTCPACK[] that the attacker may have by 1 may be received at input {4}.
+The message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) that the attacker may have by 16 may be received at input {11}.
+The message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 17 may be received at input {19}.
+The message senc(opair(sServerFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),ssfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) that the attacker may have by 20 may be received at input {39}.
+So event eAcceptP may be executed at {44}.
+event(eAcceptP).
+
+22. By 21, event(eAcceptP).
+The goal is reached, represented in the following fact:
+event(eAcceptP).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(att, ~M) with ~M = sTCPSYN at {3} in copy a
+
+new skS_2: skey creating skS_3 at {46} in copy a_1, a_2
+
+out(att, ~M_1) with ~M_1 = sTCPSYN at {3} in copy a_1
+
+in(att, sTCPSYN) at {51} in copy a_1, a_2, a_3, a_4
+
+out(att, ~M_2) with ~M_2 = sTCPACK at {52} in copy a_1, a_2, a_3, a_4
+
+in(att, sTCPACK) at {4} in copy a
+
+new ske_2: skey creating ske_1 at {5} in copy a
+
+new rc_2: bitstring creating rc_3 at {7} in copy a
+
+out(att, opair(~M_3,opair(~M_4,~M_5))) with ~M_3 = sCLIENTHello, ~M_4 = kempk(ske_1), ~M_5 = rc_3 at {10} in copy a
+
+in(att, opair(sCLIENTHello,opair(~M_4,~M_5))) with ~M_4 = kempk(ske_1), ~M_5 = rc_3 at {53} in copy a_1, a_2, a_3, a_4
+
+new sse: bitstring creating sse_3 at {56} in copy a_1, a_2, a_3, a_4
+
+new rs: bitstring creating rs_3 at {57} in copy a_1, a_2, a_3, a_4
+
+out(att, opair(~M_6,opair(~M_7,~M_8))) with ~M_6 = sSERVERHello, ~M_7 = kemenc(sse_3,kempk(ske_1)), ~M_8 = rs_3 at {59} in copy a_1, a_2, a_3, a_4
+
+out(att, ~M_9) with ~M_9 = senc(opair(sServerCert,cert(kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),sshsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {65} in copy a_1, a_2, a_3, a_4
+
+in(att, opair(sSERVERHello,opair(~M_7,~M_8))) with ~M_7 = kemenc(sse_3,kempk(ske_1)), ~M_8 = rs_3 at {11} in copy a
+
+event eTest at {12} in copy a
+
+in(att, ~M_9) with ~M_9 = senc(opair(sServerCert,cert(kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),sshsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {19} in copy a
+
+new sss_2: bitstring creating sss_3 at {23} in copy a
+
+out(att, ~M_10) with ~M_10 = senc(opair(sClientKem,kemenc(sss_3,kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),schsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {25} in copy a
+
+out(att, ~M_11) with ~M_11 = senc(opair(sClientFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),scfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),scahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {35} in copy a
+
+in(att, ~M_10) with ~M_10 = senc(opair(sClientKem,kemenc(sss_3,kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),schsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {66} in copy a_1, a_2, a_3, a_4
+
+event eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),ssahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {74} in copy a_1, a_2, a_3, a_4
+
+in(att, ~M_11) with ~M_11 = senc(opair(sClientFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),scfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),scahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {79} in copy a_1, a_2, a_3, a_4
+
+event eAcceptS at {83} in copy a_1, a_2, a_3, a_4
+
+out(att, ~M_12) with ~M_12 = senc(opair(sServerFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),ssfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),ssahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {88} in copy a_1, a_2, a_3, a_4
+
+in(att, ~M_12) with ~M_12 = senc(opair(sServerFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),ssfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),ssahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {39} in copy a
+
+event eClientKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),scaptr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),opair(kemenc(sss_3,kempk(skS_3)),hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),scfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))))))))))) at {43} in copy a
+
+event eAcceptP at {44} in copy a (goal)
+
+The event eAcceptP is executed at {44} in copy a.
+A trace has been found.
+RESULT not event(eAcceptP)@t is false.
+-- Query not event(eAcceptS)@t encoded as not event(eAcceptS) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(eAcceptS)@t
+goal reachable: event(eAcceptS)
+
+Derivation:
+Abbreviations:
+skS_1 = skS_2[!2 = @sid,!1 = @sid_1]
+rc_1 = rc_2[!1 = @sid_2]
+ske = ske_2[!1 = @sid_2]
+sse_1 = sse[rc = rc_1,pke = kempk(ske),!4 = @sid_3,!3 = @sid_4,!2 = @sid,!1 = @sid_1]
+rs_1 = rs[rc = rc_1,pke = kempk(ske),!4 = @sid_3,!3 = @sid_4,!2 = @sid,!1 = @sid_1]
+sss_1 = sss_2[servercert_2 = senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))),rs_2 = rs_1,cte_2 = kemenc(sse_1,kempk(ske)),!1 = @sid_2]
+
+1. The attacker initially knows sTCPSYN[].
+attacker(sTCPSYN[]).
+
+2. The attacker initially knows sTCPACK[].
+attacker(sTCPACK[]).
+
+3. The message sTCPACK[] that the attacker may have by 2 may be received at input {4}.
+So the message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) may be sent to the attacker at output {10}.
+attacker(opair(sCLIENTHello[],opair(kempk(ske),rc_1))).
+
+4. By 3, the attacker may know opair(sCLIENTHello[],opair(kempk(ske),rc_1)).
+Using the function 2-proj-opair the attacker may obtain opair(kempk(ske),rc_1).
+attacker(opair(kempk(ske),rc_1)).
+
+5. By 4, the attacker may know opair(kempk(ske),rc_1).
+Using the function 2-proj-opair the attacker may obtain rc_1.
+attacker(rc_1).
+
+6. By 4, the attacker may know opair(kempk(ske),rc_1).
+Using the function 1-proj-opair the attacker may obtain kempk(ske).
+attacker(kempk(ske)).
+
+7. By 6, the attacker may know kempk(ske).
+By 5, the attacker may know rc_1.
+Using the function opair the attacker may obtain opair(kempk(ske),rc_1).
+attacker(opair(kempk(ske),rc_1)).
+
+8. The attacker initially knows sCLIENTHello[].
+attacker(sCLIENTHello[]).
+
+9. By 8, the attacker may know sCLIENTHello[].
+By 7, the attacker may know opair(kempk(ske),rc_1).
+Using the function opair the attacker may obtain opair(sCLIENTHello[],opair(kempk(ske),rc_1)).
+attacker(opair(sCLIENTHello[],opair(kempk(ske),rc_1))).
+
+10. The message sTCPSYN[] that the attacker may have by 1 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+So the message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) may be sent to the attacker at output {59}.
+attacker(opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1))).
+
+11. By 10, the attacker may know opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)).
+Using the function 2-proj-opair the attacker may obtain opair(kemenc(sse_1,kempk(ske)),rs_1).
+attacker(opair(kemenc(sse_1,kempk(ske)),rs_1)).
+
+12. By 11, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function 2-proj-opair the attacker may obtain rs_1.
+attacker(rs_1).
+
+13. By 11, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function 1-proj-opair the attacker may obtain kemenc(sse_1,kempk(ske)).
+attacker(kemenc(sse_1,kempk(ske))).
+
+14. By 13, the attacker may know kemenc(sse_1,kempk(ske)).
+By 12, the attacker may know rs_1.
+Using the function opair the attacker may obtain opair(kemenc(sse_1,kempk(ske)),rs_1).
+attacker(opair(kemenc(sse_1,kempk(ske)),rs_1)).
+
+15. The attacker initially knows sSERVERHello[].
+attacker(sSERVERHello[]).
+
+16. By 15, the attacker may know sSERVERHello[].
+By 14, the attacker may know opair(kemenc(sse_1,kempk(ske)),rs_1).
+Using the function opair the attacker may obtain opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)).
+attacker(opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1))).
+
+17. The message sTCPSYN[] that the attacker may have by 1 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+So the message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) may be sent to the attacker at output {65}.
+attacker(senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1))))))).
+
+18. The message sTCPACK[] that the attacker may have by 2 may be received at input {4}.
+The message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) that the attacker may have by 16 may be received at input {11}.
+The message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 17 may be received at input {19}.
+So the message senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) may be sent to the attacker at output {25}.
+attacker(senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1))))))).
+
+19. The message sTCPACK[] that the attacker may have by 2 may be received at input {4}.
+The message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(ske)),rs_1)) that the attacker may have by 16 may be received at input {11}.
+The message senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 17 may be received at input {19}.
+So the message senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) may be sent to the attacker at output {35}.
+attacker(senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))).
+
+20. The message sTCPSYN[] that the attacker may have by 1 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(ske),rc_1)) that the attacker may have by 9 may be received at input {53}.
+The message senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))) that the attacker may have by 18 may be received at input {66}.
+The message senc(opair(sClientFinished[],hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scahstr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) that the attacker may have by 19 may be received at input {79}.
+So event eAcceptS may be executed at {83}.
+event(eAcceptS).
+
+21. By 20, event(eAcceptS).
+The goal is reached, represented in the following fact:
+event(eAcceptS).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skS_2: skey creating skS_3 at {46} in copy a, a_1
+
+out(att, ~M) with ~M = sTCPSYN at {3} in copy a
+
+out(att, ~M_1) with ~M_1 = sTCPSYN at {3} in copy a_2
+
+in(att, sTCPACK) at {4} in copy a_2
+
+new ske_2: skey creating ske_1 at {5} in copy a_2
+
+new rc_2: bitstring creating rc_3 at {7} in copy a_2
+
+out(att, opair(~M_2,opair(~M_3,~M_4))) with ~M_2 = sCLIENTHello, ~M_3 = kempk(ske_1), ~M_4 = rc_3 at {10} in copy a_2
+
+in(att, sTCPSYN) at {51} in copy a, a_1, a_3, a_4
+
+out(att, ~M_5) with ~M_5 = sTCPACK at {52} in copy a, a_1, a_3, a_4
+
+in(att, opair(sCLIENTHello,opair(~M_3,~M_4))) with ~M_3 = kempk(ske_1), ~M_4 = rc_3 at {53} in copy a, a_1, a_3, a_4
+
+new sse: bitstring creating sse_3 at {56} in copy a, a_1, a_3, a_4
+
+new rs: bitstring creating rs_3 at {57} in copy a, a_1, a_3, a_4
+
+out(att, opair(~M_6,opair(~M_7,~M_8))) with ~M_6 = sSERVERHello, ~M_7 = kemenc(sse_3,kempk(ske_1)), ~M_8 = rs_3 at {59} in copy a, a_1, a_3, a_4
+
+out(att, ~M_9) with ~M_9 = senc(opair(sServerCert,cert(kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),sshsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {65} in copy a, a_1, a_3, a_4
+
+in(att, opair(sSERVERHello,opair(~M_7,~M_8))) with ~M_7 = kemenc(sse_3,kempk(ske_1)), ~M_8 = rs_3 at {11} in copy a_2
+
+event eTest at {12} in copy a_2
+
+in(att, ~M_9) with ~M_9 = senc(opair(sServerCert,cert(kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),sshsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {19} in copy a_2
+
+new sss_2: bitstring creating sss_3 at {23} in copy a_2
+
+out(att, ~M_10) with ~M_10 = senc(opair(sClientKem,kemenc(sss_3,kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),schsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {25} in copy a_2
+
+out(att, ~M_11) with ~M_11 = senc(opair(sClientFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),scfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),scahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {35} in copy a_2
+
+in(att, ~M_10) with ~M_10 = senc(opair(sClientKem,kemenc(sss_3,kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),schsts,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),rs_3)))))) at {66} in copy a, a_1, a_3, a_4
+
+event eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),ssahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {74} in copy a, a_1, a_3, a_4
+
+in(att, ~M_11) with ~M_11 = senc(opair(sClientFinished,hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),sderived,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3))))))))),sempty),scfinished,snull),htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sss_3),scahstr,htrans(opair(kempk(ske_1),opair(rc_3,opair(kemenc(sse_3,kempk(ske_1)),opair(rs_3,opair(kempk(skS_3),kemenc(sss_3,kempk(skS_3)))))))))) at {79} in copy a, a_1, a_3, a_4
+
+event eAcceptS at {83} in copy a, a_1, a_3, a_4 (goal)
+
+The event eAcceptS is executed at {83} in copy a, a_1, a_3, a_4.
+A trace has been found.
+RESULT not event(eAcceptS)@t is false.
+-- Query not (event(eServerKey(sk))@t1 && attacker(sk)@t2) encoded as not (event(eServerKey(sk)) && attacker(sk)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not (event(eServerKey(sk))@t1 && attacker(sk)@t2)
+goal reachable: attacker(sk) && attacker(rc_1) && attacker(sss_1) -> event(eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))) && attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))
+Abbreviations:
+sse_1 = sse[rc = rc_1,pke = kempk(sk),!4 = @sid,!3 = @sid_1,!2 = @sid_2,!1 = @sid_3]
+rs_1 = rs[rc = rc_1,pke = kempk(sk),!4 = @sid,!3 = @sid_1,!2 = @sid_2,!1 = @sid_3]
+skS_1 = skS_2[!2 = @sid_2,!1 = @sid_3]
+
+Derivation:
+Abbreviations:
+sse_1 = sse[rc = rc_1,pke = kempk(sk),!4 = @sid,!3 = @sid_1,!2 = @sid_2,!1 = @sid_3]
+rs_1 = rs[rc = rc_1,pke = kempk(sk),!4 = @sid,!3 = @sid_1,!2 = @sid_2,!1 = @sid_3]
+skS_1 = skS_2[!2 = @sid_2,!1 = @sid_3]
+
+1. The attacker initially knows scompromise[].
+attacker(scompromise[]).
+
+2. The message scompromise[] that the attacker may have by 1 may be received at input {89}.
+So the message skS_1 may be sent to the attacker at output {91}.
+attacker(skS_1).
+
+3. By 2, the attacker may know skS_1.
+Using the function kempk the attacker may obtain kempk(skS_1).
+attacker(kempk(skS_1)).
+
+4. We assume as hypothesis that
+attacker(sss_1).
+
+5. By 4, the attacker may know sss_1.
+By 3, the attacker may know kempk(skS_1).
+Using the function kemenc the attacker may obtain kemenc(sss_1,kempk(skS_1)).
+attacker(kemenc(sss_1,kempk(skS_1))).
+
+6. By 3, the attacker may know kempk(skS_1).
+By 5, the attacker may know kemenc(sss_1,kempk(skS_1)).
+Using the function opair the attacker may obtain opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))).
+attacker(opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))).
+
+7. The attacker initially knows sTCPSYN[].
+attacker(sTCPSYN[]).
+
+8. We assume as hypothesis that
+attacker(rc_1).
+
+9. We assume as hypothesis that
+attacker(sk).
+
+10. By 9, the attacker may know sk.
+Using the function kempk the attacker may obtain kempk(sk).
+attacker(kempk(sk)).
+
+11. By 10, the attacker may know kempk(sk).
+By 8, the attacker may know rc_1.
+Using the function opair the attacker may obtain opair(kempk(sk),rc_1).
+attacker(opair(kempk(sk),rc_1)).
+
+12. The attacker initially knows sCLIENTHello[].
+attacker(sCLIENTHello[]).
+
+13. By 12, the attacker may know sCLIENTHello[].
+By 11, the attacker may know opair(kempk(sk),rc_1).
+Using the function opair the attacker may obtain opair(sCLIENTHello[],opair(kempk(sk),rc_1)).
+attacker(opair(sCLIENTHello[],opair(kempk(sk),rc_1))).
+
+14. The message sTCPSYN[] that the attacker may have by 7 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(sk),rc_1)) that the attacker may have by 13 may be received at input {53}.
+So the message opair(sSERVERHello[],opair(kemenc(sse_1,kempk(sk)),rs_1)) may be sent to the attacker at output {59}.
+attacker(opair(sSERVERHello[],opair(kemenc(sse_1,kempk(sk)),rs_1))).
+
+15. By 14, the attacker may know opair(sSERVERHello[],opair(kemenc(sse_1,kempk(sk)),rs_1)).
+Using the function 2-proj-opair the attacker may obtain opair(kemenc(sse_1,kempk(sk)),rs_1).
+attacker(opair(kemenc(sse_1,kempk(sk)),rs_1)).
+
+16. By 15, the attacker may know opair(kemenc(sse_1,kempk(sk)),rs_1).
+Using the function 2-proj-opair the attacker may obtain rs_1.
+attacker(rs_1).
+
+17. By 16, the attacker may know rs_1.
+By 6, the attacker may know opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))).
+Using the function opair the attacker may obtain opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))).
+attacker(opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))).
+
+18. By 15, the attacker may know opair(kemenc(sse_1,kempk(sk)),rs_1).
+Using the function 1-proj-opair the attacker may obtain kemenc(sse_1,kempk(sk)).
+attacker(kemenc(sse_1,kempk(sk))).
+
+19. By 18, the attacker may know kemenc(sse_1,kempk(sk)).
+By 17, the attacker may know opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))).
+Using the function opair the attacker may obtain opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))).
+attacker(opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))).
+
+20. By 8, the attacker may know rc_1.
+By 19, the attacker may know opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))).
+Using the function opair the attacker may obtain opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))).
+attacker(opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))).
+
+21. By 10, the attacker may know kempk(sk).
+By 20, the attacker may know opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))).
+Using the function opair the attacker may obtain opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))).
+attacker(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))).
+
+22. By 21, the attacker may know opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))).
+Using the function htrans the attacker may obtain htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))).
+attacker(htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))).
+
+23. The attacker initially knows ssahstr[].
+attacker(ssahstr[]).
+
+24. The attacker initially knows snull[].
+attacker(snull[]).
+
+25. The attacker initially knows sderived[].
+attacker(sderived[]).
+
+26. The attacker initially knows sempty[].
+attacker(sempty[]).
+
+27. By 26, the attacker may know sempty[].
+By 26, the attacker may know sempty[].
+Using the function hkdfext the attacker may obtain hkdfext(sempty[],sempty[]).
+attacker(hkdfext(sempty[],sempty[])).
+
+28. By 27, the attacker may know hkdfext(sempty[],sempty[]).
+By 25, the attacker may know sderived[].
+By 24, the attacker may know snull[].
+Using the function hkdfexp the attacker may obtain hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]).
+attacker(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[])).
+
+29. By 28, the attacker may know hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]).
+By 4, the attacker may know sss_1.
+Using the function hkdfext the attacker may obtain hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1).
+attacker(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1)).
+
+30. By 29, the attacker may know hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1).
+By 23, the attacker may know ssahstr[].
+By 22, the attacker may know htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))).
+Using the function hkdfexp the attacker may obtain hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))).
+attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))).
+
+31. By 8, the attacker may know rc_1.
+By 15, the attacker may know opair(kemenc(sse_1,kempk(sk)),rs_1).
+Using the function opair the attacker may obtain opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)).
+attacker(opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))).
+
+32. By 10, the attacker may know kempk(sk).
+By 31, the attacker may know opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)).
+Using the function opair the attacker may obtain opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))).
+attacker(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))).
+
+33. By 32, the attacker may know opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))).
+Using the function htrans the attacker may obtain htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))).
+attacker(htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))))).
+
+34. The attacker initially knows schsts[].
+attacker(schsts[]).
+
+35. By 18, the attacker may know kemenc(sse_1,kempk(sk)).
+By 9, the attacker may know sk.
+Using the function kemdec the attacker may obtain sse_1.
+attacker(sse_1).
+
+36. By 28, the attacker may know hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]).
+By 35, the attacker may know sse_1.
+Using the function hkdfext the attacker may obtain hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1).
+attacker(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1)).
+
+37. By 36, the attacker may know hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1).
+By 34, the attacker may know schsts[].
+By 33, the attacker may know htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))).
+Using the function hkdfexp the attacker may obtain hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))))).
+attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))))).
+
+38. The attacker initially knows sClientKem[].
+attacker(sClientKem[]).
+
+39. By 38, the attacker may know sClientKem[].
+By 5, the attacker may know kemenc(sss_1,kempk(skS_1)).
+Using the function opair the attacker may obtain opair(sClientKem[],kemenc(sss_1,kempk(skS_1))).
+attacker(opair(sClientKem[],kemenc(sss_1,kempk(skS_1)))).
+
+40. By 39, the attacker may know opair(sClientKem[],kemenc(sss_1,kempk(skS_1))).
+By 37, the attacker may know hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))))).
+Using the function senc the attacker may obtain senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))))).
+attacker(senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1))))))).
+
+41. The message sTCPSYN[] that the attacker may have by 7 may be received at input {51}.
+The message opair(sCLIENTHello[],opair(kempk(sk),rc_1)) that the attacker may have by 13 may be received at input {53}.
+The message senc(opair(sClientKem[],kemenc(sss_1,kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),schsts[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),rs_1)))))) that the attacker may have by 40 may be received at input {66}.
+So event eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))) may be executed at {74}.
+event(eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))).
+
+42. By 41, event(eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))).
+By 30, attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))).
+The goals are reached, combined in the following fact:
+event(eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))) && attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),ssahstr[],htrans(opair(kempk(sk),opair(rc_1,opair(kemenc(sse_1,kempk(sk)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1)))))))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skS_2: skey creating skS_3 at {46} in copy a, a_1
+
+out(att, ~M) with ~M = sTCPSYN at {3} in copy a
+
+in(att, sTCPSYN) at {51} in copy a, a_1, a_2, a_3
+
+out(att, ~M_1) with ~M_1 = sTCPACK at {52} in copy a, a_1, a_2, a_3
+
+in(att, opair(sCLIENTHello,opair(kempk(a_4),a_5))) at {53} in copy a, a_1, a_2, a_3
+
+new sse: bitstring creating sse_3 at {56} in copy a, a_1, a_2, a_3
+
+new rs: bitstring creating rs_3 at {57} in copy a, a_1, a_2, a_3
+
+out(att, opair(~M_2,opair(~M_3,~M_4))) with ~M_2 = sSERVERHello, ~M_3 = kemenc(sse_3,kempk(a_4)), ~M_4 = rs_3 at {59} in copy a, a_1, a_2, a_3
+
+out(att, ~M_5) with ~M_5 = senc(opair(sServerCert,cert(kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),sshsts,htrans(opair(kempk(a_4),opair(a_5,opair(kemenc(sse_3,kempk(a_4)),rs_3)))))) at {65} in copy a, a_1, a_2, a_3
+
+in(att, scompromise) at {89} in copy a, a_1, a_6
+
+event eCompromise at {90} in copy a, a_1, a_6
+
+out(att, ~M_6) with ~M_6 = skS_3 at {91} in copy a, a_1, a_6
+
+in(att, senc(opair(sClientKem,kemenc(a_7,kempk(~M_6))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),kemdec(~M_3,a_4)),schsts,htrans(opair(kempk(a_4),opair(a_5,opair(~M_3,~M_4))))))) with senc(opair(sClientKem,kemenc(a_7,kempk(~M_6))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),kemdec(~M_3,a_4)),schsts,htrans(opair(kempk(a_4),opair(a_5,opair(~M_3,~M_4)))))) = senc(opair(sClientKem,kemenc(a_7,kempk(skS_3))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),sse_3),schsts,htrans(opair(kempk(a_4),opair(a_5,opair(kemenc(sse_3,kempk(a_4)),rs_3)))))) at {66} in copy a, a_1, a_2, a_3
+
+event eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),a_7),ssahstr,htrans(opair(kempk(a_4),opair(a_5,opair(kemenc(sse_3,kempk(a_4)),opair(rs_3,opair(kempk(skS_3),kemenc(a_7,kempk(skS_3)))))))))) at {74} in copy a, a_1, a_2, a_3 (goal)
+
+The event eServerKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),a_7),ssahstr,htrans(opair(kempk(a_4),opair(a_5,opair(kemenc(sse_3,kempk(a_4)),opair(rs_3,opair(kempk(skS_3),kemenc(a_7,kempk(skS_3)))))))))) is executed at {74} in copy a, a_1, a_2, a_3.
+The attacker has the message hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),a_7),ssahstr,htrans(opair(kempk(a_4),opair(a_5,opair(~M_3,opair(~M_4,opair(kempk(~M_6),kemenc(a_7,kempk(~M_6))))))))) = hkdfexp(hkdfext(hkdfexp(hkdfext(sempty,sempty),sderived,snull),a_7),ssahstr,htrans(opair(kempk(a_4),opair(a_5,opair(kemenc(sse_3,kempk(a_4)),opair(rs_3,opair(kempk(skS_3),kemenc(a_7,kempk(skS_3))))))))).
+A trace has been found.
+RESULT not (event(eServerKey(sk))@t1 && attacker(sk)@t2) is false.
+-- Query event(eAcceptP)@t ==> (event(eAcceptS)@s && t > s) || event(eCompromise)@s2 encoded as event(eAcceptP)@i ==> (event(eAcceptS)@i_1 && i > i_1) || event(eCompromise) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(eAcceptP)@t ==> (event(eAcceptS)@s && t > s) || event(eCompromise)@s2
+goal reachable: b-event(eAcceptS) -> event(eAcceptP)
+The hypothesis occurs strictly before the conclusion.
+goal reachable: b-event(eCompromise) -> event(eAcceptP)
+The hypothesis occurs strictly before the conclusion.
+RESULT event(eAcceptP)@t ==> (event(eAcceptS)@s && t > s) || event(eCompromise)@s2 is true.
+-- Query event(eClientKey(sk))@t1 && attacker(sk)@t2 ==> event(eCompromise)@t3 && t1 > t3 encoded as event(eClientKey(sk))@i && attacker(sk) ==> event(eCompromise)@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(eClientKey(sk))@t1 && attacker(sk)@t2 ==> event(eCompromise)@t3 && t1 > t3
+goal reachable: attacker(sse_1) && attacker(rs_1) && b-event(eCompromise) -> event(eClientKey(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scaptr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),opair(kemenc(sss_1,kempk(skS_1)),hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))))))))))) && attacker(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),scaptr[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),opair(kemenc(sss_1,kempk(skS_1)),hmac(hkdfexp(hkdfext(hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sss_1),sderived[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))),sempty[]),scfinished[],snull[]),htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),opair(rs_1,opair(kempk(skS_1),kemenc(sss_1,kempk(skS_1))))))))))))))))))
+The 1st, 2nd hypotheses occur before the 1st conclusion.
+The 1st, 2nd hypotheses occur before the 2nd conclusion.
+The 3rd hypothesis occurs strictly before the 1st conclusion.
+The 3rd hypothesis occurs strictly before the 2nd conclusion.
+Abbreviations:
+skS_1 = skS_2[!2 = @sid,!1 = @sid_1]
+ske = ske_2[!1 = @sid_2]
+rc_1 = rc_2[!1 = @sid_2]
+sss_1 = sss_2[servercert_2 = senc(opair(sServerCert[],cert(kempk(skS_1))),hkdfexp(hkdfext(hkdfexp(hkdfext(sempty[],sempty[]),sderived[],snull[]),sse_1),sshsts[],htrans(opair(kempk(ske),opair(rc_1,opair(kemenc(sse_1,kempk(ske)),rs_1)))))),rs_2 = rs_1,cte_2 = kemenc(sse_1,kempk(ske)),!1 = @sid_2]
+RESULT event(eClientKey(sk))@t1 && attacker(sk)@t2 ==> event(eCompromise)@t3 && t1 > t3 is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(eAcceptP)@t is false.
+
+Query not event(eAcceptS)@t is false.
+
+Query not (event(eServerKey(sk))@t1 && attacker(sk)@t2) is false.
+
+Query event(eAcceptP)@t ==> (event(eAcceptS)@s && t > s) || event(eCompromise)@s2 is true.
+
+Query event(eClientKey(sk))@t1 && attacker(sk)@t2 ==> event(eCompromise)@t3 && t1 > t3 is true.
+
+--------------------------------------------------------------
+
+Elapsed time: 0.107 seconds
+	Command being timed: "./scripts/SAPIC/kemtls/proverif/HeadTail.sh"
+	User time (seconds): 0.04
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3029
+	Voluntary context switches: 25
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,48 @@
+(* Otway-Rees, UNTAGGED, fixed-arity free symbols instead of ProVerif's native tuples.
+   This is VariadicSymbol.pv with every n-tuple (M1,...,Mn) written funcn(M1,...,Mn), where
+   funcn is a [data] constructor of arity n: the attacker can build funcn(...) from
+   its arguments and take it apart again, and processes can pattern-match on it.
+   The names func2..func5 are those of the Tamarin VariadicSymbol model
+   (test/tamarin-prover/OtwayRees/VariadicSymbol.spthy).
+   Nothing else differs from VariadicSymbol.pv: same roles, same messages, same queries. *)
+free c: channel.
+type key.
+fun func2(bitstring, bitstring): bitstring [data].
+fun func3(bitstring, bitstring, bitstring): bitstring [data].
+fun func4(bitstring, bitstring, bitstring, bitstring): bitstring [data].
+fun func5(bitstring, bitstring, bitstring, bitstring, bitstring): bitstring [data].
+fun senc(bitstring, key): bitstring.
+reduc forall x: bitstring, k: key; sdec(senc(x, k), k) = x.
+fun lt(bitstring): key [private].   (* long-term key shared by an agent and S *)
+fun k2b(key): bitstring [data].     (* keys travel as bitstrings *)
+free A, B: bitstring.
+
+event AcceptA(bitstring).
+event AcceptB(bitstring).
+query x: bitstring; event(AcceptA(x)) && attacker(x).
+query x: bitstring; event(AcceptB(x)) && attacker(x).
+
+let RoleA(a: bitstring, b: bitstring) =
+  new m: bitstring; new na: bitstring;
+  out(c, func4(m, a, b, senc(func4(na, m, a, b), lt(a))));
+  in(c, func2(=m, y: bitstring));
+  let func2(=na, kab: bitstring) = sdec(y, lt(a)) in
+  event AcceptA(kab).
+
+let RoleB(b: bitstring) =
+  in(c, func4(m: bitstring, a: bitstring, =b, x: bitstring));
+  new nb: bitstring;
+  out(c, func5(m, a, b, x, senc(func4(nb, m, a, b), lt(b))));
+  in(c, func3(=m, xa: bitstring, y: bitstring));
+  let func2(=nb, kab: bitstring) = sdec(y, lt(b)) in
+  event AcceptB(kab);
+  out(c, func2(m, xa)).
+
+let RoleS =
+  in(c, func5(m: bitstring, a: bitstring, b: bitstring, x: bitstring, y: bitstring));
+  let func4(na: bitstring, =m, =a, =b) = sdec(x, lt(a)) in
+  let func4(nb: bitstring, =m, =a, =b) = sdec(y, lt(b)) in
+  new kab: key;
+  out(c, func3(m, senc(func2(na, k2b(kab)), lt(a)), senc(func2(nb, k2b(kab)), lt(b)))).
+
+process (!RoleA(A, B)) | (!RoleB(B)) | (!RoleS)

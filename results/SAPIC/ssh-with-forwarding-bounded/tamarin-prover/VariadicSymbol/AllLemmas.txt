@@ -1,0 +1,3029 @@
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory SSH_Variadic] Theory loaded
+[Theory SSH_Variadic] Theory translated
+[Theory SSH_Variadic] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Simplifier iteration 11:
+
+The reduction-rules for
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) eventKeySAb_0_11111111121111111111111111[color=#408051,
+                                                                      process="event KeyS2( A.2^~b.1 );",
+                                                                      issapicrule]:
+           [
+           State_11111111121111111111111111( ~b, ~remote, ~skP, ~skS,
+                                             'user_auth', pk(~skP), nestlvl,
+                                             senc(func3('user_answer', nestlvl,
+                                                        sign(func2(nestlvl,
+                                                                   hash(func3(pk(~skS), 'g'^~aR,
+                                                                              'g'^~b))),
+                                                             ~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             senc(func2('user_auth', pk(~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~aR,
+                                             sign(func2(nestlvl,
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skP)
+           )
+           ]
+          --[ KeyS2( 'g'^(~aR*~b) ) ]->
+           [
+           Message( ~remote, func3(pk(~skP), ~b, 'g'^~aR) ),
+           Semistate_1111111112111111111111111111( ~b, ~remote, ~skP, ~skS,
+                                                   'user_auth', pk(~skP), nestlvl,
+                                                   senc(func3('user_answer', nestlvl,
+                                                              sign(func2(nestlvl,
+                                                                         hash(func3(pk(~skS),
+                                                                                    'g'^~aR,
+                                                                                    'g'^~b))),
+                                                                   ~skP)),
+                                                        kdfPtoS(func2('g'^(~aR*~b),
+                                                                      hash(func3(pk(~skS), 'g'^~aR,
+                                                                                 'g'^~b))))),
+                                                   senc(func2('user_auth', pk(~skP)),
+                                                        kdfPtoS(func2('g'^(~aR*~b),
+                                                                      hash(func3(pk(~skS), 'g'^~aR,
+                                                                                 'g'^~b))))),
+                                                   'g'^~aR,
+                                                   sign(func2(nestlvl,
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))),
+                                                        ~skP)
+           )
+           ]
+    #j: instance (modulo AC) eventAcceptPgaRBpkskSpkPlvlf_0_111111112111111111111111111[color=#408052,
+                                                                                        process="event AcceptP2( 'g'^~aR.1, B.3, pk(~skS.1), pkP.1, lvlf.1 );",
+                                                                                        issapicrule]:
+           [
+           State_111111112111111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                              ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                              senc(func3(sign(func2(nestlvl,
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))),
+                                                              ~skP),
+                                                         nestlvl, 'sign_ans'),
+                                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119))))),
+                                              senc('userauth_pk_ok',
+                                                   kdfStoP(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              'g'^~b,
+                                              sign(func2('server_sign',
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skS),
+                                              sign(func2(nestlvl,
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skP)
+           )
+           ]
+          --[ AcceptP2( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP), nestlvl ) ]->
+           [
+           !Semistate_111111112111111111111111111111( ~aR, ~b2.119, ~remote,
+                                                      ~skP.1, ~skS, 'g'^~a.118, nestlvl, pk(~skP),
+                                                      pk(~skS),
+                                                      senc(func3(sign(func2(nestlvl,
+                                                                            hash(func3(pk(~skS),
+                                                                                       'g'^~aR,
+                                                                                       'g'^~b))),
+                                                                      ~skP),
+                                                                 nestlvl, 'sign_ans'),
+                                                           kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                         hash(func3(pk(~skS),
+                                                                                    'g'^~a.118,
+                                                                                    'g'^~b2.119))))),
+                                                      senc('userauth_pk_ok',
+                                                           kdfStoP(func2('g'^(~aR*~b),
+                                                                         hash(func3(pk(~skS),
+                                                                                    'g'^~aR,
+                                                                                    'g'^~b))))),
+                                                      'g'^~b,
+                                                      sign(func2('server_sign',
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))),
+                                                           ~skS),
+                                                      sign(func2(nestlvl,
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))),
+                                                           ~skP)
+           ),
+           Out( senc(func3('user_answer', nestlvl,
+                           sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                ~skP)),
+                     kdfPtoS(func2('g'^(~aR*~b),
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+           )
+           ]
+    #vf: instance (modulo AC) isend:
+            [
+            !KU( senc(func3('user_answer', nestlvl,
+                            sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                 ~skP)),
+                      kdfPtoS(func2('g'^(~aR*~b),
+                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+            )
+            ]
+           --[
+           K( senc(func3('user_answer', nestlvl,
+                         sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                              ~skP)),
+                   kdfPtoS(func2('g'^(~aR*~b),
+                                 hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+           )
+           ]->
+            [
+            In( senc(func3('user_answer', nestlvl,
+                           sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                ~skP)),
+                     kdfPtoS(func2('g'^(~aR*~b),
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+            )
+            ]
+    #vr: instance (modulo AC) eventAcceptSAgbpkskSpkskPnestlvl_0_1111111112111111111111111[color=#408051,
+                                                                                           process="event AcceptS2( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1), nestlvl.1 );",
+                                                                                           issapicrule]:
+            [
+            State_1111111112111111111111111( ~b, ~remote, ~skP, ~skS,
+                                             'user_auth', pk(~skP), nestlvl,
+                                             senc(func3('user_answer', nestlvl,
+                                                        sign(func2(nestlvl,
+                                                                   hash(func3(pk(~skS), 'g'^~aR,
+                                                                              'g'^~b))),
+                                                             ~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             senc(func2('user_auth', pk(~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~aR,
+                                             sign(func2(nestlvl,
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skP)
+            )
+            ]
+           --[ AcceptS2( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP), nestlvl ) ]->
+            [
+            State_11111111121111111111111111( ~b, ~remote, ~skP, ~skS,
+                                              'user_auth', pk(~skP), nestlvl,
+                                              senc(func3('user_answer', nestlvl,
+                                                         sign(func2(nestlvl,
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))),
+                                                              ~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              senc(func2('user_auth', pk(~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              'g'^~aR,
+                                              sign(func2(nestlvl,
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skP)
+            )
+            ]
+    #j.1: instance (modulo AC) eventAcceptSAgbpkskSpkskP_0_11111111121111[color=#408051,
+                                                                          process="event AcceptS( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) );",
+                                                                          issapicrule]:
+             [ State_11111111121111( ~b, ~remote, ~skP, ~skS, 'g'^~aR ) ]
+            --[ AcceptS( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP) ) ]->
+             [
+             State_1111111112111111( ~b, ~remote, ~skP, ~skS, 'g'^~aR ),
+             Out( func3(sign(func2('server_sign',
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                             ~skS),
+                        pk(~skS), 'g'^~b)
+             )
+             ]
+    #vf.1: instance (modulo AC) isend:
+              [
+              !KU( senc(func2('user_auth', pk(~skP)),
+                        kdfPtoS(func2('g'^(~aR*~b),
+                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+             --[
+             K( senc(func2('user_auth', pk(~skP)),
+                     kdfPtoS(func2('g'^(~aR*~b),
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+             )
+             ]->
+              [
+              In( senc(func2('user_auth', pk(~skP)),
+                       kdfPtoS(func2('g'^(~aR*~b),
+                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+    #vr.1: instance (modulo AC) ifverifysigfuncnestlvlhashfuncpkskSAgbpkskPtrue_0_111111111211111111111111[color=#408051,
+                                                                                                           process="if verify(sig2.2,
+       func2(nestlvl.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                                           issapicrule]:
+              [
+              State_111111111211111111111111( ~b, ~remote, ~skP, ~skS,
+                                              'user_auth', pk(~skP), nestlvl,
+                                              senc(func3('user_answer', nestlvl,
+                                                         sign(func2(nestlvl,
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))),
+                                                              ~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              senc(func2('user_auth', pk(~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              'g'^~aR,
+                                              sign(func2(nestlvl,
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skP)
+              )
+              ]
+             --[ Pred_Eq( true, true ) ]->
+              [
+              State_1111111112111111111111111( ~b, ~remote, ~skP, ~skS,
+                                               'user_auth', pk(~skP), nestlvl,
+                                               senc(func3('user_answer', nestlvl,
+                                                          sign(func2(nestlvl,
+                                                                     hash(func3(pk(~skS), 'g'^~aR,
+                                                                                'g'^~b))),
+                                                               ~skP)),
+                                                    kdfPtoS(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               senc(func2('user_auth', pk(~skP)),
+                                                    kdfPtoS(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               'g'^~aR,
+                                               sign(func2(nestlvl,
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skP)
+              )
+              ]
+    #j.2: instance (modulo AC) eventAcceptPgaBpkskSpkskPsource_0_11111111111111111111111[color=#408051,
+                                                                                         process="event AcceptP2( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1), 'source' );",
+                                                                                         issapicrule]:
+             [
+             State_11111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                            'g'^~b2.119, pk(~skS),
+                                            sign(func2('server_sign',
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))),
+                                                 ~skS),
+                                            senc('userauth_pk_ok',
+                                                 kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119)))))
+             )
+             ]
+            --[
+            AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source' )
+            ]->
+             [
+             !Semistate_11111111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                                    'g'^~b2.119, pk(~skS),
+                                                    sign(func2('server_sign',
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))),
+                                                         ~skS),
+                                                    senc('userauth_pk_ok',
+                                                         kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                                       hash(func3(pk(~skS),
+                                                                                  'g'^~a.118,
+                                                                                  'g'^~b2.119)))))
+             ),
+             Out( senc(func3('user_answer', 'source',
+                             sign(func2('source',
+                                        hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                  ~skP)),
+                       kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                     hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+             )
+             ]
+    #vf.2: instance (modulo AC) isend:
+              [ !KU( 'g'^~aR ) ] --[ K( 'g'^~aR ) ]-> [ In( 'g'^~aR ) ]
+    #vr.2: instance (modulo AC) eventAcceptSTTAgbpkskSpkskPsighashfuncpkskSAgb_0_11111111121111111111111[color=#408051,
+                                                                                                         process="event AcceptS2TT( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1), sig2.2,
+            hash(func3(pk(~skS.1), A.2, 'g'^~b.1))
+);",
+                                                                                                         issapicrule]:
+              [
+              State_11111111121111111111111( ~b, ~remote, ~skP, ~skS,
+                                             'user_auth', pk(~skP), nestlvl,
+                                             senc(func3('user_answer', nestlvl,
+                                                        sign(func2(nestlvl,
+                                                                   hash(func3(pk(~skS), 'g'^~aR,
+                                                                              'g'^~b))),
+                                                             ~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             senc(func2('user_auth', pk(~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~aR,
+                                             sign(func2(nestlvl,
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skP)
+              )
+              ]
+             --[
+             AcceptS2TT( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP),
+                         sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))), ~skP),
+                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))
+             )
+             ]->
+              [
+              State_111111111211111111111111( ~b, ~remote, ~skP, ~skS,
+                                              'user_auth', pk(~skP), nestlvl,
+                                              senc(func3('user_answer', nestlvl,
+                                                         sign(func2(nestlvl,
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))),
+                                                              ~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              senc(func2('user_auth', pk(~skP)),
+                                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))))),
+                                              'g'^~aR,
+                                              sign(func2(nestlvl,
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skP)
+              )
+              ]
+    #j.3: instance (modulo AC) eventAcceptSAgbpkskSpkskP_0_11111111121111[color=#408051,
+                                                                          process="event AcceptS( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1) );",
+                                                                          issapicrule]:
+             [ State_11111111121111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118 )
+             ]
+            --[ AcceptS( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP) ) ]->
+             [
+             State_1111111112111111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118 ),
+             Out( func3(sign(func2('server_sign',
+                                   hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                             ~skS),
+                        pk(~skS), 'g'^~b2.119)
+             )
+             ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~b ) ]
+    #vr.3: instance (modulo AC) letfuncuseranswernestlvlsigsdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111112111111111111[color=#ffffff,
+                                                                                                                             process="let func3('user_answer', nestlvl.1, sig2.2)=sdec(signans.1,
+     kdfPtoS(func2(A.2^~b.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1)))))",
+                                                                                                                             issapicrule]:
+              [
+              Let_11111111121111111111111( func3('user_answer', nestlvl,
+                                                 sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP)),
+                                           ~b, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                           senc(func3('user_answer', nestlvl,
+                                                      sign(func2(nestlvl,
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))),
+                                                           ~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           senc(func2('user_auth', pk(~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           'g'^~aR
+              )
+              ]
+             -->
+              [
+              State_11111111121111111111111( ~b, ~remote, ~skP, ~skS,
+                                             'user_auth', pk(~skP), nestlvl,
+                                             senc(func3('user_answer', nestlvl,
+                                                        sign(func2(nestlvl,
+                                                                   hash(func3(pk(~skS), 'g'^~aR,
+                                                                              'g'^~b))),
+                                                             ~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             senc(func2('user_auth', pk(~skP)),
+                                                  kdfPtoS(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~aR,
+                                             sign(func2(nestlvl,
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skP)
+              )
+              ]
+    #j.4: instance (modulo AC) coerce:
+             [ !KD( 'g'^(~aR*~b) ) ]
+            --[ !KU( 'g'^(~aR*~b) ) ]->
+             [ !KU( 'g'^(~aR*~b) ) ]
+    #vf.4: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~skP ) ]
+    #vr.4: instance (modulo AC) insignans_0_111111111211111111111[color=#408051,
+                                                                  process="in(signans.1);",
+                                                                  issapicrule]:
+              [
+              State_111111111211111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                           pk(~skP),
+                                           senc(func2('user_auth', pk(~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           'g'^~aR
+              ),
+              In( senc(func3('user_answer', nestlvl,
+                             sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                  ~skP)),
+                       kdfPtoS(func2('g'^(~aR*~b),
+                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+             -->
+              [
+              Let_11111111121111111111111( func3('user_answer', nestlvl,
+                                                 sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP)),
+                                           ~b, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                           senc(func3('user_answer', nestlvl,
+                                                      sign(func2(nestlvl,
+                                                                 hash(func3(pk(~skS), 'g'^~aR,
+                                                                            'g'^~b))),
+                                                           ~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           senc(func2('user_auth', pk(~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           'g'^~aR
+              )
+              ]
+    #vf.5: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~skS ) ]
+    #vr.5: instance (modulo AC) ifmesspkpkskP_0_1111111112111111111[color=#408051,
+                                                                    process="if messpk.1=pk(~skP.1)",
+                                                                    issapicrule]:
+              [
+              State_1111111112111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                         pk(~skP),
+                                         senc(func2('user_auth', pk(~skP)),
+                                              kdfPtoS(func2('g'^(~aR*~b),
+                                                            hash(func3(pk(~skS), 'g'^~aR,
+                                                                       'g'^~b))))),
+                                         'g'^~aR
+              )
+              ]
+             --[ Pred_Eq( pk(~skP), pk(~skP) ) ]->
+              [
+              State_111111111211111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                           pk(~skP),
+                                           senc(func2('user_auth', pk(~skP)),
+                                                kdfPtoS(func2('g'^(~aR*~b),
+                                                              hash(func3(pk(~skS), 'g'^~aR,
+                                                                         'g'^~b))))),
+                                           'g'^~aR
+              ),
+              Out( senc('userauth_pk_ok',
+                        kdfStoP(func2('g'^(~aR*~b),
+                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~remote ) ]
+    #vr.6: instance (modulo AC) ifmessauserauth_0_111111111211111111[color=#408051,
+                                                                     process="if messa.1='user_auth'",
+                                                                     issapicrule]:
+              [
+              State_111111111211111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                        pk(~skP),
+                                        senc(func2('user_auth', pk(~skP)),
+                                             kdfPtoS(func2('g'^(~aR*~b),
+                                                           hash(func3(pk(~skS), 'g'^~aR,
+                                                                      'g'^~b))))),
+                                        'g'^~aR
+              )
+              ]
+             --[ Pred_Eq( 'user_auth', 'user_auth' ) ]->
+              [
+              State_1111111112111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                         pk(~skP),
+                                         senc(func2('user_auth', pk(~skP)),
+                                              kdfPtoS(func2('g'^(~aR*~b),
+                                                            hash(func3(pk(~skS), 'g'^~aR,
+                                                                       'g'^~b))))),
+                                         'g'^~aR
+              )
+              ]
+    #vf.7: instance (modulo AC) isend:
+              [
+              !KU( senc(func3(sign(func2(nestlvl,
+                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                   ~skP),
+                              nestlvl, 'sign_ans'),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]
+             --[
+             K( senc(func3(sign(func2(nestlvl,
+                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                ~skP),
+                           nestlvl, 'sign_ans'),
+                     kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                   hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+             )
+             ]->
+              [
+              In( senc(func3(sign(func2(nestlvl,
+                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                  ~skP),
+                             nestlvl, 'sign_ans'),
+                       kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                     hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]
+    #vr.7: instance (modulo AC) letfuncmessamesspksdecuserauthkdfPtoSfuncAbhashfuncpkskSAgb_1_11111111121111111[color=#ffffff,
+                                                                                                                process="let func2(messa.1, messpk.1)=sdec(userauth.1,
+     kdfPtoS(func2(A.2^~b.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1)))))",
+                                                                                                                issapicrule]:
+              [
+              Let_111111111211111111( func2('user_auth', pk(~skP)), ~b, ~remote,
+                                      ~skP, ~skS,
+                                      senc(func2('user_auth', pk(~skP)),
+                                           kdfPtoS(func2('g'^(~aR*~b),
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                      'g'^~aR
+              )
+              ]
+             -->
+              [
+              State_111111111211111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                        pk(~skP),
+                                        senc(func2('user_auth', pk(~skP)),
+                                             kdfPtoS(func2('g'^(~aR*~b),
+                                                           hash(func3(pk(~skS), 'g'^~aR,
+                                                                      'g'^~b))))),
+                                        'g'^~aR
+              )
+              ]
+    #vf.8: instance (modulo AC) isend:
+              [
+              !KU( senc('userauth_pk_ok',
+                        kdfStoP(func2('g'^(~aR*~b),
+                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+             --[
+             K( senc('userauth_pk_ok',
+                     kdfStoP(func2('g'^(~aR*~b),
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+             )
+             ]->
+              [
+              In( senc('userauth_pk_ok',
+                       kdfStoP(func2('g'^(~aR*~b),
+                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+    #vr.8: instance (modulo AC) inuserauth_0_1111111112111111[color=#408051,
+                                                              process="in(userauth.1);",
+                                                              issapicrule]:
+              [
+              State_1111111112111111( ~b, ~remote, ~skP, ~skS, 'g'^~aR ),
+              In( senc(func2('user_auth', pk(~skP)),
+                       kdfPtoS(func2('g'^(~aR*~b),
+                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+              )
+              ]
+             -->
+              [
+              Let_111111111211111111( func2('user_auth', pk(~skP)), ~b, ~remote,
+                                      ~skP, ~skS,
+                                      senc(func2('user_auth', pk(~skP)),
+                                           kdfPtoS(func2('g'^(~aR*~b),
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                      'g'^~aR
+              )
+              ]
+    #vf.9: instance (modulo AC) isend:
+              [
+              !KU( func3(sign(func2('server_sign',
+                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                              ~skS),
+                         pk(~skS), 'g'^~b)
+              )
+              ]
+             --[
+             K( func3(sign(func2('server_sign',
+                                 hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                           ~skS),
+                      pk(~skS), 'g'^~b)
+             )
+             ]->
+              [
+              In( func3(sign(func2('server_sign',
+                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                             ~skS),
+                        pk(~skS), 'g'^~b)
+              )
+              ]
+    #vr.9: instance (modulo AC) inA_0_11111111121[color=#408051,
+                                                  process="in(A.2);", issapicrule]:
+              [ State_11111111121( ~remote, ~skP, ~skS ), In( 'g'^~aR ), Fr( ~b )
+              ]
+             --[ Share( ~b ) ]->
+              [ State_11111111121111( ~b, ~remote, ~skP, ~skS, 'g'^~aR ) ]
+    #vf.10: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~aR ) ]
+    #vr.10: instance (modulo AC) p_1_1111111[color=#ffffff,
+                                             process="!", issapicrule]:
+               [ !Semistate_11111111( ~remote, ~skP, ~skS ) ]
+              -->
+               [
+               State_1111111121( ~remote, ~skP, ~skS ),
+               State_11111111121( ~remote, ~skP, ~skS ),
+               State_11111111111( ~remote, ~skP, ~skS )
+               ]
+    #vf.11: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~skP.1 ) ]
+    #vr.11: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [ !Semistate_11111( ~remote, ~skS ), Fr( ~skP ) ]
+              -->
+               [ !Semistate_11111111( ~remote, ~skP, ~skS ), Out( pk(~skP) ) ]
+    #vf.12: instance (modulo AC) isend:
+               [
+               !KU( senc(func3('user_answer', 'source',
+                               sign(func2('source',
+                                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                    ~skP)),
+                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              --[
+              K( senc(func3('user_answer', 'source',
+                            sign(func2('source',
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                 ~skP)),
+                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]->
+               [
+               In( senc(func3('user_answer', 'source',
+                              sign(func2('source',
+                                         hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                   ~skP)),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vr.12: instance (modulo AC) p_1_1[color=#ffffff, process="!",
+                                       issapicrule]:
+               [ !Semistate_11( ~remote ), Fr( ~skS ) ]
+              -->
+               [ !Semistate_11111( ~remote, ~skS ), Out( pk(~skS) ) ]
+    #vf.13: instance (modulo AC) isend:
+               [
+               !KU( senc(func2('user_auth', pk(~skP)),
+                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              --[
+              K( senc(func2('user_auth', pk(~skP)),
+                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]->
+               [
+               In( senc(func2('user_auth', pk(~skP)),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vr.13: instance (modulo AC) Init[color=#ffffff,
+                                      process="new ~remote.1:channel;", issapicrule]:
+               [ Fr( ~remote ) ] --[ Init( ) ]-> [ !Semistate_11( ~remote ) ]
+    #vf.14: instance (modulo AC) isend:
+               [ !KU( 'g'^~a.118 ) ] --[ K( 'g'^~a.118 ) ]-> [ In( 'g'^~a.118 ) ]
+    #vr.14: instance (modulo AC) ifverifysigfunclvlfhashfuncpkskSgaRBpkPtrue_0_11111111211111111111111111[color=#408052,
+                                                                                                          process="if verify(sig2.3,
+       func2(lvlf.1, hash(func3(pk(~skS.1), 'g'^~aR.1, B.3))), pkP.1)=true",
+                                                                                                          issapicrule]:
+               [
+               State_11111111211111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                                 ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                                 senc(func3(sign(func2(nestlvl,
+                                                                       hash(func3(pk(~skS), 'g'^~aR,
+                                                                                  'g'^~b))),
+                                                                 ~skP),
+                                                            nestlvl, 'sign_ans'),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 senc('userauth_pk_ok',
+                                                      kdfStoP(func2('g'^(~aR*~b),
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))))),
+                                                 'g'^~b,
+                                                 sign(func2('server_sign',
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skS),
+                                                 sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP)
+               )
+               ]
+              --[ Pred_Eq( true, true ) ]->
+               [
+               State_111111112111111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                                  ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                                  senc(func3(sign(func2(nestlvl,
+                                                                        hash(func3(pk(~skS),
+                                                                                   'g'^~aR,
+                                                                                   'g'^~b))),
+                                                                  ~skP),
+                                                             nestlvl, 'sign_ans'),
+                                                       kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                     hash(func3(pk(~skS),
+                                                                                'g'^~a.118,
+                                                                                'g'^~b2.119))))),
+                                                  senc('userauth_pk_ok',
+                                                       kdfStoP(func2('g'^(~aR*~b),
+                                                                     hash(func3(pk(~skS), 'g'^~aR,
+                                                                                'g'^~b))))),
+                                                  'g'^~b,
+                                                  sign(func2('server_sign',
+                                                             hash(func3(pk(~skS), 'g'^~aR,
+                                                                        'g'^~b))),
+                                                       ~skS),
+                                                  sign(func2(nestlvl,
+                                                             hash(func3(pk(~skS), 'g'^~aR,
+                                                                        'g'^~b))),
+                                                       ~skP)
+               )
+               ]
+    #vf.15: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~b2.119 ) ]
+    #vr.15: instance (modulo AC) letfuncsiglvlfsignanssdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111121111111111111111[color=#ffffff,
+                                                                                                                           process="let func3(sig2.3, lvlf.1, 'sign_ans')=sdec(signans.2,
+     kdfPtoS(func2(A2.1^~b2.1,
+                   hash(func3(pk(~skS.1), A2.1, 'g'^~b2.1)))))",
+                                                                                                                           issapicrule]:
+               [
+               Let_11111111211111111111111111( func3(sign(func2(nestlvl,
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))),
+                                                          ~skP),
+                                                     nestlvl, 'sign_ans'),
+                                               ~aR, ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118,
+                                               pk(~skP), pk(~skS),
+                                               senc(func3(sign(func2(nestlvl,
+                                                                     hash(func3(pk(~skS), 'g'^~aR,
+                                                                                'g'^~b))),
+                                                               ~skP),
+                                                          nestlvl, 'sign_ans'),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               senc('userauth_pk_ok',
+                                                    kdfStoP(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               'g'^~b,
+                                               sign(func2('server_sign',
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skS)
+               )
+               ]
+              -->
+               [
+               State_11111111211111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                                 ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                                 senc(func3(sign(func2(nestlvl,
+                                                                       hash(func3(pk(~skS), 'g'^~aR,
+                                                                                  'g'^~b))),
+                                                                 ~skP),
+                                                            nestlvl, 'sign_ans'),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 senc('userauth_pk_ok',
+                                                      kdfStoP(func2('g'^(~aR*~b),
+                                                                    hash(func3(pk(~skS), 'g'^~aR,
+                                                                               'g'^~b))))),
+                                                 'g'^~b,
+                                                 sign(func2('server_sign',
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skS),
+                                                 sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP)
+               )
+               ]
+    #vf.16: instance (modulo AC) isend:
+               [
+               !KU( senc('userauth_pk_ok',
+                         kdfStoP(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              --[
+              K( senc('userauth_pk_ok',
+                      kdfStoP(func2('g'^(~a.118*~b2.119),
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]->
+               [
+               In( senc('userauth_pk_ok',
+                        kdfStoP(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vr.16: instance (modulo AC) insignans_0_111111112111111111111111[color=#408052,
+                                                                      process="in(signans.2);",
+                                                                      issapicrule]:
+               [
+               State_111111112111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                               ~skS, 'g'^~a.118, pk(~skP), pk(~skS),
+                                               senc('userauth_pk_ok',
+                                                    kdfStoP(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               'g'^~b,
+                                               sign(func2('server_sign',
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skS)
+               ),
+               In( senc(func3(sign(func2(nestlvl,
+                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                   ~skP),
+                              nestlvl, 'sign_ans'),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              -->
+               [
+               Let_11111111211111111111111111( func3(sign(func2(nestlvl,
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))),
+                                                          ~skP),
+                                                     nestlvl, 'sign_ans'),
+                                               ~aR, ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118,
+                                               pk(~skP), pk(~skS),
+                                               senc(func3(sign(func2(nestlvl,
+                                                                     hash(func3(pk(~skS), 'g'^~aR,
+                                                                                'g'^~b))),
+                                                               ~skP),
+                                                          nestlvl, 'sign_ans'),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               senc('userauth_pk_ok',
+                                                    kdfStoP(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               'g'^~b,
+                                               sign(func2('server_sign',
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skS)
+               )
+               ]
+    #vf.17: instance (modulo AC) isend:
+               [
+               !KU( func3(sign(func2('server_sign',
+                                     hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                               ~skS),
+                          pk(~skS), 'g'^~b2.119)
+               )
+               ]
+              --[
+              K( func3(sign(func2('server_sign',
+                                  hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                            ~skS),
+                       pk(~skS), 'g'^~b2.119)
+              )
+              ]->
+               [
+               In( func3(sign(func2('server_sign',
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                              ~skS),
+                         pk(~skS), 'g'^~b2.119)
+               )
+               ]
+    #vr.17: instance (modulo AC) ifsdecuserauthanswerkdfStoPfuncBaRhashfuncpkskSgaRBuserauthpkok_0_1111111121111111111111[color=#408052,
+                                                                                                                          process="if sdec(userauth_answer.2,
+     kdfStoP(func2(B.3^~aR.1, hash(func3(pk(~skS.1), 'g'^~aR.1, B.3)))))='userauth_pk_ok'",
+                                                                                                                          issapicrule]:
+               [
+               State_1111111121111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                             'g'^~a.118, pk(~skP), pk(~skS),
+                                             senc('userauth_pk_ok',
+                                                  kdfStoP(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~b,
+                                             sign(func2('server_sign',
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skS)
+               )
+               ]
+              --[ Pred_Eq( 'userauth_pk_ok', 'userauth_pk_ok' ) ]->
+               [
+               State_111111112111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                               ~skS, 'g'^~a.118, pk(~skP), pk(~skS),
+                                               senc('userauth_pk_ok',
+                                                    kdfStoP(func2('g'^(~aR*~b),
+                                                                  hash(func3(pk(~skS), 'g'^~aR,
+                                                                             'g'^~b))))),
+                                               'g'^~b,
+                                               sign(func2('server_sign',
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skS)
+               ),
+               Out( senc(func3(nest('source'),
+                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)), 'sign_req'),
+                         kdfStoP(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vf.18: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~a.118 ) ]
+    #vr.18: instance (modulo AC) inuserauthanswer_0_111111112111111111111[color=#408052,
+                                                                          process="in(userauth_answer.2);",
+                                                                          issapicrule]:
+               [
+               State_111111112111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                            'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                            sign(func2('server_sign',
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                 ~skS)
+               ),
+               In( senc('userauth_pk_ok',
+                        kdfStoP(func2('g'^(~aR*~b),
+                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+               )
+               ]
+              -->
+               [
+               State_1111111121111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                             'g'^~a.118, pk(~skP), pk(~skS),
+                                             senc('userauth_pk_ok',
+                                                  kdfStoP(func2('g'^(~aR*~b),
+                                                                hash(func3(pk(~skS), 'g'^~aR,
+                                                                           'g'^~b))))),
+                                             'g'^~b,
+                                             sign(func2('server_sign',
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                  ~skS)
+               )
+               ]
+    #vr.19: instance (modulo AC) eventKeyPBaR_0_1111111121111111111[color=#408052,
+                                                                    process="event KeyP( B.3^~aR.1 );",
+                                                                    issapicrule]:
+               [
+               State_1111111121111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                          'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                          sign(func2('server_sign',
+                                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                               ~skS)
+               )
+               ]
+              --[ KeyP( 'g'^(~aR*~b) ) ]->
+               [
+               State_111111112111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                            'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                            sign(func2('server_sign',
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                 ~skS)
+               ),
+               Out( senc(func2('user_auth', pk(~skP)),
+                         kdfPtoS(func2('g'^(~aR*~b),
+                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+               )
+               ]
+    #vr.20: instance (modulo AC) eventAcceptPgaRBpkskSpkPnestsource_0_111111112111111111[color=#408052,
+                                                                                         process="event AcceptP( 'g'^~aR.1, B.3, pk(~skS.1), pkP.1, nest('source') );",
+                                                                                         issapicrule]:
+               [
+               State_111111112111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                         'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                         sign(func2('server_sign',
+                                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                              ~skS)
+               )
+               ]
+              --[ AcceptP( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP), nest('source') )
+              ]->
+               [
+               State_1111111121111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                          'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                          sign(func2('server_sign',
+                                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                               ~skS)
+               )
+               ]
+    #vr.21: instance (modulo AC) ifverifysigfuncserversignhashfuncpkskSgaRBpkskStrue_0_11111111211111111[color=#408052,
+                                                                                                         process="if verify(sig.3,
+       func2('server_sign', hash(func3(pk(~skS.1), 'g'^~aR.1, B.3))),
+       pk(~skS.1))=true",
+                                                                                                         issapicrule]:
+               [
+               State_11111111211111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                        'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                        sign(func2('server_sign',
+                                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                             ~skS)
+               )
+               ]
+              --[ Pred_Eq( true, true ) ]->
+               [
+               State_111111112111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                         'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                         sign(func2('server_sign',
+                                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                              ~skS)
+               )
+               ]
+    #vr.22: instance (modulo AC) ifpkskSopks_0_1111111121111111[color=#408052,
+                                                                process="if pk(~skS.1)=opks.2",
+                                                                issapicrule]:
+               [
+               State_1111111121111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                       'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                       sign(func2('server_sign',
+                                                  hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                            ~skS)
+               )
+               ]
+              --[ Pred_Eq( pk(~skS), pk(~skS) ) ]->
+               [
+               State_11111111211111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                        'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                        sign(func2('server_sign',
+                                                   hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                             ~skS)
+               )
+               ]
+    #vr.23: instance (modulo AC) infuncsigopksB_0_111111112111111[color=#408052,
+                                                                  process="in(func3(sig.3, opks.2, B.3));",
+                                                                  issapicrule]:
+               [
+               State_111111112111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                      'g'^~a.118, pk(~skP)
+               ),
+               In( func3(sign(func2('server_sign',
+                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                              ~skS),
+                         pk(~skS), 'g'^~b)
+               )
+               ]
+              -->
+               [
+               State_1111111121111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                       'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                       sign(func2('server_sign',
+                                                  hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                            ~skS)
+               )
+               ]
+    #vr.24: instance (modulo AC) eventHonnestgaR_0_1111111121111[color=#408052,
+                                                                 process="event Honnest( 'g'^~aR.1 );",
+                                                                 issapicrule]:
+               [
+               State_1111111121111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                    'g'^~a.118, pk(~skP)
+               )
+               ]
+              --[ Honnest( 'g'^~aR ) ]->
+               [
+               State_111111112111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                      'g'^~a.118, pk(~skP)
+               ),
+               Out( 'g'^~aR )
+               ]
+    #vr.25: instance (modulo AC) newaR_0_11111111211[color=#408052,
+                                                     process="new ~aR.1;", issapicrule]:
+               [
+               State_11111111211( ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118,
+                                  pk(~skP)
+               ),
+               Fr( ~aR )
+               ]
+              --[ Share( ~aR ) ]->
+               [
+               State_1111111121111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                    'g'^~a.118, pk(~skP)
+               )
+               ]
+    #vr.26: instance (modulo AC) inremotechannelfuncpkPbA_1_1111111121[color=#408052,
+                                                                       process="in(~remote.1:channel,func3(pkP.1, ~b2.1, A2.1));",
+                                                                       issapicrule]:
+               [
+               Let_11111111211( func3(pk(~skP), ~b2.119, 'g'^~a.118), ~remote,
+                                ~skP.1, ~skS
+               )
+               ]
+              -->
+               [
+               State_11111111211( ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118,
+                                  pk(~skP)
+               )
+               ]
+    #vr.27: instance (modulo AC) inremotechannelfuncpkPbA_0_1111111121[color=#408052,
+                                                                       process="in(~remote.1:channel,func3(pkP.1, ~b2.1, A2.1));",
+                                                                       issapicrule]:
+               [
+               State_1111111121( ~remote, ~skP.1, ~skS ),
+               Message( ~remote, func3(pk(~skP), ~b2.119, 'g'^~a.118) )
+               ]
+              -->
+               [
+               Let_11111111211( func3(pk(~skP), ~b2.119, 'g'^~a.118), ~remote,
+                                ~skP.1, ~skS
+               ),
+               Ack( ~remote, func3(pk(~skP), ~b2.119, 'g'^~a.118) )
+               ]
+    #vr.28: instance (modulo AC) p_1_1111111[color=#ffffff,
+                                             process="!", issapicrule]:
+               [ !Semistate_11111111( ~remote, ~skP.1, ~skS ) ]
+              -->
+               [
+               State_1111111121( ~remote, ~skP.1, ~skS ),
+               State_11111111121( ~remote, ~skP.1, ~skS ),
+               State_11111111111( ~remote, ~skP.1, ~skS )
+               ]
+    #vr.29: instance (modulo AC) eventKeySAb_0_11111111121111111111111111[color=#408051,
+                                                                          process="event KeyS2( A.2^~b.1 );",
+                                                                          issapicrule]:
+               [
+               State_11111111121111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                                 'user_auth', pk(~skP), 'source',
+                                                 senc(func3('user_answer', 'source',
+                                                            sign(func2('source',
+                                                                       hash(func3(pk(~skS),
+                                                                                  'g'^~a.118,
+                                                                                  'g'^~b2.119))),
+                                                                 ~skP)),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 senc(func2('user_auth', pk(~skP)),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 'g'^~a.118,
+                                                 sign(func2('source',
+                                                            hash(func3(pk(~skS), 'g'^~a.118,
+                                                                       'g'^~b2.119))),
+                                                      ~skP)
+               )
+               ]
+              --[ KeyS2( 'g'^(~a.118*~b2.119) ) ]->
+               [
+               Message( ~remote, func3(pk(~skP), ~b2.119, 'g'^~a.118) ),
+               Semistate_1111111112111111111111111111( ~b2.119, ~remote, ~skP,
+                                                       ~skS, 'user_auth', pk(~skP), 'source',
+                                                       senc(func3('user_answer', 'source',
+                                                                  sign(func2('source',
+                                                                             hash(func3(pk(~skS),
+                                                                                        'g'^~a.118,
+                                                                                        'g'^~b2.119))),
+                                                                       ~skP)),
+                                                            kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                          hash(func3(pk(~skS),
+                                                                                     'g'^~a.118,
+                                                                                     'g'^~b2.119))))),
+                                                       senc(func2('user_auth', pk(~skP)),
+                                                            kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                          hash(func3(pk(~skS),
+                                                                                     'g'^~a.118,
+                                                                                     'g'^~b2.119))))),
+                                                       'g'^~a.118,
+                                                       sign(func2('source',
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))),
+                                                            ~skP)
+               )
+               ]
+    #vr.30: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [ !Semistate_11111( ~remote, ~skS ), Fr( ~skP.1 ) ]
+              -->
+               [ !Semistate_11111111( ~remote, ~skP.1, ~skS ), Out( pk(~skP.1) ) ]
+    #vr.31: instance (modulo AC) eventAcceptSAgbpkskSpkskPnestlvl_0_1111111112111111111111111[color=#408051,
+                                                                                              process="event AcceptS2( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1), nestlvl.1 );",
+                                                                                              issapicrule]:
+               [
+               State_1111111112111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                                'user_auth', pk(~skP), 'source',
+                                                senc(func3('user_answer', 'source',
+                                                           sign(func2('source',
+                                                                      hash(func3(pk(~skS),
+                                                                                 'g'^~a.118,
+                                                                                 'g'^~b2.119))),
+                                                                ~skP)),
+                                                     kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                   hash(func3(pk(~skS), 'g'^~a.118,
+                                                                              'g'^~b2.119))))),
+                                                senc(func2('user_auth', pk(~skP)),
+                                                     kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                   hash(func3(pk(~skS), 'g'^~a.118,
+                                                                              'g'^~b2.119))))),
+                                                'g'^~a.118,
+                                                sign(func2('source',
+                                                           hash(func3(pk(~skS), 'g'^~a.118,
+                                                                      'g'^~b2.119))),
+                                                     ~skP)
+               )
+               ]
+              --[
+              AcceptS2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source' )
+              ]->
+               [
+               State_11111111121111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                                 'user_auth', pk(~skP), 'source',
+                                                 senc(func3('user_answer', 'source',
+                                                            sign(func2('source',
+                                                                       hash(func3(pk(~skS),
+                                                                                  'g'^~a.118,
+                                                                                  'g'^~b2.119))),
+                                                                 ~skP)),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 senc(func2('user_auth', pk(~skP)),
+                                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))))),
+                                                 'g'^~a.118,
+                                                 sign(func2('source',
+                                                            hash(func3(pk(~skS), 'g'^~a.118,
+                                                                       'g'^~b2.119))),
+                                                      ~skP)
+               )
+               ]
+    #vr.32: instance (modulo AC) ifverifysigfuncnestlvlhashfuncpkskSAgbpkskPtrue_0_111111111211111111111111[color=#408051,
+                                                                                                            process="if verify(sig2.2,
+       func2(nestlvl.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1))),
+       pk(~skP.1))=true",
+                                                                                                            issapicrule]:
+               [
+               State_111111111211111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                               'user_auth', pk(~skP), 'source',
+                                               senc(func3('user_answer', 'source',
+                                                          sign(func2('source',
+                                                                     hash(func3(pk(~skS),
+                                                                                'g'^~a.118,
+                                                                                'g'^~b2.119))),
+                                                               ~skP)),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               senc(func2('user_auth', pk(~skP)),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               'g'^~a.118,
+                                               sign(func2('source',
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))),
+                                                    ~skP)
+               )
+               ]
+              --[ Pred_Eq( true, true ) ]->
+               [
+               State_1111111112111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                                'user_auth', pk(~skP), 'source',
+                                                senc(func3('user_answer', 'source',
+                                                           sign(func2('source',
+                                                                      hash(func3(pk(~skS),
+                                                                                 'g'^~a.118,
+                                                                                 'g'^~b2.119))),
+                                                                ~skP)),
+                                                     kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                   hash(func3(pk(~skS), 'g'^~a.118,
+                                                                              'g'^~b2.119))))),
+                                                senc(func2('user_auth', pk(~skP)),
+                                                     kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                   hash(func3(pk(~skS), 'g'^~a.118,
+                                                                              'g'^~b2.119))))),
+                                                'g'^~a.118,
+                                                sign(func2('source',
+                                                           hash(func3(pk(~skS), 'g'^~a.118,
+                                                                      'g'^~b2.119))),
+                                                     ~skP)
+               )
+               ]
+    #vr.33: instance (modulo AC) eventAcceptSTTAgbpkskSpkskPsighashfuncpkskSAgb_0_11111111121111111111111[color=#408051,
+                                                                                                          process="event AcceptS2TT( A.2, 'g'^~b.1, pk(~skS.1), pk(~skP.1), sig2.2,
+            hash(func3(pk(~skS.1), A.2, 'g'^~b.1))
+);",
+                                                                                                          issapicrule]:
+               [
+               State_11111111121111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                              'user_auth', pk(~skP), 'source',
+                                              senc(func3('user_answer', 'source',
+                                                         sign(func2('source',
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))),
+                                                              ~skP)),
+                                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119))))),
+                                              senc(func2('user_auth', pk(~skP)),
+                                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119))))),
+                                              'g'^~a.118,
+                                              sign(func2('source',
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))),
+                                                   ~skP)
+               )
+               ]
+              --[
+              AcceptS2TT( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP),
+                          sign(func2('source',
+                                     hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                               ~skP),
+                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))
+              )
+              ]->
+               [
+               State_111111111211111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                               'user_auth', pk(~skP), 'source',
+                                               senc(func3('user_answer', 'source',
+                                                          sign(func2('source',
+                                                                     hash(func3(pk(~skS),
+                                                                                'g'^~a.118,
+                                                                                'g'^~b2.119))),
+                                                               ~skP)),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               senc(func2('user_auth', pk(~skP)),
+                                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))))),
+                                               'g'^~a.118,
+                                               sign(func2('source',
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))),
+                                                    ~skP)
+               )
+               ]
+    #vr.34: instance (modulo AC) letfuncuseranswernestlvlsigsdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111112111111111111[color=#ffffff,
+                                                                                                                              process="let func3('user_answer', nestlvl.1, sig2.2)=sdec(signans.1,
+     kdfPtoS(func2(A.2^~b.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1)))))",
+                                                                                                                              issapicrule]:
+               [
+               Let_11111111121111111111111( func3('user_answer', 'source',
+                                                  sign(func2('source',
+                                                             hash(func3(pk(~skS), 'g'^~a.118,
+                                                                        'g'^~b2.119))),
+                                                       ~skP)),
+                                            ~b2.119, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                            senc(func3('user_answer', 'source',
+                                                       sign(func2('source',
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))),
+                                                            ~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            senc(func2('user_auth', pk(~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            'g'^~a.118
+               )
+               ]
+              -->
+               [
+               State_11111111121111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                              'user_auth', pk(~skP), 'source',
+                                              senc(func3('user_answer', 'source',
+                                                         sign(func2('source',
+                                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                                               'g'^~b2.119))),
+                                                              ~skP)),
+                                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119))))),
+                                              senc(func2('user_auth', pk(~skP)),
+                                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119))))),
+                                              'g'^~a.118,
+                                              sign(func2('source',
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))),
+                                                   ~skP)
+               )
+               ]
+    #vr.35: instance (modulo AC) insignans_0_111111111211111111111[color=#408051,
+                                                                   process="in(signans.1);",
+                                                                   issapicrule]:
+               [
+               State_111111111211111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                            'user_auth', pk(~skP),
+                                            senc(func2('user_auth', pk(~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            'g'^~a.118
+               ),
+               In( senc(func3('user_answer', 'source',
+                              sign(func2('source',
+                                         hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                   ~skP)),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              -->
+               [
+               Let_11111111121111111111111( func3('user_answer', 'source',
+                                                  sign(func2('source',
+                                                             hash(func3(pk(~skS), 'g'^~a.118,
+                                                                        'g'^~b2.119))),
+                                                       ~skP)),
+                                            ~b2.119, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                            senc(func3('user_answer', 'source',
+                                                       sign(func2('source',
+                                                                  hash(func3(pk(~skS), 'g'^~a.118,
+                                                                             'g'^~b2.119))),
+                                                            ~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            senc(func2('user_auth', pk(~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            'g'^~a.118
+               )
+               ]
+    #vr.36: instance (modulo AC) ifmesspkpkskP_0_1111111112111111111[color=#408051,
+                                                                     process="if messpk.1=pk(~skP.1)",
+                                                                     issapicrule]:
+               [
+               State_1111111112111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                          'user_auth', pk(~skP),
+                                          senc(func2('user_auth', pk(~skP)),
+                                               kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                             hash(func3(pk(~skS), 'g'^~a.118,
+                                                                        'g'^~b2.119))))),
+                                          'g'^~a.118
+               )
+               ]
+              --[ Pred_Eq( pk(~skP), pk(~skP) ) ]->
+               [
+               State_111111111211111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                            'user_auth', pk(~skP),
+                                            senc(func2('user_auth', pk(~skP)),
+                                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                               hash(func3(pk(~skS), 'g'^~a.118,
+                                                                          'g'^~b2.119))))),
+                                            'g'^~a.118
+               ),
+               Out( senc('userauth_pk_ok',
+                         kdfStoP(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vr.37: instance (modulo AC) ifmessauserauth_0_111111111211111111[color=#408051,
+                                                                      process="if messa.1='user_auth'",
+                                                                      issapicrule]:
+               [
+               State_111111111211111111( ~b2.119, ~remote, ~skP, ~skS,
+                                         'user_auth', pk(~skP),
+                                         senc(func2('user_auth', pk(~skP)),
+                                              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                            hash(func3(pk(~skS), 'g'^~a.118,
+                                                                       'g'^~b2.119))))),
+                                         'g'^~a.118
+               )
+               ]
+              --[ Pred_Eq( 'user_auth', 'user_auth' ) ]->
+               [
+               State_1111111112111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                          'user_auth', pk(~skP),
+                                          senc(func2('user_auth', pk(~skP)),
+                                               kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                             hash(func3(pk(~skS), 'g'^~a.118,
+                                                                        'g'^~b2.119))))),
+                                          'g'^~a.118
+               )
+               ]
+    #vr.38: instance (modulo AC) letfuncmessamesspksdecuserauthkdfPtoSfuncAbhashfuncpkskSAgb_1_11111111121111111[color=#ffffff,
+                                                                                                                 process="let func2(messa.1, messpk.1)=sdec(userauth.1,
+     kdfPtoS(func2(A.2^~b.1, hash(func3(pk(~skS.1), A.2, 'g'^~b.1)))))",
+                                                                                                                 issapicrule]:
+               [
+               Let_111111111211111111( func2('user_auth', pk(~skP)), ~b2.119,
+                                       ~remote, ~skP, ~skS,
+                                       senc(func2('user_auth', pk(~skP)),
+                                            kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))))),
+                                       'g'^~a.118
+               )
+               ]
+              -->
+               [
+               State_111111111211111111( ~b2.119, ~remote, ~skP, ~skS,
+                                         'user_auth', pk(~skP),
+                                         senc(func2('user_auth', pk(~skP)),
+                                              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                            hash(func3(pk(~skS), 'g'^~a.118,
+                                                                       'g'^~b2.119))))),
+                                         'g'^~a.118
+               )
+               ]
+    #vr.39: instance (modulo AC) inuserauth_0_1111111112111111[color=#408051,
+                                                               process="in(userauth.1);",
+                                                               issapicrule]:
+               [
+               State_1111111112111111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118 ),
+               In( senc(func2('user_auth', pk(~skP)),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              -->
+               [
+               Let_111111111211111111( func2('user_auth', pk(~skP)), ~b2.119,
+                                       ~remote, ~skP, ~skS,
+                                       senc(func2('user_auth', pk(~skP)),
+                                            kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))))),
+                                       'g'^~a.118
+               )
+               ]
+    #vr.40: instance (modulo AC) inA_0_11111111121[color=#408051,
+                                                   process="in(A.2);", issapicrule]:
+               [
+               State_11111111121( ~remote, ~skP, ~skS ), In( 'g'^~a.118 ),
+               Fr( ~b2.119 )
+               ]
+              --[ Share( ~b2.119 ) ]->
+               [ State_11111111121111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118 )
+               ]
+    #vr.41: instance (modulo AC) p_1_1111111[color=#ffffff,
+                                             process="!", issapicrule]:
+               [ !Semistate_11111111( ~remote, ~skP, ~skS ) ]
+              -->
+               [
+               State_1111111121( ~remote, ~skP, ~skS ),
+               State_11111111121( ~remote, ~skP, ~skS ),
+               State_11111111111( ~remote, ~skP, ~skS )
+               ]
+    #vr.42: instance (modulo AC) ifsdecuserauthanswerkdfStoPfuncBahashfuncpkskSgaBuserauthpkok_0_1111111111111111111111[color=#408051,
+                                                                                                                        process="if sdec(userauth_answer.1,
+     kdfStoP(func2(B.1^~a.1, hash(func3(pk(~skS.1), 'g'^~a.1, B.1)))))='userauth_pk_ok'",
+                                                                                                                        issapicrule]:
+               [
+               State_1111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                             'g'^~b2.119, pk(~skS),
+                                             sign(func2('server_sign',
+                                                        hash(func3(pk(~skS), 'g'^~a.118,
+                                                                   'g'^~b2.119))),
+                                                  ~skS),
+                                             senc('userauth_pk_ok',
+                                                  kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                                hash(func3(pk(~skS), 'g'^~a.118,
+                                                                           'g'^~b2.119)))))
+               )
+               ]
+              --[ Pred_Eq( 'userauth_pk_ok', 'userauth_pk_ok' ) ]->
+               [
+               State_11111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                              'g'^~b2.119, pk(~skS),
+                                              sign(func2('server_sign',
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))),
+                                                   ~skS),
+                                              senc('userauth_pk_ok',
+                                                   kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                                 hash(func3(pk(~skS), 'g'^~a.118,
+                                                                            'g'^~b2.119)))))
+               )
+               ]
+    #vr.43: instance (modulo AC) inuserauthanswer_0_111111111111111111111[color=#408051,
+                                                                          process="in(userauth_answer.1);",
+                                                                          issapicrule]:
+               [
+               State_111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                            'g'^~b2.119, pk(~skS),
+                                            sign(func2('server_sign',
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))),
+                                                 ~skS)
+               ),
+               In( senc('userauth_pk_ok',
+                        kdfStoP(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              -->
+               [
+               State_1111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                             'g'^~b2.119, pk(~skS),
+                                             sign(func2('server_sign',
+                                                        hash(func3(pk(~skS), 'g'^~a.118,
+                                                                   'g'^~b2.119))),
+                                                  ~skS),
+                                             senc('userauth_pk_ok',
+                                                  kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                                hash(func3(pk(~skS), 'g'^~a.118,
+                                                                           'g'^~b2.119)))))
+               )
+               ]
+    #vr.44: instance (modulo AC) eventKeyPBa_0_1111111111111111111[color=#408051,
+                                                                   process="event KeyP( B.1^~a.1 );",
+                                                                   issapicrule]:
+               [
+               State_1111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                          'g'^~b2.119, pk(~skS),
+                                          sign(func2('server_sign',
+                                                     hash(func3(pk(~skS), 'g'^~a.118,
+                                                                'g'^~b2.119))),
+                                               ~skS)
+               )
+               ]
+              --[ KeyP( 'g'^(~a.118*~b2.119) ) ]->
+               [
+               State_111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                            'g'^~b2.119, pk(~skS),
+                                            sign(func2('server_sign',
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))),
+                                                 ~skS)
+               ),
+               Out( senc(func2('user_auth', pk(~skP)),
+                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+    #vr.45: instance (modulo AC) eventAcceptPgaBpkskSpkskPsource_0_111111111111111111[color=#408051,
+                                                                                      process="event AcceptP( 'g'^~a.1, B.1, pk(~skS.1), pk(~skP.1), 'source' );",
+                                                                                      issapicrule]:
+               [
+               State_111111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                         pk(~skS),
+                                         sign(func2('server_sign',
+                                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                              ~skS)
+               )
+               ]
+              --[
+              AcceptP( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source' )
+              ]->
+               [
+               State_1111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                          'g'^~b2.119, pk(~skS),
+                                          sign(func2('server_sign',
+                                                     hash(func3(pk(~skS), 'g'^~a.118,
+                                                                'g'^~b2.119))),
+                                               ~skS)
+               )
+               ]
+    #vr.46: instance (modulo AC) ifverifysigfuncserversignhashfuncpkskSgaBpkskStrue_0_11111111111111111[color=#408051,
+                                                                                                        process="if verify(sig.1,
+       func2('server_sign', hash(func3(pk(~skS.1), 'g'^~a.1, B.1))),
+       pk(~skS.1))=true",
+                                                                                                        issapicrule]:
+               [
+               State_11111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                        pk(~skS),
+                                        sign(func2('server_sign',
+                                                   hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                             ~skS)
+               )
+               ]
+              --[ Pred_Eq( true, true ) ]->
+               [
+               State_111111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                         pk(~skS),
+                                         sign(func2('server_sign',
+                                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                              ~skS)
+               )
+               ]
+    #vr.47: instance (modulo AC) ifpkskSopks_0_1111111111111111[color=#408051,
+                                                                process="if pk(~skS.1)=opks.1",
+                                                                issapicrule]:
+               [
+               State_1111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                       pk(~skS),
+                                       sign(func2('server_sign',
+                                                  hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                            ~skS)
+               )
+               ]
+              --[ Pred_Eq( pk(~skS), pk(~skS) ) ]->
+               [
+               State_11111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                        pk(~skS),
+                                        sign(func2('server_sign',
+                                                   hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                             ~skS)
+               )
+               ]
+    #vr.48: instance (modulo AC) infuncsigopksB_0_111111111111111[color=#408051,
+                                                                  process="in(func3(sig.1, opks.1, B.1));",
+                                                                  issapicrule]:
+               [
+               State_111111111111111( ~a.118, ~remote, ~skP, ~skS ),
+               In( func3(sign(func2('server_sign',
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                              ~skS),
+                         pk(~skS), 'g'^~b2.119)
+               )
+               ]
+              -->
+               [
+               State_1111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                                       pk(~skS),
+                                       sign(func2('server_sign',
+                                                  hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                            ~skS)
+               )
+               ]
+    #vr.49: instance (modulo AC) eventHonnestga_0_1111111111111[color=#408051,
+                                                                process="event Honnest( 'g'^~a.1 );",
+                                                                issapicrule]:
+               [ State_1111111111111( ~a.118, ~remote, ~skP, ~skS ) ]
+              --[ Honnest( 'g'^~a.118 ) ]->
+               [
+               State_111111111111111( ~a.118, ~remote, ~skP, ~skS ),
+               Out( 'g'^~a.118 )
+               ]
+    #vr.50: instance (modulo AC) newa_0_11111111111[color=#408051,
+                                                    process="new ~a.1;", issapicrule]:
+               [ State_11111111111( ~remote, ~skP, ~skS ), Fr( ~a.118 ) ]
+              --[ Share( ~a.118 ) ]->
+               [ State_1111111111111( ~a.118, ~remote, ~skP, ~skS ) ]
+    #vr.51: instance (modulo AC) p_1_1111111[color=#ffffff,
+                                             process="!", issapicrule]:
+               [ !Semistate_11111111( ~remote, ~skP, ~skS ) ]
+              -->
+               [
+               State_1111111121( ~remote, ~skP, ~skS ),
+               State_11111111121( ~remote, ~skP, ~skS ),
+               State_11111111111( ~remote, ~skP, ~skS )
+               ]
+    #vl.54: instance (modulo AC) irecv:
+               [ Out( 'g'^~aR ) ] --> [ !KD( 'g'^~aR ) ]
+    #vr.62: instance (modulo AC) d_exp:
+               [ !KD( 'g'^~aR ), !KU( ~b ) ] --> [ !KD( 'g'^(~aR*~b) ) ]
+    #vf.85: instance (modulo AC) isend:
+               [
+               !KU( senc(func3('user_answer', 'source',
+                               sign(func2('source',
+                                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                    ~skP)),
+                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+              --[
+              K( senc(func3('user_answer', 'source',
+                            sign(func2('source',
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                 ~skP)),
+                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                    hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+              )
+              ]->
+               [
+               In( senc(func3('user_answer', 'source',
+                              sign(func2('source',
+                                         hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                   ~skP)),
+                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                      hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+               )
+               ]
+  actions:
+    !KU( senc(func3('user_answer', nestlvl,
+                    sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk,
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.1,
+    !KU( 'g'^~aR ) @ #vk.2,
+    !KU( senc(func3(sign(func2(nestlvl,
+                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP),
+                    nestlvl, 'sign_ans'),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.3,
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.4,
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                    ~skS),
+               pk(~skS), 'g'^~b)
+    ) @ #vk.5,
+    !KU( senc(func3('user_answer', 'source',
+                    sign(func2('source',
+                               hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.6,
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.7,
+    !KU( 'g'^~a.118 ) @ #vk.8,
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.9,
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                    ~skS),
+               pk(~skS), 'g'^~b2.119)
+    ) @ #vk.10,
+    !KU( ~b ) @ #vk.101,
+    AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source'
+    ) @ #j.105
+  edges:
+    (#vf, 0) >--> (#vr.4, 1), (#vr, 0) >--> (#i, 0),
+    (#j.1, 0) >--> (#vr.8, 0), (#vf.1, 0) >--> (#vr.8, 1),
+    (#vr.1, 0) >--> (#vr, 0), (#vf.2, 0) >--> (#vr.9, 1),
+    (#vr.2, 0) >--> (#vr.1, 0), (#j.3, 0) >--> (#vr.39, 0),
+    (#vf.3, 0) >--> (#vr.9, 2), (#vr.3, 0) >--> (#vr.2, 0),
+    (#vf.4, 0) >--> (#vr.11, 1), (#vr.4, 0) >--> (#vr.3, 0),
+    (#vf.5, 0) >--> (#vr.12, 1), (#vr.5, 0) >--> (#vr.4, 0),
+    (#vf.6, 0) >--> (#vr.13, 0), (#vr.6, 0) >--> (#vr.5, 0),
+    (#vf.7, 0) >--> (#vr.16, 1), (#vr.7, 0) >--> (#vr.6, 0),
+    (#vf.8, 0) >--> (#vr.18, 1), (#vr.8, 0) >--> (#vr.7, 0),
+    (#vf.9, 0) >--> (#vr.23, 1), (#vr.9, 0) >--> (#j.1, 0),
+    (#vf.10, 0) >--> (#vr.25, 1), (#vr.10, 1) >--> (#vr.9, 0),
+    (#vf.11, 0) >--> (#vr.30, 1), (#vr.11, 0) >--> (#vr.10, 0),
+    (#vr.11, 0) >--> (#vr.41, 0), (#vr.11, 0) >--> (#vr.51, 0),
+    (#vf.12, 0) >--> (#vr.35, 1), (#vr.12, 0) >--> (#vr.11, 0),
+    (#vr.12, 0) >--> (#vr.30, 0), (#vf.13, 0) >--> (#vr.39, 1),
+    (#vr.13, 0) >--> (#vr.12, 0), (#vf.14, 0) >--> (#vr.40, 1),
+    (#vr.14, 0) >--> (#j, 0), (#vf.15, 0) >--> (#vr.40, 2),
+    (#vr.15, 0) >--> (#vr.14, 0), (#vf.16, 0) >--> (#vr.43, 1),
+    (#vr.16, 0) >--> (#vr.15, 0), (#vf.17, 0) >--> (#vr.48, 1),
+    (#vr.17, 0) >--> (#vr.16, 0), (#vf.18, 0) >--> (#vr.50, 1),
+    (#vr.18, 0) >--> (#vr.17, 0), (#vr.19, 0) >--> (#vr.18, 0),
+    (#vr.20, 0) >--> (#vr.19, 0), (#vr.21, 0) >--> (#vr.20, 0),
+    (#vr.22, 0) >--> (#vr.21, 0), (#vr.23, 0) >--> (#vr.22, 0),
+    (#vr.24, 0) >--> (#vr.23, 0), (#vr.24, 1) >--> (#vl.54, 0),
+    (#vr.25, 0) >--> (#vr.24, 0), (#vr.26, 0) >--> (#vr.25, 0),
+    (#vr.27, 0) >--> (#vr.26, 0), (#vr.28, 0) >--> (#vr.27, 0),
+    (#vr.29, 0) >--> (#vr.27, 1), (#vr.30, 0) >--> (#vr.28, 0),
+    (#vr.31, 0) >--> (#vr.29, 0), (#vr.32, 0) >--> (#vr.31, 0),
+    (#vr.33, 0) >--> (#vr.32, 0), (#vr.34, 0) >--> (#vr.33, 0),
+    (#vr.35, 0) >--> (#vr.34, 0), (#vr.36, 0) >--> (#vr.35, 0),
+    (#vr.37, 0) >--> (#vr.36, 0), (#vr.38, 0) >--> (#vr.37, 0),
+    (#vr.39, 0) >--> (#vr.38, 0), (#vr.40, 0) >--> (#j.3, 0),
+    (#vr.41, 1) >--> (#vr.40, 0), (#vr.42, 0) >--> (#j.2, 0),
+    (#vr.43, 0) >--> (#vr.42, 0), (#vr.44, 0) >--> (#vr.43, 0),
+    (#vr.45, 0) >--> (#vr.44, 0), (#vr.46, 0) >--> (#vr.45, 0),
+    (#vr.47, 0) >--> (#vr.46, 0), (#vr.48, 0) >--> (#vr.47, 0),
+    (#vr.49, 0) >--> (#vr.48, 0), (#vr.50, 0) >--> (#vr.49, 0),
+    (#vr.51, 2) >--> (#vr.50, 0), (#vl.54, 0) >--> (#vr.62, 0),
+    (#vr.62, 0) >--> (#j.4, 0), (#vf.85, 0) >--> (#vr.35, 1)
+  less:
+    #j < #vr: induced by formula, #vk < #vf: induced by adversary,
+    #j.1 < #i: induced by fresh value,
+    #j.1 < #vr: induced by fresh value,
+    #j.1 < #vr.1: induced by fresh value,
+    #j.1 < #vr.2: induced by fresh value,
+    #j.1 < #vr.3: induced by fresh value,
+    #j.1 < #vr.4: induced by fresh value,
+    #j.1 < #vr.5: induced by fresh value,
+    #j.1 < #vr.6: induced by fresh value,
+    #j.1 < #vr.7: induced by fresh value,
+    #j.1 < #vr.8: induced by fresh value,
+    #j.1 < #vr.20: induced by formula,
+    #j.1 < #vr.62: induced by fresh value,
+    #vk.1 < #vf.1: induced by adversary,
+    #j.2 < #vr.31: induced by formula,
+    #vk.2 < #vf.2: induced by adversary,
+    #j.3 < #j: induced by fresh value,
+    #j.3 < #vr.14: induced by fresh value,
+    #j.3 < #vr.15: induced by fresh value,
+    #j.3 < #vr.16: induced by fresh value,
+    #j.3 < #vr.17: induced by fresh value,
+    #j.3 < #vr.18: induced by fresh value,
+    #j.3 < #vr.19: induced by fresh value,
+    #j.3 < #vr.20: induced by fresh value,
+    #j.3 < #vr.21: induced by fresh value,
+    #j.3 < #vr.22: induced by fresh value,
+    #j.3 < #vr.23: induced by fresh value,
+    #j.3 < #vr.24: induced by fresh value,
+    #j.3 < #vr.25: induced by fresh value,
+    #j.3 < #vr.26: induced by fresh value,
+    #j.3 < #vr.27: induced by fresh value,
+    #j.3 < #vr.29: induced by fresh value,
+    #j.3 < #vr.31: induced by fresh value,
+    #j.3 < #vr.32: induced by fresh value,
+    #j.3 < #vr.33: induced by fresh value,
+    #j.3 < #vr.34: induced by fresh value,
+    #j.3 < #vr.35: induced by fresh value,
+    #j.3 < #vr.36: induced by fresh value,
+    #j.3 < #vr.37: induced by fresh value,
+    #j.3 < #vr.38: induced by fresh value,
+    #j.3 < #vr.39: induced by fresh value,
+    #j.3 < #vr.45: induced by formula,
+    #vk.3 < #vf.7: induced by adversary,
+    #vk.4 < #vf.8: induced by adversary,
+    #vk.5 < #vf.9: induced by adversary,
+    #vk.6 < #vf.12: induced by adversary,
+    #vk.6 < #vf.85: induced by adversary,
+    #vk.7 < #vf.13: induced by adversary,
+    #vk.8 < #vf.14: induced by adversary,
+    #vk.9 < #vf.16: induced by adversary,
+    #vr.9 < #i: induced by fresh value,
+    #vr.9 < #vr: induced by fresh value,
+    #vr.9 < #j.1: induced by fresh value,
+    #vr.9 < #vr.1: induced by fresh value,
+    #vr.9 < #vr.2: induced by fresh value,
+    #vr.9 < #vr.3: induced by fresh value,
+    #vr.9 < #vr.4: induced by fresh value,
+    #vr.9 < #vr.5: induced by fresh value,
+    #vr.9 < #vr.6: induced by fresh value,
+    #vr.9 < #vr.7: induced by fresh value,
+    #vr.9 < #vr.8: induced by fresh value,
+    #vr.9 < #vr.62: induced by fresh value,
+    #vk.10 < #vf.17: induced by adversary,
+    #vr.11 < #i: induced by fresh value,
+    #vr.11 < #j: induced by fresh value,
+    #vr.11 < #vf: induced by fresh value,
+    #vr.11 < #vr: induced by fresh value,
+    #vr.11 < #j.1: induced by fresh value,
+    #vr.11 < #vf.1: induced by fresh value,
+    #vr.11 < #vr.1: induced by fresh value,
+    #vr.11 < #j.2: induced by fresh value,
+    #vr.11 < #vr.2: induced by fresh value,
+    #vr.11 < #j.3: induced by fresh value,
+    #vr.11 < #vr.3: induced by fresh value,
+    #vr.11 < #vr.4: induced by fresh value,
+    #vr.11 < #vr.5: induced by fresh value,
+    #vr.11 < #vr.6: induced by fresh value,
+    #vr.11 < #vf.7: induced by fresh value,
+    #vr.11 < #vr.7: induced by fresh value,
+    #vr.11 < #vr.8: induced by fresh value,
+    #vr.11 < #vr.9: induced by fresh value,
+    #vr.11 < #vr.10: induced by fresh value,
+    #vr.11 < #vf.12: induced by fresh value,
+    #vr.11 < #vf.13: induced by fresh value,
+    #vr.11 < #vr.14: induced by fresh value,
+    #vr.11 < #vr.15: induced by fresh value,
+    #vr.11 < #vr.16: induced by fresh value,
+    #vr.11 < #vr.17: induced by fresh value,
+    #vr.11 < #vr.18: induced by fresh value,
+    #vr.11 < #vr.19: induced by fresh value,
+    #vr.11 < #vr.20: induced by fresh value,
+    #vr.11 < #vr.21: induced by fresh value,
+    #vr.11 < #vr.22: induced by fresh value,
+    #vr.11 < #vr.23: induced by fresh value,
+    #vr.11 < #vr.24: induced by fresh value,
+    #vr.11 < #vr.25: induced by fresh value,
+    #vr.11 < #vr.26: induced by fresh value,
+    #vr.11 < #vr.27: induced by fresh value,
+    #vr.11 < #vr.29: induced by fresh value,
+    #vr.11 < #vr.31: induced by fresh value,
+    #vr.11 < #vr.32: induced by fresh value,
+    #vr.11 < #vr.33: induced by fresh value,
+    #vr.11 < #vr.34: induced by fresh value,
+    #vr.11 < #vr.35: induced by fresh value,
+    #vr.11 < #vr.36: induced by fresh value,
+    #vr.11 < #vr.37: induced by fresh value,
+    #vr.11 < #vr.38: induced by fresh value,
+    #vr.11 < #vr.39: induced by fresh value,
+    #vr.11 < #vr.40: induced by fresh value,
+    #vr.11 < #vr.41: induced by fresh value,
+    #vr.11 < #vr.42: induced by fresh value,
+    #vr.11 < #vr.43: induced by fresh value,
+    #vr.11 < #vr.44: induced by fresh value,
+    #vr.11 < #vr.45: induced by fresh value,
+    #vr.11 < #vr.46: induced by fresh value,
+    #vr.11 < #vr.47: induced by fresh value,
+    #vr.11 < #vr.48: induced by fresh value,
+    #vr.11 < #vr.49: induced by fresh value,
+    #vr.11 < #vr.50: induced by fresh value,
+    #vr.11 < #vr.51: induced by fresh value,
+    #vr.11 < #vf.85: induced by fresh value,
+    #vr.12 < #i: induced by fresh value,
+    #vr.12 < #j: induced by fresh value,
+    #vr.12 < #vf: induced by fresh value,
+    #vr.12 < #vr: induced by fresh value,
+    #vr.12 < #j.1: induced by fresh value,
+    #vr.12 < #vf.1: induced by fresh value,
+    #vr.12 < #vr.1: induced by fresh value,
+    #vr.12 < #j.2: induced by fresh value,
+    #vr.12 < #vr.2: induced by fresh value,
+    #vr.12 < #j.3: induced by fresh value,
+    #vr.12 < #vr.3: induced by fresh value,
+    #vr.12 < #vr.4: induced by fresh value,
+    #vr.12 < #vr.5: induced by fresh value,
+    #vr.12 < #vr.6: induced by fresh value,
+    #vr.12 < #vf.7: induced by fresh value,
+    #vr.12 < #vr.7: induced by fresh value,
+    #vr.12 < #vf.8: induced by fresh value,
+    #vr.12 < #vr.8: induced by fresh value,
+    #vr.12 < #vf.9: induced by fresh value,
+    #vr.12 < #vr.9: induced by fresh value,
+    #vr.12 < #vr.10: induced by fresh value,
+    #vr.12 < #vr.11: induced by fresh value,
+    #vr.12 < #vf.12: induced by fresh value,
+    #vr.12 < #vf.13: induced by fresh value,
+    #vr.12 < #vr.14: induced by fresh value,
+    #vr.12 < #vr.15: induced by fresh value,
+    #vr.12 < #vf.16: induced by fresh value,
+    #vr.12 < #vr.16: induced by fresh value,
+    #vr.12 < #vf.17: induced by fresh value,
+    #vr.12 < #vr.17: induced by fresh value,
+    #vr.12 < #vr.18: induced by fresh value,
+    #vr.12 < #vr.19: induced by fresh value,
+    #vr.12 < #vr.20: induced by fresh value,
+    #vr.12 < #vr.21: induced by fresh value,
+    #vr.12 < #vr.22: induced by fresh value,
+    #vr.12 < #vr.23: induced by fresh value,
+    #vr.12 < #vr.24: induced by fresh value,
+    #vr.12 < #vr.25: induced by fresh value,
+    #vr.12 < #vr.26: induced by fresh value,
+    #vr.12 < #vr.27: induced by fresh value,
+    #vr.12 < #vr.28: induced by fresh value,
+    #vr.12 < #vr.29: induced by fresh value,
+    #vr.12 < #vr.30: induced by fresh value,
+    #vr.12 < #vr.31: induced by fresh value,
+    #vr.12 < #vr.32: induced by fresh value,
+    #vr.12 < #vr.33: induced by fresh value,
+    #vr.12 < #vr.34: induced by fresh value,
+    #vr.12 < #vr.35: induced by fresh value,
+    #vr.12 < #vr.36: induced by fresh value,
+    #vr.12 < #vr.37: induced by fresh value,
+    #vr.12 < #vr.38: induced by fresh value,
+    #vr.12 < #vr.39: induced by fresh value,
+    #vr.12 < #vr.40: induced by fresh value,
+    #vr.12 < #vr.41: induced by fresh value,
+    #vr.12 < #vr.42: induced by fresh value,
+    #vr.12 < #vr.43: induced by fresh value,
+    #vr.12 < #vr.44: induced by fresh value,
+    #vr.12 < #vr.45: induced by fresh value,
+    #vr.12 < #vr.46: induced by fresh value,
+    #vr.12 < #vr.47: induced by fresh value,
+    #vr.12 < #vr.48: induced by fresh value,
+    #vr.12 < #vr.49: induced by fresh value,
+    #vr.12 < #vr.50: induced by fresh value,
+    #vr.12 < #vr.51: induced by fresh value,
+    #vr.12 < #vf.85: induced by fresh value,
+    #vr.13 < #i: induced by fresh value,
+    #vr.13 < #j: induced by fresh value,
+    #vr.13 < #vr: induced by fresh value,
+    #vr.13 < #j.1: induced by fresh value,
+    #vr.13 < #vr.1: induced by fresh value,
+    #vr.13 < #j.2: induced by fresh value,
+    #vr.13 < #vr.2: induced by fresh value,
+    #vr.13 < #j.3: induced by fresh value,
+    #vr.13 < #vr.3: induced by fresh value,
+    #vr.13 < #vr.4: induced by fresh value,
+    #vr.13 < #vr.5: induced by fresh value,
+    #vr.13 < #vr.6: induced by fresh value,
+    #vr.13 < #vr.7: induced by fresh value,
+    #vr.13 < #vr.8: induced by fresh value,
+    #vr.13 < #vr.9: induced by fresh value,
+    #vr.13 < #vr.10: induced by fresh value,
+    #vr.13 < #vr.11: induced by fresh value,
+    #vr.13 < #vr.12: induced by fresh value,
+    #vr.13 < #vr.14: induced by fresh value,
+    #vr.13 < #vr.15: induced by fresh value,
+    #vr.13 < #vr.16: induced by fresh value,
+    #vr.13 < #vr.17: induced by fresh value,
+    #vr.13 < #vr.18: induced by fresh value,
+    #vr.13 < #vr.19: induced by fresh value,
+    #vr.13 < #vr.20: induced by fresh value,
+    #vr.13 < #vr.21: induced by fresh value,
+    #vr.13 < #vr.22: induced by fresh value,
+    #vr.13 < #vr.23: induced by fresh value,
+    #vr.13 < #vr.24: induced by fresh value,
+    #vr.13 < #vr.25: induced by fresh value,
+    #vr.13 < #vr.26: induced by fresh value,
+    #vr.13 < #vr.27: induced by fresh value,
+    #vr.13 < #vr.28: induced by fresh value,
+    #vr.13 < #vr.29: induced by fresh value,
+    #vr.13 < #vr.30: induced by fresh value,
+    #vr.13 < #vr.31: induced by fresh value,
+    #vr.13 < #vr.32: induced by fresh value,
+    #vr.13 < #vr.33: induced by fresh value,
+    #vr.13 < #vr.34: induced by fresh value,
+    #vr.13 < #vr.35: induced by fresh value,
+    #vr.13 < #vr.36: induced by fresh value,
+    #vr.13 < #vr.37: induced by fresh value,
+    #vr.13 < #vr.38: induced by fresh value,
+    #vr.13 < #vr.39: induced by fresh value,
+    #vr.13 < #vr.40: induced by fresh value,
+    #vr.13 < #vr.41: induced by fresh value,
+    #vr.13 < #vr.42: induced by fresh value,
+    #vr.13 < #vr.43: induced by fresh value,
+    #vr.13 < #vr.44: induced by fresh value,
+    #vr.13 < #vr.45: induced by fresh value,
+    #vr.13 < #vr.46: induced by fresh value,
+    #vr.13 < #vr.47: induced by fresh value,
+    #vr.13 < #vr.48: induced by fresh value,
+    #vr.13 < #vr.49: induced by fresh value,
+    #vr.13 < #vr.50: induced by fresh value,
+    #vr.13 < #vr.51: induced by fresh value,
+    #vr.24 < #j: induced by fresh value,
+    #vr.24 < #vr.14: induced by fresh value,
+    #vr.24 < #vr.15: induced by fresh value,
+    #vr.24 < #vr.16: induced by fresh value,
+    #vr.24 < #vr.17: induced by fresh value,
+    #vr.24 < #vr.18: induced by fresh value,
+    #vr.24 < #vr.19: induced by fresh value,
+    #vr.24 < #vr.20: induced by fresh value,
+    #vr.24 < #vr.21: induced by fresh value,
+    #vr.24 < #vr.22: induced by fresh value,
+    #vr.24 < #vr.23: induced by fresh value,
+    #vr.25 < #j: induced by fresh value,
+    #vr.25 < #vr.14: induced by fresh value,
+    #vr.25 < #vr.15: induced by fresh value,
+    #vr.25 < #vr.16: induced by fresh value,
+    #vr.25 < #vr.17: induced by fresh value,
+    #vr.25 < #vr.18: induced by fresh value,
+    #vr.25 < #vr.19: induced by fresh value,
+    #vr.25 < #vr.20: induced by fresh value,
+    #vr.25 < #vr.21: induced by fresh value,
+    #vr.25 < #vr.22: induced by fresh value,
+    #vr.25 < #vr.23: induced by fresh value,
+    #vr.25 < #vr.24: induced by fresh value,
+    #vr.30 < #j: induced by fresh value,
+    #vr.30 < #vr.14: induced by fresh value,
+    #vr.30 < #vr.15: induced by fresh value,
+    #vr.30 < #vr.16: induced by fresh value,
+    #vr.30 < #vr.17: induced by fresh value,
+    #vr.30 < #vr.18: induced by fresh value,
+    #vr.30 < #vr.19: induced by fresh value,
+    #vr.30 < #vr.20: induced by fresh value,
+    #vr.30 < #vr.21: induced by fresh value,
+    #vr.30 < #vr.22: induced by fresh value,
+    #vr.30 < #vr.23: induced by fresh value,
+    #vr.30 < #vr.24: induced by fresh value,
+    #vr.30 < #vr.25: induced by fresh value,
+    #vr.30 < #vr.26: induced by fresh value,
+    #vr.30 < #vr.27: induced by fresh value,
+    #vr.30 < #vr.28: induced by fresh value,
+    #vr.40 < #j: induced by fresh value,
+    #vr.40 < #j.3: induced by fresh value,
+    #vr.40 < #vr.14: induced by fresh value,
+    #vr.40 < #vr.15: induced by fresh value,
+    #vr.40 < #vr.16: induced by fresh value,
+    #vr.40 < #vr.17: induced by fresh value,
+    #vr.40 < #vr.18: induced by fresh value,
+    #vr.40 < #vr.19: induced by fresh value,
+    #vr.40 < #vr.20: induced by fresh value,
+    #vr.40 < #vr.21: induced by fresh value,
+    #vr.40 < #vr.22: induced by fresh value,
+    #vr.40 < #vr.23: induced by fresh value,
+    #vr.40 < #vr.24: induced by fresh value,
+    #vr.40 < #vr.25: induced by fresh value,
+    #vr.40 < #vr.26: induced by fresh value,
+    #vr.40 < #vr.27: induced by fresh value,
+    #vr.40 < #vr.29: induced by fresh value,
+    #vr.40 < #vr.31: induced by fresh value,
+    #vr.40 < #vr.32: induced by fresh value,
+    #vr.40 < #vr.33: induced by fresh value,
+    #vr.40 < #vr.34: induced by fresh value,
+    #vr.40 < #vr.35: induced by fresh value,
+    #vr.40 < #vr.36: induced by fresh value,
+    #vr.40 < #vr.37: induced by fresh value,
+    #vr.40 < #vr.38: induced by fresh value,
+    #vr.40 < #vr.39: induced by fresh value,
+    #vr.49 < #j.2: induced by fresh value,
+    #vr.49 < #vr.42: induced by fresh value,
+    #vr.49 < #vr.43: induced by fresh value,
+    #vr.49 < #vr.44: induced by fresh value,
+    #vr.49 < #vr.45: induced by fresh value,
+    #vr.49 < #vr.46: induced by fresh value,
+    #vr.49 < #vr.47: induced by fresh value,
+    #vr.49 < #vr.48: induced by fresh value,
+    #vr.50 < #j.2: induced by fresh value,
+    #vr.50 < #vr.42: induced by fresh value,
+    #vr.50 < #vr.43: induced by fresh value,
+    #vr.50 < #vr.44: induced by fresh value,
+    #vr.50 < #vr.45: induced by fresh value,
+    #vr.50 < #vr.46: induced by fresh value,
+    #vr.50 < #vr.47: induced by fresh value,
+    #vr.50 < #vr.48: induced by fresh value,
+    #vr.50 < #vr.49: induced by fresh value,
+    #vr.62 < #j.4: induced by normal form condition,
+    #vk.101 < #vr.62: induced by adversary,
+    #j.105 < #vr.31: induced by formula
+  unsolved constraints:
+    !KU( senc(func3('user_answer', nestlvl,
+                    sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk // nr: 4" (currently deducible)"
+    
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.1 // nr: 5" (currently deducible)"
+    
+    !KU( 'g'^~aR ) @ #vk.2 // nr: 29" (currently deducible)"
+    
+    !KU( senc(func3(sign(func2(nestlvl,
+                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP),
+                    nestlvl, 'sign_ans'),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.3 // nr: 30" (useful2)"
+    
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.4 // nr: 31" (currently deducible)"
+    
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                    ~skS),
+               pk(~skS), 'g'^~b)
+    ) @ #vk.5 // nr: 32" (currently deducible)"
+    
+    !KU( senc(func3('user_answer', 'source',
+                    sign(func2('source',
+                               hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.6 // nr: 33" (currently deducible)"
+    
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.7 // nr: 34" (currently deducible)"
+    
+    !KU( 'g'^~a.118 ) @ #vk.8 // nr: 88" (currently deducible)"
+    
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.9 // nr: 89" (currently deducible)"
+    
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                    ~skS),
+               pk(~skS), 'g'^~b2.119)
+    ) @ #vk.10 // nr: 90" (currently deducible)"
+    
+    !KU( ~b ) @ #vk.101 // nr: 114" (useful2)"
+    
+    AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source'
+    ) @ #j.105 // nr: 145" (useful2)"
+    
+    splitEqs(14) // nr: 141" (useful2)"
+    
+    splitEqs(15) // nr: 142" (useful2)"
+    
+    splitEqs(16) // nr: 143" (useful2)"
+    
+    splitEqs(17) // nr: 144" (useful2)"
+    
+    Disj (⊥) // nr: 146" (useful2)"
+  last: none
+  
+  formulas: ⊥
+  
+  subterms:
+  
+  equations:
+    subst:
+      'g'  <~ {x.108, x.112, x.116}
+      'source'  <~ {nestlvl.70}
+      ~aR  <~ {~aR.52}
+      ~b  <~ {~b.53}
+      ~remote  <~ {~remote.57}
+      ~skP  <~ {~skP.61}
+      ~skS  <~ {~skS.59, ~skS.69}
+      ~skP.1  <~ {~skP.58}
+      #j.3  <~ {#vr.92}
+      #vf.4  <~ {#vf.98}
+      #vf.5  <~ {#vf.78, #vf.100}
+      #vf.6  <~ {#vf.81}
+      #vk.6  <~ {#vk.102}
+      #vk.7  <~ {#vk.103}
+      #vk.8  <~ {#vk.104}
+      #vf.10  <~ {#vf.64}
+      #vf.11  <~ {#vf.75}
+      #vr.11  <~ {#vr.97}
+      #vf.12  <~ {#vf.85}
+      #vr.12  <~ {#vr.77, #vr.99}
+      #vf.13  <~ {#vf.91}
+      #vr.13  <~ {#vr.80}
+      #vf.14  <~ {#vf.94}
+      #vf.15  <~ {#vf.95}
+      #vr.24  <~ {#vr.55}
+      #vr.25  <~ {#vr.63}
+      #vr.26  <~ {#vr.65}
+      #vr.27  <~ {#vr.66}
+      #vr.28  <~ {#vr.67}
+      #vr.29  <~ {#vr.68}
+      #vr.30  <~ {#vr.74}
+      #vr.31  <~ {#vr.76}
+      #vr.32  <~ {#vr.79}
+      #vr.33  <~ {#vr.82}
+      #vr.34  <~ {#vr.83}
+      #vr.35  <~ {#vr.84}
+      #vr.36  <~ {#vr.86}
+      #vr.37  <~ {#vr.88}
+      #vr.38  <~ {#vr.89}
+      #vr.39  <~ {#vr.90}
+      #vr.40  <~ {#vr.93}
+      #vr.41  <~ {#vr.96}
+      ~a.118  <~ {~a, ~a.106, ~a.110, ~a.114}
+      ~b2.119  <~ {~b2, ~b2.56, ~b2.107, ~b2.111, ~b2.115}
+      'g'^~a.118  <~ {A2.60}
+      'g'^(~a.118*~b2.119)  <~ {x.71, x.72, z.73, z.87}
+      (~a.118*~b2.119)  <~ {x.109, x.113, x.117}
+    conj:
+  
+  lemmas:
+    ∀ a b skS skP t #i.
+     (AcceptP( a, b, skS, skP, t ) @ #i)
+    ⇒
+     ∃ skP2 #j. (AcceptS( a, b, skS, skP2 ) @ #j) ∧ #j < #i
+    
+    ∀ a b skS skP t #i.
+     (AcceptS2( a, b, skS, skP, t ) @ #i)
+    ⇒
+     ∃ #j. (AcceptP2( a, b, skS, skP, t ) @ #j) ∧ #j < #i
+    
+    ∀ #i a b. (Pred_Eq( a, b ) @ #i) ⇒ a = b
+    
+    ∀ #i a b. (Pred_Not_Eq( a, b ) @ #i) ⇒ ¬(a = b)
+    
+    ∀ #i #j. (Init( ) @ #i) ∧ (Init( ) @ #j) ⇒ #i = #j
+    
+    ∀ k #i #j. (Share( k ) @ #i) ∧ (!KU( k ) @ #j) ⇒ ⊥
+  
+  allowed cases: refined
+  
+  solved formulas:
+    'user_auth' = 'user_auth'
+    
+    'userauth_pk_ok' = 'userauth_pk_ok'
+    
+    #vr.13 = #vr.13
+    
+    pk(~skP) = pk(~skP)
+    
+    pk(~skS) = pk(~skS)
+    
+    true = true
+    
+    ∃ #j.
+     (AcceptP2( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP), nestlvl ) @ #j)
+    ∧
+     #j < #vr
+    
+    ∃ #j.
+     (AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source'
+      ) @ #j)
+    ∧
+     #j < #vr.31
+    
+    ∃ k #i #j. (KeyS2( k ) @ #i) ∧ (!KU( k ) @ #j)
+    
+    ∃ skP2 #j.
+     (AcceptS( 'g'^~aR, 'g'^~b, pk(~skS), skP2 ) @ #j) ∧ #j < #vr.20
+    
+    ∃ skP2 #j.
+     (AcceptS( 'g'^~a.118, 'g'^~b2.119, pk(~skS), skP2 ) @ #j)
+    ∧
+     #j < #vr.45
+  
+  unsolved constraints:
+    !KU( senc(func3('user_answer', nestlvl,
+                    sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk // nr: 4" (currently deducible)"
+    
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.1 // nr: 5" (currently deducible)"
+    
+    !KU( 'g'^~aR ) @ #vk.2 // nr: 29" (currently deducible)"
+    
+    !KU( senc(func3(sign(func2(nestlvl,
+                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                         ~skP),
+                    nestlvl, 'sign_ans'),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.3 // nr: 30" (useful2)"
+    
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~aR*~b),
+                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b)))))
+    ) @ #vk.4 // nr: 31" (currently deducible)"
+    
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                    ~skS),
+               pk(~skS), 'g'^~b)
+    ) @ #vk.5 // nr: 32" (currently deducible)"
+    
+    !KU( senc(func3('user_answer', 'source',
+                    sign(func2('source',
+                               hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                         ~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.6 // nr: 33" (currently deducible)"
+    
+    !KU( senc(func2('user_auth', pk(~skP)),
+              kdfPtoS(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.7 // nr: 34" (currently deducible)"
+    
+    !KU( 'g'^~a.118 ) @ #vk.8 // nr: 88" (currently deducible)"
+    
+    !KU( senc('userauth_pk_ok',
+              kdfStoP(func2('g'^(~a.118*~b2.119),
+                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119)))))
+    ) @ #vk.9 // nr: 89" (currently deducible)"
+    
+    !KU( func3(sign(func2('server_sign',
+                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                    ~skS),
+               pk(~skS), 'g'^~b2.119)
+    ) @ #vk.10 // nr: 90" (currently deducible)"
+    
+    !KU( ~b ) @ #vk.101 // nr: 114" (useful2)"
+    
+    AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source'
+    ) @ #j.105 // nr: 145" (useful2)"
+    
+    splitEqs(14) // nr: 141" (useful2)"
+    
+    splitEqs(15) // nr: 142" (useful2)"
+    
+    splitEqs(16) // nr: 143" (useful2)"
+    
+    splitEqs(17) // nr: 144" (useful2)"
+    
+    Disj (⊥) // nr: 146" (useful2)"
+  
+  solved constraints:
+    KeyS2( 'g'^(~aR*~b)
+    ) @ #i // nr: 0 (from rule eventKeySAb_0_11111111121111111111111111)" (useful2)"
+    
+    AcceptP2( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP), nestlvl
+    ) @ #j // nr: 25 (from rule eventAcceptPgaRBpkskSpkPlvlf_0_111111112111111111111111111)" (useful2)"
+    
+    AcceptS( 'g'^~aR, 'g'^~b, pk(~skS), pk(~skP)
+    ) @ #j.1 // nr: 76 (from rule eventAcceptSAgbpkskSpkskP_0_11111111121111)" (useful2)"
+    
+    AcceptP2( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP), 'source'
+    ) @ #j.2 // nr: 77 (from rule eventAcceptPgaBpkskSpkskPsource_0_11111111111111111111111)" (useful2)"
+    
+    AcceptS( 'g'^~a.118, 'g'^~b2.119, pk(~skS), pk(~skP)
+    ) @ #j.3 // nr: 104 (from rule eventAcceptSAgbpkskSpkskP_0_11111111121111)" (useful2)"
+    
+    !KU( 'g'^(~aR*~b)
+    ) @ #j.4 // nr: 28 (from rule Coerce)" (currently deducible)"
+    
+    State_11111111121111111111111111( ~b, ~remote, ~skP, ~skS,
+                                      'user_auth', pk(~skP), nestlvl,
+                                      senc(func3('user_answer', nestlvl,
+                                                 sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP)),
+                                           kdfPtoS(func2('g'^(~aR*~b),
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                      senc(func2('user_auth', pk(~skP)),
+                                           kdfPtoS(func2('g'^(~aR*~b),
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                      'g'^~aR,
+                                      sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                           ~skP)
+    ) ▶₀ #i // nr: 3 (from rule eventKeySAb_0_11111111121111111111111111)" (useful2)"
+    
+    State_111111112111111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                       ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                       senc(func3(sign(func2(nestlvl,
+                                                             hash(func3(pk(~skS), 'g'^~aR,
+                                                                        'g'^~b))),
+                                                       ~skP),
+                                                  nestlvl, 'sign_ans'),
+                                            kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))))),
+                                       senc('userauth_pk_ok',
+                                            kdfStoP(func2('g'^(~aR*~b),
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                       'g'^~b,
+                                       sign(func2('server_sign',
+                                                  hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                            ~skS),
+                                       sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                            ~skP)
+    ) ▶₀ #j // nr: 27 (from rule eventAcceptPgaRBpkskSpkPlvlf_0_111111112111111111111111111)" (useful2)"
+    
+    State_1111111112111111111111111( ~b, ~remote, ~skP, ~skS,
+                                     'user_auth', pk(~skP), nestlvl,
+                                     senc(func3('user_answer', nestlvl,
+                                                sign(func2(nestlvl,
+                                                           hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                     ~skP)),
+                                          kdfPtoS(func2('g'^(~aR*~b),
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                     senc(func2('user_auth', pk(~skP)),
+                                          kdfPtoS(func2('g'^(~aR*~b),
+                                                        hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                     'g'^~aR,
+                                     sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                          ~skP)
+    ) ▶₀ #vr // nr: 8 (from rule eventAcceptSAgbpkskSpkskPnestlvl_0_1111111112111111111111111)" (useful2)"
+    
+    State_11111111121111( ~b, ~remote, ~skP, ~skS, 'g'^~aR
+    ) ▶₀ #j.1 // nr: 17 (from rule eventAcceptSAgbpkskSpkskP_0_11111111121111)" (useful2)"
+    
+    State_111111111211111111111111( ~b, ~remote, ~skP, ~skS,
+                                    'user_auth', pk(~skP), nestlvl,
+                                    senc(func3('user_answer', nestlvl,
+                                               sign(func2(nestlvl,
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skP)),
+                                         kdfPtoS(func2('g'^(~aR*~b),
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                    senc(func2('user_auth', pk(~skP)),
+                                         kdfPtoS(func2('g'^(~aR*~b),
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                    'g'^~aR,
+                                    sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                         ~skP)
+    ) ▶₀ #vr.1 // nr: 9 (from rule ifverifysigfuncnestlvlhashfuncpkskSAgbpkskPtrue_0_111111111211111111111111)" (useful2)"
+    
+    State_11111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                   'g'^~b2.119, pk(~skS),
+                                   sign(func2('server_sign',
+                                              hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                        ~skS),
+                                   senc('userauth_pk_ok',
+                                        kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                      hash(func3(pk(~skS), 'g'^~a.118,
+                                                                 'g'^~b2.119)))))
+    ) ▶₀ #j.2 // nr: 87 (from rule eventAcceptPgaBpkskSpkskPsource_0_11111111111111111111111)" (useful2)"
+    
+    State_11111111121111111111111( ~b, ~remote, ~skP, ~skS,
+                                   'user_auth', pk(~skP), nestlvl,
+                                   senc(func3('user_answer', nestlvl,
+                                              sign(func2(nestlvl,
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                   ~skP)),
+                                        kdfPtoS(func2('g'^(~aR*~b),
+                                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                   senc(func2('user_auth', pk(~skP)),
+                                        kdfPtoS(func2('g'^(~aR*~b),
+                                                      hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                   'g'^~aR,
+                                   sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                        ~skP)
+    ) ▶₀ #vr.2 // nr: 10 (from rule eventAcceptSTTAgbpkskSpkskPsighashfuncpkskSAgb_0_11111111121111111111111)" (useful2)"
+    
+    State_11111111121111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118
+    ) ▶₀ #j.3 // nr: 65 (from rule eventAcceptSAgbpkskSpkskP_0_11111111121111)" (useful2)"
+    
+    Let_11111111121111111111111( func3('user_answer', nestlvl,
+                                       sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                            ~skP)),
+                                 ~b, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                 senc(func3('user_answer', nestlvl,
+                                            sign(func2(nestlvl,
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                 ~skP)),
+                                      kdfPtoS(func2('g'^(~aR*~b),
+                                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                 senc(func2('user_auth', pk(~skP)),
+                                      kdfPtoS(func2('g'^(~aR*~b),
+                                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                 'g'^~aR
+    ) ▶₀ #vr.3 // nr: 11 (from rule letfuncuseranswernestlvlsigsdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111112111111111111)" (useful2)"
+    
+    State_111111111211111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                                 pk(~skP),
+                                 senc(func2('user_auth', pk(~skP)),
+                                      kdfPtoS(func2('g'^(~aR*~b),
+                                                    hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                 'g'^~aR
+    ) ▶₀ #vr.4 // nr: 12 (from rule insignans_0_111111111211111111111)" (useful2)"
+    
+    State_1111111112111111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                               pk(~skP),
+                               senc(func2('user_auth', pk(~skP)),
+                                    kdfPtoS(func2('g'^(~aR*~b),
+                                                  hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                               'g'^~aR
+    ) ▶₀ #vr.5 // nr: 13 (from rule ifmesspkpkskP_0_1111111112111111111)" (useful2)"
+    
+    State_111111111211111111( ~b, ~remote, ~skP, ~skS, 'user_auth',
+                              pk(~skP),
+                              senc(func2('user_auth', pk(~skP)),
+                                   kdfPtoS(func2('g'^(~aR*~b),
+                                                 hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                              'g'^~aR
+    ) ▶₀ #vr.6 // nr: 14 (from rule ifmessauserauth_0_111111111211111111)" (useful2)"
+    
+    Let_111111111211111111( func2('user_auth', pk(~skP)), ~b, ~remote,
+                            ~skP, ~skS,
+                            senc(func2('user_auth', pk(~skP)),
+                                 kdfPtoS(func2('g'^(~aR*~b),
+                                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                            'g'^~aR
+    ) ▶₀ #vr.7 // nr: 15 (from rule letfuncmessamesspksdecuserauthkdfPtoSfuncAbhashfuncpkskSAgb_1_11111111121111111)" (useful2)"
+    
+    State_1111111112111111( ~b, ~remote, ~skP, ~skS, 'g'^~aR
+    ) ▶₀ #vr.8 // nr: 16 (from rule inuserauth_0_1111111112111111)" (useful2)"
+    
+    State_11111111121( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.9 // nr: 18 (from rule inA_0_11111111121)" (useful2)"
+    
+    !Semistate_11111111( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.10 // nr: 19 (from rule p_1_1111111)" (useful2)"
+    
+    !Semistate_11111( ~remote, ~skS
+    ) ▶₀ #vr.11 // nr: 20 (from rule p_1_1111)" (useful2)"
+    
+    !Semistate_11( ~remote
+    ) ▶₀ #vr.12 // nr: 21 (from rule p_1_1)" (useful2)"
+    
+    State_11111111211111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                      ~skS, 'g'^~a.118, nestlvl, pk(~skP), pk(~skS),
+                                      senc(func3(sign(func2(nestlvl,
+                                                            hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                      ~skP),
+                                                 nestlvl, 'sign_ans'),
+                                           kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))))),
+                                      senc('userauth_pk_ok',
+                                           kdfStoP(func2('g'^(~aR*~b),
+                                                         hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                      'g'^~b,
+                                      sign(func2('server_sign',
+                                                 hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                           ~skS),
+                                      sign(func2(nestlvl, hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                           ~skP)
+    ) ▶₀ #vr.14 // nr: 37 (from rule ifverifysigfunclvlfhashfuncpkskSgaRBpkPtrue_0_11111111211111111111111111)" (useful2)"
+    
+    Let_11111111211111111111111111( func3(sign(func2(nestlvl,
+                                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                               ~skP),
+                                          nestlvl, 'sign_ans'),
+                                    ~aR, ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118, pk(~skP),
+                                    pk(~skS),
+                                    senc(func3(sign(func2(nestlvl,
+                                                          hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                                    ~skP),
+                                               nestlvl, 'sign_ans'),
+                                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))))),
+                                    senc('userauth_pk_ok',
+                                         kdfStoP(func2('g'^(~aR*~b),
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                    'g'^~b,
+                                    sign(func2('server_sign',
+                                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                         ~skS)
+    ) ▶₀ #vr.15 // nr: 38 (from rule letfuncsiglvlfsignanssdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111121111111111111111)" (useful2)"
+    
+    State_111111112111111111111111( ~aR, ~b2.119, ~remote, ~skP.1,
+                                    ~skS, 'g'^~a.118, pk(~skP), pk(~skS),
+                                    senc('userauth_pk_ok',
+                                         kdfStoP(func2('g'^(~aR*~b),
+                                                       hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                    'g'^~b,
+                                    sign(func2('server_sign',
+                                               hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                         ~skS)
+    ) ▶₀ #vr.16 // nr: 39 (from rule insignans_0_111111112111111111111111)" (useful2)"
+    
+    State_1111111121111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                  'g'^~a.118, pk(~skP), pk(~skS),
+                                  senc('userauth_pk_ok',
+                                       kdfStoP(func2('g'^(~aR*~b),
+                                                     hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))))),
+                                  'g'^~b,
+                                  sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                       ~skS)
+    ) ▶₀ #vr.17 // nr: 40 (from rule ifsdecuserauthanswerkdfStoPfuncBaRhashfuncpkskSgaRBuserauthpkok_0_1111111121111111111111)" (useful2)"
+    
+    State_111111112111111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                                 'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                                 sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                      ~skS)
+    ) ▶₀ #vr.18 // nr: 41 (from rule inuserauthanswer_0_111111112111111111111)" (useful2)"
+    
+    State_1111111121111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                               'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                               sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                    ~skS)
+    ) ▶₀ #vr.19 // nr: 42 (from rule eventKeyPBaR_0_1111111121111111111)" (useful2)"
+    
+    State_111111112111111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                              'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                              sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                   ~skS)
+    ) ▶₀ #vr.20 // nr: 43 (from rule eventAcceptPgaRBpkskSpkPnestsource_0_111111112111111111)" (useful2)"
+    
+    State_11111111211111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                             'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                             sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                  ~skS)
+    ) ▶₀ #vr.21 // nr: 44 (from rule ifverifysigfuncserversignhashfuncpkskSgaRBpkskStrue_0_11111111211111111)" (useful2)"
+    
+    State_1111111121111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                            'g'^~a.118, pk(~skP), pk(~skS), 'g'^~b,
+                            sign(func2('server_sign', hash(func3(pk(~skS), 'g'^~aR, 'g'^~b))),
+                                 ~skS)
+    ) ▶₀ #vr.22 // nr: 45 (from rule ifpkskSopks_0_1111111121111111)" (useful2)"
+    
+    State_111111112111111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                           'g'^~a.118, pk(~skP)
+    ) ▶₀ #vr.23 // nr: 46 (from rule infuncsigopksB_0_111111112111111)" (useful2)"
+    
+    State_1111111121111( ~aR, ~b2.119, ~remote, ~skP.1, ~skS,
+                         'g'^~a.118, pk(~skP)
+    ) ▶₀ #vr.24 // nr: 47 (from rule eventHonnestgaR_0_1111111121111)" (useful2)"
+    
+    State_11111111211( ~b2.119, ~remote, ~skP.1, ~skS, 'g'^~a.118,
+                       pk(~skP)
+    ) ▶₀ #vr.25 // nr: 48 (from rule newaR_0_11111111211)" (useful2)"
+    
+    Let_11111111211( func3(pk(~skP), ~b2.119, 'g'^~a.118), ~remote,
+                     ~skP.1, ~skS
+    ) ▶₀ #vr.26 // nr: 49 (from rule inremotechannelfuncpkPbA_1_1111111121)" (useful2)"
+    
+    State_1111111121( ~remote, ~skP.1, ~skS
+    ) ▶₀ #vr.27 // nr: 50 (from rule inremotechannelfuncpkPbA_0_1111111121)" (useful2)"
+    
+    Message( ~remote, func3(pk(~skP), ~b2.119, 'g'^~a.118)
+    ) ▶₁ #vr.27 // nr: 51 (from rule inremotechannelfuncpkPbA_0_1111111121)" (useful2)"
+    
+    !Semistate_11111111( ~remote, ~skP.1, ~skS
+    ) ▶₀ #vr.28 // nr: 52 (from rule p_1_1111111)" (useful2)"
+    
+    State_11111111121111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                      'user_auth', pk(~skP), 'source',
+                                      senc(func3('user_answer', 'source',
+                                                 sign(func2('source',
+                                                            hash(func3(pk(~skS), 'g'^~a.118,
+                                                                       'g'^~b2.119))),
+                                                      ~skP)),
+                                           kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))))),
+                                      senc(func2('user_auth', pk(~skP)),
+                                           kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))))),
+                                      'g'^~a.118,
+                                      sign(func2('source',
+                                                 hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                           ~skP)
+    ) ▶₀ #vr.29 // nr: 53 (from rule eventKeySAb_0_11111111121111111111111111)" (useful2)"
+    
+    !Semistate_11111( ~remote, ~skS
+    ) ▶₀ #vr.30 // nr: 54 (from rule p_1_1111)" (useful2)"
+    
+    State_1111111112111111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                     'user_auth', pk(~skP), 'source',
+                                     senc(func3('user_answer', 'source',
+                                                sign(func2('source',
+                                                           hash(func3(pk(~skS), 'g'^~a.118,
+                                                                      'g'^~b2.119))),
+                                                     ~skP)),
+                                          kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                        hash(func3(pk(~skS), 'g'^~a.118,
+                                                                   'g'^~b2.119))))),
+                                     senc(func2('user_auth', pk(~skP)),
+                                          kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                        hash(func3(pk(~skS), 'g'^~a.118,
+                                                                   'g'^~b2.119))))),
+                                     'g'^~a.118,
+                                     sign(func2('source',
+                                                hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                          ~skP)
+    ) ▶₀ #vr.31 // nr: 55 (from rule eventAcceptSAgbpkskSpkskPnestlvl_0_1111111112111111111111111)" (useful2)"
+    
+    State_111111111211111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                    'user_auth', pk(~skP), 'source',
+                                    senc(func3('user_answer', 'source',
+                                               sign(func2('source',
+                                                          hash(func3(pk(~skS), 'g'^~a.118,
+                                                                     'g'^~b2.119))),
+                                                    ~skP)),
+                                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))))),
+                                    senc(func2('user_auth', pk(~skP)),
+                                         kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))))),
+                                    'g'^~a.118,
+                                    sign(func2('source',
+                                               hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                         ~skP)
+    ) ▶₀ #vr.32 // nr: 57 (from rule ifverifysigfuncnestlvlhashfuncpkskSAgbpkskPtrue_0_111111111211111111111111)" (useful2)"
+    
+    State_11111111121111111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                   'user_auth', pk(~skP), 'source',
+                                   senc(func3('user_answer', 'source',
+                                              sign(func2('source',
+                                                         hash(func3(pk(~skS), 'g'^~a.118,
+                                                                    'g'^~b2.119))),
+                                                   ~skP)),
+                                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                      hash(func3(pk(~skS), 'g'^~a.118,
+                                                                 'g'^~b2.119))))),
+                                   senc(func2('user_auth', pk(~skP)),
+                                        kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                      hash(func3(pk(~skS), 'g'^~a.118,
+                                                                 'g'^~b2.119))))),
+                                   'g'^~a.118,
+                                   sign(func2('source',
+                                              hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                        ~skP)
+    ) ▶₀ #vr.33 // nr: 58 (from rule eventAcceptSTTAgbpkskSpkskPsighashfuncpkskSAgb_0_11111111121111111111111)" (useful2)"
+    
+    Let_11111111121111111111111( func3('user_answer', 'source',
+                                       sign(func2('source',
+                                                  hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                            ~skP)),
+                                 ~b2.119, ~remote, ~skP, ~skS, 'user_auth', pk(~skP),
+                                 senc(func3('user_answer', 'source',
+                                            sign(func2('source',
+                                                       hash(func3(pk(~skS), 'g'^~a.118,
+                                                                  'g'^~b2.119))),
+                                                 ~skP)),
+                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                               'g'^~b2.119))))),
+                                 senc(func2('user_auth', pk(~skP)),
+                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                               'g'^~b2.119))))),
+                                 'g'^~a.118
+    ) ▶₀ #vr.34 // nr: 59 (from rule letfuncuseranswernestlvlsigsdecsignanskdfPtoSfuncAbhashfuncpkskSAgb_1_1111111112111111111111)" (useful2)"
+    
+    State_111111111211111111111( ~b2.119, ~remote, ~skP, ~skS,
+                                 'user_auth', pk(~skP),
+                                 senc(func2('user_auth', pk(~skP)),
+                                      kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                    hash(func3(pk(~skS), 'g'^~a.118,
+                                                               'g'^~b2.119))))),
+                                 'g'^~a.118
+    ) ▶₀ #vr.35 // nr: 60 (from rule insignans_0_111111111211111111111)" (useful2)"
+    
+    State_1111111112111111111( ~b2.119, ~remote, ~skP, ~skS,
+                               'user_auth', pk(~skP),
+                               senc(func2('user_auth', pk(~skP)),
+                                    kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                  hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))))),
+                               'g'^~a.118
+    ) ▶₀ #vr.36 // nr: 61 (from rule ifmesspkpkskP_0_1111111112111111111)" (useful2)"
+    
+    State_111111111211111111( ~b2.119, ~remote, ~skP, ~skS,
+                              'user_auth', pk(~skP),
+                              senc(func2('user_auth', pk(~skP)),
+                                   kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                                 hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))))),
+                              'g'^~a.118
+    ) ▶₀ #vr.37 // nr: 62 (from rule ifmessauserauth_0_111111111211111111)" (useful2)"
+    
+    Let_111111111211111111( func2('user_auth', pk(~skP)), ~b2.119,
+                            ~remote, ~skP, ~skS,
+                            senc(func2('user_auth', pk(~skP)),
+                                 kdfPtoS(func2('g'^(~a.118*~b2.119),
+                                               hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))))),
+                            'g'^~a.118
+    ) ▶₀ #vr.38 // nr: 63 (from rule letfuncmessamesspksdecuserauthkdfPtoSfuncAbhashfuncpkskSAgb_1_11111111121111111)" (useful2)"
+    
+    State_1111111112111111( ~b2.119, ~remote, ~skP, ~skS, 'g'^~a.118
+    ) ▶₀ #vr.39 // nr: 64 (from rule inuserauth_0_1111111112111111)" (useful2)"
+    
+    State_11111111121( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.40 // nr: 66 (from rule inA_0_11111111121)" (useful2)"
+    
+    !Semistate_11111111( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.41 // nr: 67 (from rule p_1_1111111)" (useful2)"
+    
+    State_1111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                  'g'^~b2.119, pk(~skS),
+                                  sign(func2('server_sign',
+                                             hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                       ~skS),
+                                  senc('userauth_pk_ok',
+                                       kdfStoP(func2('g'^(~a.118*~b2.119),
+                                                     hash(func3(pk(~skS), 'g'^~a.118,
+                                                                'g'^~b2.119)))))
+    ) ▶₀ #vr.42 // nr: 92 (from rule ifsdecuserauthanswerkdfStoPfuncBahashfuncpkskSgaBuserauthpkok_0_1111111111111111111111)" (useful2)"
+    
+    State_111111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                                 'g'^~b2.119, pk(~skS),
+                                 sign(func2('server_sign',
+                                            hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                      ~skS)
+    ) ▶₀ #vr.43 // nr: 93 (from rule inuserauthanswer_0_111111111111111111111)" (useful2)"
+    
+    State_1111111111111111111( ~a.118, ~remote, ~skP, ~skS,
+                               'g'^~b2.119, pk(~skS),
+                               sign(func2('server_sign',
+                                          hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                    ~skS)
+    ) ▶₀ #vr.44 // nr: 94 (from rule eventKeyPBa_0_1111111111111111111)" (useful2)"
+    
+    State_111111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                              pk(~skS),
+                              sign(func2('server_sign',
+                                         hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                   ~skS)
+    ) ▶₀ #vr.45 // nr: 95 (from rule eventAcceptPgaBpkskSpkskPsource_0_111111111111111111)" (useful2)"
+    
+    State_11111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                             pk(~skS),
+                             sign(func2('server_sign',
+                                        hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                  ~skS)
+    ) ▶₀ #vr.46 // nr: 96 (from rule ifverifysigfuncserversignhashfuncpkskSgaBpkskStrue_0_11111111111111111)" (useful2)"
+    
+    State_1111111111111111( ~a.118, ~remote, ~skP, ~skS, 'g'^~b2.119,
+                            pk(~skS),
+                            sign(func2('server_sign',
+                                       hash(func3(pk(~skS), 'g'^~a.118, 'g'^~b2.119))),
+                                 ~skS)
+    ) ▶₀ #vr.47 // nr: 97 (from rule ifpkskSopks_0_1111111111111111)" (useful2)"
+    
+    State_111111111111111( ~a.118, ~remote, ~skP, ~skS
+    ) ▶₀ #vr.48 // nr: 98 (from rule infuncsigopksB_0_111111111111111)" (useful2)"
+    
+    State_1111111111111( ~a.118, ~remote, ~skP, ~skS
+    ) ▶₀ #vr.49 // nr: 99 (from rule eventHonnestga_0_1111111111111)" (useful2)"
+    
+    State_11111111111( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.50 // nr: 100 (from rule newa_0_11111111111)" (useful2)"
+    
+    !Semistate_11111111( ~remote, ~skP, ~skS
+    ) ▶₀ #vr.51 // nr: 101 (from rule p_1_1111111)" (useful2)"
+Command exited with non-zero status 124
+TIME 86400.04 40111664
+====================================================================================================
+Measured in the original run:
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00.04
+	Maximum resident set size (kbytes): 40111664
+	Exit status: 124

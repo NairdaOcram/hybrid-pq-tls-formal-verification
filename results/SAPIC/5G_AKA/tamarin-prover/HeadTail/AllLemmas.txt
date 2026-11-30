@@ -1,0 +1,3325 @@
+[2026-11-26: the 6084 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") and the 736164 Python SyntaxWarnings printed by the oracle script were removed to reduce its size from 212717320 to 152349 bytes; every other line is unchanged.]
+Wed Nov 25 01:08:55 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory 5G_aka_HeadTail] Theory loaded
+[Theory 5G_aka_HeadTail] Theory translated
+[Theory 5G_aka_HeadTail] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Simplifier iteration 11:
+
+The reduction-rules for unique (linear) edges (DG2 and DG3)
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) eventSEAFEnd_0_11211111111111111111111111[color=#40804f,
+                                                                       process="event SEAF_End( );",
+                                                                       issapicrule]:
+           [
+           State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                             SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                             'FiveG', ~cid, b, ~cid.1
+           )
+           ]
+          --[
+          SEAF_End( ), RunningId( ~cid, b ),
+          Running( ~cid, b,
+                   opair('UE', opair('SEAF', opair('K_seaf', K_seaf)))
+          ),
+          Running( ~cid, b, opair('UE', opair('SEAF', opair('supi', b))) ),
+          Running( ~cid, b, opair('UE', opair('SEAF', opair('snname', ~cid)))
+          ),
+          Secret( opair('SEAF', ~cid), 'key', K_seaf ),
+          Commit( ~cid, ~cid,
+                  opair('SEAF', opair('HSS', opair('K_seaf', K_seaf)))
+          ),
+          Commit( ~cid, ~cid, opair('SEAF', opair('HSS', opair('supi', b)))
+          ),
+          Commit( ~cid, ~cid,
+                  opair('SEAF', opair('HSS', opair('RES_star', RES_star)))
+          ),
+          Commit( ~cid, b,
+                  opair('SEAF', opair('UE', opair('K_seaf', K_seaf)))
+          ),
+          Commit( ~cid, b, opair('SEAF', opair('UE', opair('supi', b))) ),
+          Commit( ~cid, b,
+                  opair('SEAF', opair('UE', opair('RES_star', RES_star)))
+          ),
+          Honest( b ), Honest( ~cid ), Honest( ~cid )
+          ]->
+           [
+           State_112111111111111111111111111111111111111111( ~cid,
+                                                             ~secureChan, ~tid, AUTN,
+                                                             SHA256(RES_star, RAND), K_seaf, RAND,
+                                                             RES_star, 'FiveG', ~cid, b, ~cid.1
+           ),
+           Out( f1(K_seaf, 'SEAF') )
+           ]
+    #j: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                      issapicrule]:
+           [
+           !Semistate_11121( ~secureChan ),
+           In( opair(~cid,
+                     opair(A,
+                           opair(B,
+                                 opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+           )
+           ]
+          --[
+          Rev( A, 'secureChannel' ), RevId( A ), RevsecureChannel( ),
+          Injected( opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))
+          )
+          ]->
+           [
+           Message( ~secureChan,
+                    opair(~cid,
+                          opair(A,
+                                opair(B,
+                                      opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+           )
+           ]
+    #vf: instance (modulo AC) isend:
+            [
+            !KU( opair(~cid.1,
+                       opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+           --[
+           K( opair(~cid.1,
+                    opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+           )
+           ]->
+            [
+            In( opair(~cid.1,
+                      opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+    #vk: instance (modulo AC) c_opair:
+            [
+            !KU( ~cid.1 ),
+            !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+            ]
+           --[
+           !KU( opair(~cid.1,
+                      opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+           )
+           ]->
+            [
+            !KU( opair(~cid.1,
+                       opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+    #vl: instance (modulo AC) irecv:
+            [ Out( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+           -->
+            [ !KD( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+    #vr: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_1_1121111111111111111111111[color=#40804f,
+                                                                                                                                process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1, opair('aca', opair('confirm', supi.1))))));",
+                                                                                                                                issapicrule]:
+            [
+            Let_11211111111111111111111111( opair(~cid.1,
+                                                  opair(~cid,
+                                                        opair(~cid,
+                                                              opair('aca', opair('confirm', b))))),
+                                            ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND),
+                                            K_seaf, RAND, RES_star, 'FiveG', ~cid, ~cid.1
+            )
+            ]
+           -->
+            [
+            State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                              SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                              'FiveG', ~cid, b, ~cid.1
+            )
+            ]
+    #vf.1: instance (modulo AC) isend:
+              [ !KU( RES_star ) ] --[ K( RES_star ) ]-> [ In( RES_star ) ]
+    #vk.1: instance (modulo AC) coerce:
+              [ !KD( ~cid.1 ) ] --[ !KU( ~cid.1 ) ]-> [ !KU( ~cid.1 ) ]
+    #vl.1: instance (modulo AC) irecv:
+              [
+              Out( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+             -->
+              [
+              !KD( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+    #vr.1: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111[color=#40804f,
+                                                                                                                                  process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1, opair('aca', opair('confirm', supi.1))))));",
+                                                                                                                                  issapicrule]:
+              [
+              State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                               SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                               'FiveG', ~cid, ~cid.1
+              ),
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+             -->
+              [
+              Let_11211111111111111111111111( opair(~cid.1,
+                                                    opair(~cid,
+                                                          opair(~cid,
+                                                                opair('aca',
+                                                                      opair('confirm', b))))),
+                                              ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND),
+                                              K_seaf, RAND, RES_star, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.2: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~secureChan ) ]
+    #vk.2: instance (modulo AC) coerce:
+              [
+              !KD( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+             --[
+             !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+             ]->
+              [
+              !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+    #vl.2: instance (modulo AC) irecv:
+              [
+              Out( opair(~cid.3,
+                         opair('ac',
+                               opair(RES_star.1,
+                                     opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+              )
+              ]
+             -->
+              [
+              !KD( opair(~cid.3,
+                         opair('ac',
+                               opair(RES_star.1,
+                                     opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+              )
+              ]
+    #vr.2: instance (modulo AC) ifHXRESstarSHARESstarRAND_0_112111111111111111111[color=#40804f,
+                                                                                  process="if HXRES_star.1=SHA256(RES_star.1, RAND.1)",
+                                                                                  issapicrule]:
+              [
+              State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                           SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG',
+                                           ~cid, ~cid.1
+              )
+              ]
+             --[
+             Pred_Eq( SHA256(RES_star, RAND), SHA256(RES_star, RAND) ),
+             Running( ~cid, ~cid,
+                      opair('HSS', opair('SEAF', opair('RES_star', RES_star)))
+             ),
+             RunningId( ~cid, ~cid )
+             ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('ac',
+                                               opair(RES_star,
+                                                     opair(opair('FiveG', ~cid),
+                                                           opair('FiveG', ~cid)))))))
+              ),
+              State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                               SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                               'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~tid ) ]
+    #vk.3: instance (modulo AC) coerce:
+              [ !KD( opair('FiveG', ~cid) ) ]
+             --[ !KU( opair('FiveG', ~cid) ) ]->
+              [ !KU( opair('FiveG', ~cid) ) ]
+    #vr.3: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                         issapicrule]:
+              [
+              !Semistate_11121( ~secureChan ),
+              In( opair(~cid.1,
+                        opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+             --[
+             Rev( ~cid, 'secureChannel' ), RevId( ~cid ), RevsecureChannel( ),
+             Injected( opair('aca', opair('confirm', b)) )
+             ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+    #vf.4: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid.1 ) ]
+    #vk.4: instance (modulo AC) c_opair:
+              [
+              !KU( ~cid ),
+              !KU( opair(A,
+                         opair(B,
+                               opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+              )
+              ]
+             --[
+             !KU( opair(~cid,
+                        opair(A,
+                              opair(B,
+                                    opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+             )
+             ]->
+              [
+              !KU( opair(~cid,
+                         opair(A,
+                               opair(B,
+                                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+              )
+              ]
+    #vr.4: instance (modulo AC) inRESstar_0_11211111111111111111[color=#40804f,
+                                                                 process="in(RES_star.1);",
+                                                                 issapicrule]:
+              [
+              State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                          SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid,
+                                          ~cid.1
+              ),
+              In( RES_star )
+              ]
+             -->
+              [
+              State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                           SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG',
+                                           ~cid, ~cid.1
+              )
+              ]
+    #vf.5: instance (modulo AC) isend:
+              [ !KU( opair('FiveG', ~cid) ) ]
+             --[ K( opair('FiveG', ~cid) ) ]->
+              [ In( opair('FiveG', ~cid) ) ]
+    #vr.5: instance (modulo AC) Init[color=#ffffff,
+                                     process="new ~secureChan.1:channel;", issapicrule]:
+              [ Fr( ~secureChan ) ]
+             --[ Init( ) ]->
+              [
+              !Semistate_11121( ~secureChan ), !Semistate_11111( ~secureChan ),
+              State_112( ~secureChan ), State_12( ~secureChan )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid ) ]
+    #vr.6: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                      process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                      issapicrule]:
+              [
+              State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+             --[
+             Out_Src( RAND, AUTN ), Id( ~cid ),
+             Running( ~cid, ~cid,
+                      opair('HSS', opair('SEAF', opair('K_seaf', K_seaf)))
+             ),
+             RunningId( ~cid, ~cid )
+             ]->
+              [
+              State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                          SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid,
+                                          ~cid.1
+              ),
+              Out( opair(RAND, opair(AUTN, opair('FiveG', ~cid))) )
+              ]
+    #vf.7: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~tid.1 ) ]
+    #vr.7: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                            process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                            issapicrule]:
+              [
+              Let_112111111111111( opair(~cid.1,
+                                         opair(~cid,
+                                               opair(~cid,
+                                                     opair('aia',
+                                                           opair(RAND,
+                                                                 opair(SHA256(RES_star, RAND),
+                                                                       opair(K_seaf, AUTN))))))),
+                                   ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+             -->
+              [
+              State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.8: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid.4 ) ]
+    #vr.8: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                            process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                            issapicrule]:
+              [
+              State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                                    ~cid.1
+              ),
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('aia',
+                                               opair(RAND,
+                                                     opair(SHA256(RES_star, RAND),
+                                                           opair(K_seaf, AUTN)))))))
+              )
+              ]
+             -->
+              [
+              Let_112111111111111( opair(~cid.1,
+                                         opair(~cid,
+                                               opair(~cid,
+                                                     opair('aia',
+                                                           opair(RAND,
+                                                                 opair(SHA256(RES_star, RAND),
+                                                                       opair(K_seaf, AUTN))))))),
+                                   ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.9: instance (modulo AC) isend:
+              [ !KU( opair(conc_supi.1, idHN) ) ]
+             --[ K( opair(conc_supi.1, idHN) ) ]->
+              [ In( opair(conc_supi.1, idHN) ) ]
+    #vr.9: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                           issapicrule]:
+              [
+              !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid ), Fr( ~cid.1 ),
+              In( opair('FiveG', ~cid) )
+              ]
+             --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('air',
+                                               opair(opair('FiveG', ~cid), opair('FiveG', ~cid))))))
+              ),
+              State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                                    ~cid.1
+              )
+              ]
+    #vf.10: instance (modulo AC) isend:
+               [
+               !KU( opair(~cid,
+                          opair(A,
+                                opair(B,
+                                      opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+               )
+               ]
+              --[
+              K( opair(~cid,
+                       opair(A,
+                             opair(B,
+                                   opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+              )
+              ]->
+               [
+               In( opair(~cid,
+                         opair(A,
+                               opair(B,
+                                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+               )
+               ]
+    #vk.10: instance (modulo AC) coerce:
+               [ !KD( ~cid ) ] --[ !KU( ~cid ) ]-> [ !KU( ~cid ) ]
+    #vr.10: instance (modulo AC) newidSN_0_112[color=#ffffff,
+                                               process="new ~idSN.1;", issapicrule]:
+               [ State_112( ~secureChan ), Fr( ~cid ) ]
+              --[ ServNet( ~cid ) ]->
+               [
+               !Semistate_1121111( ~cid, ~secureChan ),
+               Out( opair('FiveG', ~cid) )
+               ]
+    #vf.11: instance (modulo AC) isend:
+               [
+               !KU( opair(~cid,
+                          opair(A.1,
+                                opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              --[
+              K( opair(~cid,
+                       opair(A.1,
+                             opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+              )
+              ]->
+               [
+               In( opair(~cid,
+                         opair(A.1,
+                               opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+    #vr.11: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                       process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                       issapicrule]:
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                      HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+              --[
+              Out_Src( RAND.1, AUTN.1 ), Id( idHN ),
+              Running( ~cid, idHN,
+                       opair('HSS', opair('SEAF', opair('K_seaf', K_seaf.1)))
+              ),
+              RunningId( ~cid, idHN )
+              ]->
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                           HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               ),
+               Out( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) )
+               ]
+    #vf.12: instance (modulo AC) isend:
+               [ !KU( RES_star.1 ) ] --[ K( RES_star.1 ) ]-> [ In( RES_star.1 ) ]
+    #vr.12: instance (modulo AC) d_0_ofst:
+               [ !KD( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+              -->
+               [ !KD( RAND.1 ) ]
+    #vf.13: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~tid.2 ) ]
+    #vr.13: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               Let_112111111111111( opair(~cid.4,
+                                          opair(idHN,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.1,
+                                                                  opair(HXRES_star,
+                                                                        opair(K_seaf.1,
+                                                                              AUTN.1))))))),
+                                    ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+              -->
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                      HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+    #vf.14: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~cid.3 ) ]
+    #vr.14: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                                     ~cid.4
+               ),
+               Message( ~secureChan,
+                        opair(~cid.4,
+                              opair(idHN,
+                                    opair(~cid,
+                                          opair('aia',
+                                                opair(RAND.1,
+                                                      opair(HXRES_star,
+                                                            opair(K_seaf.1, AUTN.1)))))))
+               )
+               ]
+              -->
+               [
+               Let_112111111111111( opair(~cid.4,
+                                          opair(idHN,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.1,
+                                                                  opair(HXRES_star,
+                                                                        opair(K_seaf.1,
+                                                                              AUTN.1))))))),
+                                    ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+    #vf.15: instance (modulo AC) isend:
+               [ !KU( opair(conc_supi, B.1) ) ]
+              --[ K( opair(conc_supi, B.1) ) ]->
+               [ In( opair(conc_supi, B.1) ) ]
+    #vr.15: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                            issapicrule]:
+               [
+               !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid.1 ),
+               Fr( ~cid.4 ), In( opair(conc_supi.1, idHN) )
+               ]
+              --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.4,
+                              opair(~cid,
+                                    opair(idHN,
+                                          opair('air',
+                                                opair(opair(conc_supi.1, idHN),
+                                                      opair('FiveG', ~cid))))))
+               ),
+               State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                                     ~cid.4
+               )
+               ]
+    #vr.16: instance (modulo AC) eventRevBsecureChannel_0_111111[color=#ffffff,
+                                                                 process="event Rev( B.1, 'secureChannel' );",
+                                                                 issapicrule]:
+               [
+               State_111111( ~cid, ~secureChan, A.1, B.2,
+                             opair(~cid, opair('aca', opair('confirm', b)))
+               )
+               ]
+              --[ Rev( B.2, 'secureChannel' ), RevId( B.2 ), RevsecureChannel( )
+              ]->
+               [
+               Out( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+               ]
+    #vr.17: instance (modulo AC) insecureChanchannelopaircidopairAopairBm_1_11111[color=#ffffff,
+                                                                                  process="in(~secureChan.1:channel,opair(~cid.1, opair(A.1, opair(B.1, m.1))));",
+                                                                                  issapicrule]:
+               [
+               Let_111111( opair(~cid,
+                                 opair(A.1,
+                                       opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                           ~secureChan
+               )
+               ]
+              -->
+               [
+               State_111111( ~cid, ~secureChan, A.1, B.2,
+                             opair(~cid, opair('aca', opair('confirm', b)))
+               )
+               ]
+    #vr.18: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11111( ~secureChan ),
+               Message( ~secureChan,
+                        opair(~cid,
+                              opair(A.1,
+                                    opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              -->
+               [
+               Let_111111( opair(~cid,
+                                 opair(A.1,
+                                       opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                           ~secureChan
+               )
+               ]
+    #vr.19: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11121( ~secureChan ),
+               In( opair(~cid,
+                         opair(A.1,
+                               opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              --[
+              Rev( A.1, 'secureChannel' ), RevId( A.1 ), RevsecureChannel( ),
+              Injected( opair(~cid, opair('aca', opair('confirm', b))) )
+              ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid,
+                              opair(A.1,
+                                    opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+    #vr.20: instance (modulo AC) eventRevBsecureChannel_0_111111[color=#ffffff,
+                                                                 process="event Rev( B.1, 'secureChannel' );",
+                                                                 issapicrule]:
+               [
+               State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                             opair('ac',
+                                   opair(RES_star.1,
+                                         opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+              --[ Rev( B.1, 'secureChannel' ), RevId( B.1 ), RevsecureChannel( )
+              ]->
+               [
+               Out( opair(~cid.3,
+                          opair('ac',
+                                opair(RES_star.1,
+                                      opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+               )
+               ]
+    #vr.21: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair(~cid.3,
+                          opair('ac',
+                                opair(RES_star.1,
+                                      opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+               )
+               ]
+              -->
+               [
+               !KD( opair('ac',
+                          opair(RES_star.1,
+                                opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+    #vr.22: instance (modulo AC) insecureChanchannelopaircidopairAopairBm_1_11111[color=#ffffff,
+                                                                                  process="in(~secureChan.1:channel,opair(~cid.1, opair(A.1, opair(B.1, m.1))));",
+                                                                                  issapicrule]:
+               [
+               Let_111111( opair(~cid.3,
+                                 opair(~cid,
+                                       opair(B.1,
+                                             opair('ac',
+                                                   opair(RES_star.1,
+                                                         opair(opair(conc_supi, B.1),
+                                                               opair('FiveG', ~cid))))))),
+                           ~secureChan
+               )
+               ]
+              -->
+               [
+               State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                             opair('ac',
+                                   opair(RES_star.1,
+                                         opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+    #vr.23: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11111( ~secureChan ),
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('ac',
+                                                opair(RES_star.1,
+                                                      opair(opair(conc_supi, B.1),
+                                                            opair('FiveG', ~cid)))))))
+               )
+               ]
+              -->
+               [
+               Let_111111( opair(~cid.3,
+                                 opair(~cid,
+                                       opair(B.1,
+                                             opair('ac',
+                                                   opair(RES_star.1,
+                                                         opair(opair(conc_supi, B.1),
+                                                               opair('FiveG', ~cid))))))),
+                           ~secureChan
+               )
+               ]
+    #vr.24: instance (modulo AC) ifHXRESstarSHARESstarRAND_0_112111111111111111111[color=#40804f,
+                                                                                   process="if HXRES_star.1=SHA256(RES_star.1, RAND.1)",
+                                                                                   issapicrule]:
+               [
+               State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                            SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                            RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+              --[
+              Pred_Eq( SHA256(RES_star.1, RAND.2), SHA256(RES_star.1, RAND.2) ),
+              Running( ~cid, B.1,
+                       opair('HSS', opair('SEAF', opair('RES_star', RES_star.1)))
+              ),
+              RunningId( ~cid, B.1 )
+              ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('ac',
+                                                opair(RES_star.1,
+                                                      opair(opair(conc_supi, B.1),
+                                                            opair('FiveG', ~cid)))))))
+               ),
+               State_1121111111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                                SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                                RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.25: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair('ac',
+                          opair(RES_star.1,
+                                opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+              -->
+               [
+               !KD( opair(RES_star.1,
+                          opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))
+               )
+               ]
+    #vr.26: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair(RES_star.1,
+                          opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))
+               )
+               ]
+              -->
+               [ !KD( opair(opair(conc_supi, B.1), opair('FiveG', ~cid)) ) ]
+    #vr.27: instance (modulo AC) d_0_osnd:
+               [ !KD( opair(opair(conc_supi, B.1), opair('FiveG', ~cid)) ) ]
+              -->
+               [ !KD( opair('FiveG', ~cid) ) ]
+    #vr.28: instance (modulo AC) inRESstar_0_11211111111111111111[color=#40804f,
+                                                                  process="in(RES_star.1);",
+                                                                  issapicrule]:
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi,
+                                           B.1, ~cid.3
+               ),
+               In( RES_star.1 )
+               ]
+              -->
+               [
+               State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                            SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                            RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.29: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                       process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                       issapicrule]:
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                      SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                      ~cid.3
+               )
+               ]
+              --[
+              Out_Src( RAND.2, AUTN.2 ), Id( B.1 ),
+              Running( ~cid, B.1,
+                       opair('HSS', opair('SEAF', opair('K_seaf', K_seaf.2)))
+              ),
+              RunningId( ~cid, B.1 )
+              ]->
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi,
+                                           B.1, ~cid.3
+               ),
+               Out( opair(RAND.2, opair(AUTN.2, opair('FiveG', ~cid))) )
+               ]
+    #vr.30: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               Let_112111111111111( opair(~cid.3,
+                                          opair(B.1,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.2,
+                                                                  opair(SHA256(RES_star.1, RAND.2),
+                                                                        opair(K_seaf.2,
+                                                                              AUTN.2))))))),
+                                    ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+               )
+               ]
+              -->
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                      SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                      ~cid.3
+               )
+               ]
+    #vr.31: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                                     ~cid.3
+               ),
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(B.1,
+                                    opair(~cid,
+                                          opair('aia',
+                                                opair(RAND.2,
+                                                      opair(SHA256(RES_star.1, RAND.2),
+                                                            opair(K_seaf.2, AUTN.2)))))))
+               )
+               ]
+              -->
+               [
+               Let_112111111111111( opair(~cid.3,
+                                          opair(B.1,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.2,
+                                                                  opair(SHA256(RES_star.1, RAND.2),
+                                                                        opair(K_seaf.2,
+                                                                              AUTN.2))))))),
+                                    ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.32: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                            issapicrule]:
+               [
+               !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid.2 ),
+               Fr( ~cid.3 ), In( opair(conc_supi, B.1) )
+               ]
+              --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('air',
+                                                opair(opair(conc_supi, B.1),
+                                                      opair('FiveG', ~cid))))))
+               ),
+               State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                                     ~cid.3
+               )
+               ]
+    #vr.53: instance (modulo AC) d_0_osnd:
+               [ !KD( opair('FiveG', ~cid) ) ] --> [ !KD( ~cid ) ]
+    #vr.54: instance (modulo AC) inRESstar_0_11211111111111111111[color=#40804f,
+                                                                  process="in(RES_star.1);",
+                                                                  issapicrule]:
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi,
+                                           B.1, ~cid.3
+               ),
+               In( RES_star.1 )
+               ]
+              -->
+               [
+               State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                            SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                            RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vf.55: instance (modulo AC) isend:
+               [ !KU( RES_star.1 ) ] --[ K( RES_star.1 ) ]-> [ In( RES_star.1 ) ]
+  actions:
+    !KU( RES_star ) @ #vk.5, !KU( opair(conc_supi.1, idHN) ) @ #vk.6,
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7,
+    !KU( RES_star.1 ) @ #vk.8, !KU( opair(conc_supi, B.1) ) @ #vk.9,
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11
+  edges:
+    (#vf, 0) >--> (#vr.3, 1), (#vl, 0) >--> (#vr.12, 0),
+    (#vr, 0) >--> (#i, 0), (#vf.1, 0) >--> (#vr.4, 1),
+    (#vl.1, 0) >--> (#vk.2, 0), (#vr.1, 0) >--> (#vr, 0),
+    (#vf.2, 0) >--> (#vr.5, 0), (#vl.2, 0) >--> (#vr.21, 0),
+    (#vr.2, 1) >--> (#vr.1, 0), (#vf.3, 0) >--> (#vr.9, 1),
+    (#vr.3, 0) >--> (#vr.1, 1), (#vf.4, 0) >--> (#vr.9, 2),
+    (#vr.4, 0) >--> (#vr.2, 0), (#vf.5, 0) >--> (#vr.9, 3),
+    (#vr.5, 0) >--> (#j, 0), (#vr.5, 0) >--> (#vr.3, 0),
+    (#vr.5, 0) >--> (#vr.19, 0), (#vr.5, 1) >--> (#vr.18, 0),
+    (#vr.5, 1) >--> (#vr.23, 0), (#vr.5, 2) >--> (#vr.10, 0),
+    (#vf.6, 0) >--> (#vr.10, 1), (#vr.6, 0) >--> (#vr.4, 0),
+    (#vf.7, 0) >--> (#vr.15, 1), (#vr.7, 0) >--> (#vr.6, 0),
+    (#vf.8, 0) >--> (#vr.15, 2), (#vr.8, 0) >--> (#vr.7, 0),
+    (#vf.9, 0) >--> (#vr.15, 3), (#vr.9, 1) >--> (#vr.8, 0),
+    (#vf.10, 0) >--> (#j, 1), (#vr.10, 0) >--> (#vr.9, 0),
+    (#vr.10, 0) >--> (#vr.15, 0), (#vr.10, 0) >--> (#vr.32, 0),
+    (#vf.11, 0) >--> (#vr.19, 1), (#vr.11, 1) >--> (#vl, 0),
+    (#vf.12, 0) >--> (#vr.28, 1), (#vf.13, 0) >--> (#vr.32, 1),
+    (#vr.13, 0) >--> (#vr.11, 0), (#vf.14, 0) >--> (#vr.32, 2),
+    (#vr.14, 0) >--> (#vr.13, 0), (#vf.15, 0) >--> (#vr.32, 3),
+    (#vr.15, 1) >--> (#vr.14, 0), (#vr.16, 0) >--> (#vl.1, 0),
+    (#vr.17, 0) >--> (#vr.16, 0), (#vr.18, 0) >--> (#vr.17, 0),
+    (#vr.19, 0) >--> (#vr.18, 1), (#vr.20, 0) >--> (#vl.2, 0),
+    (#vr.21, 0) >--> (#vr.25, 0), (#vr.22, 0) >--> (#vr.20, 0),
+    (#vr.23, 0) >--> (#vr.22, 0), (#vr.24, 0) >--> (#vr.23, 1),
+    (#vr.25, 0) >--> (#vr.26, 0), (#vr.26, 0) >--> (#vr.27, 0),
+    (#vr.27, 0) >--> (#vk.3, 0), (#vr.27, 0) >--> (#vr.53, 0),
+    (#vr.28, 0) >--> (#vr.24, 0), (#vr.29, 0) >--> (#vr.28, 0),
+    (#vr.29, 0) >--> (#vr.54, 0), (#vr.30, 0) >--> (#vr.29, 0),
+    (#vr.31, 0) >--> (#vr.30, 0), (#vr.32, 1) >--> (#vr.31, 0),
+    (#vr.53, 0) >--> (#vk.10, 0), (#vr.54, 0) >--> (#vr.24, 0),
+    (#vf.55, 0) >--> (#vr.54, 1)
+  less:
+    #j < #vr.11: induced by formula, #vk < #vf: induced by adversary,
+    #vk.1 < #vk: induced by adversary,
+    #vl.1 < #vk.2: induced by normal form condition,
+    #vk.2 < #vk: induced by adversary,
+    #vk.3 < #vf.5: induced by adversary,
+    #vk.4 < #vf.10: induced by adversary,
+    #vk.5 < #vf.1: induced by adversary,
+    #vr.5 < #i: induced by fresh value,
+    #vr.5 < #j: induced by fresh value,
+    #vr.5 < #vr: induced by fresh value,
+    #vr.5 < #vr.1: induced by fresh value,
+    #vr.5 < #vr.2: induced by fresh value,
+    #vr.5 < #vr.3: induced by fresh value,
+    #vr.5 < #vr.4: induced by fresh value,
+    #vr.5 < #vr.6: induced by fresh value,
+    #vr.5 < #vr.7: induced by fresh value,
+    #vr.5 < #vr.8: induced by fresh value,
+    #vr.5 < #vr.9: induced by fresh value,
+    #vr.5 < #vr.10: induced by fresh value,
+    #vr.5 < #vr.11: induced by fresh value,
+    #vr.5 < #vr.13: induced by fresh value,
+    #vr.5 < #vr.14: induced by fresh value,
+    #vr.5 < #vr.15: induced by fresh value,
+    #vr.5 < #vr.16: induced by fresh value,
+    #vr.5 < #vr.17: induced by fresh value,
+    #vr.5 < #vr.18: induced by fresh value,
+    #vr.5 < #vr.19: induced by fresh value,
+    #vr.5 < #vr.20: induced by fresh value,
+    #vr.5 < #vr.22: induced by fresh value,
+    #vr.5 < #vr.23: induced by fresh value,
+    #vr.5 < #vr.24: induced by fresh value,
+    #vr.5 < #vr.28: induced by fresh value,
+    #vr.5 < #vr.29: induced by fresh value,
+    #vr.5 < #vr.30: induced by fresh value,
+    #vr.5 < #vr.31: induced by fresh value,
+    #vr.5 < #vr.32: induced by fresh value,
+    #vr.5 < #vr.54: induced by fresh value,
+    #vk.6 < #vf.9: induced by adversary,
+    #vk.7 < #vf.11: induced by adversary,
+    #vk.8 < #vf.12: induced by adversary,
+    #vk.8 < #vf.55: induced by adversary,
+    #vk.9 < #vf.15: induced by adversary,
+    #vr.9 < #i: induced by fresh value,
+    #vr.9 < #vf: induced by fresh value,
+    #vr.9 < #vk: induced by fresh value,
+    #vr.9 < #vr: induced by fresh value,
+    #vr.9 < #vk.1: induced by fresh value,
+    #vr.9 < #vr.1: induced by fresh value,
+    #vr.9 < #vr.2: induced by fresh value,
+    #vr.9 < #vr.3: induced by fresh value,
+    #vr.9 < #vr.4: induced by fresh value,
+    #vr.9 < #vr.6: induced by fresh value,
+    #vr.9 < #vr.7: induced by fresh value,
+    #vr.9 < #vr.8: induced by fresh value,
+    #vk.10 < #vk.4: induced by adversary,
+    #vr.10 < #i: induced by fresh value,
+    #vr.10 < #j: induced by fresh value,
+    #vr.10 < #vf: induced by fresh value,
+    #vr.10 < #vk: induced by fresh value,
+    #vr.10 < #vl: induced by fresh value,
+    #vr.10 < #vr: induced by fresh value,
+    #vr.10 < #vl.1: induced by fresh value,
+    #vr.10 < #vr.1: induced by fresh value,
+    #vr.10 < #vk.2: induced by fresh value,
+    #vr.10 < #vl.2: induced by fresh value,
+    #vr.10 < #vr.2: induced by fresh value,
+    #vr.10 < #vk.3: induced by fresh value,
+    #vr.10 < #vr.3: induced by fresh value,
+    #vr.10 < #vk.4: induced by fresh value,
+    #vr.10 < #vr.4: induced by fresh value,
+    #vr.10 < #vf.5: induced by fresh value,
+    #vr.10 < #vr.6: induced by fresh value,
+    #vr.10 < #vr.7: induced by fresh value,
+    #vr.10 < #vr.8: induced by fresh value,
+    #vr.10 < #vr.9: induced by fresh value,
+    #vr.10 < #vf.10: induced by fresh value,
+    #vr.10 < #vk.10: induced by fresh value,
+    #vr.10 < #vf.11: induced by fresh value,
+    #vr.10 < #vr.11: induced by fresh value,
+    #vr.10 < #vr.12: induced by fresh value,
+    #vr.10 < #vr.13: induced by fresh value,
+    #vr.10 < #vr.14: induced by fresh value,
+    #vr.10 < #vr.15: induced by fresh value,
+    #vr.10 < #vr.16: induced by fresh value,
+    #vr.10 < #vr.17: induced by fresh value,
+    #vr.10 < #vr.18: induced by fresh value,
+    #vr.10 < #vr.19: induced by fresh value,
+    #vr.10 < #vr.20: induced by fresh value,
+    #vr.10 < #vr.21: induced by fresh value,
+    #vr.10 < #vr.22: induced by fresh value,
+    #vr.10 < #vr.23: induced by fresh value,
+    #vr.10 < #vr.24: induced by fresh value,
+    #vr.10 < #vr.25: induced by fresh value,
+    #vr.10 < #vr.26: induced by fresh value,
+    #vr.10 < #vr.27: induced by fresh value,
+    #vr.10 < #vr.28: induced by fresh value,
+    #vr.10 < #vr.29: induced by fresh value,
+    #vr.10 < #vr.30: induced by fresh value,
+    #vr.10 < #vr.31: induced by fresh value,
+    #vr.10 < #vr.32: induced by fresh value,
+    #vr.10 < #vr.53: induced by fresh value,
+    #vr.10 < #vr.54: induced by fresh value,
+    #vk.11 < #vk.4: induced by adversary,
+    #vr.15 < #vr.11: induced by fresh value,
+    #vr.15 < #vr.13: induced by fresh value,
+    #vr.15 < #vr.14: induced by fresh value,
+    #vr.27 < #vk.3: induced by normal form condition,
+    #vr.32 < #vl.2: induced by fresh value,
+    #vr.32 < #vr.20: induced by fresh value,
+    #vr.32 < #vr.21: induced by fresh value,
+    #vr.32 < #vr.22: induced by fresh value,
+    #vr.32 < #vr.23: induced by fresh value,
+    #vr.32 < #vr.24: induced by fresh value,
+    #vr.32 < #vr.28: induced by fresh value,
+    #vr.32 < #vr.29: induced by fresh value,
+    #vr.32 < #vr.30: induced by fresh value,
+    #vr.32 < #vr.31: induced by fresh value,
+    #vr.32 < #vr.54: induced by fresh value,
+    #vr.53 < #vk.10: induced by normal form condition
+  unsolved constraints:
+    !KU( RES_star ) @ #vk.5 // nr: 4" (probably constructible)"
+    
+    !KU( opair(conc_supi.1, idHN)
+    ) @ #vk.6 // nr: 24" (probably constructible)"
+    
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7 // nr: 35" (useful2)"
+    
+    !KU( RES_star.1 ) @ #vk.8 // nr: 42" (probably constructible)"
+    
+    !KU( opair(conc_supi, B.1)
+    ) @ #vk.9 // nr: 43" (probably constructible)"
+    
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11 // nr: 58" (probably constructible)"
+    
+    (#vr.12, 0) ~~> (#vk.1, 0) // nr: 26" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND,
+                                           opair(SHA256(RES_star, RAND), opair(K_seaf, AUTN)))))))
+    ) ▶₁ #vr.8 // nr: 16 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.4,
+                   opair(idHN,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.1, opair(HXRES_star, opair(K_seaf.1, AUTN.1)))))))
+    ) ▶₁ #vr.14 // nr: 30 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(B.1,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.2,
+                                           opair(SHA256(RES_star.1, RAND.2),
+                                                 opair(K_seaf.2, AUTN.2)))))))
+    ) ▶₁ #vr.31 // nr: 53 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+  last: none
+  
+  formulas:
+    ∀ #j. (RunningId( b, ~cid ) @ #j) ⇒ ⊥
+    
+    ∀ p pp l x lp #t1 #t3.
+     (Lock_2( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+    ⇒
+     (((#t1 < #t3) ∧
+       (∃ #t2.
+         (Unlock_2( p, l, x ) @ #t2)
+        ∧
+         (#t1 < #t2) ∧
+         (#t2 < #t3) ∧
+         (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+         (∀ pp.1 lpp #t0.
+           (Lock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+         (∀ pp.1 lpp #t0.
+           (Unlock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+      (#t3 < #t1) ∨
+      (#t1 = #t3))
+    
+    ∀ p pp l x lp #t1 #t3.
+     (Lock_3( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+    ⇒
+     (((#t1 < #t3) ∧
+       (∃ #t2.
+         (Unlock_3( p, l, x ) @ #t2)
+        ∧
+         (#t1 < #t2) ∧
+         (#t2 < #t3) ∧
+         (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+         (∀ pp.1 lpp #t0.
+           (Lock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+         (∀ pp.1 lpp #t0.
+           (Unlock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+      (#t3 < #t1) ∨
+      (#t1 = #t3))
+    
+    ∀ #r1. (Revk( ) @ #r1) ⇒ ⊥
+    
+    ∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥
+    
+    ∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥
+    
+    ∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥
+    
+    ∀ x y #t3.
+     (IsIn( x, y ) @ #t3)
+    ⇒
+     ∃ #t2.
+      (Insert( x, y ) @ #t2)
+     ∧
+      (#t2 < #t3) ∧
+      (∀ #t1 yp.
+        (Insert( x, yp ) @ #t1)
+       ⇒
+        ((#t1 < #t2) ∨ (#t1 = #t2) ∨ (#t3 < #t1)))
+  
+  subterms:
+  
+  equations:
+    subst:
+      ~cid  <~ {~cid.2}
+      ~secureChan  <~ {~secureChan.39}
+      conc_supi  <~ {conc_supi.36}
+      B.1  <~ {B.37}
+      RES_star.1  <~ {RES_star.35}
+      ~tid.2  <~ {~tid.46}
+      AUTN.2  <~ {AUTN.47}
+      K_seaf.2  <~ {K_seaf.49}
+      RAND.2  <~ {RAND.48}
+      #vf.2  <~ {#vf.44}
+      #vl.2  <~ {#vl.33}
+      ~cid.3  <~ {~cid.34}
+      #vr.5  <~ {#vr.43}
+      #vf.6  <~ {#vf.64}
+      #vk.8  <~ {#vk.65}
+      #vk.9  <~ {#vk.66}
+      #vr.10  <~ {#vr.63}
+      #vf.13  <~ {#vf.60}
+      #vf.14  <~ {#vf.61}
+      #vf.15  <~ {#vf.62}
+      #vr.20  <~ {#vr.38}
+      #vr.21  <~ {#vr.40}
+      #vr.22  <~ {#vr.41}
+      #vr.23  <~ {#vr.42}
+      #vr.24  <~ {#vr.45}
+      #vr.25  <~ {#vr.50}
+      #vr.26  <~ {#vr.51}
+      #vr.27  <~ {#vr.52}
+      #vr.28  <~ {#vr.54}
+      #vr.29  <~ {#vr.56}
+      #vr.30  <~ {#vr.57}
+      #vr.31  <~ {#vr.58}
+      #vr.32  <~ {#vr.59}
+    conj:
+  
+  lemmas:
+    ∀ HN supi sqn_root count #i.
+     (Sqn_HSS_Invariance( HN, supi, sqn_root, count ) @ #i)
+    ⇒
+     ∃ #j. (Sqn_Create( supi, HN, sqn_root ) @ #j) ∧ #j < #i
+    
+    ∀ HN1 HN2 supi #i #j.
+     (Subscribe( supi, HN1 ) @ #i) ∧ (Subscribe( supi, HN2 ) @ #j)
+    ⇒
+     (#i = #j) ∧ (HN1 = HN2)
+    
+    ∀ #i a b. (Pred_Eq( a, b ) @ #i) ⇒ a = b
+    
+    ∀ #i a b. (Pred_Not_Eq( a, b ) @ #i) ⇒ ¬(a = b)
+    
+    ∀ #i #j. (Init( ) @ #i) ∧ (Init( ) @ #j) ⇒ #i = #j
+    
+    ∀ supi HN Sqn #i #j.
+     (Sqn_UE_Use( supi, HN, Sqn ) @ #i) ∧
+     (Sqn_UE_Use( supi, HN, Sqn ) @ #j)
+    ⇒
+     #i = #j
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Change( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Change( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Change( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Nochange( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Nochange( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Change( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (Sqnj = Sqni) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Nochange( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Nochange( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (Sqnj = Sqni) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN sqn_root count #i.
+     (Sqn_UE_Invariance( supi, HN, sqn_root, count ) @ #i)
+    ⇒
+     ∃ #j. (Sqn_Create( supi, HN, sqn_root ) @ #j) ∧ #j < #i
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountc_0_1211111111111111211111111111_1( x, x.1 ) @ #NOW)
+    ⇒
+     x ⊏ x.1
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountc_1_1211111111111111211111111111_1( x, x.1 ) @ #NOW)
+    ⇒
+     ¬(x ⊏ x.1)
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountcountin_0_121111111111111121211111111111111111111111111111111112111111_1( x,
+                                                                                             x.1
+      ) @ #NOW)
+    ⇒
+     x ⊏ x.1
+    
+    ∀ x #NOW x.1 x.2 x.3.
+     (Restr_ifxoredfkRANDopairsqnrootcMACfkopairopairsqnrootcRAND_0_12111111111111112111111111112_1( x,
+                                                                                                     x.1,
+                                                                                                     x.2,
+                                                                                                     x.3
+      ) @ #NOW)
+    ⇒
+     (x = x.1) ∧ (x.2 = x.3)
+    
+    ∀ x #NOW x.1 x.2 x.3.
+     (Restr_ifxoredfkRANDopairsqnrootcMACfkopairopairsqnrootcRAND_0_121111111111111121111111111_1( x,
+                                                                                                   x.1,
+                                                                                                   x.2,
+                                                                                                   x.3
+      ) @ #NOW)
+    ⇒
+     (x = x.1) ∧ (x.2 = x.3)
+    
+    ∀ x #t3.
+     (IsNotSet( x ) @ #t3) ⇒ ∀ #t1 y. (Insert( x, y ) @ #t1) ⇒ #t3 < #t1
+  
+  allowed cases: refined
+  
+  solved formulas:
+    #vr.5 = #vr.5
+    
+    SHA256(RES_star, RAND) = SHA256(RES_star, RAND)
+    
+    SHA256(RES_star.1, RAND.2) = SHA256(RES_star.1, RAND.2)
+    
+    (∃ a b t #i.
+      (Commit( a, b, opair('SEAF', opair('UE', t)) ) @ #i)
+     ∧
+      (∀ #j. (RunningId( b, a ) @ #j) ⇒ ⊥) ∧
+      (∀ #r1. (Revk( ) @ #r1) ⇒ ⊥) ∧
+      (∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥) ∧
+      (∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥) ∧
+      (∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥)) ∧
+    (∀ x y #t3.
+      (IsIn( x, y ) @ #t3)
+     ⇒
+      ∃ #t2.
+       (Insert( x, y ) @ #t2)
+      ∧
+       (#t2 < #t3) ∧
+       (∀ #t1 yp.
+         (Insert( x, yp ) @ #t1)
+        ⇒
+         ((#t1 < #t2) ∨ (#t1 = #t2) ∨ (#t3 < #t1)))) ∧
+    (∀ p pp l x lp #t1 #t3.
+      (Lock_2( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+     ⇒
+      (((#t1 < #t3) ∧
+        (∃ #t2.
+          (Unlock_2( p, l, x ) @ #t2)
+         ∧
+          (#t1 < #t2) ∧
+          (#t2 < #t3) ∧
+          (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+          (∀ pp.1 lpp #t0.
+            (Lock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+          (∀ pp.1 lpp #t0.
+            (Unlock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+       (#t3 < #t1) ∨
+       (#t1 = #t3))) ∧
+    (∀ p pp l x lp #t1 #t3.
+      (Lock_3( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+     ⇒
+      (((#t1 < #t3) ∧
+        (∃ #t2.
+          (Unlock_3( p, l, x ) @ #t2)
+         ∧
+          (#t1 < #t2) ∧
+          (#t2 < #t3) ∧
+          (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+          (∀ pp.1 lpp #t0.
+            (Lock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+          (∀ pp.1 lpp #t0.
+            (Unlock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+       (#t3 < #t1) ∨
+       (#t1 = #t3)))
+    
+    ∃ a b t #i.
+     (Commit( a, b, opair('SEAF', opair('UE', t)) ) @ #i)
+    ∧
+     (∀ #j. (RunningId( b, a ) @ #j) ⇒ ⊥) ∧
+     (∀ #r1. (Revk( ) @ #r1) ⇒ ⊥) ∧
+     (∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥) ∧
+     (∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥) ∧
+     (∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥)
+  
+  unsolved constraints:
+    !KU( RES_star ) @ #vk.5 // nr: 4" (probably constructible)"
+    
+    !KU( opair(conc_supi.1, idHN)
+    ) @ #vk.6 // nr: 24" (probably constructible)"
+    
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7 // nr: 35" (useful2)"
+    
+    !KU( RES_star.1 ) @ #vk.8 // nr: 42" (probably constructible)"
+    
+    !KU( opair(conc_supi, B.1)
+    ) @ #vk.9 // nr: 43" (probably constructible)"
+    
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11 // nr: 58" (probably constructible)"
+    
+    (#vr.12, 0) ~~> (#vk.1, 0) // nr: 26" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND,
+                                           opair(SHA256(RES_star, RAND), opair(K_seaf, AUTN)))))))
+    ) ▶₁ #vr.8 // nr: 16 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.4,
+                   opair(idHN,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.1, opair(HXRES_star, opair(K_seaf.1, AUTN.1)))))))
+    ) ▶₁ #vr.14 // nr: 30 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(B.1,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.2,
+                                           opair(SHA256(RES_star.1, RAND.2),
+                                                 opair(K_seaf.2, AUTN.2)))))))
+    ) ▶₁ #vr.31 // nr: 53 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+  
+  solved constraints:
+    Commit( ~cid, b,
+            opair('SEAF', opair('UE', opair('K_seaf', K_seaf)))
+    ) @ #i // nr: 0 (from rule eventSEAFEnd_0_11211111111111111111111111)" (useful2)"
+    
+    Injected( opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))
+    ) @ #j // nr: 23 (from rule p_1_1112)" (useful2)"
+    
+    !KU( opair(~cid.1,
+               opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+    ) @ #vk // nr: 3 (from rule Constrc_opair)" (useful2)"
+    
+    !KU( ~cid.1 ) @ #vk.1 // nr: 20 (from rule Coerce)" (useful2)"
+    
+    !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b))))
+    ) @ #vk.2 // nr: 21 (from rule Coerce)" (currently deducible)"
+    
+    !KU( opair('FiveG', ~cid)
+    ) @ #vk.3 // nr: 5 (from rule Coerce)" (currently deducible)"
+    
+    !KU( opair(~cid,
+               opair(A,
+                     opair(B,
+                           opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+    ) @ #vk.4 // nr: 25 (from rule Constrc_opair)" (useful2)"
+    
+    !KU( ~cid
+    ) @ #vk.10 // nr: 57 (from rule Coerce)" (currently deducible)"
+    
+    State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                      SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                      b, ~cid.1
+    ) ▶₀ #i // nr: 2 (from rule eventSEAFEnd_0_11211111111111111111111111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #j // nr: 33 (from rule p_1_1112)" (useful2)"
+    
+    Let_11211111111111111111111111( opair(~cid.1,
+                                          opair(~cid,
+                                                opair(~cid, opair('aca', opair('confirm', b))))),
+                                    ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND), K_seaf,
+                                    RAND, RES_star, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr // nr: 7 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_1_1121111111111111111111111)" (useful2)"
+    
+    State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                     ~cid.1
+    ) ▶₀ #vr.1 // nr: 8 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+    ) ▶₁ #vr.1 // nr: 9 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111)" (useful2)"
+    
+    State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                 SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                 ~cid.1
+    ) ▶₀ #vr.2 // nr: 10 (from rule ifHXRESstarSHARESstarRAND_0_112111111111111111111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #vr.3 // nr: 11 (from rule p_1_1112)" (useful2)"
+    
+    State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.4 // nr: 12 (from rule inRESstar_0_11211111111111111111)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                           SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.6 // nr: 13 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.1,
+                               opair(~cid,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND,
+                                                       opair(SHA256(RES_star, RAND),
+                                                             opair(K_seaf, AUTN))))))),
+                         ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.7 // nr: 14 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                          ~cid.1
+    ) ▶₀ #vr.8 // nr: 15 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.9 // nr: 17 (from rule p_1_112111)" (useful2)"
+    
+    State_112( ~secureChan
+    ) ▶₀ #vr.10 // nr: 18 (from rule newidSN_0_112)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                           HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+    ) ▶₀ #vr.11 // nr: 27 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.4,
+                               opair(idHN,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND.1,
+                                                       opair(HXRES_star,
+                                                             opair(K_seaf.1, AUTN.1))))))),
+                         ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+    ) ▶₀ #vr.13 // nr: 28 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                          ~cid.4
+    ) ▶₀ #vr.14 // nr: 29 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.15 // nr: 31 (from rule p_1_112111)" (useful2)"
+    
+    State_111111( ~cid, ~secureChan, A.1, B.2,
+                  opair(~cid, opair('aca', opair('confirm', b)))
+    ) ▶₀ #vr.16 // nr: 36 (from rule eventRevBsecureChannel_0_111111)" (useful2)"
+    
+    Let_111111( opair(~cid,
+                      opair(A.1,
+                            opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                ~secureChan
+    ) ▶₀ #vr.17 // nr: 37 (from rule insecureChanchannelopaircidopairAopairBm_1_11111)" (useful2)"
+    
+    !Semistate_11111( ~secureChan
+    ) ▶₀ #vr.18 // nr: 38 (from rule p_1_1111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid,
+                   opair(A.1,
+                         opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) ▶₁ #vr.18 // nr: 39 (from rule p_1_1111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #vr.19 // nr: 40 (from rule p_1_1112)" (useful2)"
+    
+    State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                  opair('ac',
+                        opair(RES_star.1,
+                              opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+    ) ▶₀ #vr.20 // nr: 44 (from rule eventRevBsecureChannel_0_111111)" (useful2)"
+    
+    Let_111111( opair(~cid.3,
+                      opair(~cid,
+                            opair(B.1,
+                                  opair('ac',
+                                        opair(RES_star.1,
+                                              opair(opair(conc_supi, B.1),
+                                                    opair('FiveG', ~cid))))))),
+                ~secureChan
+    ) ▶₀ #vr.22 // nr: 45 (from rule insecureChanchannelopaircidopairAopairBm_1_11111)" (useful2)"
+    
+    !Semistate_11111( ~secureChan
+    ) ▶₀ #vr.23 // nr: 46 (from rule p_1_1111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(~cid,
+                         opair(B.1,
+                               opair('ac',
+                                     opair(RES_star.1,
+                                           opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))))
+    ) ▶₁ #vr.23 // nr: 47 (from rule p_1_1111)" (useful2)"
+    
+    State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                 SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, RES_star.1,
+                                 conc_supi, B.1, ~cid.3
+    ) ▶₀ #vr.24 // nr: 48 (from rule ifHXRESstarSHARESstarRAND_0_112111111111111111111)" (useful2)"
+    
+    State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                ~cid.3
+    ) ▶₀ #vr.28 // nr: 49 (from rule inRESstar_0_11211111111111111111)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                           ~cid.3
+    ) ▶₀ #vr.29 // nr: 50 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.3,
+                               opair(B.1,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND.2,
+                                                       opair(SHA256(RES_star.1, RAND.2),
+                                                             opair(K_seaf.2, AUTN.2))))))),
+                         ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+    ) ▶₀ #vr.30 // nr: 51 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                          ~cid.3
+    ) ▶₀ #vr.31 // nr: 52 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.32 // nr: 54 (from rule p_1_112111)" (useful2)"
+    
+    State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                ~cid.3
+    ) ▶₀ #vr.54 // nr: 67 (from rule inRESstar_0_11211111111111111111)" (useful2)"
+Simplifier iteration 12:
+
+The reduction-rules for
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) eventSEAFEnd_0_11211111111111111111111111[color=#40804f,
+                                                                       process="event SEAF_End( );",
+                                                                       issapicrule]:
+           [
+           State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                             SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                             'FiveG', ~cid, b, ~cid.1
+           )
+           ]
+          --[
+          SEAF_End( ), RunningId( ~cid, b ),
+          Running( ~cid, b,
+                   opair('UE', opair('SEAF', opair('K_seaf', K_seaf)))
+          ),
+          Running( ~cid, b, opair('UE', opair('SEAF', opair('supi', b))) ),
+          Running( ~cid, b, opair('UE', opair('SEAF', opair('snname', ~cid)))
+          ),
+          Secret( opair('SEAF', ~cid), 'key', K_seaf ),
+          Commit( ~cid, ~cid,
+                  opair('SEAF', opair('HSS', opair('K_seaf', K_seaf)))
+          ),
+          Commit( ~cid, ~cid, opair('SEAF', opair('HSS', opair('supi', b)))
+          ),
+          Commit( ~cid, ~cid,
+                  opair('SEAF', opair('HSS', opair('RES_star', RES_star)))
+          ),
+          Commit( ~cid, b,
+                  opair('SEAF', opair('UE', opair('K_seaf', K_seaf)))
+          ),
+          Commit( ~cid, b, opair('SEAF', opair('UE', opair('supi', b))) ),
+          Commit( ~cid, b,
+                  opair('SEAF', opair('UE', opair('RES_star', RES_star)))
+          ),
+          Honest( b ), Honest( ~cid ), Honest( ~cid )
+          ]->
+           [
+           State_112111111111111111111111111111111111111111( ~cid,
+                                                             ~secureChan, ~tid, AUTN,
+                                                             SHA256(RES_star, RAND), K_seaf, RAND,
+                                                             RES_star, 'FiveG', ~cid, b, ~cid.1
+           ),
+           Out( f1(K_seaf, 'SEAF') )
+           ]
+    #j: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                      issapicrule]:
+           [
+           !Semistate_11121( ~secureChan ),
+           In( opair(~cid,
+                     opair(A,
+                           opair(B,
+                                 opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+           )
+           ]
+          --[
+          Rev( A, 'secureChannel' ), RevId( A ), RevsecureChannel( ),
+          Injected( opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))
+          )
+          ]->
+           [
+           Message( ~secureChan,
+                    opair(~cid,
+                          opair(A,
+                                opair(B,
+                                      opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+           )
+           ]
+    #vf: instance (modulo AC) isend:
+            [
+            !KU( opair(~cid.1,
+                       opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+           --[
+           K( opair(~cid.1,
+                    opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+           )
+           ]->
+            [
+            In( opair(~cid.1,
+                      opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+    #vk: instance (modulo AC) c_opair:
+            [
+            !KU( ~cid.1 ),
+            !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+            ]
+           --[
+           !KU( opair(~cid.1,
+                      opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+           )
+           ]->
+            [
+            !KU( opair(~cid.1,
+                       opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+            )
+            ]
+    #vl: instance (modulo AC) irecv:
+            [ Out( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+           -->
+            [ !KD( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+    #vr: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_1_1121111111111111111111111[color=#40804f,
+                                                                                                                                process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1, opair('aca', opair('confirm', supi.1))))));",
+                                                                                                                                issapicrule]:
+            [
+            Let_11211111111111111111111111( opair(~cid.1,
+                                                  opair(~cid,
+                                                        opair(~cid,
+                                                              opair('aca', opair('confirm', b))))),
+                                            ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND),
+                                            K_seaf, RAND, RES_star, 'FiveG', ~cid, ~cid.1
+            )
+            ]
+           -->
+            [
+            State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                              SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                              'FiveG', ~cid, b, ~cid.1
+            )
+            ]
+    #vf.1: instance (modulo AC) isend:
+              [ !KU( RES_star ) ] --[ K( RES_star ) ]-> [ In( RES_star ) ]
+    #vk.1: instance (modulo AC) coerce:
+              [ !KD( ~cid.1 ) ] --[ !KU( ~cid.1 ) ]-> [ !KU( ~cid.1 ) ]
+    #vl.1: instance (modulo AC) irecv:
+              [
+              Out( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+             -->
+              [
+              !KD( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+    #vr.1: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111[color=#40804f,
+                                                                                                                                  process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1, opair('aca', opair('confirm', supi.1))))));",
+                                                                                                                                  issapicrule]:
+              [
+              State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                               SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                               'FiveG', ~cid, ~cid.1
+              ),
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+             -->
+              [
+              Let_11211111111111111111111111( opair(~cid.1,
+                                                    opair(~cid,
+                                                          opair(~cid,
+                                                                opair('aca',
+                                                                      opair('confirm', b))))),
+                                              ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND),
+                                              K_seaf, RAND, RES_star, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.2: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~secureChan ) ]
+    #vk.2: instance (modulo AC) coerce:
+              [
+              !KD( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+             --[
+             !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+             ]->
+              [
+              !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+              ]
+    #vl.2: instance (modulo AC) irecv:
+              [
+              Out( opair(~cid.3,
+                         opair('ac',
+                               opair(RES_star.1,
+                                     opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+              )
+              ]
+             -->
+              [
+              !KD( opair(~cid.3,
+                         opair('ac',
+                               opair(RES_star.1,
+                                     opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+              )
+              ]
+    #vr.2: instance (modulo AC) ifHXRESstarSHARESstarRAND_0_112111111111111111111[color=#40804f,
+                                                                                  process="if HXRES_star.1=SHA256(RES_star.1, RAND.1)",
+                                                                                  issapicrule]:
+              [
+              State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                           SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG',
+                                           ~cid, ~cid.1
+              )
+              ]
+             --[
+             Pred_Eq( SHA256(RES_star, RAND), SHA256(RES_star, RAND) ),
+             Running( ~cid, ~cid,
+                      opair('HSS', opair('SEAF', opair('RES_star', RES_star)))
+             ),
+             RunningId( ~cid, ~cid )
+             ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('ac',
+                                               opair(RES_star,
+                                                     opair(opair('FiveG', ~cid),
+                                                           opair('FiveG', ~cid)))))))
+              ),
+              State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                               SHA256(RES_star, RAND), K_seaf, RAND, RES_star,
+                                               'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~tid ) ]
+    #vk.3: instance (modulo AC) coerce:
+              [ !KD( opair('FiveG', ~cid) ) ]
+             --[ !KU( opair('FiveG', ~cid) ) ]->
+              [ !KU( opair('FiveG', ~cid) ) ]
+    #vr.3: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                         issapicrule]:
+              [
+              !Semistate_11121( ~secureChan ),
+              In( opair(~cid.1,
+                        opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+             --[
+             Rev( ~cid, 'secureChannel' ), RevId( ~cid ), RevsecureChannel( ),
+             Injected( opair('aca', opair('confirm', b)) )
+             ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+              )
+              ]
+    #vf.4: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid.1 ) ]
+    #vk.4: instance (modulo AC) c_opair:
+              [
+              !KU( ~cid ),
+              !KU( opair(A,
+                         opair(B,
+                               opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+              )
+              ]
+             --[
+             !KU( opair(~cid,
+                        opair(A,
+                              opair(B,
+                                    opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+             )
+             ]->
+              [
+              !KU( opair(~cid,
+                         opair(A,
+                               opair(B,
+                                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+              )
+              ]
+    #vr.4: instance (modulo AC) inRESstar_0_11211111111111111111[color=#40804f,
+                                                                 process="in(RES_star.1);",
+                                                                 issapicrule]:
+              [
+              State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                          SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid,
+                                          ~cid.1
+              ),
+              In( RES_star )
+              ]
+             -->
+              [
+              State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                           SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG',
+                                           ~cid, ~cid.1
+              )
+              ]
+    #vf.5: instance (modulo AC) isend:
+              [ !KU( opair('FiveG', ~cid) ) ]
+             --[ K( opair('FiveG', ~cid) ) ]->
+              [ In( opair('FiveG', ~cid) ) ]
+    #vr.5: instance (modulo AC) Init[color=#ffffff,
+                                     process="new ~secureChan.1:channel;", issapicrule]:
+              [ Fr( ~secureChan ) ]
+             --[ Init( ) ]->
+              [
+              !Semistate_11121( ~secureChan ), !Semistate_11111( ~secureChan ),
+              State_112( ~secureChan ), State_12( ~secureChan )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid ) ]
+    #vr.6: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                      process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                      issapicrule]:
+              [
+              State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+             --[
+             Out_Src( RAND, AUTN ), Id( ~cid ),
+             Running( ~cid, ~cid,
+                      opair('HSS', opair('SEAF', opair('K_seaf', K_seaf)))
+             ),
+             RunningId( ~cid, ~cid )
+             ]->
+              [
+              State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                          SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid,
+                                          ~cid.1
+              ),
+              Out( opair(RAND, opair(AUTN, opair('FiveG', ~cid))) )
+              ]
+    #vf.7: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~tid.1 ) ]
+    #vr.7: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                            process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                            issapicrule]:
+              [
+              Let_112111111111111( opair(~cid.1,
+                                         opair(~cid,
+                                               opair(~cid,
+                                                     opair('aia',
+                                                           opair(RAND,
+                                                                 opair(SHA256(RES_star, RAND),
+                                                                       opair(K_seaf, AUTN))))))),
+                                   ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+             -->
+              [
+              State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.8: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~cid.4 ) ]
+    #vr.8: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                            process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                            issapicrule]:
+              [
+              State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                                    ~cid.1
+              ),
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('aia',
+                                               opair(RAND,
+                                                     opair(SHA256(RES_star, RAND),
+                                                           opair(K_seaf, AUTN)))))))
+              )
+              ]
+             -->
+              [
+              Let_112111111111111( opair(~cid.1,
+                                         opair(~cid,
+                                               opair(~cid,
+                                                     opair('aia',
+                                                           opair(RAND,
+                                                                 opair(SHA256(RES_star, RAND),
+                                                                       opair(K_seaf, AUTN))))))),
+                                   ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+              )
+              ]
+    #vf.9: instance (modulo AC) isend:
+              [ !KU( opair(conc_supi.1, idHN) ) ]
+             --[ K( opair(conc_supi.1, idHN) ) ]->
+              [ In( opair(conc_supi.1, idHN) ) ]
+    #vr.9: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                           issapicrule]:
+              [
+              !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid ), Fr( ~cid.1 ),
+              In( opair('FiveG', ~cid) )
+              ]
+             --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+              [
+              Message( ~secureChan,
+                       opair(~cid.1,
+                             opair(~cid,
+                                   opair(~cid,
+                                         opair('air',
+                                               opair(opair('FiveG', ~cid), opair('FiveG', ~cid))))))
+              ),
+              State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                                    ~cid.1
+              )
+              ]
+    #vf.10: instance (modulo AC) isend:
+               [
+               !KU( opair(~cid,
+                          opair(A,
+                                opair(B,
+                                      opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+               )
+               ]
+              --[
+              K( opair(~cid,
+                       opair(A,
+                             opair(B,
+                                   opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+              )
+              ]->
+               [
+               In( opair(~cid,
+                         opair(A,
+                               opair(B,
+                                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+               )
+               ]
+    #vk.10: instance (modulo AC) coerce:
+               [ !KD( ~cid ) ] --[ !KU( ~cid ) ]-> [ !KU( ~cid ) ]
+    #vr.10: instance (modulo AC) newidSN_0_112[color=#ffffff,
+                                               process="new ~idSN.1;", issapicrule]:
+               [ State_112( ~secureChan ), Fr( ~cid ) ]
+              --[ ServNet( ~cid ) ]->
+               [
+               !Semistate_1121111( ~cid, ~secureChan ),
+               Out( opair('FiveG', ~cid) )
+               ]
+    #vf.11: instance (modulo AC) isend:
+               [
+               !KU( opair(~cid,
+                          opair(A.1,
+                                opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              --[
+              K( opair(~cid,
+                       opair(A.1,
+                             opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+              )
+              ]->
+               [
+               In( opair(~cid,
+                         opair(A.1,
+                               opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+    #vr.11: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                       process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                       issapicrule]:
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                      HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+              --[
+              Out_Src( RAND.1, AUTN.1 ), Id( idHN ),
+              Running( ~cid, idHN,
+                       opair('HSS', opair('SEAF', opair('K_seaf', K_seaf.1)))
+              ),
+              RunningId( ~cid, idHN )
+              ]->
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                           HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               ),
+               Out( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) )
+               ]
+    #vf.12: instance (modulo AC) isend:
+               [ !KU( RES_star.1 ) ] --[ K( RES_star.1 ) ]-> [ In( RES_star.1 ) ]
+    #vr.12: instance (modulo AC) d_0_ofst:
+               [ !KD( opair(RAND.1, opair(AUTN.1, opair('FiveG', ~cid))) ) ]
+              -->
+               [ !KD( RAND.1 ) ]
+    #vf.13: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~tid.2 ) ]
+    #vr.13: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               Let_112111111111111( opair(~cid.4,
+                                          opair(idHN,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.1,
+                                                                  opair(HXRES_star,
+                                                                        opair(K_seaf.1,
+                                                                              AUTN.1))))))),
+                                    ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+              -->
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                                      HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+    #vf.14: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~cid.3 ) ]
+    #vr.14: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                                     ~cid.4
+               ),
+               Message( ~secureChan,
+                        opair(~cid.4,
+                              opair(idHN,
+                                    opair(~cid,
+                                          opair('aia',
+                                                opair(RAND.1,
+                                                      opair(HXRES_star,
+                                                            opair(K_seaf.1, AUTN.1)))))))
+               )
+               ]
+              -->
+               [
+               Let_112111111111111( opair(~cid.4,
+                                          opair(idHN,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.1,
+                                                                  opair(HXRES_star,
+                                                                        opair(K_seaf.1,
+                                                                              AUTN.1))))))),
+                                    ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+               )
+               ]
+    #vf.15: instance (modulo AC) isend:
+               [ !KU( opair(conc_supi, B.1) ) ]
+              --[ K( opair(conc_supi, B.1) ) ]->
+               [ In( opair(conc_supi, B.1) ) ]
+    #vr.15: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                            issapicrule]:
+               [
+               !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid.1 ),
+               Fr( ~cid.4 ), In( opair(conc_supi.1, idHN) )
+               ]
+              --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.4,
+                              opair(~cid,
+                                    opair(idHN,
+                                          opair('air',
+                                                opair(opair(conc_supi.1, idHN),
+                                                      opair('FiveG', ~cid))))))
+               ),
+               State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                                     ~cid.4
+               )
+               ]
+    #vr.16: instance (modulo AC) eventRevBsecureChannel_0_111111[color=#ffffff,
+                                                                 process="event Rev( B.1, 'secureChannel' );",
+                                                                 issapicrule]:
+               [
+               State_111111( ~cid, ~secureChan, A.1, B.2,
+                             opair(~cid, opair('aca', opair('confirm', b)))
+               )
+               ]
+              --[ Rev( B.2, 'secureChannel' ), RevId( B.2 ), RevsecureChannel( )
+              ]->
+               [
+               Out( opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))) )
+               ]
+    #vr.17: instance (modulo AC) insecureChanchannelopaircidopairAopairBm_1_11111[color=#ffffff,
+                                                                                  process="in(~secureChan.1:channel,opair(~cid.1, opair(A.1, opair(B.1, m.1))));",
+                                                                                  issapicrule]:
+               [
+               Let_111111( opair(~cid,
+                                 opair(A.1,
+                                       opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                           ~secureChan
+               )
+               ]
+              -->
+               [
+               State_111111( ~cid, ~secureChan, A.1, B.2,
+                             opair(~cid, opair('aca', opair('confirm', b)))
+               )
+               ]
+    #vr.18: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11111( ~secureChan ),
+               Message( ~secureChan,
+                        opair(~cid,
+                              opair(A.1,
+                                    opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              -->
+               [
+               Let_111111( opair(~cid,
+                                 opair(A.1,
+                                       opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                           ~secureChan
+               )
+               ]
+    #vr.19: instance (modulo AC) p_1_1112[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11121( ~secureChan ),
+               In( opair(~cid,
+                         opair(A.1,
+                               opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+              --[
+              Rev( A.1, 'secureChannel' ), RevId( A.1 ), RevsecureChannel( ),
+              Injected( opair(~cid, opair('aca', opair('confirm', b))) )
+              ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid,
+                              opair(A.1,
+                                    opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+               )
+               ]
+    #vr.20: instance (modulo AC) eventRevBsecureChannel_0_111111[color=#ffffff,
+                                                                 process="event Rev( B.1, 'secureChannel' );",
+                                                                 issapicrule]:
+               [
+               State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                             opair('ac',
+                                   opair(RES_star.1,
+                                         opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+              --[ Rev( B.1, 'secureChannel' ), RevId( B.1 ), RevsecureChannel( )
+              ]->
+               [
+               Out( opair(~cid.3,
+                          opair('ac',
+                                opair(RES_star.1,
+                                      opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+               )
+               ]
+    #vr.21: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair(~cid.3,
+                          opair('ac',
+                                opair(RES_star.1,
+                                      opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))
+               )
+               ]
+              -->
+               [
+               !KD( opair('ac',
+                          opair(RES_star.1,
+                                opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+    #vr.22: instance (modulo AC) insecureChanchannelopaircidopairAopairBm_1_11111[color=#ffffff,
+                                                                                  process="in(~secureChan.1:channel,opair(~cid.1, opair(A.1, opair(B.1, m.1))));",
+                                                                                  issapicrule]:
+               [
+               Let_111111( opair(~cid.3,
+                                 opair(~cid,
+                                       opair(B.1,
+                                             opair('ac',
+                                                   opair(RES_star.1,
+                                                         opair(opair(conc_supi, B.1),
+                                                               opair('FiveG', ~cid))))))),
+                           ~secureChan
+               )
+               ]
+              -->
+               [
+               State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                             opair('ac',
+                                   opair(RES_star.1,
+                                         opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+    #vr.23: instance (modulo AC) p_1_1111[color=#ffffff, process="!",
+                                          issapicrule]:
+               [
+               !Semistate_11111( ~secureChan ),
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('ac',
+                                                opair(RES_star.1,
+                                                      opair(opair(conc_supi, B.1),
+                                                            opair('FiveG', ~cid)))))))
+               )
+               ]
+              -->
+               [
+               Let_111111( opair(~cid.3,
+                                 opair(~cid,
+                                       opair(B.1,
+                                             opair('ac',
+                                                   opair(RES_star.1,
+                                                         opair(opair(conc_supi, B.1),
+                                                               opair('FiveG', ~cid))))))),
+                           ~secureChan
+               )
+               ]
+    #vr.24: instance (modulo AC) ifHXRESstarSHARESstarRAND_0_112111111111111111111[color=#40804f,
+                                                                                   process="if HXRES_star.1=SHA256(RES_star.1, RAND.1)",
+                                                                                   issapicrule]:
+               [
+               State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                            SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                            RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+              --[
+              Pred_Eq( SHA256(RES_star.1, RAND.2), SHA256(RES_star.1, RAND.2) ),
+              Running( ~cid, B.1,
+                       opair('HSS', opair('SEAF', opair('RES_star', RES_star.1)))
+              ),
+              RunningId( ~cid, B.1 )
+              ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('ac',
+                                                opair(RES_star.1,
+                                                      opair(opair(conc_supi, B.1),
+                                                            opair('FiveG', ~cid)))))))
+               ),
+               State_1121111111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                                SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                                RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.25: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair('ac',
+                          opair(RES_star.1,
+                                opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+               )
+               ]
+              -->
+               [
+               !KD( opair(RES_star.1,
+                          opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))
+               )
+               ]
+    #vr.26: instance (modulo AC) d_0_osnd:
+               [
+               !KD( opair(RES_star.1,
+                          opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))
+               )
+               ]
+              -->
+               [ !KD( opair(opair(conc_supi, B.1), opair('FiveG', ~cid)) ) ]
+    #vr.27: instance (modulo AC) d_0_osnd:
+               [ !KD( opair(opair(conc_supi, B.1), opair('FiveG', ~cid)) ) ]
+              -->
+               [ !KD( opair('FiveG', ~cid) ) ]
+    #vr.28: instance (modulo AC) inRESstar_0_11211111111111111111[color=#40804f,
+                                                                  process="in(RES_star.1);",
+                                                                  issapicrule]:
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi,
+                                           B.1, ~cid.3
+               ),
+               In( RES_star.1 )
+               ]
+              -->
+               [
+               State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                            SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2,
+                                            RES_star.1, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.29: instance (modulo AC) eventOutSrcRANDAUTN_0_112111111111111[color=#40804f,
+                                                                       process="event Out_Src( RAND.1, AUTN.1 );",
+                                                                       issapicrule]:
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                      SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                      ~cid.3
+               )
+               ]
+              --[
+              Out_Src( RAND.2, AUTN.2 ), Id( B.1 ),
+              Running( ~cid, B.1,
+                       opair('HSS', opair('SEAF', opair('K_seaf', K_seaf.2)))
+              ),
+              RunningId( ~cid, B.1 )
+              ]->
+               [
+               State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi,
+                                           B.1, ~cid.3
+               ),
+               Out( opair(RAND.2, opair(AUTN.2, opair('FiveG', ~cid))) )
+               ]
+    #vr.30: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               Let_112111111111111( opair(~cid.3,
+                                          opair(B.1,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.2,
+                                                                  opair(SHA256(RES_star.1, RAND.2),
+                                                                        opair(K_seaf.2,
+                                                                              AUTN.2))))))),
+                                    ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+               )
+               ]
+              -->
+               [
+               State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                      SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                      ~cid.3
+               )
+               ]
+    #vr.31: instance (modulo AC) insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111[color=#40804f,
+                                                                                                                                             process="in(~secureChan.1:channel,opair(=~cid.3,
+      opair(=idHN.1,
+            opair(=~idSN.1,
+                  opair('aia',
+                        opair(RAND.1, opair(HXRES_star.1, opair(K_seaf.1, AUTN.1))))))));",
+                                                                                                                                             issapicrule]:
+               [
+               State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                                     ~cid.3
+               ),
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(B.1,
+                                    opair(~cid,
+                                          opair('aia',
+                                                opair(RAND.2,
+                                                      opair(SHA256(RES_star.1, RAND.2),
+                                                            opair(K_seaf.2, AUTN.2)))))))
+               )
+               ]
+              -->
+               [
+               Let_112111111111111( opair(~cid.3,
+                                          opair(B.1,
+                                                opair(~cid,
+                                                      opair('aia',
+                                                            opair(RAND.2,
+                                                                  opair(SHA256(RES_star.1, RAND.2),
+                                                                        opair(K_seaf.2,
+                                                                              AUTN.2))))))),
+                                    ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+               )
+               ]
+    #vr.32: instance (modulo AC) p_1_112111[color=#ffffff, process="!",
+                                            issapicrule]:
+               [
+               !Semistate_1121111( ~cid, ~secureChan ), Fr( ~tid.2 ),
+               Fr( ~cid.3 ), In( opair(conc_supi, B.1) )
+               ]
+              --[ Start_SEAF_Session( ~cid ), SrcId( ~cid ) ]->
+               [
+               Message( ~secureChan,
+                        opair(~cid.3,
+                              opair(~cid,
+                                    opair(B.1,
+                                          opair('air',
+                                                opair(opair(conc_supi, B.1),
+                                                      opair('FiveG', ~cid))))))
+               ),
+               State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                                     ~cid.3
+               )
+               ]
+    #vr.53: instance (modulo AC) d_0_osnd:
+               [ !KD( opair('FiveG', ~cid) ) ] --> [ !KD( ~cid ) ]
+    #vf.55: instance (modulo AC) isend:
+               [ !KU( RES_star.1 ) ] --[ K( RES_star.1 ) ]-> [ In( RES_star.1 ) ]
+  actions:
+    !KU( RES_star ) @ #vk.5, !KU( opair(conc_supi.1, idHN) ) @ #vk.6,
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7,
+    !KU( RES_star.1 ) @ #vk.8, !KU( opair(conc_supi, B.1) ) @ #vk.9,
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11
+  edges:
+    (#vf, 0) >--> (#vr.3, 1), (#vl, 0) >--> (#vr.12, 0),
+    (#vr, 0) >--> (#i, 0), (#vf.1, 0) >--> (#vr.4, 1),
+    (#vl.1, 0) >--> (#vk.2, 0), (#vr.1, 0) >--> (#vr, 0),
+    (#vf.2, 0) >--> (#vr.5, 0), (#vl.2, 0) >--> (#vr.21, 0),
+    (#vr.2, 1) >--> (#vr.1, 0), (#vf.3, 0) >--> (#vr.9, 1),
+    (#vr.3, 0) >--> (#vr.1, 1), (#vf.4, 0) >--> (#vr.9, 2),
+    (#vr.4, 0) >--> (#vr.2, 0), (#vf.5, 0) >--> (#vr.9, 3),
+    (#vr.5, 0) >--> (#j, 0), (#vr.5, 0) >--> (#vr.3, 0),
+    (#vr.5, 0) >--> (#vr.19, 0), (#vr.5, 1) >--> (#vr.18, 0),
+    (#vr.5, 1) >--> (#vr.23, 0), (#vr.5, 2) >--> (#vr.10, 0),
+    (#vf.6, 0) >--> (#vr.10, 1), (#vr.6, 0) >--> (#vr.4, 0),
+    (#vf.7, 0) >--> (#vr.15, 1), (#vr.7, 0) >--> (#vr.6, 0),
+    (#vf.8, 0) >--> (#vr.15, 2), (#vr.8, 0) >--> (#vr.7, 0),
+    (#vf.9, 0) >--> (#vr.15, 3), (#vr.9, 1) >--> (#vr.8, 0),
+    (#vf.10, 0) >--> (#j, 1), (#vr.10, 0) >--> (#vr.9, 0),
+    (#vr.10, 0) >--> (#vr.15, 0), (#vr.10, 0) >--> (#vr.32, 0),
+    (#vf.11, 0) >--> (#vr.19, 1), (#vr.11, 1) >--> (#vl, 0),
+    (#vf.12, 0) >--> (#vr.28, 1), (#vf.13, 0) >--> (#vr.32, 1),
+    (#vr.13, 0) >--> (#vr.11, 0), (#vf.14, 0) >--> (#vr.32, 2),
+    (#vr.14, 0) >--> (#vr.13, 0), (#vf.15, 0) >--> (#vr.32, 3),
+    (#vr.15, 1) >--> (#vr.14, 0), (#vr.16, 0) >--> (#vl.1, 0),
+    (#vr.17, 0) >--> (#vr.16, 0), (#vr.18, 0) >--> (#vr.17, 0),
+    (#vr.19, 0) >--> (#vr.18, 1), (#vr.20, 0) >--> (#vl.2, 0),
+    (#vr.21, 0) >--> (#vr.25, 0), (#vr.22, 0) >--> (#vr.20, 0),
+    (#vr.23, 0) >--> (#vr.22, 0), (#vr.24, 0) >--> (#vr.23, 1),
+    (#vr.25, 0) >--> (#vr.26, 0), (#vr.26, 0) >--> (#vr.27, 0),
+    (#vr.27, 0) >--> (#vk.3, 0), (#vr.27, 0) >--> (#vr.53, 0),
+    (#vr.28, 0) >--> (#vr.24, 0), (#vr.29, 0) >--> (#vr.28, 0),
+    (#vr.30, 0) >--> (#vr.29, 0), (#vr.31, 0) >--> (#vr.30, 0),
+    (#vr.32, 1) >--> (#vr.31, 0), (#vr.53, 0) >--> (#vk.10, 0),
+    (#vf.55, 0) >--> (#vr.28, 1)
+  less:
+    #j < #vr.11: induced by formula, #vk < #vf: induced by adversary,
+    #vk.1 < #vk: induced by adversary,
+    #vl.1 < #vk.2: induced by normal form condition,
+    #vk.2 < #vk: induced by adversary,
+    #vk.3 < #vf.5: induced by adversary,
+    #vk.4 < #vf.10: induced by adversary,
+    #vk.5 < #vf.1: induced by adversary,
+    #vr.5 < #i: induced by fresh value,
+    #vr.5 < #j: induced by fresh value,
+    #vr.5 < #vr: induced by fresh value,
+    #vr.5 < #vr.1: induced by fresh value,
+    #vr.5 < #vr.2: induced by fresh value,
+    #vr.5 < #vr.3: induced by fresh value,
+    #vr.5 < #vr.4: induced by fresh value,
+    #vr.5 < #vr.6: induced by fresh value,
+    #vr.5 < #vr.7: induced by fresh value,
+    #vr.5 < #vr.8: induced by fresh value,
+    #vr.5 < #vr.9: induced by fresh value,
+    #vr.5 < #vr.10: induced by fresh value,
+    #vr.5 < #vr.11: induced by fresh value,
+    #vr.5 < #vr.13: induced by fresh value,
+    #vr.5 < #vr.14: induced by fresh value,
+    #vr.5 < #vr.15: induced by fresh value,
+    #vr.5 < #vr.16: induced by fresh value,
+    #vr.5 < #vr.17: induced by fresh value,
+    #vr.5 < #vr.18: induced by fresh value,
+    #vr.5 < #vr.19: induced by fresh value,
+    #vr.5 < #vr.20: induced by fresh value,
+    #vr.5 < #vr.22: induced by fresh value,
+    #vr.5 < #vr.23: induced by fresh value,
+    #vr.5 < #vr.24: induced by fresh value,
+    #vr.5 < #vr.28: induced by fresh value,
+    #vr.5 < #vr.29: induced by fresh value,
+    #vr.5 < #vr.30: induced by fresh value,
+    #vr.5 < #vr.31: induced by fresh value,
+    #vr.5 < #vr.32: induced by fresh value,
+    #vk.6 < #vf.9: induced by adversary,
+    #vk.7 < #vf.11: induced by adversary,
+    #vk.8 < #vf.12: induced by adversary,
+    #vk.8 < #vf.55: induced by adversary,
+    #vk.9 < #vf.15: induced by adversary,
+    #vr.9 < #i: induced by fresh value,
+    #vr.9 < #vf: induced by fresh value,
+    #vr.9 < #vk: induced by fresh value,
+    #vr.9 < #vr: induced by fresh value,
+    #vr.9 < #vk.1: induced by fresh value,
+    #vr.9 < #vr.1: induced by fresh value,
+    #vr.9 < #vr.2: induced by fresh value,
+    #vr.9 < #vr.3: induced by fresh value,
+    #vr.9 < #vr.4: induced by fresh value,
+    #vr.9 < #vr.6: induced by fresh value,
+    #vr.9 < #vr.7: induced by fresh value,
+    #vr.9 < #vr.8: induced by fresh value,
+    #vk.10 < #vk.4: induced by adversary,
+    #vr.10 < #i: induced by fresh value,
+    #vr.10 < #j: induced by fresh value,
+    #vr.10 < #vf: induced by fresh value,
+    #vr.10 < #vk: induced by fresh value,
+    #vr.10 < #vl: induced by fresh value,
+    #vr.10 < #vr: induced by fresh value,
+    #vr.10 < #vl.1: induced by fresh value,
+    #vr.10 < #vr.1: induced by fresh value,
+    #vr.10 < #vk.2: induced by fresh value,
+    #vr.10 < #vl.2: induced by fresh value,
+    #vr.10 < #vr.2: induced by fresh value,
+    #vr.10 < #vk.3: induced by fresh value,
+    #vr.10 < #vr.3: induced by fresh value,
+    #vr.10 < #vk.4: induced by fresh value,
+    #vr.10 < #vr.4: induced by fresh value,
+    #vr.10 < #vf.5: induced by fresh value,
+    #vr.10 < #vr.6: induced by fresh value,
+    #vr.10 < #vr.7: induced by fresh value,
+    #vr.10 < #vr.8: induced by fresh value,
+    #vr.10 < #vr.9: induced by fresh value,
+    #vr.10 < #vf.10: induced by fresh value,
+    #vr.10 < #vk.10: induced by fresh value,
+    #vr.10 < #vf.11: induced by fresh value,
+    #vr.10 < #vr.11: induced by fresh value,
+    #vr.10 < #vr.12: induced by fresh value,
+    #vr.10 < #vr.13: induced by fresh value,
+    #vr.10 < #vr.14: induced by fresh value,
+    #vr.10 < #vr.15: induced by fresh value,
+    #vr.10 < #vr.16: induced by fresh value,
+    #vr.10 < #vr.17: induced by fresh value,
+    #vr.10 < #vr.18: induced by fresh value,
+    #vr.10 < #vr.19: induced by fresh value,
+    #vr.10 < #vr.20: induced by fresh value,
+    #vr.10 < #vr.21: induced by fresh value,
+    #vr.10 < #vr.22: induced by fresh value,
+    #vr.10 < #vr.23: induced by fresh value,
+    #vr.10 < #vr.24: induced by fresh value,
+    #vr.10 < #vr.25: induced by fresh value,
+    #vr.10 < #vr.26: induced by fresh value,
+    #vr.10 < #vr.27: induced by fresh value,
+    #vr.10 < #vr.28: induced by fresh value,
+    #vr.10 < #vr.29: induced by fresh value,
+    #vr.10 < #vr.30: induced by fresh value,
+    #vr.10 < #vr.31: induced by fresh value,
+    #vr.10 < #vr.32: induced by fresh value,
+    #vr.10 < #vr.53: induced by fresh value,
+    #vk.11 < #vk.4: induced by adversary,
+    #vr.15 < #vr.11: induced by fresh value,
+    #vr.15 < #vr.13: induced by fresh value,
+    #vr.15 < #vr.14: induced by fresh value,
+    #vr.27 < #vk.3: induced by normal form condition,
+    #vr.32 < #vl.2: induced by fresh value,
+    #vr.32 < #vr.20: induced by fresh value,
+    #vr.32 < #vr.21: induced by fresh value,
+    #vr.32 < #vr.22: induced by fresh value,
+    #vr.32 < #vr.23: induced by fresh value,
+    #vr.32 < #vr.24: induced by fresh value,
+    #vr.32 < #vr.28: induced by fresh value,
+    #vr.32 < #vr.29: induced by fresh value,
+    #vr.32 < #vr.30: induced by fresh value,
+    #vr.32 < #vr.31: induced by fresh value,
+    #vr.53 < #vk.10: induced by normal form condition
+  unsolved constraints:
+    !KU( RES_star ) @ #vk.5 // nr: 4" (probably constructible)"
+    
+    !KU( opair(conc_supi.1, idHN)
+    ) @ #vk.6 // nr: 24" (probably constructible)"
+    
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7 // nr: 35" (useful2)"
+    
+    !KU( RES_star.1 ) @ #vk.8 // nr: 42" (probably constructible)"
+    
+    !KU( opair(conc_supi, B.1)
+    ) @ #vk.9 // nr: 43" (probably constructible)"
+    
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11 // nr: 58" (probably constructible)"
+    
+    (#vr.12, 0) ~~> (#vk.1, 0) // nr: 26" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND,
+                                           opair(SHA256(RES_star, RAND), opair(K_seaf, AUTN)))))))
+    ) ▶₁ #vr.8 // nr: 16 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.4,
+                   opair(idHN,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.1, opair(HXRES_star, opair(K_seaf.1, AUTN.1)))))))
+    ) ▶₁ #vr.14 // nr: 30 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(B.1,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.2,
+                                           opair(SHA256(RES_star.1, RAND.2),
+                                                 opair(K_seaf.2, AUTN.2)))))))
+    ) ▶₁ #vr.31 // nr: 53 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+  last: none
+  
+  formulas:
+    ∀ #j. (RunningId( b, ~cid ) @ #j) ⇒ ⊥
+    
+    ∀ p pp l x lp #t1 #t3.
+     (Lock_2( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+    ⇒
+     (((#t1 < #t3) ∧
+       (∃ #t2.
+         (Unlock_2( p, l, x ) @ #t2)
+        ∧
+         (#t1 < #t2) ∧
+         (#t2 < #t3) ∧
+         (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+         (∀ pp.1 lpp #t0.
+           (Lock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+         (∀ pp.1 lpp #t0.
+           (Unlock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+      (#t3 < #t1) ∨
+      (#t1 = #t3))
+    
+    ∀ p pp l x lp #t1 #t3.
+     (Lock_3( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+    ⇒
+     (((#t1 < #t3) ∧
+       (∃ #t2.
+         (Unlock_3( p, l, x ) @ #t2)
+        ∧
+         (#t1 < #t2) ∧
+         (#t2 < #t3) ∧
+         (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+         (∀ pp.1 lpp #t0.
+           (Lock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+         (∀ pp.1 lpp #t0.
+           (Unlock( pp.1, lpp, x ) @ #t0)
+          ⇒
+           ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+      (#t3 < #t1) ∨
+      (#t1 = #t3))
+    
+    ∀ #r1. (Revk( ) @ #r1) ⇒ ⊥
+    
+    ∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥
+    
+    ∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥
+    
+    ∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥
+    
+    ∀ x y #t3.
+     (IsIn( x, y ) @ #t3)
+    ⇒
+     ∃ #t2.
+      (Insert( x, y ) @ #t2)
+     ∧
+      (#t2 < #t3) ∧
+      (∀ #t1 yp.
+        (Insert( x, yp ) @ #t1)
+       ⇒
+        ((#t1 < #t2) ∨ (#t1 = #t2) ∨ (#t3 < #t1)))
+  
+  subterms:
+  
+  equations:
+    subst:
+      ~cid  <~ {~cid.2}
+      ~secureChan  <~ {~secureChan.39}
+      conc_supi  <~ {conc_supi.36}
+      B.1  <~ {B.37}
+      RES_star.1  <~ {RES_star.35}
+      ~tid.2  <~ {~tid.46}
+      AUTN.2  <~ {AUTN.47}
+      K_seaf.2  <~ {K_seaf.49}
+      RAND.2  <~ {RAND.48}
+      #vf.2  <~ {#vf.44}
+      #vl.2  <~ {#vl.33}
+      ~cid.3  <~ {~cid.34}
+      #vr.5  <~ {#vr.43}
+      #vf.6  <~ {#vf.64}
+      #vk.8  <~ {#vk.65}
+      #vk.9  <~ {#vk.66}
+      #vr.10  <~ {#vr.63}
+      #vf.12  <~ {#vf.55}
+      #vf.13  <~ {#vf.60}
+      #vf.14  <~ {#vf.61}
+      #vf.15  <~ {#vf.62}
+      #vr.20  <~ {#vr.38}
+      #vr.21  <~ {#vr.40}
+      #vr.22  <~ {#vr.41}
+      #vr.23  <~ {#vr.42}
+      #vr.24  <~ {#vr.45}
+      #vr.25  <~ {#vr.50}
+      #vr.26  <~ {#vr.51}
+      #vr.27  <~ {#vr.52}
+      #vr.28  <~ {#vr.54}
+      #vr.29  <~ {#vr.56}
+      #vr.30  <~ {#vr.57}
+      #vr.31  <~ {#vr.58}
+      #vr.32  <~ {#vr.59}
+    conj:
+  
+  lemmas:
+    ∀ HN supi sqn_root count #i.
+     (Sqn_HSS_Invariance( HN, supi, sqn_root, count ) @ #i)
+    ⇒
+     ∃ #j. (Sqn_Create( supi, HN, sqn_root ) @ #j) ∧ #j < #i
+    
+    ∀ HN1 HN2 supi #i #j.
+     (Subscribe( supi, HN1 ) @ #i) ∧ (Subscribe( supi, HN2 ) @ #j)
+    ⇒
+     (#i = #j) ∧ (HN1 = HN2)
+    
+    ∀ #i a b. (Pred_Eq( a, b ) @ #i) ⇒ a = b
+    
+    ∀ #i a b. (Pred_Not_Eq( a, b ) @ #i) ⇒ ¬(a = b)
+    
+    ∀ #i #j. (Init( ) @ #i) ∧ (Init( ) @ #j) ⇒ #i = #j
+    
+    ∀ supi HN Sqn #i #j.
+     (Sqn_UE_Use( supi, HN, Sqn ) @ #i) ∧
+     (Sqn_UE_Use( supi, HN, Sqn ) @ #j)
+    ⇒
+     #i = #j
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Change( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Change( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Change( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Nochange( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Nochange( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Change( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (Sqnj = Sqni) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN Sqni Sqnj #i #j.
+     (Sqn_UE_Nochange( supi, HN, Sqnj ) @ #j) ∧
+     (Sqn_UE_Nochange( supi, HN, Sqni ) @ #i)
+    ⇒
+     ((¬(#i < #j)) ∨ (Sqnj = Sqni) ∨ (∃ dif. (Sqnj = (Sqni%+dif))))
+    
+    ∀ supi HN sqn_root count #i.
+     (Sqn_UE_Invariance( supi, HN, sqn_root, count ) @ #i)
+    ⇒
+     ∃ #j. (Sqn_Create( supi, HN, sqn_root ) @ #j) ∧ #j < #i
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountc_0_1211111111111111211111111111_1( x, x.1 ) @ #NOW)
+    ⇒
+     x ⊏ x.1
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountc_1_1211111111111111211111111111_1( x, x.1 ) @ #NOW)
+    ⇒
+     ¬(x ⊏ x.1)
+    
+    ∀ x #NOW x.1.
+     (Restr_ifcountcountin_0_121111111111111121211111111111111111111111111111111112111111_1( x,
+                                                                                             x.1
+      ) @ #NOW)
+    ⇒
+     x ⊏ x.1
+    
+    ∀ x #NOW x.1 x.2 x.3.
+     (Restr_ifxoredfkRANDopairsqnrootcMACfkopairopairsqnrootcRAND_0_12111111111111112111111111112_1( x,
+                                                                                                     x.1,
+                                                                                                     x.2,
+                                                                                                     x.3
+      ) @ #NOW)
+    ⇒
+     (x = x.1) ∧ (x.2 = x.3)
+    
+    ∀ x #NOW x.1 x.2 x.3.
+     (Restr_ifxoredfkRANDopairsqnrootcMACfkopairopairsqnrootcRAND_0_121111111111111121111111111_1( x,
+                                                                                                   x.1,
+                                                                                                   x.2,
+                                                                                                   x.3
+      ) @ #NOW)
+    ⇒
+     (x = x.1) ∧ (x.2 = x.3)
+    
+    ∀ x #t3.
+     (IsNotSet( x ) @ #t3) ⇒ ∀ #t1 y. (Insert( x, y ) @ #t1) ⇒ #t3 < #t1
+  
+  allowed cases: refined
+  
+  solved formulas:
+    #vr.5 = #vr.5
+    
+    SHA256(RES_star, RAND) = SHA256(RES_star, RAND)
+    
+    SHA256(RES_star.1, RAND.2) = SHA256(RES_star.1, RAND.2)
+    
+    (∃ a b t #i.
+      (Commit( a, b, opair('SEAF', opair('UE', t)) ) @ #i)
+     ∧
+      (∀ #j. (RunningId( b, a ) @ #j) ⇒ ⊥) ∧
+      (∀ #r1. (Revk( ) @ #r1) ⇒ ⊥) ∧
+      (∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥) ∧
+      (∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥) ∧
+      (∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥)) ∧
+    (∀ x y #t3.
+      (IsIn( x, y ) @ #t3)
+     ⇒
+      ∃ #t2.
+       (Insert( x, y ) @ #t2)
+      ∧
+       (#t2 < #t3) ∧
+       (∀ #t1 yp.
+         (Insert( x, yp ) @ #t1)
+        ⇒
+         ((#t1 < #t2) ∨ (#t1 = #t2) ∨ (#t3 < #t1)))) ∧
+    (∀ p pp l x lp #t1 #t3.
+      (Lock_2( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+     ⇒
+      (((#t1 < #t3) ∧
+        (∃ #t2.
+          (Unlock_2( p, l, x ) @ #t2)
+         ∧
+          (#t1 < #t2) ∧
+          (#t2 < #t3) ∧
+          (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+          (∀ pp.1 lpp #t0.
+            (Lock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+          (∀ pp.1 lpp #t0.
+            (Unlock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+       (#t3 < #t1) ∨
+       (#t1 = #t3))) ∧
+    (∀ p pp l x lp #t1 #t3.
+      (Lock_3( p, l, x ) @ #t1) ∧ (Lock( pp, lp, x ) @ #t3)
+     ⇒
+      (((#t1 < #t3) ∧
+        (∃ #t2.
+          (Unlock_3( p, l, x ) @ #t2)
+         ∧
+          (#t1 < #t2) ∧
+          (#t2 < #t3) ∧
+          (∀ #t0 pp.1. (Unlock( pp.1, l, x ) @ #t0) ⇒ #t0 = #t2) ∧
+          (∀ pp.1 lpp #t0.
+            (Lock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t0 = #t1) ∨ (#t2 < #t0))) ∧
+          (∀ pp.1 lpp #t0.
+            (Unlock( pp.1, lpp, x ) @ #t0)
+           ⇒
+            ((#t0 < #t1) ∨ (#t2 < #t0) ∨ (#t2 = #t0))))) ∨
+       (#t3 < #t1) ∨
+       (#t1 = #t3)))
+    
+    ∃ a b t #i.
+     (Commit( a, b, opair('SEAF', opair('UE', t)) ) @ #i)
+    ∧
+     (∀ #j. (RunningId( b, a ) @ #j) ⇒ ⊥) ∧
+     (∀ #r1. (Revk( ) @ #r1) ⇒ ⊥) ∧
+     (∀ #r2. (RevskHN( ) @ #r2) ⇒ ⊥) ∧
+     (∀ #r3. (Revsqn( ) @ #r3) ⇒ ⊥) ∧
+     (∀ #r4. (Revsupi( ) @ #r4) ⇒ ⊥)
+  
+  unsolved constraints:
+    !KU( RES_star ) @ #vk.5 // nr: 4" (probably constructible)"
+    
+    !KU( opair(conc_supi.1, idHN)
+    ) @ #vk.6 // nr: 24" (probably constructible)"
+    
+    !KU( opair(~cid,
+               opair(A.1,
+                     opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) @ #vk.7 // nr: 35" (useful2)"
+    
+    !KU( RES_star.1 ) @ #vk.8 // nr: 42" (probably constructible)"
+    
+    !KU( opair(conc_supi, B.1)
+    ) @ #vk.9 // nr: 43" (probably constructible)"
+    
+    !KU( opair(A,
+               opair(B,
+                     opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))))
+    ) @ #vk.11 // nr: 58" (probably constructible)"
+    
+    (#vr.12, 0) ~~> (#vk.1, 0) // nr: 26" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND,
+                                           opair(SHA256(RES_star, RAND), opair(K_seaf, AUTN)))))))
+    ) ▶₁ #vr.8 // nr: 16 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.4,
+                   opair(idHN,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.1, opair(HXRES_star, opair(K_seaf.1, AUTN.1)))))))
+    ) ▶₁ #vr.14 // nr: 30 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(B.1,
+                         opair(~cid,
+                               opair('aia',
+                                     opair(RAND.2,
+                                           opair(SHA256(RES_star.1, RAND.2),
+                                                 opair(K_seaf.2, AUTN.2)))))))
+    ) ▶₁ #vr.31 // nr: 53 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111) (loop breaker)" (loop breaker)"
+  
+  solved constraints:
+    Commit( ~cid, b,
+            opair('SEAF', opair('UE', opair('K_seaf', K_seaf)))
+    ) @ #i // nr: 0 (from rule eventSEAFEnd_0_11211111111111111111111111)" (useful2)"
+    
+    Injected( opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1))))
+    ) @ #j // nr: 23 (from rule p_1_1112)" (useful2)"
+    
+    !KU( opair(~cid.1,
+               opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+    ) @ #vk // nr: 3 (from rule Constrc_opair)" (useful2)"
+    
+    !KU( ~cid.1 ) @ #vk.1 // nr: 20 (from rule Coerce)" (useful2)"
+    
+    !KU( opair(~cid, opair(~cid, opair('aca', opair('confirm', b))))
+    ) @ #vk.2 // nr: 21 (from rule Coerce)" (currently deducible)"
+    
+    !KU( opair('FiveG', ~cid)
+    ) @ #vk.3 // nr: 5 (from rule Coerce)" (currently deducible)"
+    
+    !KU( opair(~cid,
+               opair(A,
+                     opair(B,
+                           opair('aia', opair(RAND.1, opair(x1, opair(x2, AUTN.1)))))))
+    ) @ #vk.4 // nr: 25 (from rule Constrc_opair)" (useful2)"
+    
+    !KU( ~cid
+    ) @ #vk.10 // nr: 57 (from rule Coerce)" (currently deducible)"
+    
+    State_11211111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                      SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                      b, ~cid.1
+    ) ▶₀ #i // nr: 2 (from rule eventSEAFEnd_0_11211111111111111111111111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #j // nr: 33 (from rule p_1_1112)" (useful2)"
+    
+    Let_11211111111111111111111111( opair(~cid.1,
+                                          opair(~cid,
+                                                opair(~cid, opair('aca', opair('confirm', b))))),
+                                    ~cid, ~secureChan, ~tid, AUTN, SHA256(RES_star, RAND), K_seaf,
+                                    RAND, RES_star, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr // nr: 7 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_1_1121111111111111111111111)" (useful2)"
+    
+    State_1121111111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                     SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                     ~cid.1
+    ) ▶₀ #vr.1 // nr: 8 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.1,
+                   opair(~cid, opair(~cid, opair('aca', opair('confirm', b)))))
+    ) ▶₁ #vr.1 // nr: 9 (from rule insecureChanchannelopaircidopairidHNopairidSNopairacaopairconfirmsupi_0_1121111111111111111111111)" (useful2)"
+    
+    State_112111111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                 SHA256(RES_star, RAND), K_seaf, RAND, RES_star, 'FiveG', ~cid,
+                                 ~cid.1
+    ) ▶₀ #vr.2 // nr: 10 (from rule ifHXRESstarSHARESstarRAND_0_112111111111111111111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #vr.3 // nr: 11 (from rule p_1_1112)" (useful2)"
+    
+    State_11211111111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                                SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.4 // nr: 12 (from rule inRESstar_0_11211111111111111111)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid, AUTN,
+                           SHA256(RES_star, RAND), K_seaf, RAND, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.6 // nr: 13 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.1,
+                               opair(~cid,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND,
+                                                       opair(SHA256(RES_star, RAND),
+                                                             opair(K_seaf, AUTN))))))),
+                         ~cid, ~secureChan, ~tid, 'FiveG', ~cid, ~cid.1
+    ) ▶₀ #vr.7 // nr: 14 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid, 'FiveG', ~cid,
+                          ~cid.1
+    ) ▶₀ #vr.8 // nr: 15 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.9 // nr: 17 (from rule p_1_112111)" (useful2)"
+    
+    State_112( ~secureChan
+    ) ▶₀ #vr.10 // nr: 18 (from rule newidSN_0_112)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid.1, AUTN.1,
+                           HXRES_star, K_seaf.1, RAND.1, conc_supi.1, idHN, ~cid.4
+    ) ▶₀ #vr.11 // nr: 27 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.4,
+                               opair(idHN,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND.1,
+                                                       opair(HXRES_star,
+                                                             opair(K_seaf.1, AUTN.1))))))),
+                         ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN, ~cid.4
+    ) ▶₀ #vr.13 // nr: 28 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid.1, conc_supi.1, idHN,
+                          ~cid.4
+    ) ▶₀ #vr.14 // nr: 29 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.15 // nr: 31 (from rule p_1_112111)" (useful2)"
+    
+    State_111111( ~cid, ~secureChan, A.1, B.2,
+                  opair(~cid, opair('aca', opair('confirm', b)))
+    ) ▶₀ #vr.16 // nr: 36 (from rule eventRevBsecureChannel_0_111111)" (useful2)"
+    
+    Let_111111( opair(~cid,
+                      opair(A.1,
+                            opair(B.2, opair(~cid, opair('aca', opair('confirm', b)))))),
+                ~secureChan
+    ) ▶₀ #vr.17 // nr: 37 (from rule insecureChanchannelopaircidopairAopairBm_1_11111)" (useful2)"
+    
+    !Semistate_11111( ~secureChan
+    ) ▶₀ #vr.18 // nr: 38 (from rule p_1_1111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid,
+                   opair(A.1,
+                         opair(B.2, opair(~cid, opair('aca', opair('confirm', b))))))
+    ) ▶₁ #vr.18 // nr: 39 (from rule p_1_1111)" (useful2)"
+    
+    !Semistate_11121( ~secureChan
+    ) ▶₀ #vr.19 // nr: 40 (from rule p_1_1112)" (useful2)"
+    
+    State_111111( ~cid.3, ~secureChan, ~cid, B.1,
+                  opair('ac',
+                        opair(RES_star.1,
+                              opair(opair(conc_supi, B.1), opair('FiveG', ~cid))))
+    ) ▶₀ #vr.20 // nr: 44 (from rule eventRevBsecureChannel_0_111111)" (useful2)"
+    
+    Let_111111( opair(~cid.3,
+                      opair(~cid,
+                            opair(B.1,
+                                  opair('ac',
+                                        opair(RES_star.1,
+                                              opair(opair(conc_supi, B.1),
+                                                    opair('FiveG', ~cid))))))),
+                ~secureChan
+    ) ▶₀ #vr.22 // nr: 45 (from rule insecureChanchannelopaircidopairAopairBm_1_11111)" (useful2)"
+    
+    !Semistate_11111( ~secureChan
+    ) ▶₀ #vr.23 // nr: 46 (from rule p_1_1111)" (useful2)"
+    
+    Message( ~secureChan,
+             opair(~cid.3,
+                   opair(~cid,
+                         opair(B.1,
+                               opair('ac',
+                                     opair(RES_star.1,
+                                           opair(opair(conc_supi, B.1), opair('FiveG', ~cid)))))))
+    ) ▶₁ #vr.23 // nr: 47 (from rule p_1_1111)" (useful2)"
+    
+    State_112111111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                 SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, RES_star.1,
+                                 conc_supi, B.1, ~cid.3
+    ) ▶₀ #vr.24 // nr: 48 (from rule ifHXRESstarSHARESstarRAND_0_112111111111111111111)" (useful2)"
+    
+    State_11211111111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                                SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                                ~cid.3
+    ) ▶₀ #vr.28 // nr: 49 (from rule inRESstar_0_11211111111111111111)" (useful2)"
+    
+    State_112111111111111( ~cid, ~secureChan, ~tid.2, AUTN.2,
+                           SHA256(RES_star.1, RAND.2), K_seaf.2, RAND.2, conc_supi, B.1,
+                           ~cid.3
+    ) ▶₀ #vr.29 // nr: 50 (from rule eventOutSrcRANDAUTN_0_112111111111111)" (useful2)"
+    
+    Let_112111111111111( opair(~cid.3,
+                               opair(B.1,
+                                     opair(~cid,
+                                           opair('aia',
+                                                 opair(RAND.2,
+                                                       opair(SHA256(RES_star.1, RAND.2),
+                                                             opair(K_seaf.2, AUTN.2))))))),
+                         ~cid, ~secureChan, ~tid.2, conc_supi, B.1, ~cid.3
+    ) ▶₀ #vr.30 // nr: 51 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_1_11211111111111)" (useful2)"
+    
+    State_11211111111111( ~cid, ~secureChan, ~tid.2, conc_supi, B.1,
+                          ~cid.3
+    ) ▶₀ #vr.31 // nr: 52 (from rule insecureChanchannelopaircidopairidHNopairidSNopairaiaopairRANDopairHXRESstaropairKseafAUTN_0_11211111111111)" (useful2)"
+    
+    !Semistate_1121111( ~cid, ~secureChan
+    ) ▶₀ #vr.32 // nr: 54 (from rule p_1_112111)" (useful2)"
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 49392123904 bytes (47104 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+Wed Nov 25 03:25:15 PM CET 2026
+	Command being timed: "./scripts/SAPIC/5G_AKA/tamarin-prover/HeadTail/AllLemmas.sh"
+	User time (seconds): 9952.33
+	System time (seconds): 36.84
+	Percent of CPU this job got: 122%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:16:20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 54384064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 21909542
+	Voluntary context switches: 5054972
+	Involuntary context switches: 188955
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 416136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,42 @@
+[2026-11-23: the 15698 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 229564371 to 1544 bytes; every other line is unchanged.]
+Tue Nov 17 01:07:17 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_HeadTail] Theory loaded
+[Theory iMessagePQ3_HeadTail] Theory translated
+[Theory iMessagePQ3_HeadTail] Theory closed
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 17179869184 bytes (16384 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+Tue Nov 17 02:52:19 AM CET 2026
+	Command being timed: "./scripts/PQ3-Full/tamarin-prover/HeadTail-Patched-16G/Auto_InjectiveMessageReceived.sh"
+	User time (seconds): 8260.04
+	System time (seconds): 58.99
+	Percent of CPU this job got: 132%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:45:01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 37675040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 44
+	Minor (reclaiming a frame) page faults: 27225898
+	Voluntary context switches: 22844096
+	Involuntary context switches: 131508
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 451048
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

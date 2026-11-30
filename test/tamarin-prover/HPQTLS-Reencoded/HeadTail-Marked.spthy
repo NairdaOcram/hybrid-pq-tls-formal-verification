@@ -1,0 +1,370 @@
+theory HPQTLS_Builtin_HeadTail begin
+
+builtins: diffie-hellman, signing, hashing
+
+functions: opair/2, ofst/1[destructor], osnd/1[destructor]
+equations: ofst(opair(x,y)) = x, osnd(opair(x,y)) = y
+
+
+functions: ses/1, cer/1, prf/2, prems/2, ms/5
+
+/*
+    A Key Encapsulation Mechanism denoted as Γ, consists of a tuple of
+    algorithms and a shared secret space K designed to enable secure
+    shared secret establishment between two parties over an untrusted
+    channel:
+
+    - Γ.KGen() $--> (pk, sk): A probabilistic algorithm for key
+      generation, which outputs a public key pk and the corresponding
+      private key sk.
+    - Γ.Enc(pk) $--> (ct, ss): A probabilistic algorithm for
+      encapsulation that uses public key pk as input to generate a
+      ciphertext ct and a shared secret ss.
+    - Γ.Dec(sk, ct) --> ss: A deterministic algorithm for
+      decapsulation, which accepts a secret key sk and a ciphertext ct
+      as inputs and yields the shared secret ss as output.
+
+    In this model, pqpk/1 serves as the Γ.Kgen() algorithm, encapss/2
+    and encapct/2 serve as the Γ.Enc(pk) algorithm, and decap/2 serves
+    as the Γ.Dec(sk, ct) algorithm.
+*/
+functions: pqpk/1, encapss/2, encapct/2, decap/2
+/*
+    Given a secret key sk and a ciphertext ct, which was generated using
+    the corresponding public key pk of the sk, the decap/2 function
+    returns the corresponding shared secret ss attached to the ct.
+
+    This equation is not subterm convergent, but it should not be a
+    problem.
+*/
+equations [convergent]: decap(sk, encapct(pqpk(sk), r)) = encapss(pqpk(sk), r)
+
+
+/*
+    This rule models the intruder breaking the discrete logarithm problem,
+    involving finding an unknown exponent x in the equation g^x ≡ y (mod p).
+*/
+rule break_discrete_logarithm [color=#FF0000]:
+    [
+        In('g'^sk),
+        !ECDH(opair($party, opair(sk, 'g'^sk)))
+    ]
+
+    --[CompromisedECDH(opair($party, 'g'^sk))]->
+
+    [Out(<sk>)]
+
+
+/*
+    The Client initiates the handshake with the Client Hello message.
+*/
+rule send_client_hello:
+    let client   = $c
+        chrandom = ~r1
+    in
+    [
+        Fr(chrandom)
+    ]
+
+    --[
+        ClientHelloSent(opair(client, chrandom))
+    ]->
+
+    [
+        Out(opair('client_hello', opair(client, chrandom))),
+        ClientState(opair(client, chrandom))
+    ]
+
+
+/*
+    The Server sends the Server Hello message.
+*/
+rule send_server_hello_certificate_key_exchange:
+    let server          = $s
+        shrandom        = ~r2
+        shsessionrandom = ~r3
+        shsession       = ses(shsessionrandom)
+
+        sccertificaterandom = ~r4
+        sccertificate       = cer(sccertificaterandom)
+
+        skeecsk   = ~r5
+        skeecpk   = 'g'^skeecsk
+        skepqsk   = ~r6
+        skepqpk   = pqpk(skepqsk)
+        skesignsk = ~r7
+        skesign   = sign(opair(skeecpk, opair(skepqpk, opair(chrandom, shsession))), skesignsk)
+    in
+    [
+        In(opair('client_hello', opair(client, chrandom))),
+
+        Fr(shrandom), Fr(shsessionrandom),
+        Fr(sccertificaterandom),
+        Fr(skeecsk), Fr(skepqsk), Fr(skesignsk)
+    ]
+
+    --[
+        ServerHelloSent(opair(server, opair(shrandom, shsession))),
+        ServerCertificateSent(opair(server, sccertificate)),
+        ServerKeyExchangeSent(opair(server, opair(skeecpk, opair(skepqpk, skesign)))),
+        ECDHMaterial(opair(server, opair(skeecsk, skeecpk))),
+        PQKeyGenerated(opair(server, opair(skepqsk, skepqpk)))
+    ]->
+
+    [
+        Out(opair('server_hello', opair(server, opair(shrandom, shsession)))),
+        Out(opair('server_certificate', opair(server, sccertificate))),
+        Out(opair('server_key_exchange', opair(server, opair(skeecpk, opair(skepqpk, skesign))))),
+
+        !ECDH(opair(server, opair(skeecsk, skeecpk))),
+        !PQ(opair(server, opair(skepqsk, opair(skepqpk, 'empty')))),
+
+        ServerState(opair(server, opair(chrandom, opair(shrandom, opair(shsession, opair(sccertificate, opair(skeecsk, opair(skeecpk, opair(skepqsk, opair(skepqpk, skesign))))))))))
+    ]
+
+/*
+    The Client sends the Client Key Exchange message.
+*/
+rule send_client_key_exchange_finished:
+    let client       = $c
+        server       = $s
+        ckeecsk      = ~r8
+        ckeecpk      = 'g'^ckeecsk
+        ckeencrandom = ~r9
+        cpqss        = encapss(skepqpk, ckeencrandom)
+        ckect        = encapct(skepqpk, ckeencrandom)
+        cecss        = skeecpk^ckeecsk
+
+        hmcf  = opair(chrandom, opair(shrandom, opair(shsession, opair(sccertificate, opair(skeecpk, opair(skepqpk, opair(skesign, opair(ckeecpk, ckect))))))))
+        cfmsg = prf(ms(prems(cecss, cpqss), chrandom, shrandom, ckeecpk, ckect), h(hmcf))
+    in
+    [
+        ClientState(opair(client, chrandom)),
+
+        In(opair('server_hello', opair(server, opair(shrandom, shsession)))),
+        In(opair('server_certificate', opair(server, sccertificate))),
+        In(opair('server_key_exchange', opair(server, opair(skeecpk, opair(skepqpk, skesign))))),
+
+        Fr(ckeecsk), Fr(ckeencrandom)
+    ]
+
+    --[
+        ClientKeyExchangeSent(opair(client, opair(ckeecpk, ckect))),
+        ECDHMaterial(opair(client, opair(ckeecsk, ckeecpk))),
+        ClientFinishedSent(opair(client, cfmsg))
+    ]->
+
+    [
+        Out(opair('client_key_exchange', opair(client, opair(ckeecpk, ckect)))),
+        Out(opair('client_finished', opair(client, cfmsg))),
+
+        !ECDH(opair(client, opair(ckeecsk, ckeecpk)))
+    ]
+
+
+/*
+    The Server sends the Server Finished message.
+*/
+rule send_server_finished:
+    let client  = $c
+        secss   = ckeecpk^skeecsk
+        spqss   = decap(skepqsk, ckect)
+        hmcf    = opair(chrandom, opair(shrandom, opair(shsession, opair(sccertificate, opair(skeecpk, opair(skepqpk, opair(skesign, opair(ckeecpk, ckect))))))))
+        hmsf    = opair(cfmsg, hmcf)
+        sfmsg   = prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), h(hmsf))
+    in
+    [
+        In(opair('client_key_exchange', opair(client, opair(ckeecpk, ckect)))),
+        In(opair('client_finished', opair(client, cfmsg))),
+
+        ServerState(opair(server, opair(chrandom, opair(shrandom, opair(shsession, opair(sccertificate, opair(skeecsk, opair(skeecpk, opair(skepqsk, opair(skepqpk, skesign))))))))))
+    ]
+
+    --[
+        Eq(cfmsg, prf(ms(prems(secss, spqss), chrandom, shrandom, ckeecpk, ckect), h(hmcf))),
+        ServerFinishedSent(opair(server, sfmsg)),
+        PQMaterial(opair(server, opair(skepqsk, opair(skepqpk, opair(ckect, spqss)))))//,
+        // ServerHandshakeCompleted(<hmsf, sfmsg>)
+    ]->
+
+    [
+        Out(opair('server_finished', opair(server, sfmsg)))
+    ]
+
+/*
+    The Client receives the Server Finished message.
+*/
+rule recv_server_finished:
+    [
+        In(opair('server_finished', opair(server, sfmsg)))
+    ]
+
+    --[
+        ServerFinishedRecv(opair(server, sfmsg))]->
+    [
+
+    ]
+
+
+/*
+    Restrictions
+*/
+restriction Equality:
+    "All x y #i . Eq(x, y) @ #i ==> x = y"
+
+
+/*
+    Lemmas
+*/
+lemma skepqsk_secret [reuse]:
+    "
+    All server skepqsk skepqpk #i #k .
+        PQKeyGenerated(opair(server, opair(skepqsk, skepqpk))) @ #i &
+        K(skepqsk) @ #k
+    ==> F
+    "
+
+lemma encap_randomness_secret [reuse]:
+    "
+    All client ckeecpk pk r #i #k .
+        ClientKeyExchangeSent(opair(client, opair(ckeecpk, encapct(pk, r)))) @ #i &
+        K(r) @ #k
+    ==> F
+    "
+
+lemma sanity_check:
+    /* Exists a trace where */
+    exists-trace
+    "
+    Ex  client server
+        chrandom shrandom shsession sccertificate
+        skeecpk skepqpk skesignsk ckeecpk ckeencrandom cfmsg sfmsg
+        #t1 #t2 #t3 #t4 .
+
+    /* a honest handshake has been completed: */
+
+    /* the Client sent its Client Hello, */
+    ClientHelloSent(opair(client, chrandom)) @ #t1 &
+
+    /* the Server answered with its Hello, Certificate and Key
+       Exchange, signed over the same chrandom and shsession
+       (one rule, hence one timepoint), */
+    ServerHelloSent(opair(server, opair(shrandom, shsession))) @ #t2 &
+    ServerCertificateSent(opair(server, sccertificate)) @ #t2 &
+    ServerKeyExchangeSent(opair(server, opair(skeecpk, opair(skepqpk, sign(opair(skeecpk, opair(skepqpk, opair(chrandom, shsession))), skesignsk))))) @ #t2 &
+
+    /* the Client sent its Key Exchange, encapsulating against the
+       Server's PQ public key, together with its Finished message
+       (one rule, hence one timepoint), */
+    ClientKeyExchangeSent(opair(client, opair(ckeecpk, encapct(skepqpk, ckeencrandom)))) @ #t3 &
+    ClientFinishedSent(opair(client, cfmsg)) @ #t3 &
+
+    /* and the Server sent its Finished message */
+    ServerFinishedSent(opair(server, sfmsg)) @ #t4 &
+
+    #t1 < #t2 &
+    #t2 < #t3 &
+    #t3 < #t4
+    "
+
+lemma ecdh_secrecy_dlp_secure:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
+            #t1 #t2 #t3 #t4 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(opair(client, cfmsg)) @ #x &
+        ServerFinishedSent(opair(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(opair(client, opair(ckeecsk, ckeecpk))) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        /* the discrete logarithm problem of the client's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(opair(client, ckeecpk)) @ #a) &
+        #t1 < #t2 &
+
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(opair(server, opair(skeecsk, skeecpk))) @ #t3 &
+        K(skeecsk) @ #t4 &
+        /* the discrete logarithm problem of the server's ECDH pk has not been broken and */
+        not(Ex #a . CompromisedECDH(opair(server, skeecpk)) @ #a) &
+        #t3 < #t4
+    )
+    "
+
+lemma ecdh_secrecy_dlp_unsecure:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            ckeecsk ckeecpk skeecsk skeecpk
+            #x #y
+            #t1 #t2 #t3 #t4 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(opair(client, cfmsg)) @ #x &
+        ServerFinishedSent(opair(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the private key from the client's ECDH material and */
+        ECDHMaterial(opair(client, opair(ckeecsk, ckeecpk))) @ #t1 &
+        K(ckeecsk) @ #t2 &
+        #t1 < #t2 &
+
+        /* the intruder knows the private key from the server's ECDH material and */
+        ECDHMaterial(opair(server, opair(skeecsk, skeecpk))) @ #t3 &
+        K(skeecsk) @ #t4 &
+        #t3 < #t4
+    )
+    "
+
+lemma pq_secrecy:
+    "
+    /* It cannot be that the */
+    not(
+        Ex  client server
+            cfmsg sfmsg
+            skepqsk skepqpk ckect spqss
+            #x #y
+            #t1 #t2 .
+
+        /* the handshake has been completed and */
+        ClientFinishedSent(opair(client, cfmsg)) @ #x &
+        ServerFinishedSent(opair(server, sfmsg)) @ #y &
+        #x < #y &
+
+        /* the intruder knows the Post-Quantum Shared Secret */
+        PQMaterial(opair(server, opair(skepqsk, opair(skepqpk, opair(ckect, spqss))))) @ #t1 &
+        K(spqss) @ #t2
+    )
+    "
+
+lemma pq_secrecy_honest_client:
+    "
+    /* It cannot be that */
+    not(
+        Ex  client server
+            sfmsg
+            skepqsk skepqpk ckeecpk ckect spqss
+            #x #y #t2 .
+
+        /* an honest Client produced this Key Exchange, */
+        ClientKeyExchangeSent(opair(client, opair(ckeecpk, ckect))) @ #x &
+
+        /* the Server completed a handshake using exactly that ckect, */
+        ServerFinishedSent(opair(server, sfmsg)) @ #y &
+        PQMaterial(opair(server, opair(skepqsk, opair(skepqpk, opair(ckect, spqss))))) @ #y &
+        #x < #y &
+
+        /* and the intruder knows the Post-Quantum Shared Secret */
+        K(spqss) @ #t2
+    )
+    "
+end

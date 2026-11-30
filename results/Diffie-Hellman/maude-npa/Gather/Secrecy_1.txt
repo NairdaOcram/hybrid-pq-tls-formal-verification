@@ -397,7 +397,7 @@ resuscitated(exp(g, #1:NeNonceSet * #5:NeNonceSet * n(a, #0:Fresh))),
 nil
 Bye.
 Mon Jun 22 12:02:26 PM CEST 2026
-	Command being timed: "./scripts/Diffie-Hellman/maude-npa/Gather/Authentication.sh"
+	Command being timed: "./scripts/Diffie-Hellman/maude-npa/Gather/Secrecy_1.sh"
 	User time (seconds): 97.93
 	System time (seconds): 0.07
 	Percent of CPU this job got: 99%

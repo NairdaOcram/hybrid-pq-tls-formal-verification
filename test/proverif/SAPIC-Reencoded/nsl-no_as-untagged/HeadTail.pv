@@ -1,0 +1,197 @@
+free att:channel.
+fun aenc(bitstring,bitstring):bitstring.
+fun ofst(bitstring):bitstring.
+fun opair(bitstring,bitstring):bitstring [data].
+fun osnd(bitstring):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(bitstring):bitstring.
+event eHonestA(bitstring).
+event eHonestB(bitstring).
+event eIN_I_2_nr(bitstring,bitstring).
+event eIN_R_1_ni(bitstring,bitstring).
+event eOUT_I_1(bitstring).
+event eOUT_I_2(bitstring).
+event eOUT_R_1(bitstring).
+event eSessionA(bitstring,bitstring,bitstring).
+event eSessionB(bitstring,bitstring,bitstring).
+reduc forall m:bitstring, sk:bitstring;   adec(aenc(m, pk(sk)), sk) = m.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+(*secrecy*)
+query k:bitstring, pka:bitstring, pkb:bitstring, i1:time, i2:time,
+      t1:time, t2:time;
+ (((event(eSessionA( pka, pkb, k ))@t1) && (attacker( k )@t2)) &&
+  (event(eHonestA( pka ))@i1)) &&
+ (event(eHonestB( pkb ))@i2)
+.
+(*sanity1*)
+query k:bitstring, pka:bitstring, pkb:bitstring, t1:time;
+ event(eSessionA( pka, pkb, k ))@t1
+.
+(*sanity2*)
+query k:bitstring, pka:bitstring, pkb:bitstring, t1:time;
+ event(eSessionB( pka, pkb, k ))@t1
+.
+let P(skA_2:bitstring)=
+    event eHonestA( pk(skA_2) );
+    out(att,pk(skA_2));
+    !
+    (in(att,pkB_2:bitstring);
+     new Na_2:bitstring;
+     event eOUT_I_1( aenc(opair(Na_2, pk(skA_2)), pkB_2) );
+     out(att,aenc(opair(Na_2, pk(skA_2)), pkB_2));
+     in(att,cypher_2:bitstring);
+     let mess_2:bitstring=adec(cypher_2, skA_2) in
+     let opair(=Na_2, opair(xNb_2:bitstring, =pkB_2))=mess_2 in
+     event eIN_I_2_nr( xNb_2,
+                       aenc(opair(Na_2, opair(xNb_2, pkB_2)), pk(skA_2))
+           );
+     new k_2:bitstring;
+     event eOUT_I_2( aenc(opair(xNb_2, k_2), pkB_2) );
+     out(att,aenc(opair(xNb_2, k_2), pkB_2));
+     event eSessionA( pk(skA_2), pkB_2, k_2 )).
+let Q(skB_2:bitstring)=
+    in(att,cypher1_2:bitstring);
+    let mess1_2:bitstring=adec(cypher1_2, skB_2) in
+    let opair(xNa_2:bitstring, pkA_2:bitstring)=mess1_2 in
+    event eIN_R_1_ni( xNa_2, aenc(opair(xNa_2, pkA_2), pk(skB_2)) );
+    new Nb_2:bitstring;
+    event eOUT_R_1( aenc(opair(xNa_2, opair(Nb_2, pk(skB_2))), pkA_2) );
+    out(att,aenc(opair(xNa_2, opair(Nb_2, pk(skB_2))), pkA_2));
+    in(att,cypher2_2:bitstring);
+    let mess2_2:bitstring=adec(cypher2_2, skB_2) in
+    let opair(=Nb_2, xk_2:bitstring)=mess2_2 in
+    event eSessionB( pkA_2, pk(skB_2), xk_2 ).
+let Qleak(skB_2:bitstring, Nb_2:bitstring, token_2:bitstring,
+          pkA_2:bitstring)=
+    in(att,cypher1_2:bitstring);
+    let mess1_2:bitstring=adec(cypher1_2, skB_2) in
+    let opair(xNa_2:bitstring, =pkA_2)=mess1_2 in
+    out(att,aenc(opair(xNa_2, opair(Nb_2, pk(skB_2))), pkA_2));
+    in(att,cypher2_2:bitstring);
+    let mess2_2:bitstring=adec(cypher2_2, skB_2) in
+    let opair(=Nb_2, xk_2:bitstring)=mess2_2 in
+    event eSessionB( pkA_2, pk(skB_2), xk_2 );
+    out(att,token_2).
+
+
+process
+    !
+    (((new skA_2:bitstring;
+       P(skA_2))
+    | (!
+       (new skB_2:bitstring;
+        event eHonestB( pk(skB_2) );
+        out(att,pk(skB_2));
+        !
+        (Q(skB_2))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `source' references action 
+    fact "IN_I_2_nr" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "IN_R_1_ni" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_I_1" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_I_2" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_R_1" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "HonestA" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "HonestB" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "SessionA" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity1' references action 
+    fact "SessionA" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity2' references action 
+    fact "SessionB" (arity 3, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `source' references action 
+    fact "IN_I_2_nr" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "IN_R_1_ni" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_I_1" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_I_2" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `source' references action 
+    fact "OUT_R_1" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "HonestA" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "HonestB" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy' references action 
+    fact "SessionA" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity1' references action 
+    fact "SessionA" (arity 3, Linear) 
+  but no rule has such an action.
+  
+  lemma `sanity2' references action 
+    fact "SessionB" (arity 3, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

@@ -1,0 +1,183 @@
+/*
+ * Protocol: SSH, with a single agent forwarding
+
+   Proverif : everything in a 2 seconds.
+
+   Tamarin : everything in 5 minutes.
+
+   <!> We add a conditional test not in the program inside the remote P execution, that allows to close the sources of Tamarin. It should not change the security of the protocol, as if the check fails here, it would fail on the server side.
+      This check is not required for Proverif to prove the protocol.
+
+*/
+
+
+theory SSH_Variadic
+
+begin
+
+builtins: dest-pairing, diffie-hellman, dest-symmetric-encryption, dest-signing
+
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1, x2)) = x1,
+           get2func2(func2(x1, x2)) = x2
+
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1, x2, x3)) = x1,
+           get2func3(func3(x1, x2, x3)) = x2,
+           get3func3(func3(x1, x2, x3)) = x3
+
+
+functions: hash/1, kdfPtoS/1, kdfStoP/1
+
+let P(pkS,~skP,pkP) =
+    new ~a;
+    event Share(~a);
+    let A='g'^~a in
+    event Honnest(A);
+    out(A);
+    in(func3(sig, =pkS, B));
+
+	let h=hash(func3(pkS, A, B)) in
+	let k=B^~a in
+	if verify(sig,func2('server_sign', h),pkS)=true then
+	   (
+	   event AcceptP(A,B,pkS,pkP,'source');
+	   event KeyP(k);
+	   let kPS=kdfPtoS(func2(k, h)) in
+	   let kSP=kdfStoP(func2(k, h)) in
+	   out(senc(func2('user_auth', pkP),kPS));
+	   in(userauth_answer);
+	   if sdec(userauth_answer,kSP)='userauth_pk_ok' then
+	        (
+		let payload = func2('source', h) in
+		let sig2 = sign(payload,~skP) in
+		event Sig(sig2);
+	   	event AcceptP2(A,B,pkS,pkP,'source');
+		out(senc(func3('user_answer', 'source', sig2),kPS)) ;
+
+
+                !(
+		in(signreq);
+		let func3('nested', ms, 'sign_req') = sdec(signreq,kSP) in
+
+	                    event Sig(sign(func2('nested', ms),~skP));
+                            out(senc(func2(sign(func2('nested', ms),~skP), 'sign_ans'),kPS))
+	           )
+		    )
+
+	 )
+
+
+let remoteP(pkS,~remote:channel) =
+    in(~remote,func3(pkP, ~b2, A2));
+    new ~aR;
+    event Share(~aR);
+    let A='g'^~aR in
+    event Honnest(A);
+    out(A);
+    in(func3(sig, =pkS, B));
+
+	let h=hash(func3(pkS, A, B)) in
+	let k=B^~aR in
+	if verify(sig,func2('server_sign', h),pkS)=true then
+	   (
+	   event AcceptP(A,B,pkS,pkP,'nested');
+	   event KeyP(k);
+	   let kPS=kdfPtoS(func2(k, h)) in
+	   let kSP=kdfStoP(func2(k, h)) in
+	   out(senc(func2('user_auth', pkP),kPS));
+	   in(userauth_answer);
+	   if sdec(userauth_answer,kSP)='userauth_pk_ok' then
+	        (
+
+
+		let B2='g'^~b2 in
+                let h2=hash(func3(pkS, A2, B2)) in
+                let k2=A2^~b2 in
+                let kPS2=kdfPtoS(func2(k2, h2)) in
+                let kSP2=kdfStoP(func2(k2, h2)) in
+
+                out(senc(func3('nested', h, 'sign_req'),kSP2));
+
+                in(signans);
+		let func2(sig2, 'sign_ans') = sdec(signans,kPS2) in
+		 if verify(sig2,func2('nested', h),pkP)=true then
+		 // here we cheat a bit by adding this check, which is not in the standard, but allows to close the sources. The Proverif files goes through without it, but not Tamarin, with over 400 partial deconstructions.
+		 // Replacing this conditional with a source lemma is globaly equivalent to proving the security of the full protocol, so we are back to square one.
+
+				(event AcceptP2(A,B,pkS,pkP,'nested');
+				out(senc(func3('user_answer', 'nested', sig2),kPS)))
+
+                 )
+	    )
+
+
+
+let S(~skS,pkS,pkP,~remote:channel) =
+    in(A);
+    new ~b;
+    event Share(~b);
+    let B='g'^~b in
+    let h=hash(func3(pkS, A, B)) in
+    let k=A^~b in
+    event AcceptS(A,B,pkS,pkP);
+    let sig=sign(func2('server_sign', h),~skS) in
+    event Sig(sig);
+    out(func3(sig, pkS, B));
+    let kPS=kdfPtoS(func2(k, h)) in
+    let kSP=kdfStoP(func2(k, h)) in
+    in(userauth);
+    let func2('user_auth', =pkP)=sdec(userauth,kPS) in
+
+	  out(senc('userauth_pk_ok',kSP));
+	  in(signans);
+	  let func3('user_answer', nestlvl, sig2)=sdec(signans,kPS) in
+	  event AcceptS2TT(A,B,pkS,pkP,sig2,h);
+
+	  if verify(sig2,func2(nestlvl, h),pkP)=true then
+	      (
+	      event AcceptS2(A,B,pkS,pkP,nestlvl);
+	      event KeyS2(k);
+	      if nestlvl = 'source' then
+	          out(~remote,func3(pkP, ~b, A))
+	      )
+
+
+process:
+new ~remote:channel;
+ !(new ~skS; event Key(~skS);
+                 out(pk(~skS));
+                 !(new ~skP;  event Key(~skP);
+                  out(pk(~skP));
+                  !( P(pk(~skS),~skP,pk(~skP)) ||
+		     S(~skS,pk(~skS),pk(~skP),~remote) ||
+		     remoteP(pk(~skS),~remote)
+                     ))
+		     )
+
+
+
+lemma reach: // sanity check
+  exists-trace
+  "Ex  a b skS skP #i #j. AcceptS2(a,b,skS,skP,'source')@i & Honnest(a)@j "
+
+lemma reach_nested: // sanity check
+  exists-trace
+  "Ex  a b skS skP #i #j. AcceptS2(a,b,skS,skP,'nested')@i & Honnest(a)@j"
+
+lemma secretP[reuse]: //secrecy of the key
+  "(not (Ex k #i #j. ( KeyP(k)@i & KU(k)@j ) ))"
+
+
+lemma injPS: // if P accepts, some S also accepted in the first step (but no authentication of P at this stage)
+ "All a b skS skP t #i. AcceptP(a,b,skS,skP,t)@i ==>
+    (Ex skP2 #j. #j<#i & AcceptS(a,b,skS,skP2)@j)"
+
+lemma injSP[reuse,use_induction]: // injectivity of final acceptance
+ "All a b skS skP t #i. AcceptS2(a,b,skS,skP,t)@i ==>
+    (Ex #j. j<i & (AcceptP2(a,b,skS,skP,t)@j))
+"
+lemma secretS[reuse]: //secrecy of the key
+  "(not (Ex k #i #j. (KeyS2(k)@i & KU(k)@j)))"
+
+end

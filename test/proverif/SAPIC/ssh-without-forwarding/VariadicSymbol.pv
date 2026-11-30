@@ -1,0 +1,190 @@
+type skey.
+const g:bitstring.
+free att:channel.
+free sserver_sign:bitstring.
+free suser_answer:bitstring.
+free suser_auth:bitstring.
+free suserauth_pk_ok:bitstring.
+fun exp(bitstring,bitstring):bitstring.
+fun func2(bitstring,bitstring):bitstring [data].
+fun func3(bitstring,bitstring,bitstring):bitstring [data].
+fun hash(bitstring):bitstring.
+fun kdfPtoS(bitstring):skey.
+fun kdfStoP(bitstring):skey.
+fun okay():bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(bitstring):bitstring.
+fun senc(bitstring,skey):bitstring.
+fun sign(bitstring,bitstring):bitstring.
+event eAcceptP(bitstring,bitstring,bitstring,bitstring).
+event eAcceptP2(bitstring,bitstring,bitstring,bitstring).
+event eAcceptS(bitstring,bitstring,bitstring,bitstring).
+event eAcceptS2(bitstring,bitstring,bitstring,bitstring).
+event eKeyP(bitstring).
+event eKeyS2(bitstring).
+equation forall a:bitstring,b:bitstring; exp( exp(g,a),b) = exp(exp(g,b),a).
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+reduc forall x_1:bitstring, x_2:bitstring;   verify(sign(x_1, x_2), x_1, pk(x_2)) = okay.
+reduc forall x_1:bitstring, x_2:skey;   sdec(senc(x_1, x_2), x_2) = x_1.
+(*secretP*)
+query k:bitstring, i:time, j:time;
+ (event(eKeyP( k ))@i) && (attacker( k )@j)
+.
+(*injPS*)
+query a:bitstring, b:bitstring, skP:bitstring, skP2:bitstring,
+      skS:bitstring, i:time, j:time;
+ (event(eAcceptP( a, b, skS, skP ))@i) ==>
+ ((j < i) && (event(eAcceptS( a, b, skS, skP2 ))@j))
+.
+(*injSP*)
+query a:bitstring, b:bitstring, skP:bitstring, skS:bitstring, i:time,
+      j:time;
+ (event(eAcceptS2( a, b, skS, skP ))@i) ==>
+ ((j < i) && (event(eAcceptP2( a, b, skS, skP ))@j))
+.
+(*secretS*)
+query k:bitstring, i:time, j:time;
+ (event(eKeyS2( k ))@i) && (attacker( k )@j)
+.
+(*executableS2*)
+query h:bitstring, k:bitstring, skP:bitstring, skS:bitstring, i:time;
+ event(eAcceptS2( k, h, skS, skP ))@i
+.
+let P(pkS_2:bitstring, skP_2:bitstring, pkP_2:bitstring)=
+    new a_2:bitstring;
+    let gA_2:bitstring=exp(g, a_2) in
+    out(att,gA_2);
+    in(att,func3(sig_2:bitstring, opks_2:bitstring, B_2:bitstring));
+    let (=pkS_2)=opks_2 in 
+        (let h_2:bitstring=hash(func3(pkS_2, gA_2, B_2)) in
+         let k_2:bitstring=exp(B_2, a_2) in
+         let (=verify(sig_2, func2(sserver_sign, h_2), pkS_2))=okay in 
+             (event eAcceptP( gA_2, B_2, pkS_2, pkP_2 );
+              event eKeyP( k_2 );
+              let kPS_2:skey=kdfPtoS(func2(k_2, h_2)) in
+              let kSP_2:skey=kdfStoP(func2(k_2, h_2)) in
+              out(att,senc(func2(suser_auth, pkP_2), kPS_2));
+              in(att,userauth_answer_2:bitstring);
+              let (=sdec(userauth_answer_2, kSP_2))=suserauth_pk_ok in 
+                  (event eAcceptP2( gA_2, B_2, pkS_2, pkP_2 );
+                   out(att,senc(func3(suser_answer, h_2, sign(h_2, skP_2)), kPS_2))))).
+let S(skS_2:bitstring, pkS_2:bitstring, pkP_2:bitstring)=
+    in(att,gA_2:bitstring);
+    new b_2:bitstring;
+    let gB_2:bitstring=exp(g, b_2) in
+    let h_2:bitstring=hash(func3(pkS_2, gA_2, gB_2)) in
+    let k_2:bitstring=exp(gA_2, b_2) in
+    event eAcceptS( gA_2, gB_2, pkS_2, pkP_2 );
+    let sig_2:bitstring=sign(func2(sserver_sign, h_2), skS_2) in
+    out(att,func3(sig_2, pkS_2, gB_2));
+    let kPS_2:skey=kdfPtoS(func2(k_2, h_2)) in
+    let kSP_2:skey=kdfStoP(func2(k_2, h_2)) in
+    in(att,userauth_2:bitstring);
+    let mess_2:bitstring=sdec(userauth_2, kPS_2) in
+    let func2(=suser_auth, =pkP_3)=mess_2 in
+    out(att,senc(suserauth_pk_ok, kSP_2));
+    in(att,signans_2:bitstring);
+    let mess2_2:bitstring=sdec(signans_2, kPS_2) in
+    let func3(=suser_answer, =h_3, sig2_2:bitstring)=mess2_2 in
+    let (=verify(sig2_2, h_3, pkP_3))=okay in 
+        (event eAcceptS2( gA_2, gB_2, pkS_2, pkP_3 );
+         event eKeyS2( k_2 )).
+
+
+process
+    !
+    (new skS_2:bitstring;
+     out(att,pk(skS_2));
+     !
+     (new skP_2:bitstring;
+      out(att,pk(skP_2));
+      !
+      (((P(pk(skS_2), skP_2, pk(skP_2)))
+      | (S(skS_2, pk(skS_2), pk(skP_2)))))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `secretP' references action 
+    fact "KeyP" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptP" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptS" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptP2" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptS2" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretS' references action 
+    fact "KeyS2" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableS2' references action 
+    fact "AcceptS2" (arity 4, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `secretP' references action 
+    fact "KeyP" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptP" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injPS' references action 
+    fact "AcceptS" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptP2" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `injSP' references action 
+    fact "AcceptS2" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `secretS' references action 
+    fact "KeyS2" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `executableS2' references action 
+    fact "AcceptS2" (arity 4, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

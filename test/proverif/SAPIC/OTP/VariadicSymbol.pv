@@ -1,0 +1,318 @@
+free att:channel.
+free sloc:bitstring.
+fun aenc(bitstring,bitstring):bitstring.
+fun cde(bitstring):bitstring.
+fun chall(bitstring):bitstring.
+fun chall2(bitstring):bitstring.
+fun dcde(bitstring):bitstring.
+fun dchall(bitstring):bitstring.
+fun dchall2(bitstring):bitstring.
+fun dscode(bitstring):bitstring.
+fun dshared(bitstring):bitstring.
+fun dsko(bitstring):bitstring.
+fun func2(bitstring,bitstring):bitstring [data].
+fun h(bitstring):bitstring.
+fun hash(bitstring,bitstring):bitstring.
+fun list(bitstring,bitstring):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pk(bitstring):bitstring.
+fun prog(bitstring,bitstring):bitstring.
+fun rep(bitstring,bitstring):bitstring[private].
+fun report(bitstring):bitstring.
+fun scode(bitstring):bitstring.
+fun senc(bitstring,bitstring):bitstring.
+fun shared(bitstring):bitstring.
+fun sko(bitstring):bitstring.
+event eAccept(bitstring,bitstring).
+event eAsk(bitstring,bitstring,bitstring,bitstring).
+event eAskU(bitstring,bitstring).
+event eChall(bitstring,bitstring).
+event eChan(channel).
+event eKey(bitstring).
+event eProvE(bitstring).
+event eProvS(bitstring).
+event eProvU(bitstring).
+event eSessionP(bitstring,bitstring).
+event eSessionV(bitstring,bitstring).
+equation forall m:bitstring;   dcde(cde(m)) = m.
+equation forall m:bitstring;   dscode(scode(m)) = m.
+equation forall m:bitstring;   dshared(shared(m)) = m.
+equation forall m:bitstring;   dsko(sko(m)) = m.
+reduc forall x_1:bitstring, x_2:bitstring;   adec(aenc(x_1, pk(x_2)), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   check_rep(rep(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   get_rep(rep(x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   sdec(senc(x_1, x_2), x_2) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+(*reachV*)
+query k:bitstring, pka:bitstring, t1:time;
+ event(eSessionV( pka, k ))@t1
+.
+(*secrecy_key*)
+query k:bitstring, t1:time, t2:time;
+ (event(eKey( k ))@t1) && (attacker( k )@t2)
+.
+(*key_ex*)
+query k:bitstring, pka:bitstring, t1:time, t2:time;
+ (event(eSessionV( pka, k ))@t1) ==>
+ ((event(eSessionP( pka, k ))@t2) && (t2 < t1))
+.
+(*secrecy_ex*)
+query k:bitstring, pka:bitstring, t1:time, t2:time;
+ (event(eSessionV( pka, k ))@t1) && (attacker( k )@t2)
+.
+(*unic*)
+query fr:bitstring, pw:bitstring, t1:time, t2:time;
+ ((event(eAskU( pw, fr ))@t1) && (event(eAskU( pw, fr ))@t2)) ==>
+ (t1 = t2)
+.
+(*secrecy_chall*)
+query chal:bitstring, fr:bitstring, k:bitstring, pw:bitstring, t1:time,
+      t2:time;
+ (event(eAsk( pw, chal, fr, k ))@t1) && (attacker( chal )@t2)
+.
+(*valid*)
+query ch:bitstring, fr:bitstring, k:bitstring, pw:bitstring, t1:time,
+      t2:time, t3:time;
+ (event(eAccept( pw, ch ))@t1) ==>
+ (((event(eAsk( pw, ch, fr, k ))@t2) && (event(eAskU( pw, fr ))@t3)) &&
+  (t2 < t1))
+.
+(*unic_2*)
+query ch:bitstring, fr:bitstring, k:bitstring, pw:bitstring, t1:time,
+      t2:time;
+ ((event(eAsk( pw, ch, fr, k ))@t1) &&
+  (event(eAsk( pw, ch, fr, k ))@t2)) ==>
+ (t1 = t2)
+.
+let user(cu_2:bitstring, pc_2:bitstring, pw_2:bitstring)=
+    in(pc_2,code_2:bitstring);
+    event eProvU( code_2 );
+    out(att,cde(code_2));
+    !
+    (new fr_2:bitstring;
+     event eAskU( pw_2, fr_2 );
+     out(cu_2,func2(pw_2, fr_2))).
+let enclave(cu_2:bitstring, pw_2:bitstring, skV_2:bitstring)=
+    new shared_k_2:bitstring;
+    event eSessionP( pk(skV_2), shared_k_2 );
+    let signed_2:bitstring=rep(aenc(shared_k_2, pk(skV_2)), sloc) in
+    out(att,shared(func2(aenc(shared_k_2, pk(skV_2)), signed_2)));
+    in(att,cdcode_2:bitstring);
+    let code_2:bitstring=dcde(cdcode_2) in
+    event eProvE( code_2 );
+    out(att,dscode(senc(code_2, shared_k_2)));
+    in(att,skosenc_2:bitstring);
+    let dssenc_2:bitstring=dsko(skosenc_2) in
+    let kOTP_2:bitstring=sdec(dssenc_2, shared_k_2) in
+    !
+    (in(cu_2,func2(=pw_2, fr_2:bitstring));
+     in(att,cypher_2:bitstring);
+     let challenge_2:bitstring=sdec(cypher_2, shared_k_2) in
+     event eAsk( pw_2, challenge_2, fr_2, shared_k_2 );
+     out(att,func2(h(pw_2), hash(kOTP_2, challenge_2)))).
+let server(pc_2:bitstring, pw_2:bitstring, skV_2:bitstring)=
+    in(att,share_2:bitstring);
+    let mess_2:bitstring=dshared(share_2) in
+    let func2(cypher_2:bitstring, signed_2:bitstring)=mess_2 in
+    let shared_k_2:bitstring=adec(cypher_2, skV_2) in
+    let (=aenc(shared_k_2, pk(skV_2)))=check_rep(signed_2, sloc) in 
+        (event eSessionV( pk(skV_2), shared_k_2 );
+         new code_2:bitstring;
+         out(pc_2,code_2);
+         in(att,sccypher_2:bitstring);
+         let cypher2_2:bitstring=dscode(sccypher_2) in
+         let codeb_2:bitstring=sdec(cypher2_2, shared_k_2) in
+         let (=codeb_2)=code_2 in 
+             (event eProvS( code_2 );
+              new kOTP_2:bitstring;
+              out(att,sko(senc(kOTP_2, shared_k_2)));
+              !
+              (new challenge_2:bitstring;
+               event eChall( challenge_2, shared_k_2 );
+               out(att,senc(challenge_2, shared_k_2));
+               in(att,hashed_2:bitstring);
+               let (=hashed_2)=func2(h(pw_2), hash(kOTP_2, challenge_2)) in 
+                   (event eAccept( pw_2, challenge_2 ))))).
+
+
+process
+    (
+    new skV_2:bitstring;
+    new pc_2:channel;
+    new cu_2:channel;
+    new pw_2:bitstring;
+    event eChan( cu_2 );
+    event eChan( pc_2 );
+    out(att,pw_2);
+    event eKey( skV_2 );
+    out(att,pk(skV_2));
+    !
+    (((in(att,share_2:bitstring);
+       let mess_2:bitstring=dshared(share_2) in
+       let func2(cypher_3:bitstring, signed_3:bitstring)=mess_2 in
+       let shared_k_3:bitstring=adec(cypher_3, skV_2) in
+       let (=aenc(shared_k_3, pk(skV_2)))=check_rep(signed_3, sloc) in 
+           (event eSessionV( pk(skV_2), shared_k_3 );
+            new code_4:bitstring;
+            out(pc_2,code_4);
+            in(att,sccypher_2:bitstring);
+            let cypher2_2:bitstring=dscode(sccypher_2) in
+            let codeb_2:bitstring=sdec(cypher2_2, shared_k_3) in
+            let (=codeb_2)=code_4 in 
+                (event eProvS( code_4 );
+                 new kOTP_3:bitstring;
+                 out(att,sko(senc(kOTP_3, shared_k_3)));
+                 !
+                 (new challenge_3:bitstring;
+                  event eChall( challenge_3, shared_k_3 );
+                  out(att,senc(challenge_3, shared_k_3));
+                  in(att,hashed_2:bitstring);
+                  let (=hashed_2)=func2(h(pw_2), hash(kOTP_3, challenge_3)) in 
+                      (event eAccept( pw_2, challenge_3 ))))))
+    | (!
+       (((in(pc_2,code_5:bitstring);
+          event eProvU( code_5 );
+          out(att,cde(code_5));
+          !
+          (new fr_3:bitstring;
+           event eAskU( pw_2, fr_3 );
+           out(cu_2,func2(pw_2, fr_3))))
+       | (!
+          (new shared_k_4:bitstring;
+           event eSessionP( pk(skV_2), shared_k_4 );
+           let signed_4:bitstring=rep(aenc(shared_k_4, pk(skV_2)), sloc) in
+           out(att,shared(func2(aenc(shared_k_4, pk(skV_2)), signed_4)));
+           in(att,cdcode_2:bitstring);
+           let code_6:bitstring=dcde(cdcode_2) in
+           event eProvE( code_6 );
+           out(att,dscode(senc(code_6, shared_k_4)));
+           in(att,skosenc_2:bitstring);
+           let dssenc_2:bitstring=dsko(skosenc_2) in
+           let kOTP_4:bitstring=sdec(dssenc_2, shared_k_4) in
+           !
+           (in(cu_2,func2(=pw_2, fr_4:bitstring));
+            in(att,cypher_4:bitstring);
+            let challenge_4:bitstring=sdec(cypher_4, shared_k_4) in
+            event eAsk( pw_2, challenge_4, fr_4, shared_k_4 );
+            out(att,func2(h(pw_2), hash(kOTP_4, challenge_4)))))))))))
+    )| in(att,(x:bitstring,y:bitstring)); if y <>
+                                             sloc then out(att, rep(x,y))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `reachV' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_key' references action 
+    fact "Key" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `key_ex' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `key_ex' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_ex' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `unic' references action 
+    fact "AskU" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_chall' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "Accept" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "AskU" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `unic_2' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `reachV' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_key' references action 
+    fact "Key" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `key_ex' references action 
+    fact "SessionP" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `key_ex' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_ex' references action 
+    fact "SessionV" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `unic' references action 
+    fact "AskU" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `secrecy_chall' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "Accept" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+  
+  lemma `valid' references action 
+    fact "AskU" (arity 2, Linear) 
+  but no rule has such an action.
+  
+  lemma `unic_2' references action 
+    fact "Ask" (arity 4, Linear) 
+  but no rule has such an action.
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

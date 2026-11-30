@@ -1,0 +1,7 @@
+$ scf_check.py VariadicSymbol.spthy      (in test/tamarin-prover/SAPIC-Reencoded/OTP; exit code 0)
+
+theory: VariadicSymbol.spthy
+rules parsed: 38; opaque patterns: 178; pattern subterms: 543; seeds: 312; related pairs: 8437
+lemmas and restrictions: 12 checked for KU polarity, 0 not knowledge-positive
+destructor applications in rules and lemmas: 7 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties

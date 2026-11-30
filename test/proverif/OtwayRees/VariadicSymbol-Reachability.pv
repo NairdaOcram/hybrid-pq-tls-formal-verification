@@ -1,0 +1,48 @@
+(* VariadicSymbol-Reachability.pv: VariadicSymbol.pv with reachability queries only.
+   It checks that the honest roles can run to the end, so that a "true"
+   (secure) verdict for VariadicSymbol.pv is not vacuous. *)
+(* Otway-Rees, UNTAGGED, ProVerif native tuples.
+   ProVerif tuples are free constructors of fixed arity, i.e. the per-arity
+   variadic encoding: (na, m, a, b) and (na, kab) are different symbols, so the
+   Clark-Jacob type flaw (A accepting <M,A,B> as Kab) is not representable. *)
+free c: channel.
+type key.
+fun senc(bitstring, key): bitstring.
+reduc forall x: bitstring, k: key; sdec(senc(x, k), k) = x.
+fun lt(bitstring): key [private].   (* long-term key shared by an agent and S *)
+fun k2b(key): bitstring [data].     (* keys travel as bitstrings *)
+free A, B: bitstring.
+
+event AcceptA(bitstring).
+event AcceptB(bitstring).
+(* Reachability (sanity) queries, replacing the two secrecy queries of the
+   original model; nothing else changes. ProVerif answers "false", with a
+   trace, when A (or B, or both with the same key) can finish a session. *)
+query x: bitstring; event(AcceptA(x)).
+query x: bitstring; event(AcceptB(x)).
+query x: bitstring; event(AcceptA(x)) && event(AcceptB(x)).
+
+let RoleA(a: bitstring, b: bitstring) =
+  new m: bitstring; new na: bitstring;
+  out(c, (m, a, b, senc((na, m, a, b), lt(a))));
+  in(c, (=m, y: bitstring));
+  let (=na, kab: bitstring) = sdec(y, lt(a)) in
+  event AcceptA(kab).
+
+let RoleB(b: bitstring) =
+  in(c, (m: bitstring, a: bitstring, =b, x: bitstring));
+  new nb: bitstring;
+  out(c, (m, a, b, x, senc((nb, m, a, b), lt(b))));
+  in(c, (=m, xa: bitstring, y: bitstring));
+  let (=nb, kab: bitstring) = sdec(y, lt(b)) in
+  event AcceptB(kab);
+  out(c, (m, xa)).
+
+let RoleS =
+  in(c, (m: bitstring, a: bitstring, b: bitstring, x: bitstring, y: bitstring));
+  let (na: bitstring, =m, =a, =b) = sdec(x, lt(a)) in
+  let (nb: bitstring, =m, =a, =b) = sdec(y, lt(b)) in
+  new kab: key;
+  out(c, (m, senc((na, k2b(kab)), lt(a)), senc((nb, k2b(kab)), lt(b)))).
+
+process (!RoleA(A, B)) | (!RoleB(B)) | (!RoleS)

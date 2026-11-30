@@ -1,0 +1,40 @@
+[2026-11-23: the 41926 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 374099930 to 1407 bytes; every other line is unchanged.]
+Mon Nov 16 02:42:52 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_VariadicSymbol] Theory loaded
+[Theory iMessagePQ3_VariadicSymbol] Theory translated
+[Theory iMessagePQ3_VariadicSymbol] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 49392123904 bytes (47104 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+Mon Nov 16 07:22:00 AM CET 2026
+	Command being timed: "./scripts/PQ3-Full/tamarin-prover/VariadicSymbol/Auto_InjectiveMessageReceived.sh"
+	User time (seconds): 22006.55
+	System time (seconds): 157.60
+	Percent of CPU this job got: 132%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:39:07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 54390248
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 105
+	Minor (reclaiming a frame) page faults: 80588342
+	Voluntary context switches: 54805203
+	Involuntary context switches: 386721
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 736840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

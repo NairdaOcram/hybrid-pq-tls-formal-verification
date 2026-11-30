@@ -1,0 +1,284 @@
+Mon Nov 16 11:31:01 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory ISO9798_2_1_Variants_Variadic] Theory loaded
+[Theory ISO9798_2_1_Variants_Variadic] Theory translated
+[Theory ISO9798_2_1_Variants_Variadic] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory ISO9798_2_1_Variants_Variadic begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, func2/2, func3/3, get1func2/1, get1func3/1,
+           get2func2/1, get2func3/1, get3func3/1, pair/2, sdec/2, senc/2, snd/1
+equations:
+    fst(<x.1, x.2>) = x.1,
+    get1func2(func2(x1, x2)) = x1,
+    get1func3(func3(x1, x2, x3)) = x1,
+    get2func2(func2(x1, x2)) = x2,
+    get2func3(func3(x1, x2, x3)) = x2,
+    get3func3(func3(x1, x2, x3)) = x3,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Key:
+   [ Fr( ~k ) ] --> [ !Key( $A, $B, ~k ), !Key( $B, $A, ~k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal:
+   [ !Key( $A, $B, k ) ] --[ Reveal( $A ), Reveal( $B ) ]-> [ Out( k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_V1:
+   [ Fr( ~tn ), Fr( ~txt ), !Key( $A, $B, k ) ]
+  --[ Sent( ~txt ) ]->
+   [ Out( func2('text2', senc(func3(~tn, $B, ~txt), k)) ), Out( ~txt ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) A_V2:
+   [ Fr( ~tn ), Fr( ~txt ), !Key( $A, $B, k ) ]
+  --[ Sent( ~txt ) ]->
+   [ Out( func2('text2', senc(func2(~tn, ~txt), k)) ), Out( ~txt ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_V1:
+   [ In( func2(t2, senc(func3(tn, $B, txt), k)) ), !Key( $B, $A, k ) ]
+  --[ Accept( $B, $A, txt ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) B_V2:
+   [ In( func2(t2, senc(func2(tn, txt), k)) ), !Key( $B, $A, k ) ]
+  --[ Accept( $B, $A, txt ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma executability:
+  exists-trace
+  "∃ B A t #i #j.
+    ((Sent( t ) @ #i) ∧ (Accept( B, A, t ) @ #j)) ∧
+    (¬(∃ #r. Reveal( A ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ B A t #i #j.
+  (Sent( t ) @ #i) ∧ (Accept( B, A, t ) @ #j)
+ ∧
+  ∀ #r. (Reveal( A ) @ #r) ⇒ ⊥"
+*/
+by sorry
+
+lemma text_integrity:
+  all-traces
+  "∀ B A t #i.
+    (Accept( B, A, t ) @ #i) ⇒
+    ((∃ #j. Sent( t ) @ #j) ∨ (∃ #r. Reveal( A ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ B A t #i.
+  (Accept( B, A, t ) @ #i)
+ ∧
+  (∀ #j. (Sent( t ) @ #j) ⇒ ⊥) ∧ (∀ #r. (Reveal( A ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( Accept( B, A, t ) @ #i )
+  case B_V1
+  solve( !Key( $B, $A, k ) ▶₁ #i )
+    case Key_case_1
+    solve( !KU( func2(t2, senc(func3(tn, $B, t), ~k)) ) @ #vk )
+      case A_V1_case_1
+      by contradiction /* from formulas */
+    next
+      case A_V1_case_2
+      by contradiction /* from formulas */
+    next
+      case c_func2
+      solve( !KU( senc(func3(tn, $B, t), ~k) ) @ #vk.2 )
+        case A_V1_case_1
+        by contradiction /* from formulas */
+      next
+        case A_V1_case_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( ~k ) @ #vk.4 )
+          case Reveal_case_1
+          by contradiction /* from formulas */
+        next
+          case Reveal_case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case Key_case_2
+    solve( !KU( func2(t2, senc(func3(tn, $B, t), ~k)) ) @ #vk )
+      case A_V1_case_1
+      by contradiction /* from formulas */
+    next
+      case A_V1_case_2
+      by contradiction /* from formulas */
+    next
+      case c_func2
+      solve( !KU( senc(func3(tn, $B, t), ~k) ) @ #vk.2 )
+        case A_V1_case_1
+        by contradiction /* from formulas */
+      next
+        case A_V1_case_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( ~k ) @ #vk.4 )
+          case Reveal_case_1
+          by contradiction /* from formulas */
+        next
+          case Reveal_case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+next
+  case B_V2
+  solve( !Key( $B, $A, k ) ▶₁ #i )
+    case Key_case_1
+    solve( !KU( func2(t2, senc(func2(tn, t), ~k)) ) @ #vk )
+      case A_V2_case_1
+      by contradiction /* from formulas */
+    next
+      case A_V2_case_2
+      by contradiction /* from formulas */
+    next
+      case c_func2
+      solve( !KU( senc(func2(tn, t), ~k) ) @ #vk.2 )
+        case A_V2_case_1
+        by contradiction /* from formulas */
+      next
+        case A_V2_case_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( ~k ) @ #vk.4 )
+          case Reveal_case_1
+          by contradiction /* from formulas */
+        next
+          case Reveal_case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case Key_case_2
+    solve( !KU( func2(t2, senc(func2(tn, t), ~k)) ) @ #vk )
+      case A_V2_case_1
+      by contradiction /* from formulas */
+    next
+      case A_V2_case_2
+      by contradiction /* from formulas */
+    next
+      case c_func2
+      solve( !KU( senc(func2(tn, t), ~k) ) @ #vk.2 )
+        case A_V2_case_1
+        by contradiction /* from formulas */
+      next
+        case A_V2_case_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( ~k ) @ #vk.4 )
+          case Reveal_case_1
+          by contradiction /* from formulas */
+        next
+          case Reveal_case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: test/tamarin-prover/ISO9798-2-1/VariadicSymbol.spthy
+
+  processing time: 0.12s
+  
+  executability (exists-trace): analysis incomplete (1 steps)
+  text_integrity (all-traces): verified (40 steps)
+
+==============================================================================
+Mon Nov 16 11:31:01 AM CET 2026
+	Command being timed: "./scripts/ISO9798-2-1/tamarin-prover/VariadicSymbol-6G/text_integrity.sh"
+	User time (seconds): 0.16
+	System time (seconds): 0.02
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 46672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9555
+	Voluntary context switches: 1189
+	Involuntary context switches: 10
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

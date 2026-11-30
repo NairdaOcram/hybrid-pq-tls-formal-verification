@@ -1,0 +1,140 @@
+free att:channel.
+fun F(bitstring,bitstring):bitstring.
+fun H2(bitstring):bitstring.
+fun MVBlind(bitstring,bitstring):bitstring.
+fun VEvaluate(bitstring,bitstring,bitstring):bitstring.
+fun VUnblind(bitstring,bitstring,bitstring,bitstring):bitstring.
+fun pair(bitstring,bitstring):bitstring.
+fun pkV(bitstring):bitstring.
+fun rVBlind(bitstring,bitstring):bitstring.
+event eAccept(bitstring).
+event eIssue(bitstring).
+reduc forall aux:bitstring, r:bitstring, sk:bitstring, x:bitstring;   VFinalize(x, pkV(sk),
+            VUnblind(rVBlind(x, r), pkV(sk), MVBlind(x, r),
+                     VEvaluate(sk, pkV(sk), MVBlind(x, r))),
+            aux)
+= H2((H2((x, F(sk, x))), aux)).
+reduc forall x_1:bitstring, x_2:bitstring;   fst((x_1, x_2)) = x_1.
+reduc forall x_1:bitstring, x_2:bitstring;   snd((x_1, x_2)) = x_2.
+(*true_honnestauthRI*)
+query r:bitstring, x:bitstring, i:time, j:time;
+ (event(eAccept( x ))@i) ==>
+ ((j < i) && (event(eIssue( MVBlind(x, r) ))@j))
+.
+(*false_exec*)
+query x:bitstring, i:time; event(eAccept( x ))@i .
+let Client(pkS_2:bitstring, x_2:bitstring)=
+    new r_2:bitstring;
+    let tok_2:bitstring=rVBlind(x_2, r_2) in
+    let Btok_2:bitstring=MVBlind(x_2, r_2) in
+    out(att,Btok_2);
+    in(att,resp_2:bitstring);
+    let unbTok_2:bitstring=VUnblind(tok_2, pkS_2, Btok_2, resp_2) in
+    new aux_2:bitstring;
+    let redeem_2:bitstring=VFinalize(x_2, pkS_2, unbTok_2, (pkS_2, aux_2)) in
+    out(att,(x_2, (redeem_2, aux_2))).
+let ServerIssue(sk_2:bitstring)=
+    in(att,btok_2:bitstring);
+    event eIssue( btok_2 );
+    out(att,VEvaluate(sk_2, pkV(sk_2), btok_2)).
+let ServerRedemp(sk_2:bitstring)=
+    in(att,final_2:bitstring);
+    let (x_2:bitstring, (redeem_2:bitstring, aux_2:bitstring))=final_2 in
+    let (=redeem_2)=H2((H2((x_2, F(sk_2, x_2))), aux_2)) in 
+        (event eAccept( x_2 )).
+let ClientNoRed(pkS_2:bitstring, x_2:bitstring)=
+    new r_2:bitstring;
+    let tok_2:bitstring=rVBlind(x_2, r_2) in
+    let Btok_2:bitstring=MVBlind(x_2, r_2) in
+    out(att,Btok_2).
+
+
+process
+    !
+    (new sk_2:bitstring;
+     out(att,pkV(sk_2));
+     !
+     (((((new x_3:bitstring;
+          Client(pkV(sk_2), x_3))
+       | (ServerIssue(sk_2))))
+     | (ServerRedemp(sk_2)))))
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `true_honnestauthRI' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_honnestauthRI' references action 
+    fact "Issue" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_exec' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+
+Subterm Convergence Warning
+===========================
+
+  User-defined equations must be convergent and have the finite variant property. The following equations are not subterm convergent. If you are sure that the set of equations is nevertheless convergent and has the finite variant property, you can ignore this warning and continue 
+
+    VFinalize(x, pkV(sk),
+              VUnblind(rVBlind(x, r), pkV(sk), MVBlind(x, r),
+                       VEvaluate(sk, pkV(sk), MVBlind(x, r))),
+              aux)
+  = H2(<H2(<x, F(sk, x)>), aux>)
+   
+ For more information, please refer to the manual : https://tamarin-prover.com/manual/master/book/010_modeling-issues.html 
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)
+
+(*
+WARNING: the following wellformedness checks failed!
+
+Inexistant lemma actions
+========================
+
+  lemma `true_honnestauthRI' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `true_honnestauthRI' references action 
+    fact "Issue" (arity 1, Linear) 
+  but no rule has such an action.
+  
+  lemma `false_exec' references action 
+    fact "Accept" (arity 1, Linear) 
+  but no rule has such an action.
+
+Subterm Convergence Warning
+===========================
+
+  User-defined equations must be convergent and have the finite variant property. The following equations are not subterm convergent. If you are sure that the set of equations is nevertheless convergent and has the finite variant property, you can ignore this warning and continue 
+
+    VFinalize(x, pkV(sk),
+              VUnblind(rVBlind(x, r), pkV(sk), MVBlind(x, r),
+                       VEvaluate(sk, pkV(sk), MVBlind(x, r))),
+              aux)
+  = H2(<H2(<x, F(sk, x)>), aux>)
+   
+ For more information, please refer to the manual : https://tamarin-prover.com/manual/master/book/010_modeling-issues.html 
+*)
+
+(*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*)

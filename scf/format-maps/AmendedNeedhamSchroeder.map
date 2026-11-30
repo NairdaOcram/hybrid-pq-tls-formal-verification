@@ -1,0 +1,6 @@
+# test/maude-npa/AmendedNeedhamSchroeder/VariadicSymbol.maude -> Gather.maude
+# (the digit in the name of a format is its message number, not its arity)
+f2(A, N)       -> A ; N
+f3(A, B, N, C) -> A ; B ; N ; C
+f4(N, B, K, T) -> N ; B ; K ; T
+f5(K, N, A)    -> K ; N ; A

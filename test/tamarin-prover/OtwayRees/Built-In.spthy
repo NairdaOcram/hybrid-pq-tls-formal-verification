@@ -1,0 +1,81 @@
+/*
+   Otway-Rees, UNTAGGED, Tamarin built-in pairing (reference "pair" model).
+
+   Adapted from the SPORE model shipped with Tamarin
+   (examples/features/auto-sources/spore/Otway-Rees.spthy, J. Dreier), with
+   the message tags '1'..'4' removed so that the classic type-flaw attack of
+   Clark & Jacob is possible:
+
+     1. A    -> I(B) : M, A, B, {Na, M, A, B}Kas
+     4. I(B) -> A    : M, {Na, M, A, B}Kas        (A takes <M,A,B> as Kab)
+
+   In the pair model {Na, Kab}Kas = senc(<Na, Kab>, Kas) and the variable kab
+   sits at the tail of the pair chain, so it can absorb <M, A, B>.
+*/
+
+theory OtwayRees_Untagged_Pair
+begin
+
+builtins: symmetric-encryption
+
+rule Init:
+  [ Fr(~kxs) ] --[ KeyGen($X) ]-> [ !LongtermKey(~kxs,$X) ]
+
+rule Reveal_Longterm_Key:
+  [ !LongtermKey(~sk,$A) ] --[ Reveal($A) ]-> [ Out(~sk) ]
+
+// 1. A -> B : M, A, B, {Na, M, A, B}Kas
+rule A_1:
+  [ Fr(~m), Fr(~na), !LongtermKey(~kas,$A) ]
+  --[ Running_A($A,$B,<~m,~na>) ]->
+  [ Out(<~m, $A, $B, senc(<~na, ~m, $A, $B>, ~kas)>)
+  , StateA($A, $B, ~m, ~na, ~kas) ]
+
+// 2. B -> S : M, A, B, {Na, M, A, B}Kas, {Nb, M, A, B}Kbs
+rule B_1:
+  [ In(<m, a, $B, c>), !LongtermKey(~kbs,$B), Fr(~nb) ]
+  --[ Running_B(a,$B,<m,~nb>) ]->
+  [ Out(<m, a, $B, c, senc(<~nb, m, a, $B>, ~kbs)>)
+  , StateB(a, $B, m, ~nb, ~kbs) ]
+
+// 3. S -> B : M, {Na, Kab}Kas, {Nb, Kab}Kbs
+rule S:
+  [ Fr(~kab), !LongtermKey(~kas,a), !LongtermKey(~kbs,b)
+  , In(<m, a, b, senc(<na, m, a, b>, ~kas), senc(<nb, m, a, b>, ~kbs)>) ]
+  --[ Secret(a, b, ~kab), Running_S(a,b,<m,~kab>) ]->
+  [ Out(<m, senc(<na, ~kab>, ~kas), senc(<nb, ~kab>, ~kbs)>) ]
+
+// 4. B -> A : M, {Na, Kab}Kas
+rule B_2:
+  [ !LongtermKey(~kbs,$B), In(<m, c, senc(<~nb, kab>, ~kbs)>)
+  , StateB(a, $B, m, ~nb, ~kbs) ]
+  --[ Commit_B(a,$B,<m,kab>), Secret(a,$B,kab) ]->
+  [ Out(<m, c>) ]
+
+rule A_2:
+  [ !LongtermKey(~kas,$A), In(<~m, senc(<~na, kab>, ~kas)>)
+  , StateA($A, $B, ~m, ~na, ~kas) ]
+  --[ Commit_A($A,$B,<~m,kab>), Secret($A,$B,kab) ]->
+  [ ]
+
+lemma executability:
+  exists-trace
+  "Ex A B m k #i #j #k. Running_S(A,B,<m,k>)@i & Commit_B(A,B,<m,k>)@j
+     & Commit_A(A,B,<m,k>)@k
+     & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r)"
+
+lemma Secrecy:
+  "not(Ex A B m #i. Secret(A,B,m)@i & (Ex #r. K(m)@r)
+       & not(Ex #r. Reveal(B)@r) & not(Ex #r. Reveal(A)@r))"
+
+lemma agreement_A:
+  "All A B t #i. Commit_A(A,B,t)@i ==>
+     (Ex #j. Running_S(A,B,t)@j & j < i)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+
+lemma agreement_B:
+  "All A B t #i. Commit_B(A,B,t)@i ==>
+     (Ex #j. Running_S(A,B,t)@j & j < i)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+
+end

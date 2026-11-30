@@ -1,0 +1,51 @@
+Wed Nov 25 12:53:42 PM CET 2026
+
+theory: test/tamarin-prover/NeumanStubblebine/Formats.spthy
+rules parsed: 7; opaque patterns: 40; pattern subterms: 91; seeds: 146; related pairs: 405
+lemmas and restrictions: 3 checked for KU polarity, 0 not knowledge-positive
+RESULT: 7 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may miss attacks:
+ - [B_1] enc2(a@B_1, na@B_1, ~tb@B_1)
+   [S] tkt(a@S, ~kab@S, tb@S)
+   pair instance: <v0, ~v1, ~v2>   (related through: B_1 / S)
+ - [B_1] enc2(a@B_1, na@B_1, ~tb@B_1)
+   [B_2] tkt(a@B_2, kab@B_2, ~tb@B_2)
+   pair instance: <v0, v1, ~v2>   (related through: B_1 / B_2)
+ - [S] enc2(a@S, na@S, tb@S)
+   [S] func4(b@S, na@S, ~kab@S, tb@S)
+   pair instance: <v0, v1, ~v2, v3>   (related through: S / S)
+ - [S] enc2(a@S, na@S, tb@S)
+   [S] tkt(a@S, ~kab@S, tb@S)
+   pair instance: <v0, ~v1, v2>   (related through: S / S)
+ - [S] func4(b@S, na@S, ~kab@S, tb@S)
+   [S] tkt(a@S, ~kab@S, tb@S)
+   pair instance: <v0, ~v1, ~v2, v3>   (related through: S / S)
+ - [S] enc2(a@S, na@S, tb@S)
+   [A_2] func4($B@A_2, ~na@A_2, kab@A_2, tb@A_2)
+   pair instance: <$v0, ~v1, v2, v3>   (related through: both bound to nb@A_2)
+ - [S] enc2(a@S, na@S, tb@S)
+   [B_2] tkt(a@B_2, kab@B_2, ~tb@B_2)
+   pair instance: <v0, v1, ~v2>   (related through: both bound to nb@A_2)
+Wed Nov 25 12:53:42 PM CET 2026
+	Command being timed: "./scripts/NeumanStubblebine/scf-check/Formats.sh"
+	User time (seconds): 0.05
+	System time (seconds): 0.02
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 40824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11681
+	Voluntary context switches: 1772
+	Involuntary context switches: 44
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

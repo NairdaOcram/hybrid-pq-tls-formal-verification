@@ -1,0 +1,7 @@
+$ npa_scf.py VariadicUntyped.maude      (in test/maude-npa/Diffie-Hellman; exit code 0)
+
+spec: VariadicUntyped.maude
+strands: 7; opaque patterns: 25; pool: 57; pairs checked: 101
+equational subterms: 10 abstracted (auto; 0 may collapse to a free term; 45 links between subterms under an equational symbol)
+destructor applications in rules and lemmas: 5 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- every concatenation is the top of a network message, where the intruder can rebuild it; attack-equivalent on knowledge-positive attack states; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

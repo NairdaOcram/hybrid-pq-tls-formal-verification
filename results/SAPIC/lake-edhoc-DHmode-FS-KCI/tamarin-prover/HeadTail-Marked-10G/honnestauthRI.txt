@@ -1,0 +1,39 @@
+Mon Nov  9 12:16:30 AM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory edhoc_HeadTail] Theory loaded
+[Theory edhoc_HeadTail] Theory translated
+[Theory edhoc_HeadTail] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 10737418240 bytes (10240 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+Mon Nov  9 12:58:23 AM CET 2026
+	Command being timed: "./scripts/SAPIC/lake-edhoc-DHmode-FS-KCI/tamarin-prover/HeadTail-Marked-10G/honnestauthRI.sh"
+	User time (seconds): 2781.42
+	System time (seconds): 5.33
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 41:53.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12559052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2691292
+	Voluntary context switches: 2039911
+	Involuntary context switches: 15840
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,8 @@
+$ scf_check.py VariadicSymbol.spthy      (in test/tamarin-prover/SAPIC/ssh-with-one-forwarding; exit code 0)
+
+theory: VariadicSymbol.spthy
+rules parsed: 51; opaque patterns: 377; pattern subterms: 870; seeds: 2226; related pairs: 15870
+lemmas and restrictions: 9 checked for KU polarity, 0 not knowledge-positive
+equational subterms: 48 abstracted (auto; 16 may collapse to a free term; 496 links between subterms under an equational symbol)
+destructor applications in rules and lemmas: 16 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties; AC/XOR/DH subterms are abstracted, which the lifting theorem does not cover

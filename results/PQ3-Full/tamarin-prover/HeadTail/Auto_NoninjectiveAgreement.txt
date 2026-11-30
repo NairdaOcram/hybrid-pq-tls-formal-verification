@@ -1,0 +1,21 @@
+[2026-11-23: the 27653 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 230775070 to 1654 bytes; every other line is unchanged.]
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_HeadTail] Theory loaded
+[Theory iMessagePQ3_HeadTail] Theory translated
+[Theory iMessagePQ3_HeadTail] Theory closed
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Command exited with non-zero status 124
+TIME 86401.53 54202704
+SUMMARY | ./HeadTail.spthy | NO-VERDICT rc=124 timeout after 86400s | TIME 86401.53 54202704
+====================================================================================================
+Measured in the original run:
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:01.53
+	Maximum resident set size (kbytes): 54202704
+	Exit status: 124

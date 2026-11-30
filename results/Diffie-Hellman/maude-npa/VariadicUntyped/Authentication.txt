@@ -1,0 +1,177 @@
+Mon Nov  9 03:14:43 AM CET 2026
+
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	     Maude 3.5 built: Sep 25 2024 12:00:00
+	     Copyright 1997-2024 SRI International
+		   Mon Nov  9 03:14:43 2026
+Advisory: "maude-npa.maude", line 14352 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14376 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14392 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M:Msg))))
+    are bound before the matching takes place.
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 6474059 in 2500ms cpu (2501ms real) (2589623 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 1046782 in 504ms cpu (502ms real) (2076948 rewrites/second)
+result Summary: States>> 4 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 1754847 in 940ms cpu (941ms real) (1866858 rewrites/second)
+result Summary: States>> 5 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 3595717 in 1712ms cpu (1715ms real) (2100301 rewrites/second)
+result Summary: States>> 9 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 15463474 in 5640ms cpu (5640ms real) (2741750 rewrites/second)
+result Summary: States>> 13 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 20804120 in 7088ms cpu (7085ms real) (2935118 rewrites/second)
+result Summary: States>> 17 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 42764307 in 14068ms cpu (14068ms real) (3039828 rewrites/second)
+result Summary: States>> 19 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 49439626 in 17376ms cpu (17374ms real) (2845282 rewrites/second)
+result Summary: States>> 14 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : initials(0, 7) .
+rewrites: 1656 in 0ms cpu (0ms real) (~ rewrites/second)
+result ShortIdSystem: < 1 . 13 . 9 . 3 . 1 . 8 . 2 . 1 > (
+:: nil ::
+[ nil | 
+   -(a), 
+   -(b), 
+   -(exp(g, n(a, #0:Fresh))), 
+   +(f3(a, b, exp(g, n(a, #0:Fresh)))), nil]  & 
+:: nil ::
+[ nil | 
+   -(a), 
+   -(#1:Name), 
+   -(exp(g, n(b, #2:Fresh))), 
+   +(f3(a, #1:Name, exp(g, n(b, #2:Fresh)))), nil]  & 
+:: nil ::
+[ nil | 
+   -(f3(a, b, exp(g, n(b, #2:Fresh)))), 
+   +(exp(g, n(b, #2:Fresh))), nil]  & 
+:: nil ::
+[ nil | 
+   -(f3(a, #1:Name, exp(g, n(a, #0:Fresh)))), 
+   +(exp(g, n(a, #0:Fresh))), nil]  & 
+:: #2:Fresh ::
+[ nil | 
+   -(f3(a, b, exp(g, n(a, #0:Fresh)))), 
+   +(f3(a, b, exp(g, n(b, #2:Fresh)))), 
+   -(e(exp(g, n(a, #0:Fresh) * n(b, #2:Fresh)), sec(a, #3:Fresh))), nil]  & 
+:: #0:Fresh, #3:Fresh ::
+[ nil | 
+   +(f3(a, #1:Name, exp(g, n(a, #0:Fresh)))), 
+   -(f3(a, #1:Name, exp(g, n(b, #2:Fresh)))), 
+   +(e(exp(g, n(a, #0:Fresh) * n(b, #2:Fresh)), sec(a, #3:Fresh))), nil] )
+| 
+e(exp(g, n(a, #0:Fresh) * n(b, #2:Fresh)), sec(a, #3:Fresh)) !inI,
+exp(g, n(a, #0:Fresh)) !inI,
+exp(g, n(b, #2:Fresh)) !inI,
+f3(a, b, exp(g, n(a, #0:Fresh))) !inI,
+f3(a, b, exp(g, n(b, #2:Fresh))) !inI,
+f3(a, #1:Name, exp(g, n(a, #0:Fresh))) !inI,
+f3(a, #1:Name, exp(g, n(b, #2:Fresh))) !inI
+| 
++(f3(a, #1:Name, exp(g, n(a, #0:Fresh)))), 
+-(f3(a, #1:Name, exp(g, n(a, #0:Fresh)))), 
++(exp(g, n(a, #0:Fresh))), 
+-(a), 
+-(b), 
+-(exp(g, n(a, #0:Fresh))), 
++(f3(a, b, exp(g, n(a, #0:Fresh)))), 
+-(f3(a, b, exp(g, n(a, #0:Fresh)))), 
++(f3(a, b, exp(g, n(b, #2:Fresh)))), 
+-(f3(a, b, exp(g, n(b, #2:Fresh)))), 
++(exp(g, n(b, #2:Fresh))), 
+-(a), 
+-(#1:Name), 
+-(exp(g, n(b, #2:Fresh))), 
++(f3(a, #1:Name, exp(g, n(b, #2:Fresh)))), 
+-(f3(a, #1:Name, exp(g, n(b, #2:Fresh)))), 
++(e(exp(g, n(a, #0:Fresh) * n(b, #2:Fresh)), sec(a, #3:Fresh))), 
+-(e(exp(g, n(a, #0:Fresh) * n(b, #2:Fresh)), sec(a, #3:Fresh)))
+| 
+nil
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+rewrites: 29145298 in 8716ms cpu (8718ms real) (3343884 rewrites/second)
+result Summary: States>> 9 Solutions>> 1
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+rewrites: 19015056 in 5220ms cpu (5219ms real) (3642731 rewrites/second)
+result Summary: States>> 5 Solutions>> 2
+==========================================
+reduce in MAUDE-NPA : summary(0, 10) .
+rewrites: 4076137 in 1404ms cpu (1402ms real) (2903231 rewrites/second)
+result Summary: States>> 4 Solutions>> 3
+==========================================
+reduce in MAUDE-NPA : summary(0, 11) .
+rewrites: 1568465 in 548ms cpu (548ms real) (2862162 rewrites/second)
+result Summary: States>> 4 Solutions>> 4
+Bye.
+Mon Nov  9 03:15:49 AM CET 2026
+	Command being timed: "./scripts/Diffie-Hellman/maude-npa/VariadicUntyped/Authentication.sh"
+	User time (seconds): 65.96
+	System time (seconds): 0.07
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 343344
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 112977
+	Voluntary context switches: 16
+	Involuntary context switches: 423
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

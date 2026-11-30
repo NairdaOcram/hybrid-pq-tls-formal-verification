@@ -1,0 +1,433 @@
+/*
+  Neuman-Stubblebine, UNTAGGED, per-message-type formats (tags): enc2/3 for {A,Na,Tb}, tkt/3 for {A,Kab,Tb}.
+    1. A -> B : A, Na
+    2. B -> S : B, {A, Na, Tb}Kbs, Nb
+    3. S -> A : {B, Na, Kab, Tb}Kas, {A, Kab, Tb}Kbs, Nb
+    4. A -> B : {A, Kab, Tb}Kbs, {Nb}Kab
+  Type flaw (Hwang et al.): B accepts its own {A, Na, Tb}Kbs as the ticket, with
+  Kab := Na. The confused field is in the MIDDLE of a 3-tuple: both encryptions have
+  the same arity, so per-arity variadic symbols keep the confusion; per-message-type
+  formats (tags) remove it.
+*/
+theory NS_Untagged_Formats_Completed
+begin
+builtins: symmetric-encryption
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1,x2)) = x1, get2func2(func2(x1,x2)) = x2
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1,x2,x3)) = x1, get2func3(func3(x1,x2,x3)) = x2, get3func3(func3(x1,x2,x3)) = x3
+functions: enc2/3, g1enc2/1, g2enc2/1, g3enc2/1, tkt/3, g1tkt/1, g2tkt/1, g3tkt/1
+equations: g1enc2(enc2(x1,x2,x3)) = x1, g2enc2(enc2(x1,x2,x3)) = x2, g3enc2(enc2(x1,x2,x3)) = x3,
+           g1tkt(tkt(x1,x2,x3)) = x1, g2tkt(tkt(x1,x2,x3)) = x2, g3tkt(tkt(x1,x2,x3)) = x3
+functions: func4/4, get1func4/1, get2func4/1, get3func4/1, get4func4/1
+equations: get1func4(func4(x1,x2,x3,x4)) = x1, get2func4(func4(x1,x2,x3,x4)) = x2,
+           get3func4(func4(x1,x2,x3,x4)) = x3, get4func4(func4(x1,x2,x3,x4)) = x4
+
+rule Init: [ Fr(~k) ] --> [ !Ltk(~k, $X) ]
+rule Reveal: [ !Ltk(~k, $X) ] --[ Reveal($X) ]-> [ Out(~k) ]
+
+rule A_1: [ Fr(~na) ] --> [ Out(func2($A, ~na)), StA($A, $B, ~na) ]
+
+rule B_1: [ In(func2(a, na)), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  --> [ Out(func3($B, senc(enc2(a, na, ~tb), ~kbs), ~nb)), StB(a, $B, na, ~nb, ~tb) ]
+
+rule S: [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+rule A_2: [ In(func3(senc(func4($B, ~na, kab, tb), ~kas), tkt, nb)), !Ltk(~kas, $A), StA($A, $B, ~na) ]
+  --[ Commit_A($A, $B, kab), Secret($A, $B, kab) ]-> [ Out(func2(tkt, senc(nb, kab))) ]
+
+rule B_2: [ In(func2(senc(tkt(a, kab, ~tb), ~kbs), senc(~nb, kab))), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]-> [ ]
+
+// ---- confusion completion (scripts/revision/scf_complete.py) ----
+// B_1: format of senc(enc2(a, na, ~tb), ~kbs) read as senc(tkt(a, na, ~tb), ~kbs)
+rule B_1_conf1:
+  [ In(func2(a, na)), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  -->
+  [ Out(func3($B, senc(tkt(a, na, ~tb), ~kbs), ~nb)), StB(a, $B, na, ~nb, ~tb) ]
+
+// S: tb := func2(...) inside senc(enc2(a, na, tb), ~kbs)
+rule S_conf2:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S: format of senc(enc2(a, na, tb), ~kbs) read as senc(tkt(a, na, tb), ~kbs)
+rule S_conf3:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S: format of senc(tkt(a, ~kab, tb), ~kbs) read as senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf4:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S: tb := func2(...) inside senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf5:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// B_2: format of senc(tkt(a, kab, ~tb), ~kbs) read as senc(enc2(a, kab, ~tb), ~kbs)
+rule B_2_conf6:
+  [ In(func2(senc(enc2(a, kab, ~tb), ~kbs), senc(~nb, kab))), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]->
+  [  ]
+
+// ---- confusion completion (scripts/revision/scf_complete.py) ----
+// B_1_conf1: format of senc(tkt(a, na, ~tb), ~kbs) read as senc(enc2(a, na, ~tb), ~kbs)
+rule B_1_conf1_conf13:
+  [ In(func2(a, na)), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  -->
+  [ Out(func3($B, senc(enc2(a, na, ~tb), ~kbs), ~nb)), StB(a, $B, na, ~nb, ~tb) ]
+
+// S_conf2: format of senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs) read as senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf14:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf2: tb_z2 := func2(...) inside senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf15:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(tkt(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf3: format of senc(tkt(a, na, tb), ~kbs) read as senc(enc2(a, na, tb), ~kbs)
+rule S_conf3_conf16:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3: tb := func2(...) inside senc(tkt(a, na, tb), ~kbs)
+rule S_conf3_conf17:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf3: format of senc(tkt(a, ~kab, tb), ~kbs) read as senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf3_conf18:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3: tb := func2(...) inside senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf3_conf19:
+  [ In(func3(b, senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf4: tb := func2(...) inside senc(enc2(a, na, tb), ~kbs)
+rule S_conf4_conf20:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf4: format of senc(enc2(a, na, tb), ~kbs) read as senc(tkt(a, na, tb), ~kbs)
+rule S_conf4_conf21:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf4: tb := func2(...) inside senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf4_conf22:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf4: format of senc(enc2(a, ~kab, tb), ~kbs) read as senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf4_conf23:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf5: format of senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs) read as senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf24:
+  [ In(func3(b, senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf5: tb_z2 := func2(...) inside senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf25:
+  [ In(func3(b, senc(enc2(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// B_2_conf6: format of senc(enc2(a, kab, ~tb), ~kbs) read as senc(tkt(a, kab, ~tb), ~kbs)
+rule B_2_conf6_conf26:
+  [ In(func2(senc(tkt(a, kab, ~tb), ~kbs), senc(~nb, kab))), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]->
+  [  ]
+
+// ---- confusion completion (scripts/revision/scf_complete.py) ----
+// S_conf2: tb_z2 := func3(...) inside senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf30:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(tkt(a, ~kab, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf5: tb_z2 := func3(...) inside senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf41:
+  [ In(func3(b, senc(enc2(a, na, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(func4(a, ~kab, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// B_1_conf1_conf13: format of senc(enc2(a, na, ~tb), ~kbs) read as senc(tkt(a, na, ~tb), ~kbs)
+rule B_1_conf1_conf13_conf43:
+  [ In(func2(a, na)), Fr(~nb), Fr(~tb), !Ltk(~kbs, $B) ]
+  -->
+  [ Out(func3($B, senc(tkt(a, na, ~tb), ~kbs), ~nb)), StB(a, $B, na, ~nb, ~tb) ]
+
+// S_conf2_conf14: tb_z2 := func2(...) inside senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf14_conf44:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(enc2(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf2_conf14: format of senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs) read as senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf14_conf45:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf2_conf14: tb_z2 := func3(...) inside senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf2_conf14_conf46:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(enc2(a, ~kab, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf2_conf15: format of senc(tkt(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs) read as senc(enc2(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs)
+rule S_conf2_conf15_conf47:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(enc2(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf2_conf15: tb_z2_z2 := func2(...) inside senc(tkt(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs)
+rule S_conf2_conf15_conf48:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, func2(tb_z2_z2_z1, tb_z2_z2_z2))), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, func2(tb_z2_z2_z1, tb_z2_z2_z2)))), ~kas), senc(tkt(a, ~kab, func4(tb_z1, tb_z2_z1, tb_z2_z2_z1, tb_z2_z2_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf16: tb := func2(...) inside senc(enc2(a, na, tb), ~kbs)
+rule S_conf3_conf16_conf49:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf16: format of senc(enc2(a, na, tb), ~kbs) read as senc(tkt(a, na, tb), ~kbs)
+rule S_conf3_conf16_conf50:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3_conf16: format of senc(tkt(a, ~kab, tb), ~kbs) read as senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf3_conf16_conf51:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3_conf16: tb := func2(...) inside senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf3_conf16_conf52:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf3_conf17: format of senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs) read as senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf17_conf53:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf17: tb_z2 := func2(...) inside senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf17_conf54:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(tkt(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf17: tb_z2 := func3(...) inside senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf17_conf55:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(tkt(a, ~kab, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf3_conf18: format of senc(tkt(a, na, tb), ~kbs) read as senc(enc2(a, na, tb), ~kbs)
+rule S_conf3_conf18_conf56:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3_conf18: tb := func2(...) inside senc(tkt(a, na, tb), ~kbs)
+rule S_conf3_conf18_conf57:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf18: tb := func2(...) inside senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf3_conf18_conf58:
+  [ In(func3(b, senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf3_conf18: format of senc(enc2(a, ~kab, tb), ~kbs) read as senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf3_conf18_conf59:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf3_conf19: tb_z2 := func2(...) inside senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf19_conf60:
+  [ In(func3(b, senc(tkt(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf3_conf19: format of senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs) read as senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf19_conf61:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf3_conf19: tb_z2 := func3(...) inside senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf3_conf19_conf62:
+  [ In(func3(b, senc(tkt(a, na, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(func4(a, ~kab, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf4_conf20: tb_z2 := func2(...) inside senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf20_conf63:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(enc2(a, ~kab, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf4_conf20: format of senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs) read as senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf20_conf64:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf4_conf20: tb_z2 := func3(...) inside senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf20_conf65:
+  [ In(func3(b, senc(func4(a, na, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(enc2(a, ~kab, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf4_conf21: format of senc(tkt(a, na, tb), ~kbs) read as senc(enc2(a, na, tb), ~kbs)
+rule S_conf4_conf21_conf66:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf4_conf21: tb := func2(...) inside senc(tkt(a, na, tb), ~kbs)
+rule S_conf4_conf21_conf67:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(enc2(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf4_conf21: tb := func2(...) inside senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf4_conf21_conf68:
+  [ In(func3(b, senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf4_conf21: format of senc(enc2(a, ~kab, tb), ~kbs) read as senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf4_conf21_conf69:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf4_conf22: format of senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs) read as senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf22_conf70:
+  [ In(func3(b, senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf4_conf22: tb_z2 := func2(...) inside senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf22_conf71:
+  [ In(func3(b, senc(enc2(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf4_conf22: tb_z2 := func3(...) inside senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf4_conf22_conf72:
+  [ In(func3(b, senc(enc2(a, na, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(func4(a, ~kab, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf4_conf23: tb := func2(...) inside senc(enc2(a, na, tb), ~kbs)
+rule S_conf4_conf23_conf73:
+  [ In(func3(b, senc(func4(a, na, tb_z1, tb_z2), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(tkt(a, ~kab, func2(tb_z1, tb_z2)), ~kbs), nb)) ]
+
+// S_conf4_conf23: format of senc(enc2(a, na, tb), ~kbs) read as senc(tkt(a, na, tb), ~kbs)
+rule S_conf4_conf23_conf74:
+  [ In(func3(b, senc(tkt(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(tkt(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf4_conf23: format of senc(tkt(a, ~kab, tb), ~kbs) read as senc(enc2(a, ~kab, tb), ~kbs)
+rule S_conf4_conf23_conf75:
+  [ In(func3(b, senc(enc2(a, na, tb), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, tb), ~kas), senc(enc2(a, ~kab, tb), ~kbs), nb)) ]
+
+// S_conf4_conf23: tb := func2(...) inside senc(tkt(a, ~kab, tb), ~kbs)
+rule S_conf4_conf23_conf76:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf5_conf24: tb_z2 := func2(...) inside senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf24_conf77:
+  [ In(func3(b, senc(tkt(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf5_conf24: format of senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs) read as senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf24_conf78:
+  [ In(func3(b, senc(enc2(a, na, func2(tb_z1, tb_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, tb_z2)), ~kas), senc(func4(a, ~kab, tb_z1, tb_z2), ~kbs), nb)) ]
+
+// S_conf5_conf24: tb_z2 := func3(...) inside senc(tkt(a, na, func2(tb_z1, tb_z2)), ~kbs)
+rule S_conf5_conf24_conf79:
+  [ In(func3(b, senc(tkt(a, na, func4(tb_z1, tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3))), ~kas), senc(func4(a, ~kab, tb_z1, func3(tb_z2_z1, tb_z2_z2, tb_z2_z3)), ~kbs), nb)) ]
+
+// S_conf5_conf25: format of senc(enc2(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs) read as senc(tkt(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs)
+rule S_conf5_conf25_conf80:
+  [ In(func3(b, senc(tkt(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, tb_z2_z2))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, tb_z2_z2)), ~kbs), nb)) ]
+
+// S_conf5_conf25: tb_z2_z2 := func2(...) inside senc(enc2(a, na, func3(tb_z1, tb_z2_z1, tb_z2_z2)), ~kbs)
+rule S_conf5_conf25_conf81:
+  [ In(func3(b, senc(enc2(a, na, func4(tb_z1, tb_z2_z1, tb_z2_z2_z1, tb_z2_z2_z2)), ~kbs), nb)), !Ltk(~kas, a), !Ltk(~kbs, b), Fr(~kab) ]
+  --[ Running_S(a, b, ~kab) ]->
+  [ Out(func3(senc(func4(b, na, ~kab, func2(tb_z1, func2(tb_z2_z1, func2(tb_z2_z2_z1, tb_z2_z2_z2)))), ~kas), senc(func4(a, ~kab, tb_z1, func2(tb_z2_z1, func2(tb_z2_z2_z1, tb_z2_z2_z2))), ~kbs), nb)) ]
+
+// B_2_conf6_conf26: format of senc(tkt(a, kab, ~tb), ~kbs) read as senc(enc2(a, kab, ~tb), ~kbs)
+rule B_2_conf6_conf26_conf82:
+  [ In(func2(senc(enc2(a, kab, ~tb), ~kbs), senc(~nb, kab))), !Ltk(~kbs, $B), StB(a, $B, na, ~nb, ~tb) ]
+  --[ Commit_B(a, $B, kab), Secret(a, $B, kab) ]->
+  [  ]
+
+
+
+
+
+
+
+lemma executability: exists-trace
+  "Ex A B k #i #j #l. Running_S(A,B,k)@i & Commit_A(A,B,k)@j & Commit_B(A,B,k)@l
+     & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r)"
+lemma Secrecy:
+  "not(Ex A B k #i #j. Secret(A,B,k)@i & K(k)@j & not(Ex #r. Reveal(A)@r) & not(Ex #r. Reveal(B)@r))"
+lemma agreement_B:
+  "All A B k #i. Commit_B(A,B,k)@i ==> (Ex #j. Running_S(A,B,k)@j)
+     | (Ex #r. Reveal(A)@r) | (Ex #r. Reveal(B)@r)"
+end

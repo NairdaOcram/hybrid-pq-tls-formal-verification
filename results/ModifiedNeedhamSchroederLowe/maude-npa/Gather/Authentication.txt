@@ -1,0 +1,189 @@
+Wed Nov 25 01:29:43 PM CET 2026
+
+		     \||||||||||||||||||/
+		   --- Welcome to Maude ---
+		     /||||||||||||||||||\
+	     Maude 3.5 built: Sep 25 2024 12:00:00
+	     Copyright 1997-2024 SRI International
+		   Wed Nov 25 13:29:43 2026
+Advisory: "maude-npa.maude", line 14352 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14376 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M':Msg))))
+    are bound before the matching takes place.
+Advisory: "maude-npa.maude", line 14392 (fmod BACK-NARROWING): all the
+    variables in the left-hand side of assignment condition fragment M:Msg :=
+    downMsgSet(getTerm(metaReduce(removeVariantLabel(clearNonExecEqs(eraseRls(
+    onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))), upTerm(M:Msg))))
+    are bound before the matching takes place.
+
+	    Maude-NPA Version: 3.1.4 (June 2nd 2020)
+	    with direct composition, irreducibility constraints and time
+	    (To be run with Maude 3.0 or above)
+	    Copyright (c) 2020, University of Illinois
+	    All rights reserved.
+
+ Commands:
+ red unification? .           returns the unification algorithm to be used
+ red new-strands? .           returns the actual protocol strands
+ red displayGrammars .        for generating grammars
+ red run(X,Y).                for Y backwards analysis steps for attack pattern
+    X
+ red debug(X,Y).              more information than run command
+ red digest(X,Y).             less information than run command
+ red summary(X,Y).            for summary of analysis steps
+ red ids(X,Y).                for set of state ids
+ red initials(X,Y).           for showing only initial steps
+==========================================
+reduce in MAUDE-NPA : summary(0, 0) .
+rewrites: 5616920 in 1840ms cpu (1839ms real) (3052673 rewrites/second)
+result Summary: States>> 1 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 1) .
+rewrites: 194392 in 92ms cpu (94ms real) (2112956 rewrites/second)
+result Summary: States>> 2 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 2) .
+rewrites: 483176 in 184ms cpu (181ms real) (2625956 rewrites/second)
+result Summary: States>> 4 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 3) .
+rewrites: 1432040 in 420ms cpu (421ms real) (3409619 rewrites/second)
+result Summary: States>> 7 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 4) .
+rewrites: 2886815 in 816ms cpu (814ms real) (3537763 rewrites/second)
+result Summary: States>> 9 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 5) .
+rewrites: 6718540 in 1568ms cpu (1567ms real) (4284783 rewrites/second)
+result Summary: States>> 13 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 6) .
+rewrites: 13865750 in 2964ms cpu (2964ms real) (4678053 rewrites/second)
+result Summary: States>> 16 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 7) .
+rewrites: 27138501 in 5400ms cpu (5401ms real) (5025648 rewrites/second)
+result Summary: States>> 21 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 8) .
+rewrites: 53041071 in 10068ms cpu (10066ms real) (5268282 rewrites/second)
+result Summary: States>> 27 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 9) .
+rewrites: 98531512 in 18612ms cpu (18611ms real) (5293977 rewrites/second)
+result Summary: States>> 33 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 10) .
+rewrites: 174742209 in 32716ms cpu (32714ms real) (5341185 rewrites/second)
+result Summary: States>> 40 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 11) .
+rewrites: 299434235 in 56276ms cpu (56276ms real) (5320815 rewrites/second)
+result Summary: States>> 48 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 12) .
+rewrites: 491462921 in 100208ms cpu (100228ms real) (4904427 rewrites/second)
+result Summary: States>> 56 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 13) .
+rewrites: 776296156 in 162320ms cpu (162332ms real) (4782504 rewrites/second)
+result Summary: States>> 64 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 14) .
+rewrites: 1185634950 in 265660ms cpu (265695ms real) (4462978 rewrites/second)
+result Summary: States>> 72 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 15) .
+rewrites: 1757945985 in 400768ms cpu (400771ms real) (4386442 rewrites/second)
+result Summary: States>> 80 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 16) .
+rewrites: 2539178766 in 617392ms cpu (617467ms real) (4112749 rewrites/second)
+result Summary: States>> 88 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 17) .
+rewrites: 3583431023 in 955544ms cpu (955595ms real) (3750147 rewrites/second)
+result Summary: States>> 96 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 18) .
+rewrites: 4953776064 in 1449548ms cpu (1449650ms real) (3417462
+    rewrites/second)
+result Summary: States>> 104 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 19) .
+rewrites: 6722669273 in 2116980ms cpu (2117085ms real) (3175594
+    rewrites/second)
+result Summary: States>> 112 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 20) .
+rewrites: 8972932530 in 2567160ms cpu (2567170ms real) (3495275
+    rewrites/second)
+result Summary: States>> 120 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 21) .
+rewrites: 11798399879 in 3390744ms cpu (3390744ms real) (3479590
+    rewrites/second)
+result Summary: States>> 128 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 22) .
+rewrites: 15304483277 in 4900892ms cpu (4900904ms real) (3122795
+    rewrites/second)
+result Summary: States>> 136 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 23) .
+rewrites: 19608950020 in 6731384ms cpu (6731395ms real) (2913063
+    rewrites/second)
+result Summary: States>> 144 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 24) .
+rewrites: 24842609583 in 9128156ms cpu (9128173ms real) (2721536
+    rewrites/second)
+result Summary: States>> 152 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 25) .
+rewrites: 31125497414 in 12425208ms cpu (12425223ms real) (2505028
+    rewrites/second)
+result Summary: States>> 160 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 26) .
+rewrites: 38630293346 in 16578360ms cpu (16578389ms real) (2330163
+    rewrites/second)
+result Summary: States>> 168 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 27) .
+rewrites: 47564680991 in 22047764ms cpu (22047841ms real) (2157347
+    rewrites/second)
+result Summary: States>> 176 Solutions>> 0
+==========================================
+reduce in MAUDE-NPA : summary(0, 28) .
+Thu Nov 26 01:29:43 PM CET 2026
+	Command being timed: "./scripts/ModifiedNeedhamSchroederLowe/maude-npa/Gather/Authentication.sh"
+	User time (seconds): 86389.80
+	System time (seconds): 0.81
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4171276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1043468
+	Voluntary context switches: 394
+	Involuntary context switches: 572788
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

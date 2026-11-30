@@ -1,0 +1,17 @@
+theory KGoal_Variadic
+begin
+functions: mac/2
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1,x2)) = x1, get2func2(func2(x1,x2)) = x2
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1,x2,x3)) = x1, get2func3(func3(x1,x2,x3)) = x2, get3func3(func3(x1,x2,x3)) = x3
+
+rule Key: [ Fr(~k) ] --> [ !Key(~k) ]
+// a tag over a 3-field message, published
+rule Tag3: [ !Key(k), In(b), In(c) ] --> [ Out(mac(func3('a', b, c), k)) ]
+// claims that the tag over a 2-field message stays secret (it is never output)
+rule Claim: [ !Key(k), In(y) ] --[ Secret(mac(func2('a', y), k)) ]-> [ ]
+
+lemma claim_reachable: exists-trace "Ex x #i. Secret(x)@i"
+lemma secrecy: "All x #i. Secret(x)@i ==> not (Ex #j. K(x)@j)"
+end

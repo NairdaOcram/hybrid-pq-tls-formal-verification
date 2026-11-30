@@ -1,0 +1,8 @@
+$ scf_check.py VariadicSymbol.spthy      (in test/tamarin-prover/SAPIC/AKE; exit code 2)
+
+theory: VariadicSymbol.spthy
+rules parsed: 13; opaque patterns: 74; pattern subterms: 132; seeds: 122; related pairs: 486
+lemmas and restrictions: 10 checked for KU polarity, 0 not knowledge-positive
+destructor applications in rules and lemmas: 3 (one narrowing step each)
+WARNING: ReportRule:Restr_ReportRule_1 applies a projection of a concatenation symbol: first(loc)
+RESULT: not certified -- a rule or lemma applies a projection of a concatenation symbol, so the two models differ in more than the encoding (see the warnings)

@@ -1,0 +1,6 @@
+$ npa_scf.py VariadicUntyped.maude      (in test/maude-npa/AmendedNeedhamSchroeder; exit code 0)
+
+spec: VariadicUntyped.maude
+strands: 9; opaque patterns: 91; pool: 168; pairs checked: 471
+destructor applications in rules and lemmas: 25 (one narrowing step each)
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive attack states

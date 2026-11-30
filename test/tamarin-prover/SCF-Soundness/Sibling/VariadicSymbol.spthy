@@ -1,0 +1,23 @@
+theory Sibling_Variadic
+begin
+builtins: symmetric-encryption
+functions: mac/2
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1,x2)) = x1, get2func2(func2(x1,x2)) = x2
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1,x2,x3)) = x1, get2func3(func3(x1,x2,x3)) = x2, get3func3(func3(x1,x2,x3)) = x3
+
+rule Keys: [ Fr(~k1), Fr(~k2) ] --> [ !Keys(~k1, ~k2) ]
+
+// wraps an intruder-chosen value y, as the tail of a 2-tuple, under k1
+rule Wrap: [ !Keys(k1, k2), In(y) ] --[ Wrapped(y) ]-> [ Out(senc(func2('a', y), k1)) ]
+
+// re-keys: MACs under k2 the plaintext of any k1-ciphertext
+rule Rekey: [ !Keys(k1, k2), In(senc(x, k1)) ] --[ Rekeyed(x) ]-> [ Out(mac(x, k2)) ]
+
+// accepts a k2-MAC over a 3-tuple
+rule Accept: [ !Keys(k1, k2), In(mac(func3('a', b, c), k2)) ] --[ Accepted(b, c) ]-> [ ]
+
+lemma exec_rekey: exists-trace "Ex x #i. Rekeyed(x)@i"
+lemma never_accept: "not (Ex b c #i. Accepted(b, c)@i)"
+end

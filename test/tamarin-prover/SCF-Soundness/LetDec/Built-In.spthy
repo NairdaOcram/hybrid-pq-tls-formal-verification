@@ -1,0 +1,18 @@
+theory LetDec_Pair
+begin
+/* A rule applies the destructor sdec and a later rule matches the result against a 3-tuple
+   (the two rules SAPIC generates for  let <'a',b,c> = sdec(x,k) in ...).
+   Pairs: y = <b,c> makes the plaintext <'a',y> a 3-tuple. Flat: func2('a',y) is never a func3. */
+builtins: symmetric-encryption
+
+rule Key: [ Fr(~k) ] --> [ !Key(~k) ]
+
+rule Wrap: [ !Key(k), In(y) ] --[ Wrapped(y) ]-> [ Out(senc(<'a', y>, k)) ]
+
+rule Open: [ !Key(k), In(x) ] --> [ Let(sdec(x, k)) ]
+
+rule Match: [ Let(<'a', b, c>) ] --[ Accepted(b, c) ]-> [ ]
+
+lemma exec_wrap: exists-trace "Ex y #i. Wrapped(y)@i"
+lemma never_accept: "not (Ex b c #i. Accepted(b, c)@i)"
+end

@@ -1,0 +1,86 @@
+Wed Nov 11 11:37:49 AM CET 2026
+
+=================== HPQTLS
+--- npa_sorted.py src/HPQTLS-Gather.maude
+spec: src/HPQTLS-Gather.maude
+concatenation has sort Msg
+  strand1: BOB:Name, SCCERTIFICATE:Certificate, SHRANDOM:Nonce, SHSESSION:Session, SKEECSK:NeNonceSet, SKEPQSK:PQSecretKey
+  strand2: CHRANDOM:Nonce, CKEECSK:NeNonceSet, CKEPQNONCE:Nonce
+RESULT: deeply sorted -- no instance of the 9 variable(s) of the protocol strands contains a concatenation, so every concatenation in an honest message is written in a strand
+--- npa_sorted.py src/HPQTLS-VariadicSymbol.maude --maps-to src/HPQTLS-Gather.maude --rules scf/format-maps/HPQTLS.map
+typed:  src/HPQTLS-VariadicSymbol.maude
+gather: src/HPQTLS-Gather.maude
+map:    scf/format-maps/HPQTLS.map (11 rules)
+  strand strand1: 7 messages, identical under the map
+  strand strand2: 7 messages, identical under the map
+  attack-state strand attack100_strand1: 7 messages, identical under the map
+  attack-state strand attack100_strand2: 7 messages, identical under the map
+  attack-state strand attack0_strand1: 7 messages, identical under the map
+  attack-state strand attack1_strand1: 7 messages, identical under the map
+  attack-state strand attack1_strand2: 7 messages, identical under the map
+  attack-state strand attack2_strand1: 7 messages, identical under the map
+  attack-state strand attack2_strand2: 7 messages, identical under the map
+  intruder goals: 2, identical under the map
+RESULT: the typed specification is the Gather specification under the format map
+
+=================== Diffie-Hellman
+--- npa_sorted.py test/maude-npa/Diffie-Hellman/Gather.maude
+spec: test/maude-npa/Diffie-Hellman/Gather.maude
+concatenation has sort Msg
+  strand1: A:Name, B:Name, XE:Exp
+  strand2: A:Name, B:Name, Sr:Secret, XE:Exp
+RESULT: deeply sorted -- no instance of the 7 variable(s) of the protocol strands contains a concatenation, so every concatenation in an honest message is written in a strand
+--- npa_sorted.py test/maude-npa/Diffie-Hellman/VariadicSymbol.maude --maps-to test/maude-npa/Diffie-Hellman/Gather.maude --rules scf/format-maps/Diffie-Hellman.map
+typed:  test/maude-npa/Diffie-Hellman/VariadicSymbol.maude
+gather: test/maude-npa/Diffie-Hellman/Gather.maude
+map:    scf/format-maps/Diffie-Hellman.map (1 rules)
+  strand strand1: 3 messages, identical under the map
+  strand strand2: 3 messages, identical under the map
+  attack-state strand attack0_strand1: 3 messages, identical under the map
+  attack-state strand attack1_strand1: 3 messages, identical under the map
+  attack-state strand attack2_strand1: 3 messages, identical under the map
+  intruder goals: 2, identical under the map
+RESULT: the typed specification is the Gather specification under the format map
+
+=================== DummyProtocol
+--- npa_sorted.py test/maude-npa/DummyProtocol/Gather.maude
+spec: test/maude-npa/DummyProtocol/Gather.maude
+concatenation has sort Msg
+  strand1: no variable
+  strand2: N1:Nonce, N10:Nonce, N2:Nonce, N3:Nonce, N4:Nonce, N5:Nonce, N6:Nonce, N7:Nonce, N8:Nonce, N9:Nonce
+RESULT: deeply sorted -- no instance of the 10 variable(s) of the protocol strands contains a concatenation, so every concatenation in an honest message is written in a strand
+--- npa_sorted.py test/maude-npa/DummyProtocol/VariadicSymbol.maude --maps-to test/maude-npa/DummyProtocol/Gather.maude --rules scf/format-maps/DummyProtocol.map
+typed:  test/maude-npa/DummyProtocol/VariadicSymbol.maude
+gather: test/maude-npa/DummyProtocol/Gather.maude
+map:    scf/format-maps/DummyProtocol.map (1 rules)
+  strand strand1: 1 messages, identical under the map
+  strand strand2: 1 messages, identical under the map
+  attack-state strand attack1_strand1: 1 messages, identical under the map
+  attack-state strand attack2_strand1: 1 messages, identical under the map
+  attack-state strand attack3_strand1: 1 messages, identical under the map
+  intruder goals: 3, identical under the map
+RESULT: the typed specification is the Gather specification under the format map
+
+=================== AmendedNeedhamSchroeder
+--- npa_sorted.py test/maude-npa/AmendedNeedhamSchroeder/Gather.maude
+spec: test/maude-npa/AmendedNeedhamSchroeder/Gather.maude
+concatenation has sort Msg
+  strand1: A:Name, B:Name, CEB:Msg (*), KAB:Key, NB:Nonce, TICKET:Msg (*)
+  strand2: A:Name, B:Name, KAB:Key
+  strand3: A:Name, B:Name, NA:Nonce, NB0:Nonce
+RESULT: not fully sorted -- 2 of 13 variable(s) of the protocol strands can be a concatenation (*): CEB:Msg in strand1, TICKET:Msg in strand1
+--- npa_sorted.py test/maude-npa/AmendedNeedhamSchroeder/VariadicSymbol.maude --maps-to test/maude-npa/AmendedNeedhamSchroeder/Gather.maude --rules scf/format-maps/AmendedNeedhamSchroeder.map
+typed:  test/maude-npa/AmendedNeedhamSchroeder/VariadicSymbol.maude
+gather: test/maude-npa/AmendedNeedhamSchroeder/Gather.maude
+map:    scf/format-maps/AmendedNeedhamSchroeder.map (4 rules)
+  strand strand1: 7 messages, identical under the map
+  strand strand2: 5 messages, identical under the map
+  strand strand3: 2 messages, identical under the map
+  attack-state strand attack0_strand1: 5 messages, identical under the map
+  attack-state strand attack1_strand1: 5 messages, identical under the map
+  attack-state strand attack2_strand1: 7 messages, identical under the map
+  attack-state strand attack3_strand1: 5 messages, identical under the map
+  intruder goals: 2, identical under the map
+RESULT: the typed specification is the Gather specification under the format map
+
+Wed Nov 11 11:37:50 AM CET 2026

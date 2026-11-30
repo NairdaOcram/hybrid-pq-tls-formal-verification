@@ -1,0 +1,53 @@
+Wed Nov 25 01:11:27 PM CET 2026
+
+0	   1.2s	test/tamarin-prover/HPQTLS-Reencoded/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   1.2s	test/tamarin-prover/HPQTLS/VariadicSymbol.spthy 	structure-confusion free (SCF), vacuously -- no concatenation symbol or tuple oc
+0	   0.6s	test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+1	   0.6s	test/tamarin-prover/5G-AKA-Full/VariadicSymbol.spthy --theory conservative	6 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+0	  52.4s	test/tamarin-prover/PQ3-Full/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	  55.6s	test/tamarin-prover/PQ3-Full/VariadicSymbol.spthy --theory conservative	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.2s	test/tamarin-prover/DummyProtocol/VariadicSymbol.spthy --conc ^f$	structure-confusion free (SCF) -- every concatenation is the top of a network me
+1	   0.2s	test/tamarin-prover/OtwayRees/VariadicSymbol.spthy 	2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+3	   0.2s	test/tamarin-prover/OtwayRees/VariadicSymbol-Completed.spthy 	SCF up to completion -- each of the 2 confusion(s) is matched by a confusion ins
+1	   0.2s	test/tamarin-prover/ISO9798-2-1/VariadicSymbol.spthy 	1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+3	   0.1s	test/tamarin-prover/ISO9798-2-1/VariadicSymbol-Completed.spthy 	SCF up to completion -- each of the 1 confusion(s) is matched by a confusion ins
+1	   0.2s	test/tamarin-prover/NeumanStubblebine/VariadicSymbol.spthy 	3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.3s	test/tamarin-prover/NeumanStubblebine/VariadicSymbol-Completed.spthy 	5 uncovered structure confusion(s) (+278 covered, 272 derived) -- the flat model
+1	   0.3s	test/tamarin-prover/SAPIC/kemtls/VariadicSymbol.spthy 	42 uncovered structure confusion(s) (+0 covered, 4 derived) -- the flat model ma
+1	   1.3s	test/tamarin-prover/SAPIC/kemtls-clientauth/VariadicSymbol.spthy 	152 uncovered structure confusion(s) (+0 covered, 106 derived) -- the flat model
+1	   0.3s	test/tamarin-prover/SAPIC/kemtls-noaead/VariadicSymbol.spthy 	42 uncovered structure confusion(s) (+0 covered, 4 derived) -- the flat model ma
+1	   0.8s	test/tamarin-prover/SAPIC/lake-edhoc/VariadicSymbol.spthy 	4 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	  18.5s	test/tamarin-prover/SAPIC/lake-edhoc-DHmode-FS-KCI/VariadicSymbol.spthy 	16 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model ma
+0	   0.3s	test/tamarin-prover/SAPIC/ssh-without-forwarding/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   2.4s	test/tamarin-prover/SAPIC/ssh-with-one-forwarding/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+1	  11.2s	test/tamarin-prover/SAPIC/ssh-with-forwarding-bounded/VariadicSymbol.spthy 	14 uncovered structure confusion(s) (+0 covered, 8 derived) -- the flat model ma
+0	   0.1s	test/tamarin-prover/SAPIC/privacypass/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.2s	test/tamarin-prover/SAPIC/toy-example/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.2s	test/tamarin-prover/SAPIC/ex1/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+2	   0.2s	test/tamarin-prover/SAPIC/AKE/VariadicSymbol.spthy 	not certified -- a rule or lemma applies a projection of a concatenation symbol,
+1	   0.2s	test/tamarin-prover/SAPIC-Reencoded/nsl-no_as-untagged/VariadicSymbol.spthy 	6 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+0	   0.4s	test/tamarin-prover/SAPIC-Reencoded/OTP/VariadicSymbol.spthy 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+1	   5.0s	test/tamarin-prover/SAPIC-Reencoded/5G_AKA/VariadicSymbol.spthy 	18 uncovered structure confusion(s) (+0 covered, 18 derived) -- the flat model m
+0	   0.2s	src/HPQTLS-VariadicUntyped.maude 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.0s	test/maude-npa/AmendedNeedhamSchroeder/VariadicUntyped.maude 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.0s	test/maude-npa/Diffie-Hellman/VariadicUntyped.maude 	structure-confusion free (SCF) -- every concatenation is the top of a network me
+0	   0.0s	test/maude-npa/DummyProtocol/VariadicUntyped.maude 	structure-confusion free (SCF) -- every concatenation is the top of a network me
+1	   0.0s	test/maude-npa/OtwayRees/VariadicUntyped.maude 	3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.0s	test/proverif/OtwayRees/VariadicSymbol.pv 	2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.1s	test/proverif/SAPIC/kemtls/VariadicSymbol.pv 	3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.1s	test/proverif/SAPIC/kemtls-clientauth/VariadicSymbol.pv 	6 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.1s	test/proverif/SAPIC/kemtls-noaead/VariadicSymbol.pv 	3 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.1s	test/proverif/SAPIC/lake-edhoc/VariadicSymbol.pv 	1 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+1	   0.1s	test/proverif/SAPIC/lake-edhoc-DHmode-FS-KCI/VariadicSymbol.pv 	2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+2	   0.0s	test/proverif/SAPIC/ssh-without-forwarding/VariadicSymbol.pv 	(no result)
+0	   0.0s	test/proverif/SAPIC/ssh-with-one-forwarding/VariadicSymbol.pv 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+1	   0.1s	test/proverif/SAPIC/ssh-with-forwarding-bounded/VariadicSymbol.pv 	9 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+0	   0.0s	test/proverif/SAPIC/privacypass/VariadicSymbol.pv 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.0s	test/proverif/SAPIC/toy-example/VariadicSymbol.pv 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.0s	test/proverif/SAPIC/ex1/VariadicSymbol.pv 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+0	   0.0s	test/proverif/SAPIC/AKE/VariadicSymbol.pv 	structure-confusion free (SCF) -- every concatenation is the top of a network me
+1	   0.0s	test/proverif/SAPIC-Reencoded/nsl-no_as-untagged/VariadicSymbol.pv 	2 uncovered structure confusion(s) (+0 covered, 0 derived) -- the flat model may
+0	   0.0s	test/proverif/SAPIC-Reencoded/OTP/VariadicSymbol.pv 	structure-confusion free (SCF) -- flat and pair models are attack-equivalent on 
+2	   0.0s	test/proverif/SAPIC-Reencoded/5G_AKA/VariadicSymbol.pv 	(no result)
+
+Wed Nov 25 01:14:02 PM CET 2026

@@ -1,0 +1,282 @@
+theory KEMTLS_Variadic
+
+/*
+ * Protocol:    KEM TLS
+   proposed in CCS20, Post-quantum TLS without handshake signatures
+   Peter Schwabe, Douglas Stebila, Thom Wiggers.
+
+   Client authentication version -> the client only authenticates with a server that he knows.
+
+   Proverif : few seconds
+    tamarin-prover kemtls-clientauth.spthy -m=proverif > kem-reach.pv; proverif kem-reach.pv
+    tamarin-prover kemtls-clientauth.spthy -m=proverifequiv > kem-ind.pv; proverif kem-ind.pv
+
+   Tamarin : 20 minutes on 64 core server
+    tamarin-prover kemtls-clientauth.spthy --prove
+
+
+   Unlinkability proved:
+   * Deepsec : 2 sessions - a second
+             3 sessions - 4 min on 64 core server
+
+    tamarin-prover kemtls-clientauth.spthy -m=deepsec > kem-ind.ds; deepsec kem-ind.ds
+
+
+*/
+
+begin
+
+builtins: dest-pairing
+
+functions: func2/2, get1func2/1, get2func2/1
+equations: get1func2(func2(x1, x2)) = x1,
+           get2func2(func2(x1, x2)) = x2
+
+functions: func3/3, get1func3/1, get2func3/1, get3func3/1
+equations: get1func3(func3(x1, x2, x3)) = x1,
+           get2func3(func3(x1, x2, x3)) = x2,
+           get3func3(func3(x1, x2, x3)) = x3
+
+functions: func4/4, get1func4/1, get2func4/1, get3func4/1, get4func4/1
+equations: get1func4(func4(x1, x2, x3, x4)) = x1,
+           get2func4(func4(x1, x2, x3, x4)) = x2,
+           get3func4(func4(x1, x2, x3, x4)) = x3,
+           get4func4(func4(x1, x2, x3, x4)) = x4
+
+functions: func6/6, get1func6/1, get2func6/1, get3func6/1, get4func6/1, get5func6/1, get6func6/1
+equations: get1func6(func6(x1, x2, x3, x4, x5, x6)) = x1,
+           get2func6(func6(x1, x2, x3, x4, x5, x6)) = x2,
+           get3func6(func6(x1, x2, x3, x4, x5, x6)) = x3,
+           get4func6(func6(x1, x2, x3, x4, x5, x6)) = x4,
+           get5func6(func6(x1, x2, x3, x4, x5, x6)) = x5,
+           get6func6(func6(x1, x2, x3, x4, x5, x6)) = x6
+
+functions: func8/8, get1func8/1, get2func8/1, get3func8/1, get4func8/1, get5func8/1, get6func8/1, get7func8/1, get8func8/1
+equations: get1func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x1,
+           get2func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x2,
+           get3func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x3,
+           get4func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x4,
+           get5func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x5,
+           get6func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x6,
+           get7func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x7,
+           get8func8(func8(x1, x2, x3, x4, x5, x6, x7, x8)) = x8
+
+functions: func9/9, get1func9/1, get2func9/1, get3func9/1, get4func9/1, get5func9/1, get6func9/1, get7func9/1, get8func9/1, get9func9/1
+equations: get1func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x1,
+           get2func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x2,
+           get3func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x3,
+           get4func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x4,
+           get5func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x5,
+           get6func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x6,
+           get7func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x7,
+           get8func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x8,
+           get9func9(func9(x1, x2, x3, x4, x5, x6, x7, x8, x9)) = x9
+
+
+functions: senc/2, sdec/2[destructor], kempk/1, kemenc/2, kemdec/2[destructor], hkdfext/2, hkdfexp/3, htrans/1, cert/1[private],getcert/1[destructor], hmac/2
+
+equations: sdec(senc(m,sk),sk)=m, kemdec( kemenc(m,kempk(sk)) ,sk) = m,  getcert(cert(m))=m
+
+
+let P(~skP,desiredpkS) =
+    out('TCPSYN');
+    in('TCPACK');
+    new ske;
+    let pke = kempk(ske) in
+    new rc;
+    let ES = hkdfext('null','null') in
+    let dES = hkdfexp(ES,'derived','null') in  // useless initial shared secret, derived to mimick old TLS
+    out(func3('CLIENTHello', pke, rc));
+    in(func3('SERVERHello', cte, rs));
+      event Test();
+    let CHSH = htrans(func4(pke, rc, cte, rs)) in
+    let sse = kemdec(cte,ske) in
+    let HS = hkdfext(dES,sse) in
+    let CHTS = hkdfexp(HS, 'chsts', CHSH) in // stage 1 key, for client to server com
+    let SHTS = hkdfexp(HS,'shsts',CHSH) in // stage 2 key, for server to client com
+    let dHS = hkdfexp(HS, 'derived', 'null') in
+
+    // Begining of Phase 2
+    in(servercert);
+    let decservercert = sdec(servercert,SHTS) in
+    let func2('ServerCert', certpk) = decservercert in
+    let pks = getcert(certpk) in
+    new sss;
+    let cts = kemenc(sss,pks) in
+    out(senc(func2('ClientKem', cts),CHTS));
+
+    let AHS = hkdfext(dES,sss) in
+    let CHCKC = htrans(func6(pke, rc, cte, rs, pks, cts)) in
+    let CAHTS = hkdfexp(AHS,'cahstr',CHCKC) in // stage 3, client to server
+    let SAHTS = hkdfexp(AHS,'sahstr',CHCKC) in // stage 4, client to server
+    let dAHS = hkdfexp(AHS,'derived',CHCKC) in
+    let pkP = kempk(~skP) in
+
+    if pks = desiredpkS then
+    (
+
+    out(senc(func2('ClientCert', cert(pkP)),CAHTS));
+
+
+    in(serverkem);
+    let decserverkem = sdec(serverkem,SAHTS) in
+    let func2('ServerKem', ctc) = decserverkem in
+    let ssc = kemdec(ctc,~skP) in
+
+    let MS = hkdfext(dAHS,ssc) in
+    let fkc = hkdfexp(MS,'cfinished','null') in
+    let fks = hkdfexp(MS,'sfinished','null') in
+
+    let CHSKC = htrans(func8(pke, rc, cte, rs, pks, cts, pkP, ctc)) in
+
+    let CF = hmac(fkc,CHSKC) in
+
+
+    // Phase 3
+    let CHCF = htrans(func9(pke, rc, cte, rs, pks, cts, pkP, ctc, CF)) in
+    let CATS = hkdfexp(AHS,'captr',CHCF) in // stage 5, client to server
+    let SATS = hkdfexp(AHS,'saptr',CHCF) in // stage 6, client to server
+
+    event DerivedP(pks,pkP,CATS);
+    out(senc(func2('ClientFinished', CF),CAHTS));
+
+    in(serverfin);
+    let decserverfin = sdec(serverfin, SAHTS) in
+    let func2('ServerFinished', SF) = decserverfin in
+    if SF  = hmac(fks,CHCF) then
+      (
+      event AcceptP(pks,pkP,CATS)
+      )
+     )
+
+let S(~skS) =
+    let pkS = kempk(~skS) in    
+    in('TCPSYN');
+    out('TCPACK');
+    in(func3('CLIENTHello', pke, rc));
+    let ES = hkdfext('null','null') in
+    let dES = hkdfexp(ES,'derived','null') in
+    new sse;
+    new rs;
+    let cte = kemenc(sse,pke) in
+    out(func3('SERVERHello', cte, rs));
+    let CHSH = htrans(func4(pke, rc, cte, rs)) in
+    let HS = hkdfext(dES,sse) in
+    let CHTS = hkdfexp(HS, 'chsts', CHSH) in // stage 1 key, for client to server com
+    let SHTS = hkdfexp(HS,'shsts',CHSH) in // stage 2 key, for server to client com
+    let dHS = hkdfexp(HS, 'derived', 'null') in
+
+    // Begining of Phase 2
+    out(senc(func2('ServerCert', cert(pkS)),SHTS));
+    in(clientkem);
+    let decclientkem = sdec(clientkem,CHTS) in
+    let func2('ClientKem', cts) = decclientkem in
+
+    let sss = kemdec(cts,~skS) in
+    let AHS = hkdfext(dES,sss) in
+    let CHCKC = htrans(func6(pke, rc, cte, rs, pkS, cts)) in
+    let CAHTS = hkdfexp(AHS,'cahstr',CHCKC) in // stage 3, client to server
+    let SAHTS = hkdfexp(AHS,'sahstr',CHCKC) in // stage 4, client to server
+    let dAHS = hkdfexp(AHS,'derived',CHCKC) in
+
+    in(clientcert);
+    let decclientcert = sdec(clientcert,CAHTS) in
+    let func2('ClientCert', certpk) = decclientcert in
+    let pkp = getcert(certpk) in
+    new ssc;
+    let ctc = kemenc(ssc,pkp) in
+    out(senc(func2('ServerKem', ctc),SAHTS));
+
+    let MS = hkdfext(dAHS,ssc) in
+    let fkc = hkdfexp(MS,'cfinished','null') in
+    let fks = hkdfexp(MS,'sfinished','null') in
+
+    let CHSKC = htrans(func8(pke, rc, cte, rs, pkS, cts, pkp, ctc)) in
+
+    in(clientfin);
+    let decclientfin = sdec(clientfin, CAHTS) in
+
+    let func2('ClientFinished', CF) = decclientfin in
+
+    if CF  = hmac(fkc,CHSKC) then
+      (
+
+      let CHCF = htrans(func9(pke, rc, cte, rs, pkS, cts, pkp, ctc, CF)) in
+      let SF = hmac(fks,CHCF) in
+      let CATS = hkdfexp(AHS,'captr',CHCF) in // stage 5, client to server
+      let SATS = hkdfexp(AHS,'saptr',CHCF) in // stage 6, client to server
+      event AcceptS(pkS,pkp,CATS);
+      out(senc(func2('ServerFinished', SF),SAHTS))
+      )
+
+    
+
+process:
+! ( new ~skS; out(kempk(~skS));  event Honnest(kempk(~skS),'Serv');
+    new ~skA; out(func2(~skA, cert(kempk(~skA)))); // malicious servers and clients
+	  ( ! S(~skS) ||
+	  ( !(new ~skP;  out(kempk(~skP)); event Honnest(kempk(~skP),'Client');
+	     ! P(~skP, kempk(~skS))
+	     )
+	  )
+         )
+  )
+
+
+
+lemma execP: // sanity check
+  exists-trace
+  "Ex #t #t2 pkP pkS k. AcceptP(pkS,pkP,k)@t  & Honnest(pkS,'Serv')@t2"
+
+
+
+lemma execQ: // sanity check
+ exists-trace
+ "Ex #t #t2 pkP pkS k. AcceptS(pkS,pkP,k)@t & Honnest(pkP,'Client')@t2"
+
+
+/*
+lemma false_execbistestR: // should be false
+"not(Ex #t #t2 pkP pkS. TestE(<pkS,pkP>)@t & Honnest(<pkP,'Client'>)@t2)"
+
+
+lemma false_execbistestRP: // should be false
+"not(Ex #t #t2 pkP pkS. TestP(<pkS,pkP>)@t & Honnest(<pkS,'Serv'>)@t2)"
+*/
+
+lemma authPS: // should be true
+ "All #t #t2 pkS pkP key. (AcceptP(pkS,pkP,key)@t & Honnest(pkS,'Serv')@t2)
+     ==> Ex #s. (AcceptS(pkS,pkP,key)@s & s<t)"
+
+lemma authSP: // should be true
+ "All #t #t2 pkS pkP key. (AcceptS(pkS,pkP,key)@t & Honnest(pkP,'Client')@t2)
+     ==> Ex #s. (DerivedP(pkS,pkP,key)@s & s<t)"
+
+
+
+diffEquivLemma:
+! ( new ~skS; out(kempk(~skS));  event Honnest(kempk(~skS),'Serv');
+    new ~skA; out(func2(~skA, cert(kempk(~skA)))); // malicious servers and clients
+    new ~skPDiff;  out(kempk(~skPDiff));
+	  (S(~skS) ||
+	  ( !(new ~skP;  out(kempk(~skP)); event Honnest(kempk(diff(~skP,~skPDiff)),'Client');
+	     ! P(diff(~skP,~skPDiff), kempk(~skS))
+	     )
+	  )
+         )
+  )
+
+
+// The queries for Deepsec are as follows.
+export requests:
+"
+let sys1 = new sk; (!^3 (new skP; P(sk,skP)) | !^3 S(sk)).
+
+let sys2 = new sk; ( ( new skP; !^3 P(sk,skP)) | !^3 S(sk)).
+
+query session_equiv(sys1,sys2).
+"
+
+
+
+end

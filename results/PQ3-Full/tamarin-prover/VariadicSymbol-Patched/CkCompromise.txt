@@ -1,0 +1,37 @@
+[2026-11-23: the 11705 oracle calls that Tamarin printed into this log (from "START INPUT" to "END Oracle call") were removed to reduce its size from 236496685 to 1245 bytes; every other line is unchanged.]
+Mon Nov 16 08:30:05 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory iMessagePQ3_VariadicSymbol] Theory loaded
+[Theory iMessagePQ3_VariadicSymbol] Theory translated
+[Theory iMessagePQ3_VariadicSymbol] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Tue Nov 17 08:30:06 PM CET 2026
+	Command being timed: "./scripts/PQ3-Full/tamarin-prover/VariadicSymbol-Patched/CkCompromise.sh"
+	User time (seconds): 106122.56
+	System time (seconds): 620.62
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 14342708
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 58
+	Minor (reclaiming a frame) page faults: 24453024
+	Voluntary context switches: 624192632
+	Involuntary context switches: 2202767
+	Swaps: 0
+	File system inputs: 5136
+	File system outputs: 466784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

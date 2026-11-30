@@ -1,0 +1,6 @@
+$ pv_scf.py VariadicSymbol.pv      (in test/proverif/SAPIC/ex1; exit code 0)
+
+model: VariadicSymbol.pv
+process paths: 3 in 1 roles; opaque patterns: 4; pool after saturation: 10; pairs checked: 3
+queries and lemmas: 3 checked for attacker polarity, 0 not knowledge-positive
+RESULT: structure-confusion free (SCF) -- flat and pair models are attack-equivalent on knowledge-positive properties

@@ -14038,7 +14038,7 @@ fmod NEW-NEVER-PATTERNS-HANDLING is
 
 
   --- eq testNewNeverFound() 
-  --- función que hace el membership entre los strands del estado 
+  --- funciï¿½n que hace el membership entre los strands del estado 
   --- y los del never pattern, y lo mismo con el intruderknowledge
   --- ahora se aplica igual que el testNeverFound de antes.
 
@@ -14350,7 +14350,7 @@ fmod BACK-NARROWING is
      and-then
      not generatedByIntruder(M:Msg) in M1:SMsgList,M2:SMsgList
   /\ M:Msg
-      := downMsgSet(getTerm(
+      = downMsgSet(getTerm(
            metaReduce(
                removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))),
              upTerm(M':Msg)
@@ -14374,7 +14374,7 @@ fmod BACK-NARROWING is
      and-then
      not generatedByIntruder(M:Msg) in M1:SMsgList,M2:SMsgList,M3:SMsgList
   /\ M:Msg
-      := downMsgSet(getTerm(
+      = downMsgSet(getTerm(
            metaReduce(
                removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))),
              upTerm(M':Msg)
@@ -14390,7 +14390,7 @@ fmod BACK-NARROWING is
      and-then
      M:Msg !in G:GhostList
   /\ M:Msg
-       := downMsgSet(getTerm(
+       = downMsgSet(getTerm(
            metaReduce(
                removeVariantLabel(clearNonExecEqs(eraseRls(onlyEqsNoBuiltInUnify(flipRls(STRAND-EXAMPLE-RULES))))),
              upTerm(M:Msg)

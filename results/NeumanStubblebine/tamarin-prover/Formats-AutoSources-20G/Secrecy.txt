@@ -1,0 +1,40 @@
+Fri Nov  6 04:48:24 PM CET 2026
+
+maude tool: 'maude'
+ checking version: 3.5. OK.
+ checking installation: OK.
+[Theory NS_Untagged_Formats] Theory loaded
+[Theory NS_Untagged_Formats] Theory translated
+[Theory NS_Untagged_Formats] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Fri Nov  6 05:48:24 PM CET 2026
+	Command being timed: "./scripts/NeumanStubblebine/tamarin-prover/Formats-AutoSources-20G/Secrecy.sh"
+	User time (seconds): 6148.17
+	System time (seconds): 15.01
+	Percent of CPU this job got: 171%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00:00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 19013116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4376783
+	Voluntary context switches: 7577654
+	Involuntary context switches: 144956
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
